@@ -1,0 +1,2238 @@
+"""Loop Runner: executes a complete optimization run end-to-end.
+
+Wires together: DB, Adapter, reflective optimizer, LLM Client, Evaluator.
+This is the main execution engine that the Celery task calls.
+"""
+
+import inspect
+import json
+import logging
+import math
+import os
+from datetime import datetime
+from typing import Callable, Optional
+
+from sqlalchemy.orm import Session
+
+from apps.api.app.models import (
+    Artifact,
+    ArtifactVersion,
+    Candidate,
+    CandidateStatus,
+    CaseType,
+    Checkpoint,
+    Dataset,
+    Execution,
+    MetricDefinition,
+    MetricResult,
+    MetricDirection,
+    OptimizationTask,
+    Project,
+    Reflection,
+    Report,
+    Run,
+    RunPhase,
+    TestCase,
+    Trace,
+)
+from packages.adapters.protocol import AdapterRequest
+from packages.evaluation.metrics import (
+    EvaluationConfig,
+    MetricCalculator,
+    MetricDirection as EvalMetricDirection,
+    ScoredExecution,
+)
+from packages.evaluation.judge import RegressionChecker
+from packages.evaluation.splits import (
+    FrozenDatasetSplit,
+    cases_for_ids,
+    create_frozen_split,
+    validate_frozen_split,
+)
+from packages.gepa_optimizer.pareto import CandidateScore, ParetoSelector
+from packages.loop_core.budget import BudgetConfig, BudgetTracker
+from packages.loop_core.llm_client import LLMClient, LLMConfig
+from packages.loop_core.runtime_secrets import resolve_model_api_key
+from packages.loop_core.state_machine import StopReason
+from packages.loop_core.progress import emitter
+from packages.loop_core.controller import RunController
+
+logger = logging.getLogger(__name__)
+
+
+class ResourceBudgetExhausted(RuntimeError):
+    """Raised before starting another external call after a resource limit."""
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__("Resource budget exhausted: {}".format(reason))
+
+
+class LoopRunner:
+    """Executes the project's GEPA-inspired reflective optimization baseline.
+
+    Coordinates:
+    1. Loading run configuration from DB
+    2. Instantiating the adapter for the target AI application
+    3. Running the reflective optimization loop round by round
+    4. Persisting all results, candidates, and reports
+    """
+
+    ERROR_COST_PENALTY = 1_000_000_000.0
+
+    def __init__(
+        self,
+        db_session_factory,
+        *,
+        adapter_factory: Optional[Callable] = None,
+        llm_client_factory: Optional[Callable] = None,
+        budget_factory: Optional[Callable] = None,
+        progress_emitter=emitter,
+    ):
+        self.db_session_factory = db_session_factory
+        self.adapter_factory = adapter_factory
+        self.llm_client_factory = llm_client_factory
+        self.budget_factory = budget_factory or BudgetTracker
+        self.progress_emitter = progress_emitter
+
+    async def execute(
+        self,
+        run_id: int,
+        controller: Optional[RunController] = None,
+        *,
+        resume_from_checkpoint: bool = False,
+    ) -> dict:
+        """Execute a full optimization run.
+
+        If a controller is provided, supports cooperative pause and checkpoint
+        capture. ``resume_from_checkpoint`` restores the last completed safe
+        boundary without re-running the baseline or completed rounds.
+        Returns summary dict with status, recommended version, and metrics.
+        """
+        db: Session = self.db_session_factory()
+        adapter = None
+        llm_client = None
+        try:
+            run = db.query(Run).filter(Run.id == run_id).first()
+            if not run:
+                raise ValueError(f"Run {run_id} not found")
+
+            task = db.query(OptimizationTask).filter(OptimizationTask.id == run.task_id).first()
+            project = db.query(Project).filter(Project.id == task.project_id).first()
+
+            logger.info("Starting run %s: %s (type=%s)", run_id, task.name, task.artifact_type.value)
+
+            if resume_from_checkpoint and controller is None:
+                raise ValueError("checkpoint resume requires a RunController")
+
+            # Update run state
+            run.phase = RunPhase.VALIDATING
+            if not resume_from_checkpoint or run.started_at is None:
+                run.started_at = datetime.now()
+            run.completed_at = None
+            db.commit()
+
+            # Load evaluation config from run snapshot
+            eval_config = self._load_eval_config(run.run_config, task.artifact_type.value)
+            valid_config, config_error = eval_config.validate()
+            if not valid_config:
+                raise ValueError("Invalid evaluation config: {}".format(config_error))
+            self._validate_supported_metrics(eval_config)
+
+            # Load test cases
+            test_cases = self._load_test_cases(db, task.id)
+            if not test_cases:
+                raise ValueError("No test cases found for task")
+            invalid_weight_ids = [
+                case.id
+                for case in test_cases
+                if not math.isfinite(float(case.weight)) or float(case.weight) <= 0
+            ]
+            if invalid_weight_ids:
+                raise ValueError(
+                    "Test case weights must be finite and greater than zero: {}".format(
+                        invalid_weight_ids
+                    )
+                )
+            split = self._load_or_create_dataset_split(db, run, test_cases)
+            train_cases = cases_for_ids(test_cases, split.train_ids)
+            validation_cases = cases_for_ids(test_cases, split.validation_ids)
+            locked_test_cases = cases_for_ids(test_cases, split.locked_test_ids)
+            optimization_cases = self._unique_cases(train_cases + validation_cases)
+            configured_critical_ids = {
+                int(value) for value in run.run_config.get("critical_case_ids", [])
+            }
+            unknown_critical_ids = configured_critical_ids - {
+                case.id for case in test_cases
+            }
+            if unknown_critical_ids:
+                raise ValueError(
+                    "critical_case_ids reference unknown cases: {}".format(
+                        sorted(unknown_critical_ids)
+                    )
+                )
+            critical_case_min_score = float(
+                run.run_config.get("critical_case_min_score", 0.5)
+            )
+            if not math.isfinite(critical_case_min_score) or not (
+                0.0 <= critical_case_min_score <= 1.0
+            ):
+                raise ValueError("critical_case_min_score must be between 0 and 1")
+            logger.info("Loaded %d test cases", len(test_cases))
+            self._log(
+                db,
+                run_id,
+                "校验完成：{} 条训练 / {} 条验证 / {} 条锁定验收（{}模式）".format(
+                    len(train_cases), len(validation_cases), len(locked_test_cases), split.mode
+                ),
+                "validating",
+            )
+
+            # Load LLM config first (needed by both optimizer and classifier adapter)
+            llm_config = self._load_llm_config(run.run_config)
+            test_llm_config = self._load_test_llm_config(run.run_config)
+
+            # 详细日志回调：把每次 LLM 调用的请求/返回写入 run_logs（UI 控制台可见）
+            def _llm_log(msg: str) -> None:
+                self._log(db, run_id, msg, "llm")
+
+            # 被测分类器用「测试模型」，反思/改写/评判用「优化模型」
+            adapter = self._create_adapter(project, test_llm_config, log=_llm_log)
+            capability_ok, capability_error = self._ensure_skills_capability(adapter, task)
+            if not capability_ok:
+                raise ValueError(capability_error)
+            capability_ok, capability_error = self._ensure_metric_capabilities(
+                adapter, eval_config, run.run_config
+            )
+            if not capability_ok:
+                raise ValueError(capability_error)
+
+            # Create the LLM client used by reflection, mutation, and judging.
+            if self.llm_client_factory:
+                llm_client = self.llm_client_factory(llm_config, _llm_log)
+            else:
+                llm_client = LLMClient(llm_config, log=_llm_log)
+
+            # Load starting artifact version
+            start_version = self._load_start_version(db, run)
+            if not start_version:
+                raise ValueError("No starting artifact version found")
+
+            metric_definitions = self._ensure_metric_definitions(db, run, eval_config)
+
+            # Budget tracker
+            budget = self.budget_factory(BudgetConfig(
+                max_rounds=run.max_rounds,
+                max_tokens=run.run_config.get("max_tokens"),
+                max_seconds=run.run_config.get("max_seconds"),
+                max_candidates_per_round=run.run_config.get("max_candidates_per_round", 8),
+            ))
+            regression_threshold = float(
+                run.run_config.get("regression_threshold", 0.95)
+            )
+            regression_metric_tolerances = {
+                metric.name: metric.regression_tolerance
+                for metric in eval_config.metrics
+                if metric.regression_tolerance is not None
+            }
+            regression_metric_tolerances.update(
+                run.run_config.get("regression_metric_tolerances", {})
+            )
+            regression_absolute_tolerances = run.run_config.get(
+                "regression_absolute_tolerances", {}
+            )
+            regression_metric_names = self._regression_metric_names(
+                eval_config,
+                run.run_config,
+                regression_metric_tolerances,
+                regression_absolute_tolerances,
+            )
+            minimum_improvement = float(
+                run.run_config.get("minimum_improvement", 1e-6)
+            )
+            if not math.isfinite(minimum_improvement) or minimum_improvement < 0:
+                raise ValueError("minimum_improvement must be finite and non-negative")
+            max_rounds_without_improvement = int(
+                run.run_config.get("max_rounds_without_improvement", 3)
+            )
+            if max_rounds_without_improvement <= 0:
+                raise ValueError("max_rounds_without_improvement must be greater than zero")
+            require_usage = self._requires_usage(eval_config, run.run_config)
+
+            if resume_from_checkpoint:
+                checkpoint = controller.load_latest_checkpoint()
+                if checkpoint is None:
+                    raise ValueError("No checkpoint is available for this run")
+                state = checkpoint.get("state") or {}
+                if state.get("resume_schema_version") != 1:
+                    raise ValueError("Checkpoint does not contain resumable Loop state")
+
+                metric_references = dict(run.run_config.get("metric_references") or {})
+                baseline_executions, baseline_scores = self._load_persisted_scores(
+                    db=db,
+                    run=run,
+                    artifact_version=start_version,
+                    test_cases=optimization_cases,
+                    candidate_id=0,
+                    eval_config=eval_config,
+                    metric_definitions=metric_definitions,
+                    metric_references=metric_references,
+                )
+                baseline_validation_scores = self._scores_for_cases(
+                    baseline_scores, validation_cases
+                )
+                baseline_score = MetricCalculator.compute_composite(
+                    baseline_validation_scores, eval_config.metrics
+                ).get(0, 0.0)
+
+                current_candidate_id = state.get("current_candidate_id")
+                current_candidate = (
+                    db.query(Candidate).filter(Candidate.id == current_candidate_id).first()
+                    if current_candidate_id is not None
+                    else None
+                )
+                current_version = (
+                    current_candidate.artifact_version
+                    if current_candidate is not None
+                    else start_version
+                )
+                current_score = float(state.get("current_score", baseline_score))
+                if current_candidate is not None:
+                    current_executions, current_scores = self._load_persisted_scores(
+                        db=db,
+                        run=run,
+                        artifact_version=current_version,
+                        test_cases=optimization_cases,
+                        candidate_id=current_candidate.id,
+                        eval_config=eval_config,
+                        metric_definitions=metric_definitions,
+                        metric_references=metric_references,
+                    )
+                else:
+                    current_executions, current_scores = baseline_executions, baseline_scores
+
+                best_candidate_id = state.get("best_candidate_id")
+                best_candidate = (
+                    db.query(Candidate).filter(Candidate.id == best_candidate_id).first()
+                    if best_candidate_id is not None
+                    else None
+                )
+                best_score = float(state.get("best_score", baseline_score))
+                rounds_without_improvement = int(
+                    state.get("rounds_without_improvement", 0)
+                )
+                completed_round = int(state.get("completed_round", 0))
+                all_candidates = (
+                    db.query(Candidate)
+                    .filter(
+                        Candidate.run_id == run.id,
+                        Candidate.round_number <= completed_round,
+                    )
+                    .order_by(Candidate.id)
+                    .all()
+                )
+                budget.restore(state.get("budget") or {})
+                scored_for_failures = self._scores_for_cases(current_scores, train_cases)
+                executions_for_failures = self._executions_for_cases(
+                    current_executions, train_cases
+                )
+                start_round = completed_round + 1
+                run.stop_reason = None
+                self._log(
+                    db,
+                    run_id,
+                    "已从检查点恢复：从第 {} 轮继续".format(start_round),
+                    "resumed",
+                )
+            else:
+                # ── Phase 1: Baseline ──
+                run.phase = RunPhase.BASELINE
+                db.commit()
+                logger.info("Phase: BASELINE")
+                self._log(
+                    db,
+                    run_id,
+                    "开始基线执行（训练+验证共 {} 条用例）".format(
+                        len(optimization_cases)
+                    ),
+                    "baseline",
+                )
+
+                baseline_executions = await self._execute_against_cases(
+                    db,
+                    run,
+                    adapter,
+                    start_version,
+                    optimization_cases,
+                    label="基线执行",
+                    budget=budget,
+                    require_usage=require_usage,
+                )
+
+                traces_ok, trace_error = self._validate_skills_trace(
+                    db, task, baseline_executions
+                )
+                if not traces_ok:
+                    raise ValueError(trace_error)
+
+                # ── Phase 2: Evaluate baseline ──
+                run.phase = RunPhase.EVALUATING
+                db.commit()
+                logger.info("Phase: EVALUATING baseline")
+
+                baseline_scores = await self._score_executions(
+                    db,
+                    baseline_executions,
+                    eval_config,
+                    llm_client,
+                    optimization_cases,
+                    metric_definitions=metric_definitions,
+                    budget=budget,
+                )
+                metric_references = MetricCalculator.freeze_references(
+                    baseline_scores, eval_config.metrics
+                )
+                MetricCalculator.compute_utilities(
+                    baseline_scores, eval_config.metrics, metric_references
+                )
+                run.run_config = {
+                    **(run.run_config or {}),
+                    "metric_references": metric_references,
+                    "evaluation_mode": split.mode,
+                }
+                db.commit()
+                baseline_validation_scores = self._scores_for_cases(
+                    baseline_scores, validation_cases
+                )
+                baseline_score = MetricCalculator.compute_composite(
+                    baseline_validation_scores, eval_config.metrics
+                ).get(0, 0.0)
+                logger.info("Baseline composite score: %.3f", baseline_score)
+                self._log(
+                    db,
+                    run_id,
+                    "基线评估完成，综合分 {:.3f}".format(baseline_score),
+                    "baseline",
+                )
+                await self.progress_emitter.emit_phase(
+                    run_id,
+                    "baseline_complete",
+                    "Baseline evaluation complete",
+                    best_score=baseline_score,
+                    tokens_consumed=llm_client.total_usage.total_tokens,
+                )
+
+                current_version = start_version
+                current_candidate = None
+                current_score = baseline_score
+                current_scores = baseline_scores
+                best_score = baseline_score
+                best_candidate = None
+                rounds_without_improvement = 0
+                all_candidates = []
+                scored_for_failures = self._scores_for_cases(baseline_scores, train_cases)
+                executions_for_failures = self._executions_for_cases(
+                    baseline_executions, train_cases
+                )
+                start_round = 1
+
+            # ── Main Loop ──
+            for round_num in range(start_round, run.max_rounds + 1):
+                if budget.is_exhausted():
+                    logger.info("Budget exhausted at round %d", round_num)
+                    run.stop_reason = "budget_exhausted:{}".format(budget.reason)
+                    break
+
+                run.current_round = round_num
+                logger.info("=== Round %d / %d ===", round_num, run.max_rounds)
+                self._log(db, run_id, "开始第 {} 轮（共 {} 轮）".format(round_num, run.max_rounds), "round_start")
+
+                # Reset per-round candidate counter
+                budget.start_round()
+
+                # Check for pause
+                pause_state = self._build_checkpoint_state(
+                    completed_round=round_num - 1,
+                    current_candidate=current_candidate,
+                    current_version=current_version,
+                    current_score=current_score,
+                    best_candidate=best_candidate,
+                    best_score=best_score,
+                    rounds_without_improvement=rounds_without_improvement,
+                    budget=budget,
+                )
+                if self._check_pause(
+                    controller,
+                    round_num,
+                    RunPhase.FAILURE_ANALYSIS.value,
+                    pause_state,
+                ):
+                    run.stop_reason = "user_paused"
+                    run.phase = RunPhase.PAUSED
+                    run.tokens_consumed = budget.state.tokens_used
+                    run.elapsed_seconds = budget.elapsed_seconds
+                    db.commit()
+                    self._log(
+                        db,
+                        run_id,
+                        "已在安全边界暂停；当前版本不会将暂停运行误标为完成",
+                        "paused",
+                    )
+                    return {
+                        "run_id": run_id,
+                        "status": "paused",
+                        "rounds": max(0, round_num - 1),
+                        "candidates": len(all_candidates),
+                        "tokens_consumed": budget.state.tokens_used,
+                        "resume_supported": True,
+                    }
+
+                await self.progress_emitter.emit_phase(run_id, "round_start",
+                    "Starting round {}/{}".format(round_num, run.max_rounds),
+                    round_num=round_num, max_rounds=run.max_rounds,
+                    tokens_consumed=llm_client.total_usage.total_tokens)
+
+                # ── Failure Analysis ──
+                run.phase = RunPhase.FAILURE_ANALYSIS
+                db.commit()
+                failures = self._identify_failures(
+                    scored_for_failures, train_cases, executions_for_failures
+                )
+                self._log(db, run_id, "失败分析：识别出 {} 个失败案例".format(len(failures)), "failure_analysis")
+
+                # ── Reflect ──
+                run.phase = RunPhase.REFLECTING
+                db.commit()
+                logger.info("Phase: REFLECTING")
+                self._log(db, run_id, "反思式优化中：分析 {} 个失败案例...".format(len(failures)), "reflecting")
+
+                reflection_resp = await llm_client.reflect(
+                    current_version.content,
+                    task.optimization_goal or "",
+                    failures,
+                    [{"name": m.name, "weight": m.weight} for m in eval_config.metrics],
+                )
+                budget.record_tokens(reflection_resp.usage.total_tokens)
+                reflection_data = reflection_resp.parsed or {}
+
+                # Save reflection
+                refl = Reflection(
+                    run_id=run.id,
+                    round_number=round_num,
+                    parent_candidate_id=current_candidate.id if current_candidate else None,
+                    failure_clusters=reflection_data.get("failure_clusters"),
+                    root_cause_analysis=json.dumps(reflection_data.get("root_causes", [])),
+                    improvement_suggestions=reflection_data.get("improvement_directions"),
+                )
+                db.add(refl)
+                db.commit()
+                _fc = reflection_data.get("failure_clusters", [])
+                _n_clusters = len(_fc) if isinstance(_fc, (list, dict)) else 0
+                _root_causes = reflection_data.get("root_causes", [])
+                if not isinstance(_root_causes, list):
+                    _root_causes = [_root_causes] if _root_causes else []
+                _cause_summary = ""
+                if _root_causes:
+                    _parts = []
+                    for _rc in _root_causes[:2]:
+                        if isinstance(_rc, dict):
+                            _parts.append(str(_rc.get("cause", ""))[:40])
+                        else:
+                            _parts.append(str(_rc)[:40])
+                    _cause_summary = "；根因：" + "、".join(_parts)
+                self._log(db, run_id, "反思完成：{} 个失败模式{}".format(_n_clusters, _cause_summary), "reflecting")
+                await self.progress_emitter.emit_phase(run_id, "reflection_complete",
+                    "Reflection complete, {} failure clusters".format(
+                        len(reflection_data.get("failure_clusters", []))),
+                    round_num=round_num, max_rounds=run.max_rounds)
+
+                # ── Mutate ──
+                run.phase = RunPhase.MUTATING
+                db.commit()
+                logger.info("Phase: MUTATING")
+                self._log(db, run_id, "开始生成候选版本（局部修复 / 整体重写）", "mutating")
+
+                candidates_this_round = []
+                strategies = self._pick_mutation_strategies(run.run_config)
+
+                for strategy in strategies:
+                    if not budget.can_generate_candidate():
+                        break
+
+                    mutate_resp = await llm_client.mutate(
+                        current_version.content,
+                        task.optimization_goal or "",
+                        reflection_data,
+                        strategy,
+                        task.artifact_type.value,
+                    )
+                    budget.record_tokens(mutate_resp.usage.total_tokens)
+                    mutate_data = mutate_resp.parsed or {}
+
+                    new_content = mutate_data.get("content", "")
+                    if not new_content or len(new_content) < 10:
+                        # diff 式：应用 changes 片段生成新内容
+                        _changes = mutate_data.get("changes", [])
+                        if isinstance(_changes, list) and _changes:
+                            _nc = current_version.content
+                            _applied = 0
+                            for _ch in _changes:
+                                if isinstance(_ch, dict):
+                                    _find = _ch.get("find", "")
+                                    _repl = _ch.get("replace", "")
+                                    if _find and _find in _nc:
+                                        _nc = _nc.replace(_find, _repl, 1)
+                                        _applied += 1
+                            if _applied > 0 and _nc != current_version.content:
+                                new_content = _nc
+                    if (
+                        not new_content
+                        or len(new_content) < 10
+                        or new_content == current_version.content
+                    ):
+                        logger.warning("Mutator returned empty/short content for strategy %s", strategy)
+                        continue
+
+                    # Create artifact version
+                    new_version = ArtifactVersion(
+                        artifact_id=current_version.artifact_id,
+                        version_label="v{}.{}.{}".format(run.id, round_num, len(candidates_this_round) + 1),
+                        content=new_content,
+                        parent_version_id=current_version.id,
+                        mutation_strategy=strategy,
+                        change_summary=mutate_data.get("change_summary", ""),
+                    )
+                    db.add(new_version)
+                    db.flush()
+
+                    # Create candidate
+                    candidate = Candidate(
+                        run_id=run.id,
+                        artifact_version_id=new_version.id,
+                        parent_candidate_id=current_candidate.id if current_candidate else None,
+                        round_number=round_num,
+                        mutation_strategy=strategy,
+                    )
+                    db.add(candidate)
+                    db.flush()
+                    self._log(db, run_id, "生成候选 C-{}（{} 策略）".format(candidate.id, strategy), "mutating")
+
+                    candidates_this_round.append(candidate)
+                    budget.record_candidate()
+
+                db.commit()
+                logger.info("Generated %d candidates", len(candidates_this_round))
+                self._log(db, run_id, "生成 {} 个候选版本".format(len(candidates_this_round)), "mutating")
+                await self.progress_emitter.emit_phase(run_id, "mutation_complete",
+                    "Generated {} candidates".format(len(candidates_this_round)),
+                    round_num=round_num, max_rounds=run.max_rounds,
+                    candidates_count=len(candidates_this_round))
+
+                if not candidates_this_round:
+                    logger.warning("No candidates generated in round %d", round_num)
+                    rounds_without_improvement += 1
+                    budget.record_round()
+                    if rounds_without_improvement >= max_rounds_without_improvement:
+                        run.stop_reason = StopReason.NO_IMPROVEMENT
+                        break
+                    continue
+
+                # ── Evaluate Candidates ──
+                run.phase = RunPhase.CANDIDATE_EVALUATION
+                db.commit()
+                logger.info("Phase: CANDIDATE_EVALUATION")
+                self._log(db, run_id, "开始评估 {} 个候选（每条用例约 1 次 LLM 评判）".format(len(candidates_this_round)), "candidate_evaluation")
+
+                for candidate in candidates_this_round:
+                    candidate.status = CandidateStatus.EVALUATING
+                db.commit()
+
+                candidate_scores_list = []
+                candidate_results = {}
+                candidate_budget_error = None
+                for candidate in candidates_this_round:
+                    try:
+                        candidate_score, candidate_result = await self._evaluate_candidate(
+                            db=db,
+                            run=run,
+                            task=task,
+                            adapter=adapter,
+                            llm_client=llm_client,
+                            candidate=candidate,
+                            optimization_cases=optimization_cases,
+                            validation_cases=validation_cases,
+                            eval_config=eval_config,
+                            metric_definitions=metric_definitions,
+                            metric_references=metric_references,
+                            budget=budget,
+                            require_usage=require_usage,
+                        )
+                    except ResourceBudgetExhausted as exc:
+                        db.rollback()
+                        candidate_budget_error = exc
+                        break
+                    candidate_scores_list.append(candidate_score)
+                    candidate_results[candidate.id] = candidate_result
+
+                if candidate_budget_error is not None:
+                    reason = candidate_budget_error.reason
+                    for candidate in candidates_this_round:
+                        candidate.status = CandidateStatus.ELIMINATED
+                        candidate.passed_constraints = False
+                        candidate.regression_passed = False
+                        candidate.is_pareto_optimal = False
+                        candidate.scores = {
+                            **(candidate.scores or {}),
+                            "_budget_exhausted": reason,
+                        }
+                    run.stop_reason = "budget_exhausted:{}".format(reason)
+                    all_candidates.extend(candidates_this_round)
+                    budget.record_round()
+                    db.commit()
+                    self._log(
+                        db,
+                        run_id,
+                        "资源预算已耗尽（{}），本轮候选不参与选拔".format(reason),
+                        "candidate_evaluation",
+                    )
+                    break
+
+                db.commit()
+
+                await self.progress_emitter.emit_phase(run_id, "evaluation_complete",
+                    "Candidate evaluation complete",
+                    round_num=round_num, max_rounds=run.max_rounds)
+
+                # ── Pareto Selection ──
+                run.phase = RunPhase.PARETO_SELECTION
+                db.commit()
+                logger.info("Phase: PARETO_SELECTION")
+
+                selector = ParetoSelector()
+                # CandidateScore contains comparable utilities, so every
+                # Pareto dimension is now higher-is-better.
+                directions = {m.name: "higher_better" for m in eval_config.metrics}
+                pareto = selector.select_pareto_front(candidate_scores_list, directions)
+
+                for cs in candidate_scores_list:
+                    is_pareto = any(p.candidate_id == cs.candidate_id for p in pareto)
+                    candidate = db.query(Candidate).filter(Candidate.id == cs.candidate_id).first()
+                    if candidate:
+                        candidate.is_pareto_optimal = is_pareto
+                db.commit()
+                pareto_best = max((cs.composite_score for cs in pareto), default=0.0)
+                self._log(db, run_id, "Pareto 筛选完成：{} 个候选在前沿，本轮前沿最佳 {:.3f}".format(len(pareto), pareto_best), "pareto_selection")
+                await self.progress_emitter.emit_phase(run_id, "pareto_complete",
+                    "Pareto selection complete, {} on frontier".format(len(pareto)),
+                    round_num=round_num, max_rounds=run.max_rounds,
+                    best_score=pareto_best)
+
+                # ── Regression ──
+                run.phase = RunPhase.REGRESSION
+                db.commit()
+                logger.info("Phase: REGRESSION")
+
+                baseline_case_scores = self._raw_scores_by_case(
+                    baseline_scores, regression_metric_names
+                )
+                metric_directions = {
+                    metric.name: metric.direction
+                    for metric in eval_config.metrics
+                    if metric.name in regression_metric_names
+                }
+                for candidate in candidates_this_round:
+                    if not candidate.passed_constraints:
+                        candidate.regression_passed = False
+                        continue
+                    candidate_case_scores = self._raw_scores_by_case(
+                        candidate_results[candidate.id]["scored"],
+                        regression_metric_names,
+                    )
+                    passed, violations = RegressionChecker.check_regression(
+                        baseline_case_scores,
+                        candidate_case_scores,
+                        regression_threshold=regression_threshold,
+                        metric_directions=metric_directions,
+                        metric_tolerances=regression_metric_tolerances,
+                        absolute_tolerances=regression_absolute_tolerances,
+                    )
+                    candidate.regression_passed = passed
+                    candidate.scores = {
+                        **(candidate.scores or {}),
+                        "_regression_violations": violations,
+                    }
+                    if not passed:
+                        candidate.status = CandidateStatus.ELIMINATED
+                db.commit()
+                _n_reg_passed = sum(1 for c in candidates_this_round if c.regression_passed)
+                self._log(db, run_id, "回归验证：{} / {} 个候选通过".format(_n_reg_passed, len(candidates_this_round)), "regression")
+
+                # Only a constraint- and regression-safe candidate can become
+                # the next parent or the final recommendation.
+                eligible = [
+                    candidate
+                    for candidate in candidates_this_round
+                    if candidate.passed_constraints
+                    and candidate.regression_passed
+                    and candidate.status != CandidateStatus.ELIMINATED
+                ]
+                # Persist the Pareto frontier among candidates that are safe
+                # after regression.  A preliminary frontier can contain a
+                # candidate that is later eliminated, which is misleading in
+                # reports and the UI.
+                eligible_ids = {candidate.id for candidate in eligible}
+                safe_pareto = selector.select_pareto_front(
+                    [
+                        score
+                        for score in candidate_scores_list
+                        if score.candidate_id in eligible_ids
+                    ],
+                    directions,
+                )
+                safe_pareto_ids = {score.candidate_id for score in safe_pareto}
+                for candidate in candidates_this_round:
+                    candidate.is_pareto_optimal = candidate.id in safe_pareto_ids
+                db.commit()
+                safe_pareto_candidates = [
+                    candidate
+                    for candidate in eligible
+                    if candidate.id in safe_pareto_ids
+                ]
+                selected = max(
+                    safe_pareto_candidates,
+                    key=lambda candidate: candidate.composite_score or 0.0,
+                    default=None,
+                )
+                round_best = selected.composite_score if selected else current_score
+                improved = bool(
+                    selected
+                    and selected.composite_score is not None
+                    and selected.composite_score > current_score + minimum_improvement
+                )
+                if improved:
+                    current_candidate = selected
+                    current_version = selected.artifact_version
+                    current_score = float(selected.composite_score)
+                    current_scores = candidate_results[selected.id]["scored"]
+                    scored_for_failures = self._scores_for_cases(current_scores, train_cases)
+                    executions_for_failures = self._executions_for_cases(
+                        candidate_results[selected.id]["executions"], train_cases
+                    )
+                    rounds_without_improvement = 0
+                    if current_score > best_score + minimum_improvement:
+                        best_score = current_score
+                        best_candidate = selected
+                else:
+                    rounds_without_improvement += 1
+
+                self._log(
+                    db,
+                    run_id,
+                    "第 {} 轮完成，本轮可用最佳 {:.3f}，全局最佳 {:.3f}{}".format(
+                        round_num,
+                        round_best,
+                        best_score,
+                        "，已更新父版本" if improved else "，保留当前父版本",
+                    ),
+                    "round_end",
+                )
+
+                all_candidates.extend(candidates_this_round)
+                budget.record_round()
+
+                # Check stop conditions
+                if rounds_without_improvement >= max_rounds_without_improvement:
+                    run.stop_reason = StopReason.NO_IMPROVEMENT
+                    logger.info(
+                        "Stopping: no improvement for %d rounds",
+                        max_rounds_without_improvement,
+                    )
+                    break
+
+                # Save checkpoint (controller or legacy)
+                checkpoint_state = self._build_checkpoint_state(
+                    completed_round=round_num,
+                    current_candidate=current_candidate,
+                    current_version=current_version,
+                    current_score=current_score,
+                    best_candidate=best_candidate,
+                    best_score=best_score,
+                    rounds_without_improvement=rounds_without_improvement,
+                    budget=budget,
+                )
+                if controller:
+                    controller.save_checkpoint(
+                        round_num,
+                        run.phase.value if run.phase else "unknown",
+                        checkpoint_state,
+                    )
+                else:
+                    self._save_checkpoint(db, run, round_num, checkpoint_state)
+
+            if run.stop_reason is None:
+                if budget.reason:
+                    run.stop_reason = "budget_exhausted:{}".format(budget.reason)
+                elif run.current_round >= run.max_rounds:
+                    run.stop_reason = StopReason.MAX_ROUNDS
+
+            # ── Generate Report ──
+            run.phase = RunPhase.REPORTING
+            db.commit()
+            logger.info("Phase: REPORTING")
+
+            # The locked partition is evaluated exactly once as a final
+            # acceptance/release gate after validation selection.  It is never
+            # exposed to the reflector or mutator, but because it can force a
+            # fallback to baseline it is not claimed as a pure reporting-only
+            # academic test set.
+            locked_baseline_score = None
+            locked_candidate_score = None
+            locked_test_passed = None
+            locked_test_constraint_violations = []
+            locked_test_regression_violations = []
+            if locked_test_cases:
+                try:
+                    locked_result = await self._evaluate_locked_test(
+                        db=db,
+                        run=run,
+                        adapter=adapter,
+                        llm_client=llm_client,
+                        start_version=start_version,
+                        best_candidate=best_candidate,
+                        locked_test_cases=locked_test_cases,
+                        eval_config=eval_config,
+                        metric_definitions=metric_definitions,
+                        metric_references=metric_references,
+                        budget=budget,
+                        regression_threshold=regression_threshold,
+                        regression_metric_tolerances=regression_metric_tolerances,
+                        regression_absolute_tolerances=regression_absolute_tolerances,
+                        regression_metric_names=regression_metric_names,
+                        require_usage=require_usage,
+                    )
+                except ResourceBudgetExhausted as exc:
+                    db.rollback()
+                    run.stop_reason = "budget_exhausted:{}".format(exc.reason)
+                    locked_test_regression_violations = [
+                        "locked test incomplete because {} was exhausted".format(
+                            exc.reason
+                        )
+                    ]
+                    if best_candidate is not None:
+                        locked_test_passed = False
+                        best_candidate = None
+                    self._log(
+                        db,
+                        run_id,
+                        "锁定验收因资源预算耗尽（{}）未完成，不推荐新候选".format(
+                            exc.reason
+                        ),
+                        "reporting",
+                    )
+                else:
+                    locked_baseline_score = locked_result["baseline_score"]
+                    locked_candidate_score = locked_result["candidate_score"]
+                    locked_test_passed = locked_result["passed"]
+                    locked_test_constraint_violations = locked_result[
+                        "constraint_violations"
+                    ]
+                    locked_test_regression_violations = locked_result[
+                        "regression_violations"
+                    ]
+                    if best_candidate is not None and not locked_test_passed:
+                        self._log(
+                            db,
+                            run_id,
+                            "锁定验收未通过：候选 {:.3f} / 基线 {:.3f}，"
+                            "最终建议保留基线".format(
+                                locked_candidate_score, locked_baseline_score
+                            ),
+                            "reporting",
+                        )
+                        best_candidate = None
+
+            target_tokens = sum(
+                (execution.input_tokens or 0) + (execution.output_tokens or 0)
+                for execution in db.query(Execution).filter(Execution.run_id == run.id).all()
+            )
+            # The budget is restored across pause/resume and therefore remains
+            # the authoritative cumulative total.  A fresh LLM client only
+            # knows about calls made after resume.
+            total_tokens = budget.state.tokens_used
+            optimizer_tokens = max(0, total_tokens - target_tokens)
+            run.tokens_consumed = total_tokens
+            run.elapsed_seconds = budget.elapsed_seconds
+            self._log(db, run_id, "生成优化报告：{} 个候选，总 Token {}".format(len(all_candidates), total_tokens), "reporting")
+
+            recommended_score = best_score if best_candidate else baseline_score
+            recommendation = "use_candidate" if best_candidate else "keep_baseline"
+            baseline_metric_summary = self._average_scores(
+                baseline_validation_scores,
+                eval_config.metrics,
+                utility=False,
+            )
+            round_metric_trends = []
+            for round_number in sorted({item.round_number for item in all_candidates}):
+                round_candidates = [
+                    item for item in all_candidates if item.round_number == round_number
+                ]
+                round_best_candidate = max(
+                    round_candidates,
+                    key=lambda item: (
+                        item.composite_score
+                        if item.composite_score is not None
+                        else float("-inf")
+                    ),
+                    default=None,
+                )
+                round_metric_trends.append(
+                    {
+                        "round": round_number,
+                        "best_composite_score": (
+                            round_best_candidate.composite_score
+                            if round_best_candidate is not None
+                            else None
+                        ),
+                        "best_raw_metrics": (
+                            (round_best_candidate.scores or {}).get("_raw", {})
+                            if round_best_candidate is not None
+                            else {}
+                        ),
+                        "candidate_count": len(round_candidates),
+                    }
+                )
+            candidate_comparison = {
+                "candidates": [
+                    {
+                        "candidate_id": candidate.id,
+                        "round": candidate.round_number,
+                        "strategy": candidate.mutation_strategy,
+                        "composite_score": candidate.composite_score,
+                        "raw_metrics": (candidate.scores or {}).get("_raw", {}),
+                        "pareto_optimal": candidate.is_pareto_optimal,
+                        "passed_constraints": candidate.passed_constraints,
+                        "regression_passed": candidate.regression_passed,
+                        "constraint_violations": (candidate.scores or {}).get(
+                            "_constraint_violations", []
+                        ),
+                        "regression_violations": (candidate.scores or {}).get(
+                            "_regression_violations", []
+                        ),
+                    }
+                    for candidate in all_candidates
+                ]
+            }
+            report = Report(
+                run_id=run.id,
+                recommended_candidate_id=best_candidate.id if best_candidate else None,
+                summary=json.dumps({
+                    "baseline_score": baseline_score,
+                    "best_score": recommended_score,
+                    "improvement": recommended_score - baseline_score,
+                    "total_rounds": run.current_round,
+                    "total_candidates": len(all_candidates),
+                    "recommendation": recommendation,
+                    "evaluation_mode": split.mode,
+                    "dataset_hash": split.dataset_hash,
+                    "split_seed": split.seed,
+                    "reproducibility_scope": (
+                        "dataset split is deterministic; model output reproducibility "
+                        "depends on provider seed support and model configuration"
+                    ),
+                    "train_case_count": len(train_cases),
+                    "validation_case_count": len(validation_cases),
+                    "locked_test_case_count": len(locked_test_cases),
+                    "locked_partition_role": "one_shot_acceptance_gate",
+                    "locked_test_baseline_score": locked_baseline_score,
+                    "locked_test_candidate_score": locked_candidate_score,
+                    "locked_test_passed": locked_test_passed,
+                    "locked_test_constraint_violations": locked_test_constraint_violations,
+                    "locked_test_regression_violations": locked_test_regression_violations,
+                }, ensure_ascii=False),
+                metric_trends={
+                    "baseline": baseline_metric_summary,
+                    "rounds": round_metric_trends,
+                },
+                candidate_comparison=candidate_comparison,
+                resource_consumption={
+                    "total_tokens": total_tokens,
+                    "target_model_tokens": target_tokens,
+                    "optimizer_and_judge_tokens": optimizer_tokens,
+                    "total_candidates": len(all_candidates),
+                    "elapsed_seconds": budget.elapsed_seconds,
+                    "budget": budget.snapshot(),
+                },
+                stop_reason_detail=run.stop_reason or "completed",
+            )
+            db.add(report)
+
+            run.phase = RunPhase.COMPLETED
+            run.completed_at = datetime.now()
+            db.commit()
+
+            logger.info("Run %d completed. Baseline: %.3f -> Best: %.3f",
+                        run_id, baseline_score, recommended_score)
+            self._log(db, run_id, "优化完成：基线 {:.3f} -> 推荐 {:.3f}（提升 {:+.3f}）".format(baseline_score, recommended_score, recommended_score - baseline_score), "completed")
+            await self.progress_emitter.emit_phase(run_id, "completed",
+                "Optimization complete",
+                best_score=recommended_score, tokens_consumed=total_tokens,
+                candidates_count=len(all_candidates))
+
+            return {
+                "run_id": run_id,
+                "status": "completed",
+                "baseline_score": baseline_score,
+                "best_score": recommended_score,
+                "improvement": recommended_score - baseline_score,
+                "rounds": run.current_round,
+                "candidates": len(all_candidates),
+                "tokens_consumed": total_tokens,
+                "recommended_candidate_id": best_candidate.id if best_candidate else None,
+                "evaluation_mode": split.mode,
+            }
+
+        except ResourceBudgetExhausted as e:
+            logger.exception("Run %d exhausted its budget before baseline completion", run_id)
+            try:
+                db.rollback()
+                run = db.query(Run).filter(Run.id == run_id).first()
+                if run:
+                    run.phase = RunPhase.FAILED
+                    run.stop_reason = "budget_exhausted:{}:baseline_incomplete".format(
+                        e.reason
+                    )
+                    if "budget" in locals():
+                        run.tokens_consumed = budget.state.tokens_used
+                        run.elapsed_seconds = budget.elapsed_seconds
+                    db.commit()
+            except Exception:
+                pass
+            raise
+        except Exception as e:
+            logger.exception("Run %d failed", run_id)
+            try:
+                db.rollback()
+                run = db.query(Run).filter(Run.id == run_id).first()
+                if run:
+                    run.phase = RunPhase.FAILED
+                    run.stop_reason = (str(e) or type(e).__name__)[:200]
+                    if "budget" in locals():
+                        run.tokens_consumed = budget.state.tokens_used
+                        run.elapsed_seconds = budget.elapsed_seconds
+                    db.commit()
+            except Exception:
+                pass
+            raise
+        finally:
+            if llm_client is not None:
+                await self._close_resource(llm_client)
+            if adapter is not None:
+                await self._close_resource(adapter)
+            db.close()
+
+    # ── Private helpers ──
+
+    def _load_eval_config(
+        self, run_config: dict, artifact_type: Optional[str] = None
+    ) -> EvaluationConfig:
+        """Load evaluation config from run snapshot or use defaults."""
+        metrics_data = run_config.get("metrics")
+        if metrics_data:
+            from packages.evaluation.metrics import MetricConfig
+            return EvaluationConfig(
+                metrics=[
+                    MetricConfig(
+                        name=m["name"],
+                        direction=EvalMetricDirection(m["direction"]),
+                        weight=m.get("weight", 1.0),
+                        is_hard_constraint=m.get("is_hard_constraint", False),
+                        threshold=m.get("threshold"),
+                        regression_tolerance=m.get("regression_tolerance"),
+                    )
+                    for m in metrics_data
+                ]
+            )
+        if artifact_type == "skill":
+            return EvaluationConfig.default_skill_config()
+
+        direction = run_config.get("optimization_direction", "balanced")
+        aw = run_config.get("accuracy_weight")
+        lw = run_config.get("latency_weight")
+        tw = run_config.get("token_weight")
+        if aw is not None and lw is not None and tw is not None:
+            from packages.evaluation.metrics import MetricConfig
+            return EvaluationConfig(
+                metrics=[
+                    MetricConfig("accuracy", EvalMetricDirection.HIGHER_BETTER, aw / 100.0, description="准确性"),
+                    MetricConfig("latency", EvalMetricDirection.LOWER_BETTER, lw / 100.0, description="时延"),
+                    MetricConfig("token_efficiency", EvalMetricDirection.LOWER_BETTER, tw / 100.0, description="Token"),
+                ],
+                normalize=True,
+            )
+        return EvaluationConfig.preset(direction)
+
+    @staticmethod
+    def _validate_supported_metrics(eval_config: EvaluationConfig) -> None:
+        supported = {
+            "accuracy",
+            "answer_correctness",
+            "latency",
+            "token_efficiency",
+            "tool_selection_accuracy",
+            "parameter_accuracy",
+        }
+        unknown = sorted({metric.name for metric in eval_config.metrics} - supported)
+        if unknown:
+            raise ValueError("Unsupported evaluation metrics: {}".format(", ".join(unknown)))
+
+    @staticmethod
+    def _requires_usage(eval_config: EvaluationConfig, run_config: dict) -> bool:
+        return bool(run_config.get("max_tokens")) or any(
+            metric.name == "token_efficiency" for metric in eval_config.metrics
+        )
+
+    @classmethod
+    def _ensure_metric_capabilities(
+        cls,
+        adapter,
+        eval_config: EvaluationConfig,
+        run_config: dict,
+    ) -> tuple[bool, str]:
+        capabilities = adapter.capabilities
+        if cls._requires_usage(eval_config, run_config) and not capabilities.get(
+            "usage", False
+        ):
+            return (
+                False,
+                "Adapter must provide token usage when token_efficiency or max_tokens is configured",
+            )
+        if any(metric.name == "latency" for metric in eval_config.metrics) and not capabilities.get(
+            "latency", False
+        ):
+            return False, "Adapter must provide latency for the configured latency metric"
+        return True, ""
+
+    @staticmethod
+    def _regression_metric_names(
+        eval_config: EvaluationConfig,
+        run_config: dict,
+        relative_tolerances: dict,
+        absolute_tolerances: dict,
+    ) -> set[str]:
+        """Select metrics guarded as regressions rather than soft objectives."""
+
+        configured_names = {metric.name for metric in eval_config.metrics}
+        explicit_metrics = run_config.get("regression_metrics")
+        if explicit_metrics is None:
+            quality_metrics = {
+                "accuracy",
+                "answer_correctness",
+                "tool_selection_accuracy",
+                "parameter_accuracy",
+            }
+            guarded = configured_names & quality_metrics
+        else:
+            guarded = {str(name) for name in explicit_metrics}
+        guarded.update(
+            metric.name
+            for metric in eval_config.metrics
+            if metric.is_hard_constraint
+        )
+        guarded.update(str(name) for name in relative_tolerances)
+        guarded.update(str(name) for name in absolute_tolerances)
+        unknown = guarded - configured_names
+        if unknown:
+            raise ValueError(
+                "Regression settings reference unknown metrics: {}".format(
+                    ", ".join(sorted(unknown))
+                )
+            )
+        return guarded
+
+    def _load_test_cases(self, db: Session, task_id: int) -> list:
+        """Load high-confidence test cases for the task."""
+        datasets = db.query(Dataset).filter(Dataset.task_id == task_id).all()
+        cases = []
+        for ds in datasets:
+            for tc in ds.test_cases:
+                if tc.case_type in (CaseType.SEED, CaseType.DERIVED) and tc.confidence >= 0.7:
+                    cases.append(tc)
+        return cases
+
+    def _load_or_create_dataset_split(
+        self,
+        db: Session,
+        run: Run,
+        test_cases: list[TestCase],
+    ) -> FrozenDatasetSplit:
+        """Load a frozen split or create and persist one for this run."""
+
+        run_config = dict(run.run_config or {})
+        persisted = run_config.get("dataset_split")
+        if persisted:
+            split = FrozenDatasetSplit.from_dict(persisted)
+            validate_frozen_split(split, test_cases)
+            return split
+
+        split_seed = int(run_config.get("seed", run_config.get("split_seed", 0)) or 0)
+        split = create_frozen_split(test_cases, seed=split_seed)
+        run_config["seed"] = split_seed
+        run_config["dataset_split"] = split.to_dict()
+        run.run_config = run_config
+        db.commit()
+        return split
+
+    @staticmethod
+    def _unique_cases(test_cases: list[TestCase]) -> list[TestCase]:
+        by_id = {case.id: case for case in test_cases}
+        return [by_id[case_id] for case_id in sorted(by_id)]
+
+    @staticmethod
+    def _scores_for_cases(scored: list[ScoredExecution], test_cases: list[TestCase]):
+        ids = {case.id for case in test_cases}
+        return [score for score in scored if score.test_case_id in ids]
+
+    @staticmethod
+    def _executions_for_cases(executions: list[Execution], test_cases: list[TestCase]):
+        ids = {case.id for case in test_cases}
+        return [execution for execution in executions if execution.test_case_id in ids]
+
+    @staticmethod
+    def _average_scores(
+        scored: list[ScoredExecution],
+        metrics,
+        *,
+        utility: bool,
+    ) -> dict[str, float]:
+        if not scored:
+            raise ValueError("Cannot aggregate an empty score set")
+        result = {}
+        total_weight = sum(item.case_weight for item in scored)
+        if total_weight <= 0:
+            raise ValueError("Case weights must sum to a positive value")
+        for metric in metrics:
+            source_name = "utility_scores" if utility else "scores"
+            result[metric.name] = sum(
+                getattr(item, source_name)[metric.name] * item.case_weight
+                for item in scored
+            ) / total_weight
+        return result
+
+    @staticmethod
+    def _raw_scores_by_case(
+        scored: list[ScoredExecution],
+        metric_names: Optional[set[str]] = None,
+    ) -> dict[int, dict[str, float]]:
+        return {
+            score.test_case_id: {
+                name: value
+                for name, value in score.scores.items()
+                if metric_names is None or name in metric_names
+            }
+            for score in scored
+        }
+
+    @staticmethod
+    def _evaluate_constraints(
+        scored: list[ScoredExecution],
+        eval_config: EvaluationConfig,
+        run_config: dict,
+        *,
+        critical_scored: Optional[list[ScoredExecution]] = None,
+    ) -> tuple[bool, list[str]]:
+        """Evaluate aggregate metric thresholds and configured critical cases."""
+
+        violations: list[str] = []
+        if not scored:
+            return False, ["candidate has no scored executions"]
+
+        for metric in eval_config.metrics:
+            if not metric.is_hard_constraint or metric.threshold is None:
+                continue
+            total_weight = sum(item.case_weight for item in scored)
+            average = sum(
+                item.scores[metric.name] * item.case_weight for item in scored
+            ) / total_weight
+            if metric.direction == EvalMetricDirection.HIGHER_BETTER:
+                passed = average >= metric.threshold
+                relation = ">="
+            else:
+                passed = average <= metric.threshold
+                relation = "<="
+            if not passed:
+                violations.append(
+                    "metric '{}' average {:.4f} must be {} {:.4f}".format(
+                        metric.name, average, relation, metric.threshold
+                    )
+                )
+
+        critical_case_ids = {int(value) for value in run_config.get("critical_case_ids", [])}
+        critical_threshold = float(run_config.get("critical_case_min_score", 0.5))
+        for item in critical_scored if critical_scored is not None else scored:
+            if item.test_case_id not in critical_case_ids:
+                continue
+            quality_values = [
+                item.scores[name]
+                for name in (
+                    "accuracy",
+                    "answer_correctness",
+                    "tool_selection_accuracy",
+                    "parameter_accuracy",
+                )
+                if name in item.scores
+            ]
+            quality = min(quality_values) if quality_values else None
+            if quality is None or quality < critical_threshold:
+                violations.append(
+                    "critical case {} quality {:.4f} below {:.4f}".format(
+                        item.test_case_id, quality or 0.0, critical_threshold
+                    )
+                )
+        return not violations, violations
+
+    @staticmethod
+    def _ensure_metric_definitions(
+        db: Session,
+        run: Run,
+        eval_config: EvaluationConfig,
+    ) -> dict[str, MetricDefinition]:
+        existing = {
+            definition.name: definition
+            for definition in db.query(MetricDefinition).filter(
+                MetricDefinition.run_id == run.id
+            ).all()
+        }
+        for metric in eval_config.metrics:
+            if metric.name in existing:
+                continue
+            definition = MetricDefinition(
+                run_id=run.id,
+                name=metric.name,
+                direction=MetricDirection(metric.direction.value),
+                weight=metric.weight,
+                is_hard_constraint=metric.is_hard_constraint,
+                threshold=metric.threshold,
+            )
+            db.add(definition)
+            db.flush()
+            existing[metric.name] = definition
+        db.commit()
+        return existing
+
+    def _create_adapter(self, project, llm_config: Optional[LLMConfig] = None, log=None):
+        """Create the appropriate adapter for the project."""
+        if self.adapter_factory:
+            return self.adapter_factory(project, llm_config, log)
+        if project.adapter_type == "llm_classifier":
+            from packages.adapters.llm_classifier_adapter import LLMClassifierAdapter
+            _cfg = llm_config or LLMConfig()
+            return LLMClassifierAdapter(_cfg, log=log)
+        if project.adapter_type == "mock_skill":
+            from packages.adapters.mock_skill_adapter import MockSkillAdapter
+            return MockSkillAdapter(
+                failure_rate=project.adapter_config.get("failure_rate", 0.3),
+                field_mapping_error_rate=project.adapter_config.get("field_mapping_error_rate", 0.4),
+            )
+        if project.adapter_type == "mock":
+            from packages.adapters.mock_adapter import MockAdapter
+            return MockAdapter(failure_rate=project.adapter_config.get("failure_rate", 0.3))
+        else:
+            from packages.adapters.http_adapter import HttpAdapter, HttpAdapterConfig
+            ac = project.adapter_config
+            auth_value = ""
+            auth_value_env = ac.get("auth_value_env")
+            if auth_value_env:
+                auth_value_env = str(auth_value_env)
+                if not auth_value_env.startswith("LOOPFORGE_TARGET_"):
+                    raise ValueError(
+                        "HTTP adapter auth_value_env must start with LOOPFORGE_TARGET_"
+                    )
+                auth_value = os.environ.get(auth_value_env, "")
+            config = HttpAdapterConfig(
+                url=ac.get("url", ""),
+                method=ac.get("method", "POST"),
+                headers=ac.get("headers"),
+                auth_header=ac.get("auth_header"),
+                auth_value=auth_value,
+                request_template=ac.get("request_template"),
+                response_answer_path=ac.get("response_answer_path", "answer"),
+                response_trace_path=ac.get("response_trace_path"),
+                response_usage_path=ac.get("response_usage_path"),
+                timeout_seconds=ac.get("timeout_seconds", 60),
+            )
+            return HttpAdapter(config)
+
+    def _load_llm_config(self, run_config: dict) -> LLMConfig:
+        """反思/改写 + 评判模型配置（保留 gepa_model 键以兼容旧数据）。"""
+        llm = run_config.get("gepa_model", {})
+        return LLMConfig(
+            provider=llm.get("provider", "openai"),
+            model_name=llm.get("model_name", "gpt-4o"),
+            api_base=llm.get("api_base", "https://api.openai.com/v1"),
+            api_key=resolve_model_api_key(
+                llm,
+                default_env="LOOPFORGE_GEPA_MODEL_API_KEY",
+            ),
+            temperature=llm.get("temperature", 0.7),
+            max_tokens=llm.get("max_tokens", 4096),
+            seed=llm.get("seed", run_config.get("optimizer_seed")),
+        )
+
+    def _load_test_llm_config(self, run_config: dict) -> LLMConfig:
+        """被测模型（跑 Prompt 的分类器）配置；未单独配置时回退到优化模型。"""
+        llm = run_config.get("test_model") or run_config.get("gepa_model", {})
+        default_env = (
+            "LOOPFORGE_TEST_MODEL_API_KEY"
+            if run_config.get("test_model")
+            else "LOOPFORGE_GEPA_MODEL_API_KEY"
+        )
+        return LLMConfig(
+            provider=llm.get("provider", "openai"),
+            model_name=llm.get("model_name", "gpt-4o"),
+            api_base=llm.get("api_base", "https://api.openai.com/v1"),
+            api_key=resolve_model_api_key(llm, default_env=default_env),
+            temperature=llm.get("temperature", 0.7),
+            max_tokens=llm.get("max_tokens", 4096),
+            seed=llm.get("seed", run_config.get("target_seed")),
+        )
+
+    def _load_start_version(self, db: Session, run: Run) -> Optional[ArtifactVersion]:
+        """Load the starting artifact version for this run."""
+        if run.start_artifact_version_id:
+            return db.query(ArtifactVersion).filter(
+                ArtifactVersion.id == run.start_artifact_version_id
+            ).first()
+        # Fallback: load the latest version for the task
+        artifacts = db.query(Artifact).filter(
+            Artifact.task_id == run.task_id
+        ).all()
+        if artifacts:
+            for a in artifacts:
+                versions = sorted(a.versions, key=lambda v: v.id, reverse=True)
+                if versions:
+                    return versions[0]
+        return None
+
+    async def _evaluate_candidate(
+        self,
+        *,
+        db: Session,
+        run: Run,
+        task: OptimizationTask,
+        adapter,
+        llm_client,
+        candidate: Candidate,
+        optimization_cases: list[TestCase],
+        validation_cases: list[TestCase],
+        eval_config: EvaluationConfig,
+        metric_definitions: dict[str, MetricDefinition],
+        metric_references: dict[str, float],
+        budget: BudgetTracker,
+        require_usage: bool,
+    ) -> tuple[CandidateScore, dict]:
+        """Fully evaluate one candidate or raise before the next over-budget call."""
+
+        executions = await self._execute_against_cases(
+            db,
+            run,
+            adapter,
+            candidate.artifact_version,
+            optimization_cases,
+            label="候选C-{} 执行".format(candidate.id),
+            budget=budget,
+            require_usage=require_usage,
+        )
+        traces_ok, trace_error = self._validate_skills_trace(db, task, executions)
+        if not traces_ok:
+            raise ValueError(trace_error)
+        scored = await self._score_executions(
+            db,
+            executions,
+            eval_config,
+            llm_client,
+            optimization_cases,
+            candidate_id=candidate.id,
+            metric_definitions=metric_definitions,
+            budget=budget,
+        )
+        MetricCalculator.compute_utilities(
+            scored, eval_config.metrics, metric_references
+        )
+        validation_scored = self._scores_for_cases(scored, validation_cases)
+        composite = MetricCalculator.compute_composite(
+            validation_scored, eval_config.metrics
+        )
+        score_val = composite.get(candidate.id, 0.0)
+        passed_constraints, constraint_violations = self._evaluate_constraints(
+            validation_scored,
+            eval_config,
+            run.run_config,
+            critical_scored=scored,
+        )
+        execution_errors = [
+            "test case {} execution failed: {}".format(
+                execution.test_case_id,
+                execution.error_message or "unknown adapter error",
+            )
+            for execution in executions
+            if execution.is_error
+        ]
+        if execution_errors:
+            passed_constraints = False
+            constraint_violations.extend(execution_errors)
+        average_utility = self._average_scores(
+            validation_scored, eval_config.metrics, utility=True
+        )
+        average_raw = self._average_scores(
+            validation_scored, eval_config.metrics, utility=False
+        )
+        candidate.composite_score = score_val
+        candidate.scores = {
+            **average_utility,
+            "_raw": average_raw,
+            "_constraint_violations": constraint_violations,
+        }
+        candidate.passed_constraints = passed_constraints
+        candidate.status = (
+            CandidateStatus.PASSED
+            if passed_constraints
+            else CandidateStatus.FILTERED
+        )
+        self._log(
+            db,
+            run.id,
+            "候选 C-{} 评估：综合分 {:.3f}".format(candidate.id, score_val),
+            "candidate_evaluation",
+        )
+
+        return (
+            CandidateScore(
+                candidate_id=candidate.id,
+                scores=average_utility,
+                composite_score=score_val,
+                passed_constraints=passed_constraints,
+                constraint_violations=constraint_violations,
+            ),
+            {"executions": executions, "scored": scored},
+        )
+
+    async def _evaluate_locked_test(
+        self,
+        *,
+        db: Session,
+        run: Run,
+        adapter,
+        llm_client,
+        start_version: ArtifactVersion,
+        best_candidate: Optional[Candidate],
+        locked_test_cases: list[TestCase],
+        eval_config: EvaluationConfig,
+        metric_definitions: dict[str, MetricDefinition],
+        metric_references: dict[str, float],
+        budget: BudgetTracker,
+        regression_threshold: float,
+        regression_metric_tolerances: dict[str, float],
+        regression_absolute_tolerances: dict[str, float],
+        regression_metric_names: set[str],
+        require_usage: bool,
+    ) -> dict:
+        """Evaluate the baseline and selected candidate on the held-out partition."""
+
+        baseline_executions = await self._execute_against_cases(
+            db,
+            run,
+            adapter,
+            start_version,
+            locked_test_cases,
+            label="锁定验收·基线",
+            budget=budget,
+            require_usage=require_usage,
+        )
+        baseline_scored = await self._score_executions(
+            db,
+            baseline_executions,
+            eval_config,
+            llm_client,
+            locked_test_cases,
+            metric_definitions=metric_definitions,
+            budget=budget,
+        )
+        MetricCalculator.compute_utilities(
+            baseline_scored, eval_config.metrics, metric_references
+        )
+        baseline_score = MetricCalculator.compute_composite(
+            baseline_scored, eval_config.metrics
+        ).get(0, 0.0)
+        result = {
+            "baseline_score": baseline_score,
+            "candidate_score": None,
+            "passed": None,
+            "constraint_violations": [],
+            "regression_violations": [],
+        }
+        if best_candidate is None:
+            return result
+
+        candidate_executions = await self._execute_against_cases(
+            db,
+            run,
+            adapter,
+            best_candidate.artifact_version,
+            locked_test_cases,
+            label="锁定验收·推荐候选",
+            budget=budget,
+            require_usage=require_usage,
+        )
+        candidate_scored = await self._score_executions(
+            db,
+            candidate_executions,
+            eval_config,
+            llm_client,
+            locked_test_cases,
+            candidate_id=best_candidate.id,
+            metric_definitions=metric_definitions,
+            budget=budget,
+        )
+        MetricCalculator.compute_utilities(
+            candidate_scored, eval_config.metrics, metric_references
+        )
+        candidate_score = MetricCalculator.compute_composite(
+            candidate_scored, eval_config.metrics
+        ).get(best_candidate.id, 0.0)
+        constraints_passed, constraint_violations = self._evaluate_constraints(
+            candidate_scored, eval_config, run.run_config
+        )
+        execution_errors = [
+            "locked test case {} execution failed: {}".format(
+                execution.test_case_id,
+                execution.error_message or "unknown adapter error",
+            )
+            for execution in candidate_executions
+            if execution.is_error
+        ]
+        if execution_errors:
+            constraints_passed = False
+            constraint_violations.extend(execution_errors)
+        regression_passed, regression_violations = RegressionChecker.check_regression(
+            self._raw_scores_by_case(baseline_scored, regression_metric_names),
+            self._raw_scores_by_case(candidate_scored, regression_metric_names),
+            regression_threshold=regression_threshold,
+            metric_directions={
+                metric.name: metric.direction
+                for metric in eval_config.metrics
+                if metric.name in regression_metric_names
+            },
+            metric_tolerances=regression_metric_tolerances,
+            absolute_tolerances=regression_absolute_tolerances,
+        )
+        composite_passed = candidate_score + 1e-9 >= baseline_score
+        result.update(
+            {
+                "candidate_score": candidate_score,
+                "passed": constraints_passed
+                and regression_passed
+                and composite_passed,
+                "constraint_violations": constraint_violations,
+                "regression_violations": regression_violations,
+            }
+        )
+        return result
+
+    async def _execute_against_cases(
+        self,
+        db,
+        run,
+        adapter,
+        version,
+        test_cases,
+        label="执行用例",
+        budget: Optional[BudgetTracker] = None,
+        require_usage: bool = False,
+    ):
+        """Execute an artifact version against all test cases."""
+        executions = []
+        _total = len(test_cases)
+        for _idx, tc in enumerate(test_cases):
+            self._raise_if_resource_budget_exhausted(budget)
+            req = AdapterRequest(
+                run_id=str(run.id),
+                case_id=str(tc.id),
+                artifact_type=run.task.artifact_type.value if run.task else "prompt",
+                artifact_content=version.content,
+                input={"question": tc.question},
+            )
+            try:
+                resp = await adapter.execute(req)
+            except Exception as e:
+                logger.error("Adapter error for case %d: %s", tc.id, e)
+                resp = type("R", (), {"answer": None, "error": str(e), "trace": None,
+                                      "usage": None, "latency_ms": 0, "is_error": True})()
+
+            if require_usage and resp.usage is None and not resp.is_error:
+                raise ValueError(
+                    "Adapter did not return token usage for test case {}".format(tc.id)
+                )
+            latency_ms = float(resp.latency_ms)
+            if not math.isfinite(latency_ms) or latency_ms < 0:
+                raise ValueError(
+                    "Adapter returned invalid latency for test case {}".format(tc.id)
+                )
+            if resp.usage is not None:
+                usage_values = {
+                    "input_tokens": resp.usage.input_tokens,
+                    "output_tokens": resp.usage.output_tokens,
+                }
+                invalid_usage = [
+                    name
+                    for name, value in usage_values.items()
+                    if isinstance(value, bool)
+                    or not isinstance(value, int)
+                    or value < 0
+                ]
+                if invalid_usage:
+                    raise ValueError(
+                        "Adapter returned invalid token usage ({}) for test case {}".format(
+                            ", ".join(invalid_usage), tc.id
+                        )
+                    )
+
+            execution = Execution(
+                run_id=run.id,
+                artifact_version_id=version.id,
+                test_case_id=tc.id,
+                answer=resp.answer,
+                latency_ms=latency_ms,
+                input_tokens=resp.usage.input_tokens if resp.usage else 0,
+                output_tokens=resp.usage.output_tokens if resp.usage else 0,
+                error_message=resp.error,
+                is_error=resp.is_error if hasattr(resp, "is_error") else bool(resp.error),
+            )
+            db.add(execution)
+            db.flush()
+            if budget is not None and resp.usage:
+                budget.record_tokens(
+                    (resp.usage.input_tokens or 0) + (resp.usage.output_tokens or 0)
+                )
+
+            if resp.trace:
+                trace = Trace(
+                    execution_id=execution.id,
+                    intent=resp.trace.intent,
+                    tool_calls=resp.trace.tool_calls,
+                    field_mappings=resp.trace.field_mappings,
+                    steps=resp.trace.steps,
+                )
+                db.add(trace)
+
+            executions.append(execution)
+            _q = (tc.question or "").replace("\n", " ")[:40]
+            _res = ""
+            if resp is not None:
+                _int = getattr(getattr(resp, "trace", None), "intent", None)
+                if _int:
+                    _res = str(_int)[:40]
+                elif getattr(resp, "error", ""):
+                    _res = "错误:" + str(resp.error)[:40]
+                else:
+                    _res = (str(getattr(resp, "answer", "") or "")[:40]).replace("\n", " ")
+            self._log(db, run.id, "{} {}/{}：{} → {}".format(label, _idx + 1, _total, _q, _res), "progress")
+
+        db.commit()
+        return executions
+
+    async def _score_executions(
+        self,
+        db,
+        executions,
+        eval_config,
+        llm_client,
+        test_cases,
+        candidate_id=0,
+        metric_definitions: Optional[dict[str, MetricDefinition]] = None,
+        budget: Optional[BudgetTracker] = None,
+    ):
+        """Score a set of executions using the evaluation config."""
+        scored = []
+        tc_map = {tc.id: tc for tc in test_cases}
+
+        for _idx, exec_obj in enumerate(executions):
+            tc = tc_map.get(exec_obj.test_case_id)
+            if not tc:
+                continue
+
+            se = ScoredExecution(
+                execution_id=exec_obj.id,
+                candidate_id=candidate_id,
+                test_case_id=exec_obj.test_case_id,
+                case_weight=float(tc.weight),
+            )
+
+            for metric in eval_config.metrics:
+                if (
+                    metric.name == "accuracy" or metric.name == "answer_correctness"
+                ) and exec_obj.is_error:
+                    # A failed target call is an incorrect answer.  It must not
+                    # gain an artificial efficiency advantage from missing
+                    # latency/usage telemetry.
+                    se.scores[metric.name] = 0.0
+                elif metric.name == "accuracy" or metric.name == "answer_correctness":
+                    self._raise_if_resource_budget_exhausted(budget)
+                    judge_resp = await llm_client.judge(
+                        tc.question, exec_obj.answer or "", tc.expected_answer or ""
+                    )
+                    if budget is not None:
+                        budget.record_tokens(judge_resp.usage.total_tokens)
+                    judge_data = judge_resp.parsed or {}
+                    score = float(judge_data.get("score", 0.0) or 0.0)
+                    if not math.isfinite(score):
+                        raise ValueError(
+                            "Judge returned a non-finite score for test case {}".format(
+                                tc.id
+                            )
+                        )
+                    se.scores[metric.name] = max(0.0, min(1.0, score))
+                elif metric.name == "latency":
+                    se.scores[metric.name] = (
+                        self.ERROR_COST_PENALTY
+                        if exec_obj.is_error
+                        else MetricCalculator.compute_latency(exec_obj.latency_ms or 0)
+                    )
+                elif metric.name == "token_efficiency":
+                    se.scores[metric.name] = (
+                        self.ERROR_COST_PENALTY
+                        if exec_obj.is_error
+                        else MetricCalculator.compute_token_efficiency(
+                            exec_obj.input_tokens or 0, exec_obj.output_tokens or 0
+                        )
+                    )
+                elif metric.name == "tool_selection_accuracy":
+                    se.scores[metric.name] = self._compute_tool_accuracy(exec_obj, tc)
+                elif metric.name == "parameter_accuracy":
+                    se.scores[metric.name] = self._compute_param_accuracy(exec_obj, tc)
+                else:
+                    raise ValueError("Unsupported evaluation metric: {}".format(metric.name))
+
+                if metric_definitions is not None:
+                    definition = metric_definitions.get(metric.name)
+                    if definition is None:
+                        raise ValueError(
+                            "Metric definition missing for '{}'".format(metric.name)
+                        )
+                    db.add(
+                        MetricResult(
+                            execution_id=exec_obj.id,
+                            metric_definition_id=definition.id,
+                            score=se.scores[metric.name],
+                            detail={
+                                "candidate_id": candidate_id,
+                                "test_case_id": tc.id,
+                                "case_weight": float(tc.weight),
+                            },
+                        )
+                    )
+
+            scored.append(se)
+            _score = se.scores.get("accuracy", se.scores.get("answer_correctness", 0.0))
+            self._log(db, exec_obj.run_id, "评分 {}/{}：{} → {:.2f}".format(
+                _idx + 1, len(executions), (tc.question or "")[:40], 0.0 if _score is None else _score), "progress")
+
+        db.commit()
+        return scored
+
+    def _identify_failures(self, scored_executions, test_cases, executions=None):
+        """Identify failure cases from scored executions."""
+        tc_map = {tc.id: tc for tc in test_cases}
+        execution_map = {
+            execution.test_case_id: execution for execution in (executions or [])
+        }
+        failures = []
+        for se in scored_executions:
+            quality_scores = {
+                name: score
+                for name, score in se.scores.items()
+                if name
+                in {
+                    "accuracy",
+                    "answer_correctness",
+                    "tool_selection_accuracy",
+                    "parameter_accuracy",
+                }
+            }
+            failed_metrics = {
+                name: score for name, score in quality_scores.items() if score < 0.5
+            }
+            if failed_metrics:
+                tc = tc_map.get(se.test_case_id)
+                execution = execution_map.get(se.test_case_id)
+                trace = execution.trace if execution is not None else None
+                failures.append({
+                    "test_case_id": se.test_case_id,
+                    "question": tc.question if tc else "",
+                    "expected": tc.expected_answer if tc else "",
+                    "actual": (execution.answer or "") if execution else "",
+                    "error": (
+                        execution.error_message
+                        if execution and execution.error_message
+                        else "low_accuracy"
+                    ),
+                    "scores": dict(se.scores),
+                    "failed_metrics": failed_metrics,
+                    "trace": {
+                        "intent": trace.intent,
+                        "tool_calls": trace.tool_calls or [],
+                        "field_mappings": trace.field_mappings or [],
+                        "steps": trace.steps or [],
+                    } if trace else None,
+                    "tool_calls": trace.tool_calls or [] if trace else [],
+                    "field_mappings": trace.field_mappings or [] if trace else [],
+                    "steps": trace.steps or [] if trace else [],
+                })
+        return failures
+
+    def _compute_tool_accuracy(self, execution, test_case):
+        """Compute tool selection accuracy for Skills optimization.
+        
+        Checks if the correct tool was selected based on expected intent.
+        """
+        trace = execution.trace
+        if trace is None:
+            return 0.0
+        if not trace.tool_calls:
+            return 0.0
+        # Check if the tool matches expected intent
+        expected_tool_map = {
+            "query_trade_data": "query_bond_trades",
+            "query_price_data": "query_bond_price",
+            "query_bond_info": "query_bond_info",
+        }
+        expected_tool = expected_tool_map.get(test_case.inferred_intent or "")
+        if expected_tool is None:
+            return 0.0
+        actual_tool = trace.tool_calls[0].get("tool", "")
+        return 1.0 if actual_tool == expected_tool else 0.0
+
+    def _compute_param_accuracy(self, execution, test_case):
+        """Compute parameter accuracy for Skills optimization.
+        
+        Checks if tool parameters match expected field mappings.
+        """
+        trace = execution.trace
+        if trace is None:
+            return 0.0
+        if not trace.tool_calls:
+            return 0.0
+        params = trace.tool_calls[0].get("params", {})
+        expected_fields = test_case.inferred_target_fields or {}
+        if not expected_fields:
+            return 0.5  # No expected fields to compare
+        matches = 0
+        for key, expected_val in expected_fields.items():
+            if params.get(key) == expected_val:
+                matches += 1
+        return matches / max(len(expected_fields), 1)
+
+    def _pick_mutation_strategies(self, run_config: dict) -> list:
+        """Pick mutation strategies based on configured ratio."""
+        local_ratio = run_config.get("candidate_local_repair_ratio", 0.7)
+        max_candidates = run_config.get("max_candidates_per_round", 8)
+        local_count = max(1, int(max_candidates * local_ratio))
+        global_count = max_candidates - local_count
+        strategies = ["local_repair"] * local_count + ["global_rewrite"] * global_count
+        return strategies
+
+    def _log(self, db: Session, run_id: int, message: str, phase: str = ""):
+        """Write a log entry for the run (shown in the web UI console)."""
+        from apps.api.app.models import RunLog
+        db.add(RunLog(run_id=run_id, phase=phase, message=message))
+        db.commit()
+
+    @staticmethod
+    def _build_checkpoint_state(
+        *,
+        completed_round: int,
+        current_candidate: Optional[Candidate],
+        current_version: ArtifactVersion,
+        current_score: float,
+        best_candidate: Optional[Candidate],
+        best_score: float,
+        rounds_without_improvement: int,
+        budget: BudgetTracker,
+    ) -> dict:
+        """Build the complete durable state required to resume safely."""
+
+        return {
+            "resume_schema_version": 1,
+            "completed_round": completed_round,
+            "current_candidate_id": (
+                current_candidate.id if current_candidate is not None else None
+            ),
+            "current_version_id": current_version.id,
+            "current_score": current_score,
+            "best_candidate_id": best_candidate.id if best_candidate is not None else None,
+            "best_score": best_score,
+            "rounds_without_improvement": rounds_without_improvement,
+            "budget": budget.snapshot(),
+        }
+
+    @staticmethod
+    def _load_persisted_scores(
+        *,
+        db: Session,
+        run: Run,
+        artifact_version: ArtifactVersion,
+        test_cases: list[TestCase],
+        candidate_id: int,
+        eval_config: EvaluationConfig,
+        metric_definitions: dict[str, MetricDefinition],
+        metric_references: dict[str, float],
+    ) -> tuple[list[Execution], list[ScoredExecution]]:
+        """Rehydrate executions and metric scores without external calls."""
+
+        case_by_id = {case.id: case for case in test_cases}
+        executions = (
+            db.query(Execution)
+            .filter(
+                Execution.run_id == run.id,
+                Execution.artifact_version_id == artifact_version.id,
+                Execution.test_case_id.in_(case_by_id),
+            )
+            .order_by(Execution.id)
+            .all()
+        )
+        # A version can also be evaluated on the locked partition.  The case
+        # filter above excludes it; this guard rejects incomplete checkpoints.
+        execution_by_case: dict[int, Execution] = {}
+        for execution in executions:
+            execution_by_case.setdefault(execution.test_case_id, execution)
+        if set(execution_by_case) != set(case_by_id):
+            missing = sorted(set(case_by_id) - set(execution_by_case))
+            raise ValueError(
+                "Checkpoint is missing persisted executions for cases: {}".format(missing)
+            )
+        executions = [execution_by_case[case.id] for case in test_cases]
+
+        definition_names = {
+            definition.id: name for name, definition in metric_definitions.items()
+        }
+        results = (
+            db.query(MetricResult)
+            .filter(MetricResult.execution_id.in_([item.id for item in executions]))
+            .order_by(MetricResult.id)
+            .all()
+        )
+        scores_by_execution: dict[int, dict[str, float]] = {
+            execution.id: {} for execution in executions
+        }
+        for result in results:
+            detail = result.detail or {}
+            if int(detail.get("candidate_id", candidate_id)) != candidate_id:
+                continue
+            metric_name = definition_names.get(result.metric_definition_id)
+            if metric_name is not None:
+                scores_by_execution[result.execution_id][metric_name] = float(result.score)
+
+        required_names = {metric.name for metric in eval_config.metrics}
+        scored: list[ScoredExecution] = []
+        for execution in executions:
+            raw_scores = scores_by_execution[execution.id]
+            missing_metrics = sorted(required_names - set(raw_scores))
+            if missing_metrics:
+                raise ValueError(
+                    "Checkpoint execution {} is missing metrics: {}".format(
+                        execution.id, ", ".join(missing_metrics)
+                    )
+                )
+            scored.append(
+                ScoredExecution(
+                    execution_id=execution.id,
+                    candidate_id=candidate_id,
+                    test_case_id=execution.test_case_id,
+                    case_weight=float(case_by_id[execution.test_case_id].weight),
+                    scores=raw_scores,
+                )
+            )
+        MetricCalculator.compute_utilities(
+            scored, eval_config.metrics, metric_references
+        )
+        return executions, scored
+
+    def _check_pause(
+        self,
+        controller: Optional[RunController],
+        round_num: int,
+        phase: str,
+        state: dict,
+    ):
+        """Check if pause was requested and handle it."""
+        if controller is None:
+            return False
+        if controller.should_pause():
+            logger.info("Pause detected at round %d phase %s", round_num, phase)
+            controller.save_checkpoint(round_num, phase, state)
+            return True
+        return False
+
+    @staticmethod
+    async def _close_resource(resource) -> None:
+        close = getattr(resource, "close", None)
+        if close is None:
+            return
+        try:
+            result = close()
+            if inspect.isawaitable(result):
+                await result
+        except Exception:
+            logger.exception("Failed to close optimization resource")
+
+    @staticmethod
+    def _raise_if_resource_budget_exhausted(
+        budget: Optional[BudgetTracker],
+    ) -> None:
+        if budget is None:
+            return
+        reason = budget.resource_exhaustion_reason()
+        if reason is not None:
+            raise ResourceBudgetExhausted(reason)
+
+    def _validate_skills_trace(self, db, task, executions) -> tuple[bool, str]:
+        """Validate that Skills optimization has required traces (D37)."""
+        if task.artifact_type.value != "skill":
+            return True, ""
+        from apps.api.app.models import Trace as TraceModel
+        for exec_obj in executions:
+            trace = db.query(TraceModel).filter(TraceModel.execution_id == exec_obj.id).first()
+            if trace is None:
+                return False, "Execution {} has no trace".format(exec_obj.id)
+            if not trace.tool_calls:
+                return False, "Execution {} trace has no tool_calls".format(exec_obj.id)
+        return True, ""
+
+    def _ensure_skills_capability(self, adapter, task) -> tuple[bool, str]:
+        """Ensure the adapter supports Skills requirements (D37)."""
+        if task.artifact_type.value != "skill":
+            return True, ""
+        caps = adapter.capabilities
+        if not caps.get("tool_calls", False):
+            return False, "Adapter does not support tool_calls, required for Skills optimization"
+        if not caps.get("traces", False):
+            return False, "Adapter does not support traces, required for Skills optimization"
+        return True, ""
+
+    def _save_checkpoint(
+        self,
+        db: Session,
+        run: Run,
+        round_num: int,
+        state: dict,
+    ):
+        """Save a checkpoint for pause/resume support."""
+        import uuid
+        checkpoint = Checkpoint(
+            run_id=run.id,
+            round_number=round_num,
+            phase=run.phase,
+            idempotency_key=str(uuid.uuid4()),
+            state=state,
+        )
+        db.add(checkpoint)
+        db.commit()

@@ -1,0 +1,48 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Databases and runtime state
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# Frontend
+apps/web/node_modules/
+apps/web/dist/
+apps/web/*.tsbuildinfo
+apps/web/.npm-cache/
+
+# Local vendored dependencies and downloads
+vendor-pkgs/
+wheels/
+vendor-pkgs-pip.log
+
+# Browser/debug artifacts
+.chrome-*/
+chrome-dom.html
+chrome-err.log
+console.log*
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+

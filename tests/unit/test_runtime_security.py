@@ -1,0 +1,182 @@
+"""Security and real adapter health-check coverage for the web API."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from types import SimpleNamespace
+
+import pytest
+from fastapi import HTTPException
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from apps.api.app.api.routes import optimization, projects
+from apps.api.app.core.database import Base
+from apps.api.app.models import Run
+from packages.adapters.llm_classifier_adapter import LLMClassifierAdapter
+from packages.loop_core.llm_client import LLMConfig
+from packages.loop_core.runner import LoopRunner
+from packages.loop_core.runtime_secrets import (
+    clear_run_secrets,
+    make_run_secret_ref,
+    register_secret,
+    resolve_model_api_key,
+)
+
+
+def test_runtime_secret_reference_is_short_lived(monkeypatch):
+    reference = make_run_secret_ref(41, "optimizer")
+    register_secret(reference, "runtime-only-secret")
+    assert resolve_model_api_key({"api_key_ref": reference}) == "runtime-only-secret"
+
+    clear_run_secrets(41)
+    monkeypatch.setenv("LOOPFORGE_TEST_SECRET", "environment-secret")
+    assert resolve_model_api_key({"api_key_env": "LOOPFORGE_TEST_SECRET"}) == (
+        "environment-secret"
+    )
+    assert resolve_model_api_key({"api_key_ref": reference}) == ""
+    assert resolve_model_api_key({"api_key": "legacy-plaintext"}) == ""
+
+
+def test_web_run_persists_only_secret_references(monkeypatch):
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    session_factory = sessionmaker(bind=engine)
+    monkeypatch.setattr(optimization, "SessionLocal", session_factory)
+    monkeypatch.setattr(optimization, "_run_in_background", lambda run_id: None)
+
+    submitted_secret = "request-only-credential"
+    response = asyncio.run(
+        optimization.run_optimization_now(
+            optimization.RunRequest(
+                project_name="security-test",
+                task_name="security-test",
+                prompt_content="Classify the input.",
+                test_cases=[
+                    optimization.TestCaseInput(
+                        question="hello",
+                        expected_answer="greeting",
+                    )
+                ],
+                llm={"api_key": submitted_secret},
+                test_llm={"api_key": submitted_secret},
+            )
+        )
+    )
+
+    db = session_factory()
+    try:
+        run = db.query(Run).filter(Run.id == response["run_id"]).one()
+        serialized = json.dumps(run.run_config)
+        assert submitted_secret not in serialized
+        assert "api_key" not in run.run_config["gepa_model"]
+        assert run.run_config["gepa_model"]["api_key_ref"].startswith("run:")
+
+        runner = LoopRunner(session_factory)
+        assert runner._load_llm_config(run.run_config).api_key == submitted_secret
+        assert runner._load_test_llm_config(run.run_config).api_key == submitted_secret
+    finally:
+        clear_run_secrets(response["run_id"])
+        db.close()
+        engine.dispose()
+
+
+class _FakeQuery:
+    def __init__(self, project):
+        self.project = project
+
+    def filter(self, *_args, **_kwargs):
+        return self
+
+    def first(self):
+        return self.project
+
+
+class _FakeDb:
+    def __init__(self, project):
+        self.project = project
+
+    def query(self, _model):
+        return _FakeQuery(self.project)
+
+
+class _FakeAdapter:
+    capabilities = {"traces": True, "usage": True}
+
+    def __init__(self, healthy):
+        self.healthy = healthy
+        self.closed = False
+
+    async def health_check(self):
+        return self.healthy
+
+    async def close(self):
+        self.closed = True
+
+
+def _project():
+    return SimpleNamespace(
+        id=9,
+        adapter_type="http_api",
+        adapter_config={"url": "https://target.invalid/health"},
+        target_model_provider=None,
+        target_model_name=None,
+        target_model_config=None,
+    )
+
+
+def test_connection_test_calls_adapter_and_closes_it(monkeypatch):
+    adapter = _FakeAdapter(healthy=True)
+    monkeypatch.setattr(
+        projects,
+        "_create_adapter_for_connection",
+        lambda project, llm_config: adapter,
+    )
+
+    result = asyncio.run(projects.test_connection(9, db=_FakeDb(_project())))
+
+    assert result["status"] == "ok"
+    assert result["adapter_type"] == "http_api"
+    assert adapter.closed is True
+
+
+def test_connection_test_reports_failed_probe_and_still_closes(monkeypatch):
+    adapter = _FakeAdapter(healthy=False)
+    monkeypatch.setattr(
+        projects,
+        "_create_adapter_for_connection",
+        lambda project, llm_config: adapter,
+    )
+
+    with pytest.raises(HTTPException) as exc_info:
+        asyncio.run(projects.test_connection(9, db=_FakeDb(_project())))
+
+    assert exc_info.value.status_code == 502
+    assert adapter.closed is True
+
+
+def test_llm_classifier_health_check_performs_a_model_call(monkeypatch):
+    adapter = LLMClassifierAdapter(LLMConfig(api_key="ephemeral"))
+    calls = []
+
+    async def successful_chat(*args, **kwargs):
+        calls.append((args, kwargs))
+        return object()
+
+    monkeypatch.setattr(adapter.llm, "chat", successful_chat)
+    assert asyncio.run(adapter.health_check()) is True
+    assert len(calls) == 1
+    assert calls[0][1]["max_retries"] == 1
+
+    async def failed_chat(*args, **kwargs):
+        raise RuntimeError("probe failed")
+
+    monkeypatch.setattr(adapter.llm, "chat", failed_chat)
+    assert asyncio.run(adapter.health_check()) is False
+

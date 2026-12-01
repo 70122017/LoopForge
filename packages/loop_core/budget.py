@@ -1,0 +1,205 @@
+"""Budget tracking and enforcement for optimization runs.
+
+The tracker deliberately keeps *run* exhaustion (rounds, tokens and wall
+clock time) separate from the per-round candidate limit.  Hitting the latter
+only prevents another candidate from being generated in the current round;
+``start_round`` makes capacity available again.
+"""
+
+from dataclasses import dataclass
+import time
+from typing import Callable, Optional
+
+
+@dataclass
+class BudgetConfig:
+    max_rounds: int = 6
+    max_tokens: Optional[int] = None
+    max_seconds: Optional[int] = None
+    max_candidates_per_round: int = 8
+
+    def __post_init__(self) -> None:
+        if self.max_rounds <= 0:
+            raise ValueError("max_rounds must be greater than zero")
+        if self.max_candidates_per_round <= 0:
+            raise ValueError("max_candidates_per_round must be greater than zero")
+        if self.max_tokens is not None and self.max_tokens <= 0:
+            raise ValueError("max_tokens must be greater than zero when configured")
+        if self.max_seconds is not None and self.max_seconds <= 0:
+            raise ValueError("max_seconds must be greater than zero when configured")
+
+
+@dataclass
+class BudgetState:
+    rounds_used: int = 0
+    tokens_used: int = 0
+    seconds_elapsed: float = 0.0
+    candidates_generated: int = 0
+
+
+class BudgetTracker:
+    """Tracks and enforces resource budgets during optimization."""
+
+    ROUND_LIMIT = "max_rounds"
+    TOKEN_LIMIT = "max_tokens"
+    TIME_LIMIT = "max_seconds"
+    CANDIDATE_LIMIT = "max_candidates_per_round"
+
+    def __init__(
+        self,
+        config: BudgetConfig,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        self.config = config
+        self.state = BudgetState()
+        self._clock = clock
+        self._started_at = clock()
+
+    def _refresh_elapsed(self) -> float:
+        """Refresh and return monotonic elapsed wall-clock time.
+
+        ``max(0, ...)`` protects snapshots from a badly behaved injected test
+        clock without ever allowing the consumed time to move backwards.
+        """
+        observed = max(0.0, float(self._clock() - self._started_at))
+        self.state.seconds_elapsed = max(self.state.seconds_elapsed, observed)
+        return self.state.seconds_elapsed
+
+    @property
+    def elapsed_seconds(self) -> float:
+        return self._refresh_elapsed()
+
+    def record_tokens(self, count: int):
+        if count < 0:
+            raise ValueError("token count cannot be negative")
+        self.state.tokens_used += count
+
+    def record_round(self, count: int = 1):
+        if count < 0:
+            raise ValueError("round count cannot be negative")
+        self.state.rounds_used += count
+
+    def record_candidate(self, count: int = 1):
+        if count < 0:
+            raise ValueError("candidate count cannot be negative")
+        self.state.candidates_generated += count
+
+    def start_round(self):
+        """Reset the per-round candidate counter at the start of a new round."""
+        self.state.candidates_generated = 0
+
+    def is_rounds_exhausted(self) -> bool:
+        return self.state.rounds_used >= self.config.max_rounds
+
+    def is_tokens_exhausted(self) -> bool:
+        if self.config.max_tokens is None:
+            return False
+        return self.state.tokens_used >= self.config.max_tokens
+
+    def is_seconds_exhausted(self) -> bool:
+        if self.config.max_seconds is None:
+            return False
+        return self.elapsed_seconds >= self.config.max_seconds
+
+    def is_exhausted(self) -> bool:
+        return self.exhaustion_reason() is not None
+
+    def is_resource_exhausted(self) -> bool:
+        """Return whether token or wall-clock capacity is exhausted.
+
+        Round exhaustion intentionally does not block final reporting or a
+        held-out evaluation after the last optimization round.
+        """
+        return self.resource_exhaustion_reason() is not None
+
+    def resource_exhaustion_reason(self) -> Optional[str]:
+        if self.is_tokens_exhausted():
+            return self.TOKEN_LIMIT
+        if self.is_seconds_exhausted():
+            return self.TIME_LIMIT
+        return None
+
+    def exhaustion_reason(self) -> Optional[str]:
+        """Return the first exhausted run-level budget, if any."""
+        if self.is_rounds_exhausted():
+            return self.ROUND_LIMIT
+        if self.is_tokens_exhausted():
+            return self.TOKEN_LIMIT
+        if self.is_seconds_exhausted():
+            return self.TIME_LIMIT
+        return None
+
+    @property
+    def reason(self) -> Optional[str]:
+        """Compatibility-friendly property for status/reporting code."""
+        return self.exhaustion_reason()
+
+    def can_generate_candidate(self) -> bool:
+        return (
+            not self.is_exhausted()
+            and self.state.candidates_generated < self.config.max_candidates_per_round
+        )
+
+    def candidate_limit_reached(self) -> bool:
+        return self.state.candidates_generated >= self.config.max_candidates_per_round
+
+    def remaining(self) -> dict[str, Optional[float]]:
+        """Return remaining capacity using ``None`` for unlimited budgets."""
+        elapsed = self.elapsed_seconds
+        return {
+            "rounds": float(max(0, self.config.max_rounds - self.state.rounds_used)),
+            "tokens": (
+                None
+                if self.config.max_tokens is None
+                else float(max(0, self.config.max_tokens - self.state.tokens_used))
+            ),
+            "seconds": (
+                None
+                if self.config.max_seconds is None
+                else max(0.0, float(self.config.max_seconds) - elapsed)
+            ),
+            "candidates_this_round": float(
+                max(
+                    0,
+                    self.config.max_candidates_per_round
+                    - self.state.candidates_generated,
+                )
+            ),
+        }
+
+    def snapshot(self) -> dict:
+        """Return a serializable status snapshot for checkpoints and reports."""
+        self._refresh_elapsed()
+        return {
+            "rounds_used": self.state.rounds_used,
+            "tokens_used": self.state.tokens_used,
+            "seconds_elapsed": self.state.seconds_elapsed,
+            "candidates_this_round": self.state.candidates_generated,
+            "remaining": self.remaining(),
+            "exhaustion_reason": self.exhaustion_reason(),
+            "candidate_limit_reached": self.candidate_limit_reached(),
+        }
+
+    def restore(self, snapshot: dict) -> None:
+        """Restore cumulative usage from a durable checkpoint.
+
+        Paused wall-clock time must not consume the run budget.  Re-basing the
+        monotonic start point preserves the elapsed time recorded before the
+        pause while counting only work performed after resume.
+        """
+
+        rounds_used = int(snapshot.get("rounds_used", 0))
+        tokens_used = int(snapshot.get("tokens_used", 0))
+        seconds_elapsed = float(snapshot.get("seconds_elapsed", 0.0))
+        candidates_generated = int(snapshot.get("candidates_this_round", 0))
+        if min(rounds_used, tokens_used, candidates_generated) < 0:
+            raise ValueError("checkpoint budget counters cannot be negative")
+        if seconds_elapsed < 0:
+            raise ValueError("checkpoint elapsed time cannot be negative")
+
+        self.state.rounds_used = rounds_used
+        self.state.tokens_used = tokens_used
+        self.state.seconds_elapsed = seconds_elapsed
+        self.state.candidates_generated = candidates_generated
+        self._started_at = self._clock() - seconds_elapsed

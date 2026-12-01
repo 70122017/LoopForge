@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopForge · Prompt & Skills 自动优化平台</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--panel2:#334155;--line:#475569;--text:#f1f5f9;--muted:#94a3b8;--cyan:#22d3ee;--blue:#60a5fa;--purple:#a78bfa;--green:#34d399;--yellow:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+.app{display:flex;min-height:100vh}.side{width:240px;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 20px}.logo{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0f172a;background:linear-gradient(135deg,var(--cyan),var(--purple))}.brand b{font-size:16px;display:block}.brand small{color:var(--muted);font-size:11px}
+.label{padding:10px 10px 6px;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;text-align:left;color:var(--muted);background:transparent;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{color:var(--text);background:rgba(96,165,250,.12);border-left:3px solid var(--cyan)}
+.main{flex:1;padding:28px 32px;overflow-y:auto}.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.top h1{font-size:22px;margin:2px 0 0}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}.actions{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 16px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));border:0;color:#0f172a;font-weight:600}.btn:disabled{opacity:.5;cursor:not-allowed}.icon{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}.pill{font-size:11px;padding:3px 10px;border-radius:20px}.pill.run{background:rgba(34,211,238,.18);color:var(--cyan)}.pill.done{background:rgba(52,211,153,.18);color:var(--green)}.pill.obs{background:rgba(251,191,36,.18);color:var(--yellow)}.pill.bad{background:rgba(251,113,133,.18);color:var(--red)}
+.view{display:none}.view.active{display:block}
+.hero{margin-bottom:20px;padding:24px 28px;background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px}.hero h2{font-size:19px;margin:6px 0}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr)}.grid.two{grid-template-columns:1fr 1fr}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.card h3{font-size:14px;margin:0}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.stat{text-align:center}.stat-value{font-size:30px;font-weight:700;color:var(--cyan)}.stat-label{font-size:11px;color:var(--muted);margin-bottom:4px}.delta{font-size:11px;color:var(--muted);margin-top:4px}
+.group{margin-bottom:14px}.group label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--muted)}.input,.textarea{width:100%;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);outline:none}.textarea{resize:vertical;min-height:80px}.input:focus,.textarea:focus{border-color:var(--cyan)}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:10px}.type div{border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer}.type div.active{border-color:var(--cyan)}.type strong{display:block;margin-bottom:2px}.type small{color:var(--muted);font-size:11px}
+.flow{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.stage{border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--muted)}.stage.done{border-color:var(--green);color:var(--green)}.stage.active{border-color:var(--cyan);color:var(--cyan)}
+.progress{height:6px;border-radius:10px;background:var(--line);overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%}
+.console{background:var(--bg);border-radius:10px;padding:10px 13px;font-family:Consolas,monospace;font-size:11px;line-height:1.9;max-height:220px;overflow-y:auto}
+.metric{display:flex;align-items:center;gap:8px;margin-bottom:8px}.metric span{flex:0 0 80px;font-size:12px}.metric i{flex:1;height:8px;border-radius:10px;background:var(--line);position:relative;overflow:hidden;display:block}.metric i::after{content:"";position:absolute;left:0;top:0;height:100%;width:var(--w);background:var(--c)}.metric b{flex:0 0 40px;text-align:right;font-size:12px}
+.candidates{grid-template-columns:repeat(3,1fr)}.candidate{border:2px solid var(--line);border-radius:13px;padding:16px;background:var(--panel);cursor:pointer}.candidate.selected{border-color:var(--cyan)}.candidate h3{font-size:15px;margin:8px 0 4px}.candidate p{color:var(--muted);font-size:12px;margin:0 0 12px}
+.compare{display:flex;align-items:center;justify-content:center;gap:20px;padding:16px 0}.version{text-align:center}.version h2{font-size:38px;margin:4px 0}.arrow{font-size:30px;color:var(--muted)}.big{font-size:44px;font-weight:700;color:var(--cyan)}
+.muted{color:var(--muted)}.runrow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;transition:.15s;background:var(--panel)}.runrow:hover{border-color:var(--cyan);background:var(--panel2)}.runrow.sel{border-color:var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.08),transparent)}.runrow .runhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.runrow .rid{color:var(--cyan);font-weight:700;font-size:14px}.runrow .rname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:4px;font-weight:600}.runrow .rmeta{color:var(--muted);font-size:11px;display:flex;justify-content:space-between;margin-top:4px}.runrow .rdel{margin-left:auto;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:6px}.runrow .rdel:hover{color:var(--red);background:rgba(251,113,133,.12)}.dirbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer}.dirbtn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.1)}.wrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}.wrow span{flex:0 0 90px;font-size:12px;color:var(--muted)}.wrow input{flex:1;accent-color:var(--cyan)}.wrow b{flex:0 0 50px;text-align:right;font-size:13px;color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><div class="logo">LF</div><div><b>LoopForge</b><small>Reflective Optimization Studio</small></div></div>
+<div class="label">WORKSPACE</div>
+<div class="nav">
+<button class="active" data-view="dashboard">◈ 总览</button>
+<button data-view="create">＋ 创建优化任务</button>
+<button data-view="monitor">◎ Loop 运行监控</button>
+<button data-view="candidates">◇ 候选对比</button>
+<button data-view="report">▤ 优化报告</button>
+</div>
+</aside>
+<main class="main">
+<header class="top">
+<div><div class="eyebrow" id="eyebrow">Optimization workspace</div><h1 id="title">平台总览</h1></div>
+<div class="actions"><span class="tag" id="statusTag">● 服务正常</span></div>
+</header>
+<section class="view active" id="dashboard">
+<div class="hero"><div class="eyebrow">Reflective Loop · GEPA-inspired</div><h2>让 Prompt 与 Skills 调优成为可度量的工程闭环</h2><p>以优化目标为驱动，自动执行、评估、反思、生成候选并完成 Pareto 筛选。</p></div>
+<div class="card"><div class="head"><h3>快速开始</h3></div><p class="muted">点击左侧「创建优化任务」，填入 Prompt 和测试用例，即可在浏览器里跑完整优化。</p><button class="btn primary" data-go="create">开始创建 →</button></div>
+</section>
+<section class="view" id="create">
+<div class="hero"><div class="eyebrow">Create optimization task</div><h2>配置并运行优化</h2><p>填入 Prompt、优化目标和测试用例，一键跑完反思式优化闭环。</p></div>
+<div class="grid two">
+<div class="card">
+<div class="head"><h3>01 · 优化对象</h3></div>
+<div class="group"><label>项目名称</label><input class="input" id="projectName" value="客服工单分类系统"></div>
+<div class="group"><label>任务名称</label><input class="input" id="taskName" value="客服分类优化"></div>
+<div class="group"><label>优化目标</label><input class="input" id="goal" value="提高口语化表达式下的分类准确率，减少退款与支付混淆"></div>
+<div class="group"><label>待优化 Prompt</label><textarea class="textarea" id="prompt" rows="6">你是一个客服工单分类助手。判断工单类型，返回分类结果。类型：账号、支付、物流、退款、其他。请以JSON格式返回。</textarea></div>
+<div class="group"><label>测试用例（每行：问题 | 期望答案）</label><textarea class="textarea" id="cases" rows="8">钱扣了但是订单没成功 | payment
+买错了怎么退钱 | refund
+快递三天没动 | logistics</textarea>
+<div class="flex" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn" id="uploadBtn" style="padding:6px 12px;font-size:12px">📁 上传用例</button><button type="button" class="btn" id="genCasesBtn" style="padding:6px 12px;font-size:12px">✨ AI 生成用例</button><input type="file" id="fileInput" accept=".txt,.csv" style="display:none"></div></div>
+<div class="group"><label>优化方向（权重占比，总和需 100%）</label>
+<div class="wrow"><span>准确性</span><input type="range" id="wAccuracy" min="0" max="100" value="60"><b id="vAccuracy">60%</b></div>
+<div class="wrow"><span>响应时延</span><input type="range" id="wLatency" min="0" max="100" value="20"><b id="vLatency">20%</b></div>
+<div class="wrow"><span>Token 消耗</span><input type="range" id="wToken" min="0" max="100" value="20"><b id="vToken">20%</b></div>
+<div class="wrow"><span style="font-weight:600">总计</span><b id="wTotal" style="color:var(--green)">100%</b></div>
+</div>
+<div class="group"><label>最大迭代轮数</label><input class="input" id="maxRounds" type="number" value="3"></div>
+</div>
+<div class="card">
+<div class="head"><h3>02 · 优化模型（反思 / 改写 / 评判）</h3></div>
+<div class="group"><label>优化模型 API Key</label><input class="input" id="apiKey" value=""></div>
+<div class="group"><label>优化模型 API URL</label><input class="input" id="apiUrl" value="http://10.6.67.154:4000/v1"></div>
+<div class="group"><label>优化模型名</label><input class="input" id="modelName" value="aliyun/deepseek-v4-flash"></div>
+</div>
+<div class="card">
+<div class="head"><h3>03 · 测试模型（被测对象：跑 Prompt 的分类器）</h3></div>
+<div class="group"><label>测试模型 API Key</label><input class="input" id="testApiKey" value=""></div>
+<div class="group"><label>测试模型 API URL</label><input class="input" id="testApiUrl" value="http://10.6.67.154:4000/v1"></div>
+<div class="group"><label>测试模型名</label><input class="input" id="testModelName" value="cloud/qwen3-14b"></div>
+<button class="btn primary" id="runBtn" style="width:100%;margin-top:10px">▶ 创建并开始优化</button>
+<div id="createMsg" style="margin-top:10px"></div>
+</div>
+</div>
+</section>
+<section class="view" id="monitor">
+<div class="hero"><div class="eyebrow">Live orchestration</div><h2>运行监控</h2><p>所有优化任务可同时运行，下方列表查看每个任务的状态。</p></div>
+<div class="card"><div class="head"><h3>运行列表</h3><span class="muted" style="font-size:12px" id="runCount"></span></div>
+<div class="flex" style="gap:6px;margin-bottom:12px;flex-wrap:wrap">
+<button class="btn active" data-filter="all" id="fAll" style="padding:5px 12px;font-size:12px">全部</button>
+<button class="btn" data-filter="running" style="padding:5px 12px;font-size:12px">运行中</button>
+<button class="btn" data-filter="completed" style="padding:5px 12px;font-size:12px">已完成</button>
+<button class="btn" data-filter="failed" style="padding:5px 12px;font-size:12px">失败</button>
+<button class="btn" id="refreshRuns" style="padding:5px 12px;font-size:12px">↻ 刷新</button>
+</div>
+<div id="runList" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:420px;overflow-y:auto"></div></div>
+<div id="runDetail" style="display:none">
+<div id="detailTitle" style="margin:14px 0"></div>
+<div class="flow" id="stageFlow">
+<div class="stage" data-s="baseline">▶ 基线执行</div>
+<div class="stage" data-s="evaluating">✓ 结果评估</div>
+<div class="stage" data-s="reflecting">✦ 失败反思</div>
+<div class="stage" data-s="mutating">◇ 候选生成</div>
+<div class="stage" data-s="candidate_evaluation">◎ 候选评估</div>
+<div class="stage" data-s="pareto_selection">⌁ Pareto 筛选</div>
+<div class="stage" data-s="regression">↻ 回归验证</div>
+<div class="stage" data-s="reporting">▤ 报告生成</div>
+</div>
+<div class="card">
+<div class="head"><h3>进度</h3><b id="pct">0%</b></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="grid stats">
+<div class="stat"><div class="stat-label">当前轮次</div><div class="stat-value" id="mRound">-</div></div>
+<div class="stat"><div class="stat-label">最大轮次</div><div class="stat-value" id="mMaxRound">-</div></div>
+<div class="stat"><div class="stat-label">状态</div><div class="stat-value" id="mStatus" style="font-size:20px">-</div></div>
+</div>
+</div>
+<div class="card" style="margin-top:14px"><div class="head"><h3>执行日志</h3></div><div class="console" id="console">选择上方一个运行查看日志...</div></div>
+</div>
+</section>
+<section class="view" id="candidates">
+<div class="hero"><div class="eyebrow">Pareto candidate pool</div><h2>候选版本对比</h2><p>运行完成后在此查看生成的候选版本。</p></div>
+<div class="grid candidates" id="candidateList"><p class="muted">暂无候选，请先运行优化任务。</p></div>
+</section>
+<section class="view" id="report">
+<div class="hero"><div class="eyebrow">Optimization report</div><h2>优化分析报告</h2><p>运行完成后在此查看报告。</p></div>
+<div class="card" id="reportCard"><p class="muted">暂无报告，请先运行优化任务。</p></div>
+</section>
+</main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
