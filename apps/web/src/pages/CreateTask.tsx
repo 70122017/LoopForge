@@ -1,10 +1,20 @@
-import { useState } from "react";
-import { api, OptimizationTestCase, useApi } from "../hooks/useApi";
+import { useEffect, useState } from "react";
+import { api, OptimizationTestCase, RunInfo, useApi } from "../hooks/useApi";
 
 const DEFAULT_CASES: OptimizationTestCase[] = [
   { question: "", expected_answer: "" },
   { question: "", expected_answer: "" },
 ];
+
+const TERMINAL_RUN_PHASES = new Set(["completed", "failed", "paused"]);
+
+const RUN_STATUS_LABELS: Record<string, string> = {
+  submitted: "已提交，正在查询状态",
+  created: "等待启动",
+  completed: "优化已完成",
+  failed: "优化启动后失败",
+  paused: "优化已暂停",
+};
 
 export default function CreateTask() {
   const { loading, error, call } = useApi();
@@ -19,8 +29,8 @@ export default function CreateTask() {
   const [maxTokens, setMaxTokens] = useState("");
   const [adapterType, setAdapterType] = useState("mock");
   const [provider, setProvider] = useState("openai");
-  const [modelName, setModelName] = useState("gpt-4o");
-  const [apiBase, setApiBase] = useState("https://api.openai.com/v1");
+  const [modelName, setModelName] = useState("deepseek-flash");
+  const [apiBase, setApiBase] = useState("https://api.deepseek.com");
   const [apiKey, setApiKey] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [created, setCreated] = useState<{
@@ -29,6 +39,35 @@ export default function CreateTask() {
     name: string;
     caseCount: number;
   } | null>(null);
+  const [runStatus, setRunStatus] = useState<RunInfo | null>(null);
+  const [statusUnavailable, setStatusUnavailable] = useState(false);
+  const runId = created?.runId;
+
+  useEffect(() => {
+    if (runId === undefined) return;
+
+    let disposed = false;
+    let timer: number | undefined;
+    const poll = async () => {
+      try {
+        const latest = await api.getRun(runId);
+        if (disposed) return;
+        setRunStatus(latest);
+        setStatusUnavailable(false);
+        if (TERMINAL_RUN_PHASES.has(latest.phase)) return;
+      } catch {
+        if (disposed) return;
+        setStatusUnavailable(true);
+      }
+      timer = window.setTimeout(poll, 2000);
+    };
+
+    void poll();
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+    };
+  }, [runId]);
 
   const updateCase = (index: number, key: keyof OptimizationTestCase, value: string) => {
     setTestCases((items) => items.map((item, i) => (
@@ -53,6 +92,9 @@ export default function CreateTask() {
       return;
     }
     setValidationError(null);
+    setCreated(null);
+    setRunStatus(null);
+    setStatusUnavailable(false);
     const llm = {
       provider: provider.trim(),
       model_name: modelName.trim(),
@@ -86,6 +128,9 @@ export default function CreateTask() {
     }
   };
 
+  const phase = runStatus?.phase ?? "submitted";
+  const statusLabel = RUN_STATUS_LABELS[phase] ?? "优化运行中";
+
   return (
     <section className="view active">
       <div className="hero">
@@ -95,15 +140,6 @@ export default function CreateTask() {
           <p>提供优化对象、目标、评估案例与运行预算。</p>
         </div>
       </div>
-      {created && (
-        <div className="card success-card">
-          <div>
-            <b>任务「{created.name}」已创建并启动</b>
-            <p>Task #{created.taskId} · Run #{created.runId} · {created.caseCount} 条评估用例</p>
-          </div>
-          <span className="tag"><i className="dot" /> 运行中</span>
-        </div>
-      )}
       <div className="card form-card">
         <div className="head"><h3>优化对象</h3></div>
         <div className="grid two">
@@ -149,8 +185,18 @@ export default function CreateTask() {
         </div>
         <div className="group"><label>API Base</label><input className="input" value={apiBase} onChange={e=>setApiBase(e.target.value)} /></div>
         <div className="group"><label>API Key（留空时由服务端安全配置提供）</label><input className="input" type="password" autoComplete="off" value={apiKey} onChange={e=>setApiKey(e.target.value)} /></div>
-        {validationError && <p className="form-error">{validationError}</p>}
-        {error && <p style={{color:"var(--red)"}}>{error}</p>}
+        {validationError && <p className="form-error" role="alert">{validationError}</p>}
+        {error && !validationError && <p className="form-error" role="alert">{error}</p>}
+        {created && (
+          <div className="card" role="status">
+            <b>Run #{created.runId} · {statusLabel}</b>
+            <p className="muted">任务「{created.name}」 · Task #{created.taskId} · {created.caseCount} 条评估用例</p>
+            {phase === "failed" && (
+              <p className="form-error">{runStatus?.stop_reason || "请在运行监控中查看错误。"}</p>
+            )}
+            {statusUnavailable && <p className="muted">任务已提交，暂时无法查询运行状态。</p>}
+          </div>
+        )}
         <div className="form-actions"><button className="btn primary" onClick={handleCreate} disabled={loading}>{loading ? "正在创建并启动..." : "创建并启动优化"}</button></div>
       </div>
     </section>

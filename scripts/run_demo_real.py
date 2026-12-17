@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""真实 LLM 跑完整 GEPA 优化（客服工单分类场景）。"""
+"""使用真实 LLM 运行反思式优化演示（客服工单分类场景）。"""
 
 import asyncio
 import logging
@@ -30,21 +30,29 @@ from apps.api.app.models import (
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("real")
 
-LLM_CONFIG = {
-    "provider": "openai",
-    "model_name": "aliyun/deepseek-v4-flash",
-    "api_base": "http://10.6.67.154:4000/v1",
-    "api_key": os.environ.get("LOOPFORGE_GEPA_MODEL_API_KEY")
-    or os.environ.get("OPENAI_API_KEY", ""),
-}
+def _load_model_config() -> dict[str, str]:
+    key_env = "LOOPFORGE_GEPA_MODEL_API_KEY"
+    if not os.environ.get(key_env, "").strip():
+        raise RuntimeError(
+            f"Missing model credential: set {key_env} before running this demo"
+        )
+    api_base = os.environ.get("LOOPFORGE_GEPA_MODEL_API_BASE", "").strip()
+    model_name = os.environ.get("LOOPFORGE_GEPA_MODEL_NAME", "").strip()
+    if not api_base or not model_name:
+        raise RuntimeError(
+            "Set LOOPFORGE_GEPA_MODEL_API_BASE and LOOPFORGE_GEPA_MODEL_NAME "
+            "for the endpoint that issued the demo credential"
+        )
+    return {
+        "provider": "openai",
+        "model_name": model_name,
+        "api_base": api_base,
+        "api_key_env": key_env,
+    }
 
 
 async def main():
-    if not LLM_CONFIG["api_key"]:
-        raise RuntimeError(
-            "Missing model credential: set LOOPFORGE_GEPA_MODEL_API_KEY "
-            "or OPENAI_API_KEY before running this demo"
-        )
+    model_config = _load_model_config()
 
     engine = create_engine(
         "sqlite:///./loopforge.db",
@@ -140,7 +148,7 @@ async def main():
                 "max_rounds": 3,
                 "max_candidates_per_round": 4,
                 "candidate_local_repair_ratio": 0.5,
-                "gepa_model": LLM_CONFIG,
+                "gepa_model": model_config,
             },
         )
         db.add(run)

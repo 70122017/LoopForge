@@ -56,6 +56,8 @@ button {
 }
 
 .main {
+  grid-column: 2;
+  min-width: 0;
   padding: 28px 32px 60px;
   overflow-y: auto;
 }
@@ -615,6 +617,9 @@ details summary {
 @media (max-width: 768px) {
   .app {
     grid-template-columns: 1fr;
+  }
+  .main {
+    grid-column: 1;
   }
   .side {
     position: relative;

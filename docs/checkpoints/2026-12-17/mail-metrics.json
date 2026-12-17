@@ -1,0 +1,173 @@
+{
+  "mail_pilot": {
+    "source_run": "live-20261203T055306592284Z",
+    "model": "deepseek-flash",
+    "mode": "live",
+    "input_kind": "synthetic",
+    "case_ids": {
+      "train": [
+        "email-015",
+        "email-024",
+        "email-019",
+        "email-023"
+      ],
+      "validation": [
+        "email-021",
+        "email-022"
+      ],
+      "gate": [
+        "email-018"
+      ],
+      "holdout": [
+        "email-034",
+        "email-035",
+        "email-028",
+        "email-032"
+      ]
+    },
+    "request_count": 39,
+    "source_sha256": {
+      "manifest.json": "ad7fffa99b2a71bceb8bb0b2d3a4ad5b642d83c683188b1e373ce353968ecd38",
+      "results.json": "4d8b14492c6b7edb023e1a8fe4d2ee438388c0f750b4dc97355db75becf13b97",
+      "report.md": "a7eea5fdf4efc5c1707d50fdefba9a436843dd7ee7a810376bb607c78c913599"
+    },
+    "arms": {
+      "original": {
+        "status": "completed",
+        "prompt_sha256": "eeb92615cde97a7f8c882c07c3ba28e017c5108f41348ba612cdcbdb0189c961",
+        "metrics": {
+          "cases": 4,
+          "field_micro_f1": 0.75,
+          "category_macro_f1": 1.0,
+          "schema_pass_rate": 1.0,
+          "failure_count": 0,
+          "input_tokens": 8186,
+          "output_tokens": 1008,
+          "p50_latency_ms": 1324.084582971409,
+          "p95_latency_ms": 1525.3332500578836,
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "missing": 2,
+            "f1": 0.5
+          }
+        }
+      },
+      "manual": {
+        "status": "manual_prompt_missing"
+      },
+      "loopforge": {
+        "status": "completed",
+        "optimization_evaluations": 13,
+        "prompt_sha256": "eeb92615cde97a7f8c882c07c3ba28e017c5108f41348ba612cdcbdb0189c961",
+        "metrics": {
+          "cases": 4,
+          "field_micro_f1": 0.75,
+          "category_macro_f1": 1.0,
+          "schema_pass_rate": 1.0,
+          "failure_count": 0,
+          "input_tokens": 8186,
+          "output_tokens": 998,
+          "p50_latency_ms": 1682.9065839992836,
+          "p95_latency_ms": 1689.274208038114,
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "missing": 2,
+            "f1": 0.5
+          }
+        }
+      },
+      "gepa": {
+        "status": "completed",
+        "optimization_evaluations": 10,
+        "prompt_sha256": "eeb92615cde97a7f8c882c07c3ba28e017c5108f41348ba612cdcbdb0189c961",
+        "metrics": {
+          "cases": 4,
+          "field_micro_f1": 0.75,
+          "category_macro_f1": 1.0,
+          "schema_pass_rate": 1.0,
+          "failure_count": 0,
+          "input_tokens": 8186,
+          "output_tokens": 1002,
+          "p50_latency_ms": 1641.6223329724744,
+          "p95_latency_ms": 1695.899625075981,
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "missing": 2,
+            "f1": 0.5
+          }
+        }
+      }
+    },
+    "optimizer_seed": 0,
+    "gepa_version": "0.1.4"
+  },
+  "company_draft": {
+    "source_run": "draft-dev-20261203T085417817168Z",
+    "model": "deepseek-flash",
+    "mode": "live_development_check",
+    "input_kind": "synthetic",
+    "case_ids": [
+      "email-003",
+      "email-004",
+      "email-019",
+      "email-008",
+      "email-018"
+    ],
+    "request_count": 10,
+    "source_sha256": {
+      "manifest.json": "f9241b0cb9aa23638f193390c6153c466c7762dec07141d7f4defb45f07f2c56",
+      "results.json": "c2c8ecfe7a6a9c7bb64137577fe04a4ce203d26465b9a252117bec45d504816f",
+      "report.md": "9a40f61635964cb30d568600308694afa2ece474a20a6c1f7357d9ea0297938d"
+    },
+    "arms": {
+      "original": {
+        "prompt_sha256": "eeb92615cde97a7f8c882c07c3ba28e017c5108f41348ba612cdcbdb0189c961",
+        "metrics": {
+          "cases": 5,
+          "field_micro_f1": 0.8108108108108109,
+          "category_macro_f1": 1.0,
+          "schema_pass_rate": 1.0,
+          "failure_count": 0,
+          "input_tokens": 10310,
+          "output_tokens": 1572,
+          "p50_latency_ms": 1427.7847079792991,
+          "p95_latency_ms": 1612.111583002843,
+          "company": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "missing": 1,
+            "f1": 0.8571428571428571
+          }
+        }
+      },
+      "reference_draft": {
+        "prompt_sha256": "a4449c053bd004cd657a8388ab1af535c64568427b243fcb7d659bb0d9154dc0",
+        "metrics": {
+          "cases": 5,
+          "field_micro_f1": 0.8108108108108109,
+          "category_macro_f1": 1.0,
+          "schema_pass_rate": 1.0,
+          "failure_count": 0,
+          "input_tokens": 11690,
+          "output_tokens": 1590,
+          "p50_latency_ms": 1276.4271659543738,
+          "p95_latency_ms": 1601.7870830837637,
+          "company": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "missing": 1,
+            "f1": 0.8571428571428571
+          }
+        }
+      }
+    }
+  }
+}

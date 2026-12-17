@@ -496,7 +496,8 @@ class LoopRunner:
                 run.phase = RunPhase.FAILURE_ANALYSIS
                 db.commit()
                 failures = self._identify_failures(
-                    scored_for_failures, train_cases, executions_for_failures
+                    scored_for_failures, train_cases, executions_for_failures,
+                    quality_threshold=(run.run_config or {}).get("reflection_quality_threshold", 0.5),
                 )
                 self._log(db, run_id, "失败分析：识别出 {} 个失败案例".format(len(failures)), "failure_analysis")
 
@@ -545,6 +546,11 @@ class LoopRunner:
                     "Reflection complete, {} failure clusters".format(
                         len(reflection_data.get("failure_clusters", []))),
                     round_num=round_num, max_rounds=run.max_rounds)
+
+                if reflection_data.get("skip_mutation") is True:
+                    run.stop_reason = "no_supported_prompt_change"
+                    self._log(db, run_id, "本轮训练样本没有证据充分的指令改动，结束候选生成。", "reflecting")
+                    break
 
                 # ── Mutate ──
                 run.phase = RunPhase.MUTATING
@@ -1939,7 +1945,7 @@ class LoopRunner:
         db.commit()
         return scored
 
-    def _identify_failures(self, scored_executions, test_cases, executions=None):
+    def _identify_failures(self, scored_executions, test_cases, executions=None, quality_threshold=0.5):
         """Identify failure cases from scored executions."""
         tc_map = {tc.id: tc for tc in test_cases}
         execution_map = {
@@ -1959,7 +1965,7 @@ class LoopRunner:
                 }
             }
             failed_metrics = {
-                name: score for name, score in quality_scores.items() if score < 0.5
+                name: score for name, score in quality_scores.items() if score < quality_threshold
             }
             if failed_metrics:
                 tc = tc_map.get(se.test_case_id)

@@ -87,6 +87,35 @@ def test_web_run_persists_only_secret_references(monkeypatch):
         engine.dispose()
 
 
+def test_real_demo_persists_environment_reference_only(monkeypatch):
+    from scripts import run_demo_real
+
+    key_env = "LOOPFORGE_GEPA_MODEL_API_KEY"
+    secret = "demo-test-credential"
+    monkeypatch.setenv(key_env, secret)
+    monkeypatch.setenv("LOOPFORGE_GEPA_MODEL_API_BASE", "https://target.invalid/v1")
+    monkeypatch.setenv("LOOPFORGE_GEPA_MODEL_NAME", "demo-model")
+    engine = create_engine("sqlite://")
+    monkeypatch.setattr(run_demo_real, "create_engine", lambda *_args, **_kwargs: engine)
+    runs_checked = []
+
+    async def inspect_persisted_run(runner, run_id):
+        with runner.db_session_factory() as db:
+            run = db.get(Run, run_id)
+            model_config = run.run_config["gepa_model"]
+            assert model_config["api_key_env"] == key_env
+            assert model_config["api_base"] == "https://target.invalid/v1"
+            assert "api_key" not in model_config
+            assert secret not in json.dumps(run.run_config)
+            assert runner._load_llm_config(run.run_config).api_key == secret
+            runs_checked.append(run_id)
+        return {}
+
+    monkeypatch.setattr(LoopRunner, "execute", inspect_persisted_run)
+    asyncio.run(run_demo_real.main())
+    assert len(runs_checked) == 1
+
+
 class _FakeQuery:
     def __init__(self, project):
         self.project = project
