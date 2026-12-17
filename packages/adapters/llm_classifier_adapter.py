@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """LLM 分类 Adapter：把 Prompt + 问题发给 LLM，让 LLM 按 Prompt 分类。
 
 与 MockAdapter 不同，这个 adapter 真读 Prompt：
@@ -7,10 +6,14 @@ Prompt 越好，LLM 分类越准，GEPA 优化才有真实意义。
 
 import json
 import time
-from typing import Optional
 
+from packages.adapters.errors import ADAPTER_REQUEST_ERRORS
 from packages.adapters.protocol import (
-    AdapterRequest, AdapterResponse, BaseAdapter, TraceData, UsageData,
+    AdapterRequest,
+    AdapterResponse,
+    BaseAdapter,
+    TraceData,
+    UsageData,
 )
 from packages.loop_core.llm_client import LLMClient, LLMConfig
 
@@ -47,17 +50,17 @@ class LLMClassifierAdapter(BaseAdapter):
                 ),
                 latency_ms=latency_ms,
             )
-        except Exception as e:
+        except ADAPTER_REQUEST_ERRORS as e:
             latency_ms = (time.time() - start) * 1000
             return AdapterResponse(
                 answer=None,
-                error=str(e)[:200],
+                error=f"{type(e).__name__}: classifier request failed",
                 usage=UsageData(input_tokens=0, output_tokens=0),
                 latency_ms=latency_ms,
             )
 
     @staticmethod
-    def _extract_intent(raw: str) -> Optional[str]:
+    def _extract_intent(raw: str) -> str | None:
         """从 LLM 返回里提取分类标签，兼容纯文本 / JSON / 多行。"""
         if not raw:
             return None
@@ -67,7 +70,7 @@ class LLMClassifierAdapter(BaseAdapter):
             data = json.loads(s)
             if isinstance(data, dict):
                 for key in ("intent", "category", "type", "label", "class", "result", "answer"):
-                    if key in data and data[key]:
+                    if data.get(key):
                         return str(data[key]).strip().lower()
                 # 取第一个值
                 for v in data.values():
@@ -104,7 +107,7 @@ class LLMClassifierAdapter(BaseAdapter):
                 tag="health_check",
             )
             return True
-        except Exception:
+        except ADAPTER_REQUEST_ERRORS:
             return False
 
     async def close(self) -> None:

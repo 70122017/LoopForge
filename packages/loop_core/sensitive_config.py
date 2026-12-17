@@ -5,7 +5,6 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
-
 _SENSITIVE_KEYS = {
     "api_key",
     "apikey",

@@ -5,9 +5,10 @@ Drives the multi-round optimization loop:
   → Pareto Select → Regression → Repeat or Stop
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Optional
+from typing import Any
 
 
 class LoopPhase(Enum):
@@ -52,17 +53,17 @@ class LoopContext:
 
     # Budget
     tokens_consumed: int = 0
-    max_tokens: Optional[int] = None
-    max_seconds: Optional[int] = None
+    max_tokens: int | None = None
+    max_seconds: int | None = None
 
     # Candidate pool
-    baseline_candidate_id: Optional[int] = None
+    baseline_candidate_id: int | None = None
     active_candidates: list[int] = field(default_factory=list)
     pareto_front: list[int] = field(default_factory=list)
     eliminated_candidates: list[int] = field(default_factory=list)
 
     # Stop control
-    stop_reason: Optional[str] = None
+    stop_reason: str | None = None
     rounds_without_improvement: int = 0
     max_rounds_without_improvement: int = 3
     best_score: float = 0.0

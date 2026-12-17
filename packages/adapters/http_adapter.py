@@ -1,10 +1,11 @@
 """Generic HTTP API adapter for connecting to unmodified AI applications."""
 
 import time
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
+from packages.adapters.errors import ADAPTER_REQUEST_ERRORS
 from packages.adapters.protocol import (
     AdapterRequest,
     AdapterResponse,
@@ -21,13 +22,13 @@ class HttpAdapterConfig:
         self,
         url: str,
         method: str = "POST",
-        headers: Optional[dict] = None,
-        auth_header: Optional[str] = None,
-        auth_value: Optional[str] = None,
-        request_template: Optional[str] = None,
+        headers: dict | None = None,
+        auth_header: str | None = None,
+        auth_value: str | None = None,
+        request_template: str | None = None,
         response_answer_path: str = "answer",
-        response_trace_path: Optional[str] = None,
-        response_usage_path: Optional[str] = None,
+        response_trace_path: str | None = None,
+        response_usage_path: str | None = None,
         timeout_seconds: int = 60,
     ):
         self.url = url
@@ -54,7 +55,7 @@ class HttpAdapter(BaseAdapter):
 
     def __init__(self, config: HttpAdapterConfig):
         self.config = config
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: httpx.AsyncClient | None = None
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None:
@@ -94,7 +95,7 @@ class HttpAdapter(BaseAdapter):
                 usage=self._extract_usage(data),
                 latency_ms=latency_ms,
             )
-        except Exception as exc:
+        except ADAPTER_REQUEST_ERRORS as exc:
             latency_ms = (time.monotonic() - start) * 1000
             return AdapterResponse(
                 # Exception messages from HTTP clients can contain a URL,
@@ -114,7 +115,7 @@ class HttpAdapter(BaseAdapter):
                 timeout=10,
             )
             return response.status_code < 500
-        except Exception:
+        except ADAPTER_REQUEST_ERRORS:
             return False
 
     async def close(self) -> None:
@@ -152,12 +153,14 @@ class HttpAdapter(BaseAdapter):
                 return default
         return data
 
-    def _extract_trace(self, data: dict) -> Optional[TraceData]:
+    def _extract_trace(self, data: dict) -> TraceData | None:
         if not self.config.response_trace_path:
             return None
         trace_data = self._get_nested(data, self.config.response_trace_path)
         if trace_data is None:
             return None
+        if not isinstance(trace_data, dict):
+            raise TypeError("Expected trace to be an object")
         return TraceData(
             intent=trace_data.get("intent"),
             tool_calls=trace_data.get("tool_calls", []),
@@ -165,12 +168,14 @@ class HttpAdapter(BaseAdapter):
             steps=trace_data.get("steps", []),
         )
 
-    def _extract_usage(self, data: dict) -> Optional[UsageData]:
+    def _extract_usage(self, data: dict) -> UsageData | None:
         if not self.config.response_usage_path:
             return None
         usage_data = self._get_nested(data, self.config.response_usage_path)
         if usage_data is None:
             return None
+        if not isinstance(usage_data, dict):
+            raise TypeError("Expected usage to be an object")
         return UsageData(
             input_tokens=usage_data.get("input_tokens", 0),
             output_tokens=usage_data.get("output_tokens", 0),

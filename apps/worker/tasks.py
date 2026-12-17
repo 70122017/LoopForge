@@ -6,8 +6,8 @@ import logging
 from apps.api.app.core.database import SessionLocal
 from apps.api.app.models import Checkpoint, Run, RunPhase
 from apps.worker.celery_app import celery_app
-from packages.loop_core.runner import LoopRunner
 from packages.loop_core.controller import RunController
+from packages.loop_core.runner import LoopRunner
 
 logger = logging.getLogger(__name__)
 
@@ -25,15 +25,11 @@ def run_optimization(self, run_id: int, resume_from_checkpoint: bool = False):
 
     async def _run():
         runner = LoopRunner(SessionLocal)
-        try:
-            return await runner.execute(
-                run_id,
-                controller=controller,
-                resume_from_checkpoint=resume_from_checkpoint,
-            )
-        except Exception as e:
-            logger.error("Run %d failed: %s", run_id, e)
-            raise
+        return await runner.execute(
+            run_id,
+            controller=controller,
+            resume_from_checkpoint=resume_from_checkpoint,
+        )
 
     try:
         result = asyncio.run(_run())
@@ -46,8 +42,8 @@ def run_optimization(self, run_id: int, resume_from_checkpoint: bool = False):
         logger.info("Run %d completed: %s", run_id, result)
         return result
     except Exception as exc:
-        logger.error("Run %d failed: %s", run_id, exc)
-        raise self.retry(exc=exc, countdown=60)
+        logger.error("Run %d failed: %s", run_id, type(exc).__name__)
+        raise self.retry(exc=exc, countdown=60) from exc
 
 
 @celery_app.task(bind=True)

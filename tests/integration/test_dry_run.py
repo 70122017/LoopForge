@@ -10,28 +10,29 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
+from datetime import UTC, datetime
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
-from datetime import datetime
 
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
     Artifact,
-    ArtifactVersion,
     ArtifactType,
+    ArtifactVersion,
     Candidate,
     CandidateStatus,
+    CaseType,
     Dataset,
     OptimizationTask,
     Project,
+    Reflection,
+    Report,
     Run,
     RunPhase,
     TaskStatus,
-    TestCase as EvaluationCase,
-    CaseType,
-    Reflection,
-    Report,
 )
+from apps.api.app.models import TestCase as EvaluationCase
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("dry_run")
@@ -109,9 +110,9 @@ async def main():
 
         logger.info("=== Dry-Run E2E: Run %d ===", run_id)
 
-        from packages.loop_core.runner import LoopRunner
-        from packages.loop_core.mock_llm_client import MockLLMClient
         from packages.loop_core.llm_client import LLMConfig
+        from packages.loop_core.mock_llm_client import MockLLMClient
+        from packages.loop_core.runner import LoopRunner
 
         # Patch LLM config loading
         LoopRunner._load_llm_config = lambda self, rc: LLMConfig(provider="mock", model_name="mock")
@@ -124,7 +125,7 @@ async def main():
                 task = db.query(OptimizationTask).filter(OptimizationTask.id == run.task_id).first()
                 project = db.query(Project).filter(Project.id == task.project_id).first()
                 run.phase = RunPhase.VALIDATING
-                run.started_at = datetime.utcnow()
+                run.started_at = datetime.now(UTC)
                 db.commit()
 
                 eval_config = self._load_eval_config(run.run_config)
@@ -191,7 +192,7 @@ async def main():
                             continue
                         new_ver = ArtifactVersion(
                             artifact_id=current_ver.artifact_id,
-                            version_label="v{}.{}".format(rnd, strategy[:6]),
+                            version_label=f"v{rnd}.{strategy[:6]}",
                             content=new_content,
                             parent_version_id=current_ver.id,
                             mutation_strategy=strategy,
@@ -244,7 +245,7 @@ async def main():
                 )
                 db.add(report)
                 run.phase = RunPhase.COMPLETED
-                run.completed_at = datetime.utcnow()
+                run.completed_at = datetime.now(UTC)
                 db.commit()
 
                 logger.info(

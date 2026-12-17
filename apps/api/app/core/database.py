@@ -1,6 +1,7 @@
 """SQLAlchemy engine and session factory."""
 
 import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
@@ -20,7 +21,6 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 class Base(DeclarativeBase):
     """Declarative base for all ORM models."""
-    pass
 
 
 def get_db():

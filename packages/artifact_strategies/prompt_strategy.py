@@ -4,7 +4,6 @@ Handles Prompt-specific parsing, validation, mutation, and evaluation concerns.
 """
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -34,12 +33,12 @@ class PromptStrategy:
 
         for line in prompt_text.split("\n"):
             stripped = line.strip().lower()
-            if stripped.startswith("# role") or stripped.startswith("role:"):
+            if stripped.startswith(("# role", "role:")):
                 if current_lines:
                     sections[current_section] = "\n".join(current_lines)
                 current_section = "role"
                 current_lines = [line]
-            elif stripped.startswith("# ") or stripped.startswith("## "):
+            elif stripped.startswith(("# ", "## ")):
                 if current_lines:
                     sections[current_section] = "\n".join(current_lines)
                 current_section = stripped.lstrip("# ").strip()
@@ -57,7 +56,7 @@ class PromptStrategy:
         )
 
     @staticmethod
-    def validate_structure(prompt_text: str) -> tuple[bool, Optional[str]]:
+    def validate_structure(prompt_text: str) -> tuple[bool, str | None]:
         """Validate that the prompt has a usable structure."""
         if not prompt_text or not prompt_text.strip():
             return False, "Prompt is empty"

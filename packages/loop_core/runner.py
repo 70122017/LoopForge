@@ -9,9 +9,10 @@ import json
 import logging
 import math
 import os
+from collections.abc import Callable
 from datetime import datetime
-from typing import Callable, Optional
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from apps.api.app.models import (
@@ -24,8 +25,8 @@ from apps.api.app.models import (
     Dataset,
     Execution,
     MetricDefinition,
-    MetricResult,
     MetricDirection,
+    MetricResult,
     OptimizationTask,
     Project,
     Reflection,
@@ -35,14 +36,15 @@ from apps.api.app.models import (
     TestCase,
     Trace,
 )
-from packages.adapters.protocol import AdapterRequest
+from packages.adapters.errors import ADAPTER_REQUEST_ERRORS
+from packages.adapters.protocol import AdapterRequest, AdapterResponse
+from packages.evaluation.judge import RegressionChecker
 from packages.evaluation.metrics import (
     EvaluationConfig,
     MetricCalculator,
-    MetricDirection as EvalMetricDirection,
     ScoredExecution,
 )
-from packages.evaluation.judge import RegressionChecker
+from packages.evaluation.metrics import MetricDirection as EvalMetricDirection
 from packages.evaluation.splits import (
     FrozenDatasetSplit,
     cases_for_ids,
@@ -51,11 +53,11 @@ from packages.evaluation.splits import (
 )
 from packages.gepa_optimizer.pareto import CandidateScore, ParetoSelector
 from packages.loop_core.budget import BudgetConfig, BudgetTracker
+from packages.loop_core.controller import RunController
 from packages.loop_core.llm_client import LLMClient, LLMConfig
+from packages.loop_core.progress import emitter
 from packages.loop_core.runtime_secrets import resolve_model_api_key
 from packages.loop_core.state_machine import StopReason
-from packages.loop_core.progress import emitter
-from packages.loop_core.controller import RunController
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +67,7 @@ class ResourceBudgetExhausted(RuntimeError):
 
     def __init__(self, reason: str):
         self.reason = reason
-        super().__init__("Resource budget exhausted: {}".format(reason))
+        super().__init__(f"Resource budget exhausted: {reason}")
 
 
 class LoopRunner:
@@ -84,9 +86,9 @@ class LoopRunner:
         self,
         db_session_factory,
         *,
-        adapter_factory: Optional[Callable] = None,
-        llm_client_factory: Optional[Callable] = None,
-        budget_factory: Optional[Callable] = None,
+        adapter_factory: Callable | None = None,
+        llm_client_factory: Callable | None = None,
+        budget_factory: Callable | None = None,
         progress_emitter=emitter,
     ):
         self.db_session_factory = db_session_factory
@@ -98,7 +100,7 @@ class LoopRunner:
     async def execute(
         self,
         run_id: int,
-        controller: Optional[RunController] = None,
+        controller: RunController | None = None,
         *,
         resume_from_checkpoint: bool = False,
     ) -> dict:
@@ -112,6 +114,7 @@ class LoopRunner:
         db: Session = self.db_session_factory()
         adapter = None
         llm_client = None
+        budget = None
         try:
             run = db.query(Run).filter(Run.id == run_id).first()
             if not run:
@@ -136,7 +139,7 @@ class LoopRunner:
             eval_config = self._load_eval_config(run.run_config, task.artifact_type.value)
             valid_config, config_error = eval_config.validate()
             if not valid_config:
-                raise ValueError("Invalid evaluation config: {}".format(config_error))
+                raise ValueError(f"Invalid evaluation config: {config_error}")
             self._validate_supported_metrics(eval_config)
 
             # Load test cases
@@ -150,9 +153,7 @@ class LoopRunner:
             ]
             if invalid_weight_ids:
                 raise ValueError(
-                    "Test case weights must be finite and greater than zero: {}".format(
-                        invalid_weight_ids
-                    )
+                    f"Test case weights must be finite and greater than zero: {invalid_weight_ids}"
                 )
             split = self._load_or_create_dataset_split(db, run, test_cases)
             train_cases = cases_for_ids(test_cases, split.train_ids)
@@ -167,9 +168,7 @@ class LoopRunner:
             }
             if unknown_critical_ids:
                 raise ValueError(
-                    "critical_case_ids reference unknown cases: {}".format(
-                        sorted(unknown_critical_ids)
-                    )
+                    f"critical_case_ids reference unknown cases: {sorted(unknown_critical_ids)}"
                 )
             critical_case_min_score = float(
                 run.run_config.get("critical_case_min_score", 0.5)
@@ -182,9 +181,7 @@ class LoopRunner:
             self._log(
                 db,
                 run_id,
-                "校验完成：{} 条训练 / {} 条验证 / {} 条锁定验收（{}模式）".format(
-                    len(train_cases), len(validation_cases), len(locked_test_cases), split.mode
-                ),
+                f"校验完成：{len(train_cases)} 条训练 / {len(validation_cases)} 条验证 / {len(locked_test_cases)} 条锁定验收（{split.mode}模式）",
                 "validating",
             )
 
@@ -341,7 +338,7 @@ class LoopRunner:
                 self._log(
                     db,
                     run_id,
-                    "已从检查点恢复：从第 {} 轮继续".format(start_round),
+                    f"已从检查点恢复：从第 {start_round} 轮继续",
                     "resumed",
                 )
             else:
@@ -352,9 +349,7 @@ class LoopRunner:
                 self._log(
                     db,
                     run_id,
-                    "开始基线执行（训练+验证共 {} 条用例）".format(
-                        len(optimization_cases)
-                    ),
+                    f"开始基线执行（训练+验证共 {len(optimization_cases)} 条用例）",
                     "baseline",
                 )
 
@@ -411,7 +406,7 @@ class LoopRunner:
                 self._log(
                     db,
                     run_id,
-                    "基线评估完成，综合分 {:.3f}".format(baseline_score),
+                    f"基线评估完成，综合分 {baseline_score:.3f}",
                     "baseline",
                 )
                 await self.progress_emitter.emit_phase(
@@ -440,12 +435,12 @@ class LoopRunner:
             for round_num in range(start_round, run.max_rounds + 1):
                 if budget.is_exhausted():
                     logger.info("Budget exhausted at round %d", round_num)
-                    run.stop_reason = "budget_exhausted:{}".format(budget.reason)
+                    run.stop_reason = f"budget_exhausted:{budget.reason}"
                     break
 
                 run.current_round = round_num
                 logger.info("=== Round %d / %d ===", round_num, run.max_rounds)
-                self._log(db, run_id, "开始第 {} 轮（共 {} 轮）".format(round_num, run.max_rounds), "round_start")
+                self._log(db, run_id, f"开始第 {round_num} 轮（共 {run.max_rounds} 轮）", "round_start")
 
                 # Reset per-round candidate counter
                 budget.start_round()
@@ -488,7 +483,7 @@ class LoopRunner:
                     }
 
                 await self.progress_emitter.emit_phase(run_id, "round_start",
-                    "Starting round {}/{}".format(round_num, run.max_rounds),
+                    f"Starting round {round_num}/{run.max_rounds}",
                     round_num=round_num, max_rounds=run.max_rounds,
                     tokens_consumed=llm_client.total_usage.total_tokens)
 
@@ -499,13 +494,13 @@ class LoopRunner:
                     scored_for_failures, train_cases, executions_for_failures,
                     quality_threshold=(run.run_config or {}).get("reflection_quality_threshold", 0.5),
                 )
-                self._log(db, run_id, "失败分析：识别出 {} 个失败案例".format(len(failures)), "failure_analysis")
+                self._log(db, run_id, f"失败分析：识别出 {len(failures)} 个失败案例", "failure_analysis")
 
                 # ── Reflect ──
                 run.phase = RunPhase.REFLECTING
                 db.commit()
                 logger.info("Phase: REFLECTING")
-                self._log(db, run_id, "反思式优化中：分析 {} 个失败案例...".format(len(failures)), "reflecting")
+                self._log(db, run_id, f"反思式优化中：分析 {len(failures)} 个失败案例...", "reflecting")
 
                 reflection_resp = await llm_client.reflect(
                     current_version.content,
@@ -541,7 +536,7 @@ class LoopRunner:
                         else:
                             _parts.append(str(_rc)[:40])
                     _cause_summary = "；根因：" + "、".join(_parts)
-                self._log(db, run_id, "反思完成：{} 个失败模式{}".format(_n_clusters, _cause_summary), "reflecting")
+                self._log(db, run_id, f"反思完成：{_n_clusters} 个失败模式{_cause_summary}", "reflecting")
                 await self.progress_emitter.emit_phase(run_id, "reflection_complete",
                     "Reflection complete, {} failure clusters".format(
                         len(reflection_data.get("failure_clusters", []))),
@@ -602,7 +597,7 @@ class LoopRunner:
                     # Create artifact version
                     new_version = ArtifactVersion(
                         artifact_id=current_version.artifact_id,
-                        version_label="v{}.{}.{}".format(run.id, round_num, len(candidates_this_round) + 1),
+                        version_label=f"v{run.id}.{round_num}.{len(candidates_this_round) + 1}",
                         content=new_content,
                         parent_version_id=current_version.id,
                         mutation_strategy=strategy,
@@ -621,16 +616,16 @@ class LoopRunner:
                     )
                     db.add(candidate)
                     db.flush()
-                    self._log(db, run_id, "生成候选 C-{}（{} 策略）".format(candidate.id, strategy), "mutating")
+                    self._log(db, run_id, f"生成候选 C-{candidate.id}（{strategy} 策略）", "mutating")
 
                     candidates_this_round.append(candidate)
                     budget.record_candidate()
 
                 db.commit()
                 logger.info("Generated %d candidates", len(candidates_this_round))
-                self._log(db, run_id, "生成 {} 个候选版本".format(len(candidates_this_round)), "mutating")
+                self._log(db, run_id, f"生成 {len(candidates_this_round)} 个候选版本", "mutating")
                 await self.progress_emitter.emit_phase(run_id, "mutation_complete",
-                    "Generated {} candidates".format(len(candidates_this_round)),
+                    f"Generated {len(candidates_this_round)} candidates",
                     round_num=round_num, max_rounds=run.max_rounds,
                     candidates_count=len(candidates_this_round))
 
@@ -647,7 +642,7 @@ class LoopRunner:
                 run.phase = RunPhase.CANDIDATE_EVALUATION
                 db.commit()
                 logger.info("Phase: CANDIDATE_EVALUATION")
-                self._log(db, run_id, "开始评估 {} 个候选（每条用例约 1 次 LLM 评判）".format(len(candidates_this_round)), "candidate_evaluation")
+                self._log(db, run_id, f"开始评估 {len(candidates_this_round)} 个候选（每条用例约 1 次 LLM 评判）", "candidate_evaluation")
 
                 for candidate in candidates_this_round:
                     candidate.status = CandidateStatus.EVALUATING
@@ -691,14 +686,14 @@ class LoopRunner:
                             **(candidate.scores or {}),
                             "_budget_exhausted": reason,
                         }
-                    run.stop_reason = "budget_exhausted:{}".format(reason)
+                    run.stop_reason = f"budget_exhausted:{reason}"
                     all_candidates.extend(candidates_this_round)
                     budget.record_round()
                     db.commit()
                     self._log(
                         db,
                         run_id,
-                        "资源预算已耗尽（{}），本轮候选不参与选拔".format(reason),
+                        f"资源预算已耗尽（{reason}），本轮候选不参与选拔",
                         "candidate_evaluation",
                     )
                     break
@@ -727,9 +722,9 @@ class LoopRunner:
                         candidate.is_pareto_optimal = is_pareto
                 db.commit()
                 pareto_best = max((cs.composite_score for cs in pareto), default=0.0)
-                self._log(db, run_id, "Pareto 筛选完成：{} 个候选在前沿，本轮前沿最佳 {:.3f}".format(len(pareto), pareto_best), "pareto_selection")
+                self._log(db, run_id, f"Pareto 筛选完成：{len(pareto)} 个候选在前沿，本轮前沿最佳 {pareto_best:.3f}", "pareto_selection")
                 await self.progress_emitter.emit_phase(run_id, "pareto_complete",
-                    "Pareto selection complete, {} on frontier".format(len(pareto)),
+                    f"Pareto selection complete, {len(pareto)} on frontier",
                     round_num=round_num, max_rounds=run.max_rounds,
                     best_score=pareto_best)
 
@@ -771,7 +766,7 @@ class LoopRunner:
                         candidate.status = CandidateStatus.ELIMINATED
                 db.commit()
                 _n_reg_passed = sum(1 for c in candidates_this_round if c.regression_passed)
-                self._log(db, run_id, "回归验证：{} / {} 个候选通过".format(_n_reg_passed, len(candidates_this_round)), "regression")
+                self._log(db, run_id, f"回归验证：{_n_reg_passed} / {len(candidates_this_round)} 个候选通过", "regression")
 
                 # Only a constraint- and regression-safe candidate can become
                 # the next parent or the final recommendation.
@@ -877,7 +872,7 @@ class LoopRunner:
 
             if run.stop_reason is None:
                 if budget.reason:
-                    run.stop_reason = "budget_exhausted:{}".format(budget.reason)
+                    run.stop_reason = f"budget_exhausted:{budget.reason}"
                 elif run.current_round >= run.max_rounds:
                     run.stop_reason = StopReason.MAX_ROUNDS
 
@@ -918,11 +913,9 @@ class LoopRunner:
                     )
                 except ResourceBudgetExhausted as exc:
                     db.rollback()
-                    run.stop_reason = "budget_exhausted:{}".format(exc.reason)
+                    run.stop_reason = f"budget_exhausted:{exc.reason}"
                     locked_test_regression_violations = [
-                        "locked test incomplete because {} was exhausted".format(
-                            exc.reason
-                        )
+                        f"locked test incomplete because {exc.reason} was exhausted"
                     ]
                     if best_candidate is not None:
                         locked_test_passed = False
@@ -930,9 +923,7 @@ class LoopRunner:
                     self._log(
                         db,
                         run_id,
-                        "锁定验收因资源预算耗尽（{}）未完成，不推荐新候选".format(
-                            exc.reason
-                        ),
+                        f"锁定验收因资源预算耗尽（{exc.reason}）未完成，不推荐新候选",
                         "reporting",
                     )
                 else:
@@ -949,10 +940,8 @@ class LoopRunner:
                         self._log(
                             db,
                             run_id,
-                            "锁定验收未通过：候选 {:.3f} / 基线 {:.3f}，"
-                            "最终建议保留基线".format(
-                                locked_candidate_score, locked_baseline_score
-                            ),
+                            f"锁定验收未通过：候选 {locked_candidate_score:.3f} / 基线 {locked_baseline_score:.3f}，"
+                            "最终建议保留基线",
                             "reporting",
                         )
                         best_candidate = None
@@ -968,7 +957,7 @@ class LoopRunner:
             optimizer_tokens = max(0, total_tokens - target_tokens)
             run.tokens_consumed = total_tokens
             run.elapsed_seconds = budget.elapsed_seconds
-            self._log(db, run_id, "生成优化报告：{} 个候选，总 Token {}".format(len(all_candidates), total_tokens), "reporting")
+            self._log(db, run_id, f"生成优化报告：{len(all_candidates)} 个候选，总 Token {total_tokens}", "reporting")
 
             recommended_score = best_score if best_candidate else baseline_score
             recommendation = "use_candidate" if best_candidate else "keep_baseline"
@@ -1078,7 +1067,7 @@ class LoopRunner:
 
             logger.info("Run %d completed. Baseline: %.3f -> Best: %.3f",
                         run_id, baseline_score, recommended_score)
-            self._log(db, run_id, "优化完成：基线 {:.3f} -> 推荐 {:.3f}（提升 {:+.3f}）".format(baseline_score, recommended_score, recommended_score - baseline_score), "completed")
+            self._log(db, run_id, f"优化完成：基线 {baseline_score:.3f} -> 推荐 {recommended_score:.3f}（提升 {recommended_score - baseline_score:+.3f}）", "completed")
             await self.progress_emitter.emit_phase(run_id, "completed",
                 "Optimization complete",
                 best_score=recommended_score, tokens_consumed=total_tokens,
@@ -1097,37 +1086,25 @@ class LoopRunner:
                 "evaluation_mode": split.mode,
             }
 
-        except ResourceBudgetExhausted as e:
-            logger.exception("Run %d exhausted its budget before baseline completion", run_id)
-            try:
-                db.rollback()
-                run = db.query(Run).filter(Run.id == run_id).first()
-                if run:
-                    run.phase = RunPhase.FAILED
-                    run.stop_reason = "budget_exhausted:{}:baseline_incomplete".format(
-                        e.reason
-                    )
-                    if "budget" in locals():
-                        run.tokens_consumed = budget.state.tokens_used
-                        run.elapsed_seconds = budget.elapsed_seconds
-                    db.commit()
-            except Exception:
-                pass
-            raise
         except Exception as e:
-            logger.exception("Run %d failed", run_id)
+            if isinstance(e, ResourceBudgetExhausted):
+                logger.exception("Run %d exhausted its budget before baseline completion", run_id)
+                reason = f"budget_exhausted:{e.reason}:baseline_incomplete"
+            else:
+                logger.exception("Run %d failed", run_id)
+                reason = (str(e) or type(e).__name__)[:200]
             try:
                 db.rollback()
                 run = db.query(Run).filter(Run.id == run_id).first()
                 if run:
                     run.phase = RunPhase.FAILED
-                    run.stop_reason = (str(e) or type(e).__name__)[:200]
-                    if "budget" in locals():
+                    run.stop_reason = reason
+                    if budget is not None:
                         run.tokens_consumed = budget.state.tokens_used
                         run.elapsed_seconds = budget.elapsed_seconds
                     db.commit()
-            except Exception:
-                pass
+            except SQLAlchemyError as db_error:
+                logger.error("Could not record failure for run %d (%s)", run_id, type(db_error).__name__)
             raise
         finally:
             if llm_client is not None:
@@ -1139,7 +1116,7 @@ class LoopRunner:
     # ── Private helpers ──
 
     def _load_eval_config(
-        self, run_config: dict, artifact_type: Optional[str] = None
+        self, run_config: dict, artifact_type: str | None = None
     ) -> EvaluationConfig:
         """Load evaluation config from run snapshot or use defaults."""
         metrics_data = run_config.get("metrics")
@@ -1327,7 +1304,7 @@ class LoopRunner:
     @staticmethod
     def _raw_scores_by_case(
         scored: list[ScoredExecution],
-        metric_names: Optional[set[str]] = None,
+        metric_names: set[str] | None = None,
     ) -> dict[int, dict[str, float]]:
         return {
             score.test_case_id: {
@@ -1344,7 +1321,7 @@ class LoopRunner:
         eval_config: EvaluationConfig,
         run_config: dict,
         *,
-        critical_scored: Optional[list[ScoredExecution]] = None,
+        critical_scored: list[ScoredExecution] | None = None,
     ) -> tuple[bool, list[str]]:
         """Evaluate aggregate metric thresholds and configured critical cases."""
 
@@ -1367,9 +1344,7 @@ class LoopRunner:
                 relation = "<="
             if not passed:
                 violations.append(
-                    "metric '{}' average {:.4f} must be {} {:.4f}".format(
-                        metric.name, average, relation, metric.threshold
-                    )
+                    f"metric '{metric.name}' average {average:.4f} must be {relation} {metric.threshold:.4f}"
                 )
 
         critical_case_ids = {int(value) for value in run_config.get("critical_case_ids", [])}
@@ -1390,9 +1365,7 @@ class LoopRunner:
             quality = min(quality_values) if quality_values else None
             if quality is None or quality < critical_threshold:
                 violations.append(
-                    "critical case {} quality {:.4f} below {:.4f}".format(
-                        item.test_case_id, quality or 0.0, critical_threshold
-                    )
+                    f"critical case {item.test_case_id} quality {quality or 0.0:.4f} below {critical_threshold:.4f}"
                 )
         return not violations, violations
 
@@ -1425,7 +1398,7 @@ class LoopRunner:
         db.commit()
         return existing
 
-    def _create_adapter(self, project, llm_config: Optional[LLMConfig] = None, log=None):
+    def _create_adapter(self, project, llm_config: LLMConfig | None = None, log=None):
         """Create the appropriate adapter for the project."""
         if self.adapter_factory:
             return self.adapter_factory(project, llm_config, log)
@@ -1502,7 +1475,7 @@ class LoopRunner:
             seed=llm.get("seed", run_config.get("target_seed")),
         )
 
-    def _load_start_version(self, db: Session, run: Run) -> Optional[ArtifactVersion]:
+    def _load_start_version(self, db: Session, run: Run) -> ArtifactVersion | None:
         """Load the starting artifact version for this run."""
         if run.start_artifact_version_id:
             return db.query(ArtifactVersion).filter(
@@ -1544,7 +1517,7 @@ class LoopRunner:
             adapter,
             candidate.artifact_version,
             optimization_cases,
-            label="候选C-{} 执行".format(candidate.id),
+            label=f"候选C-{candidate.id} 执行",
             budget=budget,
             require_usage=require_usage,
         )
@@ -1607,7 +1580,7 @@ class LoopRunner:
         self._log(
             db,
             run.id,
-            "候选 C-{} 评估：综合分 {:.3f}".format(candidate.id, score_val),
+            f"候选 C-{candidate.id} 评估：综合分 {score_val:.3f}",
             "candidate_evaluation",
         )
 
@@ -1630,7 +1603,7 @@ class LoopRunner:
         adapter,
         llm_client,
         start_version: ArtifactVersion,
-        best_candidate: Optional[Candidate],
+        best_candidate: Candidate | None,
         locked_test_cases: list[TestCase],
         eval_config: EvaluationConfig,
         metric_definitions: dict[str, MetricDefinition],
@@ -1752,7 +1725,7 @@ class LoopRunner:
         version,
         test_cases,
         label="执行用例",
-        budget: Optional[BudgetTracker] = None,
+        budget: BudgetTracker | None = None,
         require_usage: bool = False,
     ):
         """Execute an artifact version against all test cases."""
@@ -1769,19 +1742,19 @@ class LoopRunner:
             )
             try:
                 resp = await adapter.execute(req)
-            except Exception as e:
-                logger.error("Adapter error for case %d: %s", tc.id, e)
-                resp = type("R", (), {"answer": None, "error": str(e), "trace": None,
-                                      "usage": None, "latency_ms": 0, "is_error": True})()
+            except ADAPTER_REQUEST_ERRORS as exc:
+                # Persist the failure category only. Adapter errors can contain request credentials.
+                logger.error("Adapter error for case %d: %s", tc.id, type(exc).__name__)
+                resp = AdapterResponse(error=f"{type(exc).__name__}: adapter execution failed")
 
             if require_usage and resp.usage is None and not resp.is_error:
                 raise ValueError(
-                    "Adapter did not return token usage for test case {}".format(tc.id)
+                    f"Adapter did not return token usage for test case {tc.id}"
                 )
             latency_ms = float(resp.latency_ms)
             if not math.isfinite(latency_ms) or latency_ms < 0:
                 raise ValueError(
-                    "Adapter returned invalid latency for test case {}".format(tc.id)
+                    f"Adapter returned invalid latency for test case {tc.id}"
                 )
             if resp.usage is not None:
                 usage_values = {
@@ -1841,7 +1814,7 @@ class LoopRunner:
                     _res = "错误:" + str(resp.error)[:40]
                 else:
                     _res = (str(getattr(resp, "answer", "") or "")[:40]).replace("\n", " ")
-            self._log(db, run.id, "{} {}/{}：{} → {}".format(label, _idx + 1, _total, _q, _res), "progress")
+            self._log(db, run.id, f"{label} {_idx + 1}/{_total}：{_q} → {_res}", "progress")
 
         db.commit()
         return executions
@@ -1854,8 +1827,8 @@ class LoopRunner:
         llm_client,
         test_cases,
         candidate_id=0,
-        metric_definitions: Optional[dict[str, MetricDefinition]] = None,
-        budget: Optional[BudgetTracker] = None,
+        metric_definitions: dict[str, MetricDefinition] | None = None,
+        budget: BudgetTracker | None = None,
     ):
         """Score a set of executions using the evaluation config."""
         scored = []
@@ -1892,9 +1865,7 @@ class LoopRunner:
                     score = float(judge_data.get("score", 0.0) or 0.0)
                     if not math.isfinite(score):
                         raise ValueError(
-                            "Judge returned a non-finite score for test case {}".format(
-                                tc.id
-                            )
+                            f"Judge returned a non-finite score for test case {tc.id}"
                         )
                     se.scores[metric.name] = max(0.0, min(1.0, score))
                 elif metric.name == "latency":
@@ -1916,13 +1887,13 @@ class LoopRunner:
                 elif metric.name == "parameter_accuracy":
                     se.scores[metric.name] = self._compute_param_accuracy(exec_obj, tc)
                 else:
-                    raise ValueError("Unsupported evaluation metric: {}".format(metric.name))
+                    raise ValueError(f"Unsupported evaluation metric: {metric.name}")
 
                 if metric_definitions is not None:
                     definition = metric_definitions.get(metric.name)
                     if definition is None:
                         raise ValueError(
-                            "Metric definition missing for '{}'".format(metric.name)
+                            f"Metric definition missing for '{metric.name}'"
                         )
                     db.add(
                         MetricResult(
@@ -2056,10 +2027,10 @@ class LoopRunner:
     def _build_checkpoint_state(
         *,
         completed_round: int,
-        current_candidate: Optional[Candidate],
+        current_candidate: Candidate | None,
         current_version: ArtifactVersion,
         current_score: float,
-        best_candidate: Optional[Candidate],
+        best_candidate: Candidate | None,
         best_score: float,
         rounds_without_improvement: int,
         budget: BudgetTracker,
@@ -2113,7 +2084,7 @@ class LoopRunner:
         if set(execution_by_case) != set(case_by_id):
             missing = sorted(set(case_by_id) - set(execution_by_case))
             raise ValueError(
-                "Checkpoint is missing persisted executions for cases: {}".format(missing)
+                f"Checkpoint is missing persisted executions for cases: {missing}"
             )
         executions = [execution_by_case[case.id] for case in test_cases]
 
@@ -2164,7 +2135,7 @@ class LoopRunner:
 
     def _check_pause(
         self,
-        controller: Optional[RunController],
+        controller: RunController | None,
         round_num: int,
         phase: str,
         state: dict,
@@ -2192,7 +2163,7 @@ class LoopRunner:
 
     @staticmethod
     def _raise_if_resource_budget_exhausted(
-        budget: Optional[BudgetTracker],
+        budget: BudgetTracker | None,
     ) -> None:
         if budget is None:
             return
@@ -2208,9 +2179,9 @@ class LoopRunner:
         for exec_obj in executions:
             trace = db.query(TraceModel).filter(TraceModel.execution_id == exec_obj.id).first()
             if trace is None:
-                return False, "Execution {} has no trace".format(exec_obj.id)
+                return False, f"Execution {exec_obj.id} has no trace"
             if not trace.tool_calls:
-                return False, "Execution {} trace has no tool_calls".format(exec_obj.id)
+                return False, f"Execution {exec_obj.id} trace has no tool_calls"
         return True, ""
 
     def _ensure_skills_capability(self, adapter, task) -> tuple[bool, str]:

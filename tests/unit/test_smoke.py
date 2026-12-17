@@ -5,48 +5,48 @@ No LLM API key required. Tests the infrastructure without running GEPA.
 Run: python -m tests.unit.test_smoke
 """
 
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+import asyncio
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
-    Project,
+    Artifact,
+    ArtifactType,
+    ArtifactVersion,
+    Candidate,
+    CaseType,
+    Checkpoint,
+    Dataset,
+    Execution,
+    MetricDefinition,
+    MetricDirection,
+    MetricResult,
     OptimizationTask,
+    Project,
+    Reflection,
+    Report,
     Run,
     RunPhase,
-    Artifact,
-    ArtifactVersion,
-    ArtifactType,
-    Dataset,
-    TestCase as EvaluationCase,
-    CaseType,
-    Candidate,
-    Execution,
-    Trace,
-    MetricDefinition,
-    MetricResult,
-    MetricDirection,
-    Reflection,
-    Checkpoint,
-    Report,
     TaskStatus,
+    Trace,
 )
+from apps.api.app.models import TestCase as EvaluationCase
 from packages.adapters.mock_adapter import MockAdapter
 from packages.adapters.protocol import AdapterRequest
-from packages.evaluation.metrics import EvaluationConfig, MetricCalculator
-from packages.gepa_optimizer.pareto import CandidateScore, ParetoSelector
-from packages.loop_core.state_machine import LoopOrchestrator, LoopContext, LoopPhase
-from packages.loop_core.budget import BudgetConfig, BudgetTracker
 from packages.artifact_strategies.prompt_strategy import PromptStrategy
 from packages.artifact_strategies.skill_strategy import SkillStrategy
-from packages.reporting.report_generator import ReportGenerator, ReportData
-
-import asyncio
+from packages.evaluation.metrics import EvaluationConfig, MetricCalculator
+from packages.gepa_optimizer.pareto import CandidateScore, ParetoSelector
+from packages.loop_core.budget import BudgetConfig, BudgetTracker
+from packages.loop_core.state_machine import LoopContext, LoopOrchestrator, LoopPhase
+from packages.reporting.report_generator import ReportData, ReportGenerator
 
 
 def test_db_models():
@@ -62,7 +62,7 @@ def test_db_models():
         p = Project(name="Smoke Test", adapter_type="mock", adapter_config={})
         db.add(p)
         db.commit()
-        print("  [OK] Project created: id=%d" % p.id)
+        print(f"  [OK] Project created: id={p.id}")
 
         # Create task
         t = OptimizationTask(
@@ -73,7 +73,7 @@ def test_db_models():
         )
         db.add(t)
         db.commit()
-        print("  [OK] Task created: id=%d" % t.id)
+        print(f"  [OK] Task created: id={t.id}")
 
         # Create artifact + version
         a = Artifact(task_id=t.id, artifact_type=ArtifactType.PROMPT, content_hash="abc")
@@ -82,7 +82,7 @@ def test_db_models():
         av = ArtifactVersion(artifact_id=a.id, version_label="v1.0", content="test prompt")
         db.add(av)
         db.commit()
-        print("  [OK] Artifact version created: id=%d" % av.id)
+        print(f"  [OK] Artifact version created: id={av.id}")
 
         # Create dataset + test cases
         ds = Dataset(task_id=t.id, name="Test DS")
@@ -97,13 +97,13 @@ def test_db_models():
         )
         db.add(tc)
         db.commit()
-        print("  [OK] Test case created: id=%d" % tc.id)
+        print(f"  [OK] Test case created: id={tc.id}")
 
         # Create run
         r = Run(task_id=t.id, run_label="Test Run", max_rounds=3, start_artifact_version_id=av.id)
         db.add(r)
         db.commit()
-        print("  [OK] Run created: id=%d" % r.id)
+        print(f"  [OK] Run created: id={r.id}")
 
         # Create candidate
         c = Candidate(
@@ -111,7 +111,7 @@ def test_db_models():
         )
         db.add(c)
         db.commit()
-        print("  [OK] Candidate created: id=%d" % c.id)
+        print(f"  [OK] Candidate created: id={c.id}")
 
         # Create execution
         e = Execution(
@@ -199,7 +199,7 @@ async def _run_mock_adapter_scenario():
     resp = await adapter.execute(req)
     print("  [OK] Answer:", resp.answer)
     print("  [OK] Trace intent:", resp.trace.intent if resp.trace else "N/A")
-    print("  [OK] Latency: %.1fms" % resp.latency_ms)
+    print(f"  [OK] Latency: {resp.latency_ms:.1f}ms")
 
     # Test with failure
     adapter2 = MockAdapter(failure_rate=1.0)

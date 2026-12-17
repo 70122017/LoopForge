@@ -10,7 +10,7 @@ Per D14: confidence-based tiering (high-confidence → main set, low → observa
 
 import random
 from dataclasses import dataclass
-from typing import Optional
+from typing import ClassVar
 
 
 @dataclass
@@ -20,9 +20,9 @@ class DerivedCase:
     expected_answer: str
     derivation_method: str
     confidence: float
-    inferred_intent: Optional[str] = None
-    inferred_target_fields: Optional[dict] = None
-    inferred_tool_params: Optional[dict] = None
+    inferred_intent: str | None = None
+    inferred_target_fields: dict | None = None
+    inferred_tool_params: dict | None = None
 
 
 class CaseDeriver:
@@ -32,7 +32,7 @@ class CaseDeriver:
     """
 
     # Synonym mappings for Chinese financial domain
-    SYNONYMS = {
+    SYNONYMS: ClassVar[dict[str, list[str]]] = {
         "查询": ["查", "看一下", "帮我看看", "查一下", "查询一下"],
         "多少": ["是多少", "有多少", "多少笔", "什么数量"],
         "成交": ["交易", "买卖", "撮合", "成交情况"],
@@ -45,7 +45,7 @@ class CaseDeriver:
     }
 
     # Expression style templates
-    STYLE_TEMPLATES = {
+    STYLE_TEMPLATES: ClassVar[dict[str, str]] = {
         "direct": "{question}",
         "polite": "请问{question}",
         "casual": "{question}啊",
@@ -58,9 +58,9 @@ class CaseDeriver:
         self.max_derived_per_seed = max_derived_per_seed
 
     def derive(self, question: str, expected_answer: str,
-               inferred_intent: str = None,
-               inferred_target_fields: dict = None,
-               inferred_tool_params: dict = None) -> list[DerivedCase]:
+               inferred_intent: str | None = None,
+               inferred_target_fields: dict | None = None,
+               inferred_tool_params: dict | None = None) -> list[DerivedCase]:
         """Generate derived test cases from a single seed case.
 
         Returns a list of DerivedCase with varying confidence levels.
@@ -182,15 +182,15 @@ class CaseDeriver:
 class CaseDeriverService:
     """Service for deriving test cases within a database session."""
 
-    def __init__(self, deriver: CaseDeriver = None):
+    def __init__(self, deriver: CaseDeriver | None = None):
         self.deriver = deriver or CaseDeriver()
 
-    def derive_from_seeds(self, db, dataset_id: int, seed_case_ids: list[int] = None) -> dict:
+    def derive_from_seeds(self, db, dataset_id: int, seed_case_ids: list[int] | None = None) -> dict:
         """Derive test cases from seed cases in a dataset.
 
         Returns stats about how many were created.
         """
-        from apps.api.app.models import TestCase, CaseType
+        from apps.api.app.models import CaseType, TestCase
 
         query = db.query(TestCase).filter(
             TestCase.dataset_id == dataset_id,

@@ -3,10 +3,9 @@
 Implements user-configurable multi-objective evaluation (D9, D10).
 """
 
+import math
 from dataclasses import dataclass, field
 from enum import Enum
-import math
-from typing import Optional
 
 
 class MetricDirection(Enum):
@@ -22,8 +21,8 @@ class MetricConfig:
     direction: MetricDirection
     weight: float = 1.0
     is_hard_constraint: bool = False
-    threshold: Optional[float] = None
-    regression_tolerance: Optional[float] = None
+    threshold: float | None = None
+    regression_tolerance: float | None = None
     description: str = ""
 
 
@@ -34,7 +33,7 @@ class EvaluationConfig:
     metrics: list[MetricConfig] = field(default_factory=list)
     normalize: bool = True
 
-    def validate(self) -> tuple[bool, Optional[str]]:
+    def validate(self) -> tuple[bool, str | None]:
         """Validate the metric contract before an optimization run starts."""
         if not self.metrics:
             return False, "At least one metric must be configured"

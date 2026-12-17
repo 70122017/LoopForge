@@ -1,8 +1,8 @@
 """Regression checks for sample-family isolation and label sanitization."""
 
+import json
 from copy import deepcopy
 from itertools import combinations
-import json
 from pathlib import Path
 
 import pytest

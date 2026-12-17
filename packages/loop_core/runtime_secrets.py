@@ -14,7 +14,6 @@ from __future__ import annotations
 import os
 import threading
 
-
 _LOCK = threading.RLock()
 _SECRETS: dict[str, str] = {}
 _EXPIRY_TIMERS: dict[str, threading.Timer] = {}

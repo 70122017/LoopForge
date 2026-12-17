@@ -1,16 +1,15 @@
 """Test case derivation API route."""
 
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+from fastapi import APIRouter
 
-from apps.api.app.core.database import get_db
+from apps.api.app.api.dependencies import DbSession
 from packages.evaluation.case_deriver import CaseDeriverService
 
 router = APIRouter(prefix="/api/datasets", tags=["datasets"])
 
 
 @router.post("/{dataset_id}/derive")
-async def derive_cases(dataset_id: int, db: Session = Depends(get_db)):
+async def derive_cases(dataset_id: int, db: DbSession):
     """Derive test cases from seed cases in the dataset."""
     service = CaseDeriverService()
     stats = service.derive_from_seeds(db, dataset_id)

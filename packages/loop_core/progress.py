@@ -7,7 +7,6 @@ import asyncio
 import json
 import logging
 from datetime import datetime
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -18,8 +17,8 @@ class ProgressEvent:
     def __init__(self, run_id: int, phase: str, message: str,
                  round_num: int = 0, max_rounds: int = 0,
                  tokens_consumed: int = 0, candidates_count: int = 0,
-                 best_score: Optional[float] = None,
-                 extra: Optional[dict] = None):
+                 best_score: float | None = None,
+                 extra: dict | None = None):
         self.run_id = run_id
         self.phase = phase
         self.message = message

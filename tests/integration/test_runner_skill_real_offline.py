@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+from typing import ClassVar
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -26,8 +27,8 @@ from apps.api.app.models import (
     Report,
     Run,
     TaskStatus,
-    TestCase as EvaluationCase,
 )
+from apps.api.app.models import TestCase as EvaluationCase
 from packages.adapters.protocol import AdapterResponse, BaseAdapter, TraceData, UsageData
 from packages.evaluation.splits import FrozenDatasetSplit, compute_dataset_hash
 from packages.loop_core.llm_client import LLMResponse, LLMUsage
@@ -37,7 +38,7 @@ from packages.loop_core.runner import LoopRunner
 class DeterministicSkillAdapter(BaseAdapter):
     """Content-sensitive Skill target that always exposes a complete trace."""
 
-    REQUIRED_LEVEL = {
+    REQUIRED_LEVEL: ClassVar[dict[str, int]] = {
         "TRAIN-0": 0,
         "TRAIN-1": 0,
         "TRAIN-2": 0,

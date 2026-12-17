@@ -5,9 +5,9 @@ import json
 import logging
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 import httpx
+from sqlalchemy.exc import SQLAlchemyError
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +77,7 @@ class LLMConfig:
     temperature: float = 0.7
     max_tokens: int = 4096
     timeout_seconds: int = 180
-    seed: Optional[int] = None
+    seed: int | None = None
     @property
     def chat_url(self) -> str:
         return self.api_base.rstrip("/") + "/chat/completions"
@@ -96,7 +96,7 @@ class LLMResponse:
     content: str
     usage: LLMUsage = field(default_factory=LLMUsage)
     finish_reason: str = "stop"
-    parsed: Optional[dict] = None
+    parsed: dict | None = None
 
 
 class LLMClient:
@@ -104,7 +104,7 @@ class LLMClient:
 
     def __init__(self, config: LLMConfig, log=None):
         self.config = config
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: httpx.AsyncClient | None = None
         self._total_usage = LLMUsage()
         self._log_cb = log  # 可选回调 str->None，把每次调用的请求/返回写入 run_logs
 
@@ -156,7 +156,7 @@ class LLMClient:
                     logger.warning("LLM 连接失败(%s)，%d 秒后重试 (%d/%d)", type(_e).__name__, _wait, _attempt + 1, max_retries)
                     await asyncio.sleep(_wait)
                     continue
-                logger.error("LLM client error: %s", _e)
+                logger.error("LLM client error: %s", type(_e).__name__)
                 raise
             except httpx.HTTPStatusError as _e:
                 if _attempt < max_retries - 1:
@@ -164,7 +164,7 @@ class LLMClient:
                     logger.warning("LLM HTTP 错误(%s)，%d 秒后重试 (%d/%d)", _e.response.status_code, _wait, _attempt + 1, max_retries)
                     await asyncio.sleep(_wait)
                     continue
-                logger.error("LLM client error: %s", _e)
+                logger.error("LLM HTTP error: %d", _e.response.status_code)
                 raise
 
         try:
@@ -172,6 +172,8 @@ class LLMClient:
             choice = data["choices"][0]
             content = choice["message"]["content"]
             usage_data = data.get("usage", {})
+            if not isinstance(content, str) or not isinstance(usage_data, dict):
+                raise TypeError("LLM API returned invalid content or usage")
             input_tokens = usage_data.get("prompt_tokens", 0)
             output_tokens = usage_data.get("completion_tokens", 0)
             if any(
@@ -207,8 +209,8 @@ class LLMClient:
             if self._log_cb:
                 try:
                     self._log_cb(self._describe_call(tag, messages, content, usage, _elapsed))
-                except Exception:
-                    pass
+                except (OSError, RuntimeError, SQLAlchemyError, ValueError, TypeError) as exc:
+                    logger.warning("Could not log LLM call (%s)", type(exc).__name__)
             return LLMResponse(content=content, usage=usage,
                                finish_reason=choice.get("finish_reason", "stop"),
                                parsed=parsed)
@@ -216,7 +218,7 @@ class LLMClient:
             logger.error("LLM API error: %s", e.response.status_code)
             raise
         except Exception as e:
-            logger.error("LLM client error: %s", e)
+            logger.error("LLM client error: %s", type(e).__name__)
             raise
 
     async def reflect(self, current_prompt, optimization_goal, failure_cases, metrics):
@@ -225,13 +227,12 @@ class LLMClient:
             return LLMResponse(content="{}", parsed=_ground_reflection({}, cases))
         failure_text = json.dumps(cases, ensure_ascii=False)
         user_prompt = (
-            "Optimization Goal: {}\n\n"
-            "Current Prompt:\n---\n{}\n---\n\n"
-            "Failed Cases:\n{}\n\n"
-            "Metrics: {}\n\n"
+            f"Optimization Goal: {optimization_goal}\n\n"
+            f"Current Prompt:\n---\n{current_prompt}\n---\n\n"
+            f"Failed Cases:\n{failure_text}\n\n"
+            f"Metrics: {json.dumps(metrics, ensure_ascii=False)}\n\n"
             "Analyze and return structured JSON."
-        ).format(optimization_goal, current_prompt, failure_text,
-                 json.dumps(metrics, ensure_ascii=False))
+        )
         response = await self.chat(
             messages=[
                 {"role": "system", "content": REFLECTION_PROMPT},
@@ -251,13 +252,13 @@ class LLMClient:
         }
         obj_label = "Prompt" if object_type == "prompt" else "SKILL.md"
         system_prompt = (
-            "你是 Prompt 优化专家。当前待优化的 {} 可能很长，"
-            "不要返回完整的新 {}，只返回你要修改的具体片段。"
-            '返回 JSON 格式：{{"change_summary":"...","changes":[{{"find":"原文中要替换的精确片段","replace":"替换后的新片段"}}]}}。'
+            f"你是 Prompt 优化专家。当前待优化的 {obj_label} 可能很长，"
+            f"不要返回完整的新 {obj_label}，只返回你要修改的具体片段。"
+            '返回 JSON 格式：{"change_summary":"...","changes":[{"find":"原文中要替换的精确片段","replace":"替换后的新片段"}]}。'
             "find 必须与原文中某一段完全一致；replace 是替换后的文本。"
             "如果新增内容，find 用原文末尾的一句话，replace 是那句话加新增内容。"
             "只实现 improvement_directions 中有依据的改动，保留其他行为；若无需修改，changes 返回空数组。"
-        ).format(obj_label, obj_label)
+        )
         causes = reflection.get("root_causes", [])
         if "skip_mutation" in reflection:
             causes = [row for row in causes if row["category"] == "prompt_gap"]
@@ -294,8 +295,7 @@ class LLMClient:
             "You are an evaluation judge. Score 0.0-1.0. "
             "Return JSON: {score, is_correct, reasoning, errors}."
         )
-        user_prompt = "Question: {}\n\nAnswer: {}\n\nExpected: {}".format(
-            question, answer, expected_answer)
+        user_prompt = f"Question: {question}\n\nAnswer: {answer}\n\nExpected: {expected_answer}"
         if criteria:
             user_prompt += "\n\nCriteria: " + json.dumps(criteria, ensure_ascii=False)
         return await self.chat(
@@ -315,10 +315,10 @@ class LLMClient:
             role = m.get("role", "")
             c = m.get("content") or ""
             if role == "system":
-                parts.append("system({}字)".format(len(c)))
+                parts.append(f"system({len(c)}字)")
             else:
                 preview = str(c).replace("\n", " ")[:80]
-                parts.append("{}:{}".format(role, preview))
+                parts.append(f"{role}:{preview}")
         return " | ".join(parts) or "(空)"
 
     def _describe_call(self, tag, messages, content, usage, elapsed) -> str:

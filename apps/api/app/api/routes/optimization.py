@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """一键创建并运行优化任务的 API 端点。
 
 前端只需调用一次，即可完成：
@@ -7,16 +6,23 @@
 
 import asyncio
 import logging
-from typing import List, Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, SecretStr
 
 from apps.api.app.core.database import SessionLocal
 from apps.api.app.models import (
-    Project, OptimizationTask, TaskStatus, ArtifactType,
-    Artifact, ArtifactVersion, Dataset, TestCase, CaseType,
-    Run, RunPhase,
+    Artifact,
+    ArtifactType,
+    ArtifactVersion,
+    CaseType,
+    Dataset,
+    OptimizationTask,
+    Project,
+    Run,
+    RunPhase,
+    TaskStatus,
+    TestCase,
 )
 from packages.loop_core.runtime_secrets import (
     clear_run_secrets,
@@ -65,20 +71,20 @@ class RunRequest(BaseModel):
     artifact_type: str = "prompt"
     optimization_goal: str = ""
     prompt_content: str = ""
-    test_cases: List[TestCaseInput] = Field(default_factory=list)
+    test_cases: list[TestCaseInput] = Field(default_factory=list)
     max_rounds: int = Field(default=3, ge=1)
     max_candidates_per_round: int = Field(default=4, ge=1)
-    max_tokens: Optional[int] = Field(default=None, ge=1)
-    max_seconds: Optional[int] = Field(default=None, ge=1)
+    max_tokens: int | None = Field(default=None, ge=1)
+    max_seconds: int | None = Field(default=None, ge=1)
     split_seed: int = 0
-    optimizer_seed: Optional[int] = None
-    target_seed: Optional[int] = None
+    optimizer_seed: int | None = None
+    target_seed: int | None = None
     adapter_type: str = "llm_classifier"
     failure_rate: float = Field(default=0.3, ge=0.0, le=1.0)
     optimization_direction: str = "balanced"
-    accuracy_weight: Optional[float] = None
-    latency_weight: Optional[float] = None
-    token_weight: Optional[float] = None
+    accuracy_weight: float | None = None
+    latency_weight: float | None = None
+    token_weight: float | None = None
     llm: LLMInput = Field(default_factory=LLMInput)
     test_llm: LLMInput = Field(default_factory=LLMInput)
 
@@ -90,8 +96,9 @@ def _run_in_background(run_id: int, *, resume_from_checkpoint: bool = False):
     从而规避 LLM 异步请求无法被处理导致的死锁。
     """
     import threading
-    from packages.loop_core.runner import LoopRunner
+
     from packages.loop_core.controller import RunController
+    from packages.loop_core.runner import LoopRunner
 
     def _sync_run():
         async def _task():
@@ -135,7 +142,7 @@ def _run_in_background(run_id: int, *, resume_from_checkpoint: bool = False):
 
 
 class GenerateCasesRequest(BaseModel):
-    test_cases: List[TestCaseInput]
+    test_cases: list[TestCaseInput]
     count: int = 6
     llm: LLMInput = Field(default_factory=LLMInput)
 

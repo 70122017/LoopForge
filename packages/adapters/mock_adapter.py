@@ -1,7 +1,8 @@
 """Mock adapter for testing the Loop/GEPA pipeline without a real AI app."""
 
-import time
+import asyncio
 import random
+
 from packages.adapters.protocol import (
     AdapterRequest,
     AdapterResponse,
@@ -25,7 +26,7 @@ class MockAdapter(BaseAdapter):
 
     async def execute(self, request: AdapterRequest) -> AdapterResponse:
         self._call_count += 1
-        time.sleep(random.uniform(0.05, 0.2))  # simulate network latency
+        await asyncio.sleep(random.uniform(0.05, 0.2))  # simulate network latency
         latency_ms = random.uniform(200, 800)
 
         # Simulate failure

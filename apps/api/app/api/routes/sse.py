@@ -38,7 +38,7 @@ async def stream_progress(run_id: int, request: Request):
                         "event": "progress",
                         "data": data,
                     }
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     # Send heartbeat to keep connection alive
                     yield {
                         "event": "heartbeat",

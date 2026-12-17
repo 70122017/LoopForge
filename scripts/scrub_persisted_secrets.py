@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Remove legacy plaintext credentials from LoopForge's local SQLite JSON.
 
 The command is a dry run unless ``--apply`` is supplied. Applying a cleanup
@@ -10,12 +9,12 @@ only and never prints configuration values.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import shutil
 import sqlite3
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
 
 from packages.loop_core.sensitive_config import scrub_sensitive_config
 
@@ -26,7 +25,7 @@ class ScrubSummary:
     fields: int = 0
     invalid_json_records: int = 0
 
-    def add(self, other: "ScrubSummary") -> None:
+    def add(self, other: ScrubSummary) -> None:
         self.records += other.records
         self.fields += other.fields
         self.invalid_json_records += other.invalid_json_records
@@ -90,7 +89,7 @@ def _connect(path: Path, *, read_only: bool) -> sqlite3.Connection:
 
 
 def _backup_database(path: Path) -> Path:
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     backup = path.with_name(f"{path.stem}-before-secret-scrub-{timestamp}{path.suffix}")
     shutil.copy2(path, backup)
     return backup

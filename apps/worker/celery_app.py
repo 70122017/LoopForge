@@ -22,4 +22,4 @@ celery_app.conf.update(
 )
 
 # Import task modules so Celery discovers them
-import apps.worker.tasks  # noqa: F401, E402
+import apps.worker.tasks  # noqa: F401

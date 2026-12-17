@@ -21,15 +21,15 @@ from sqlalchemy.orm import sessionmaker
 
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
-    Run,
-    Project,
     ArtifactType,
-    OptimizationTask,
-    TaskStatus,
-    Dataset,
-    TestCase as EvaluationCase,
     CaseType,
+    Dataset,
+    OptimizationTask,
+    Project,
+    Run,
+    TaskStatus,
 )
+from apps.api.app.models import TestCase as EvaluationCase
 
 
 def test_case_deriver():
@@ -332,7 +332,7 @@ def test_http_adapter_config():
 def test_report_generator_full():
     """Test full report generation."""
     print("\n=== Report Generator Full Test ===")
-    from packages.reporting.report_generator import ReportGenerator, ReportData
+    from packages.reporting.report_generator import ReportData, ReportGenerator
 
     gen = ReportGenerator()
     data = ReportData(

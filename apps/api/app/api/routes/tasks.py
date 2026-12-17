@@ -1,10 +1,9 @@
 """Optimization task API routes."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from sqlalchemy.orm import Session
 
-from apps.api.app.core.database import get_db
+from apps.api.app.api.dependencies import DbSession
 from apps.api.app.models import ArtifactType, OptimizationTask, TaskStatus
 
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
@@ -20,7 +19,7 @@ class CreateTaskRequest(BaseModel):
 @router.post("")
 async def create_task(
     body: CreateTaskRequest,
-    db: Session = Depends(get_db),
+    db: DbSession,
 ):
     """Create a Prompt or Skills optimization task."""
     if body.artifact_type not in ("prompt", "skill"):
@@ -46,7 +45,7 @@ async def create_task(
 
 
 @router.get("")
-async def list_tasks(project_id: int = None, db: Session = Depends(get_db)):
+async def list_tasks(project_id: int | None = None, *, db: DbSession):
     query = db.query(OptimizationTask)
     if project_id:
         query = query.filter(OptimizationTask.project_id == project_id)
@@ -65,7 +64,7 @@ async def list_tasks(project_id: int = None, db: Session = Depends(get_db)):
 
 
 @router.get("/{task_id}")
-async def get_task(task_id: int, db: Session = Depends(get_db)):
+async def get_task(task_id: int, db: DbSession):
     task = db.query(OptimizationTask).filter(OptimizationTask.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")

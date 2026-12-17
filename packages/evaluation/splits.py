@@ -11,8 +11,8 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Mapping, Sequence
 
 
 @dataclass(frozen=True)
@@ -39,7 +39,7 @@ class FrozenDatasetSplit:
         }
 
     @classmethod
-    def from_dict(cls, value: Mapping[str, object]) -> "FrozenDatasetSplit":
+    def from_dict(cls, value: Mapping[str, object]) -> FrozenDatasetSplit:
         return cls(
             train_ids=tuple(int(v) for v in value.get("train_ids", []) or []),
             validation_ids=tuple(int(v) for v in value.get("validation_ids", []) or []),
@@ -58,13 +58,13 @@ def compute_dataset_hash(test_cases: Iterable[object]) -> str:
     """Hash evaluation-relevant fields without serializing private metadata."""
 
     records = []
-    for case in sorted(test_cases, key=lambda item: int(getattr(item, "id"))):
+    for case in sorted(test_cases, key=lambda item: int(item.id)):
         case_type = getattr(case, "case_type", None)
         confidence = getattr(case, "confidence", 1.0)
         weight = getattr(case, "weight", 1.0)
         records.append(
             {
-                "id": int(getattr(case, "id")),
+                "id": int(case.id),
                 "case_type": str(getattr(case_type, "value", case_type) or ""),
                 "question": str(getattr(case, "question", "") or ""),
                 "expected_answer": str(getattr(case, "expected_answer", "") or ""),
@@ -86,8 +86,8 @@ def _case_families(test_cases: Sequence[object]) -> list[tuple[int, ...]]:
     """Group a seed and all of its derived descendants into one split unit."""
 
     parent_by_id = {
-        int(getattr(case, "id")): (
-            int(getattr(case, "parent_case_id"))
+        int(case.id): (
+            int(case.parent_case_id)
             if getattr(case, "parent_case_id", None) is not None
             else None
         )
@@ -153,8 +153,8 @@ def create_frozen_split(
         raise ValueError("Cannot split an empty evaluation dataset")
 
     ordered_ids = [
-        int(getattr(case, "id"))
-        for case in sorted(test_cases, key=lambda item: int(getattr(item, "id")))
+        int(case.id)
+        for case in sorted(test_cases, key=lambda item: int(item.id))
     ]
     dataset_hash = compute_dataset_hash(test_cases)
     families = _case_families(test_cases)
@@ -173,8 +173,8 @@ def create_frozen_split(
     shuffled_families = families[:]
     random.Random(seed).shuffle(shuffled_families)
     count = len(ordered_ids)
-    test_count = max(1, int(round(count * 0.20)))
-    validation_count = max(1, int(round(count * 0.20)))
+    test_count = max(1, round(count * 0.20))
+    validation_count = max(1, round(count * 0.20))
     locked_groups = _take_family_groups(
         shuffled_families,
         target_case_count=test_count,
@@ -209,7 +209,7 @@ def validate_frozen_split(split: FrozenDatasetSplit, test_cases: Sequence[object
     if split.dataset_hash != compute_dataset_hash(test_cases):
         raise ValueError("Evaluation dataset changed after the run split was frozen")
 
-    available = {int(getattr(case, "id")) for case in test_cases}
+    available = {int(case.id) for case in test_cases}
     partitions = (set(split.train_ids), set(split.validation_ids), set(split.locked_test_ids))
     partition_values = (split.train_ids, split.validation_ids, split.locked_test_ids)
     if split.mode not in {"demo", "separated"}:
@@ -253,5 +253,5 @@ def validate_frozen_split(split: FrozenDatasetSplit, test_cases: Sequence[object
 
 
 def cases_for_ids(test_cases: Sequence[object], ids: Sequence[int]) -> list[object]:
-    by_id = {int(getattr(case, "id")): case for case in test_cases}
+    by_id = {int(case.id): case for case in test_cases}
     return [by_id[case_id] for case_id in ids if case_id in by_id]

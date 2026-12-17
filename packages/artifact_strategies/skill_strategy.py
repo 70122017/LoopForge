@@ -4,15 +4,14 @@ Handles SKILL.md parsing, tool orchestration validation, and mutation guidance.
 """
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
 class SkillContext:
     """Parsed context for Skills optimization."""
     raw_text: str
-    name: Optional[str] = None
-    description: Optional[str] = None
+    name: str | None = None
+    description: str | None = None
     tools: list[str] = field(default_factory=list)
     steps: list[str] = field(default_factory=list)
     constraints: list[str] = field(default_factory=list)
@@ -44,12 +43,12 @@ class SkillStrategy:
                 ctx.name = stripped.split(":", 1)[1].strip()
             elif lower.startswith("description:"):
                 ctx.description = stripped.split(":", 1)[1].strip()
-            elif lower.startswith("# tools") or lower.startswith("tools:"):
+            elif lower.startswith(("# tools", "tools:")):
                 if current_section == "steps" and current_lines:
                     ctx.steps = current_lines
                 current_section = "tools"
                 current_lines = []
-            elif lower.startswith("# steps") or lower.startswith("## steps"):
+            elif lower.startswith(("# steps", "## steps")):
                 if current_section == "tools" and current_lines:
                     ctx.tools = current_lines
                 current_section = "steps"
@@ -79,9 +78,9 @@ class SkillStrategy:
 
         for i, call in enumerate(tool_calls):
             if "tool" not in call:
-                issues.append("Tool call {}: missing 'tool' field".format(i))
+                issues.append(f"Tool call {i}: missing 'tool' field")
             if "params" not in call:
-                issues.append("Tool call {}: missing 'params' field".format(i))
+                issues.append(f"Tool call {i}: missing 'params' field")
 
         return len(issues) == 0, issues
 

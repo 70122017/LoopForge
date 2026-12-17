@@ -5,17 +5,21 @@ from __future__ import annotations
 import asyncio
 import json
 from types import SimpleNamespace
+from typing import ClassVar
 
+import httpx
 import pytest
-from fastapi import HTTPException
+from fastapi import FastAPI, HTTPException
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from apps.api.app.api.router import api_router
 from apps.api.app.api.routes import optimization, projects
-from apps.api.app.core.database import Base
+from apps.api.app.core.database import Base, get_db
 from apps.api.app.models import Run
 from packages.adapters.llm_classifier_adapter import LLMClassifierAdapter
+from packages.adapters.protocol import AdapterRequest
 from packages.loop_core.llm_client import LLMConfig
 from packages.loop_core.runner import LoopRunner
 from packages.loop_core.runtime_secrets import (
@@ -136,7 +140,7 @@ class _FakeDb:
 
 
 class _FakeAdapter:
-    capabilities = {"traces": True, "usage": True}
+    capabilities: ClassVar[dict[str, bool]] = {"traces": True, "usage": True}
 
     def __init__(self, healthy):
         self.healthy = healthy
@@ -158,6 +162,29 @@ def _project():
         target_model_name=None,
         target_model_config=None,
     )
+
+
+@pytest.mark.asyncio
+async def test_routes_inject_db_and_keep_optional_parameters(monkeypatch):
+    app = FastAPI()
+    app.include_router(api_router)
+    app.dependency_overrides[get_db] = lambda: _FakeDb(_project())
+    monkeypatch.setattr(
+        projects, "_create_adapter_for_connection", lambda *_: _FakeAdapter(healthy=True)
+    )
+
+    paths = app.openapi()["paths"]
+    params = paths["/api/tasks"]["get"]["parameters"]
+    assert [(p["name"], p["required"]) for p in params] == [("project_id", False)]
+    for path in paths.values():
+        for operation in path.values():
+            assert all(p["name"] != "db" for p in operation.get("parameters", []))
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post("/api/projects/9/connection-test")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
 
 
 def test_connection_test_calls_adapter_and_closes_it(monkeypatch):
@@ -208,4 +235,20 @@ def test_llm_classifier_health_check_performs_a_model_call(monkeypatch):
 
     monkeypatch.setattr(adapter.llm, "chat", failed_chat)
     assert asyncio.run(adapter.health_check()) is False
+
+
+@pytest.mark.asyncio
+async def test_classifier_errors_do_not_expose_provider_credentials(monkeypatch, caplog):
+    adapter = LLMClassifierAdapter(LLMConfig())
+
+    async def failed_chat(*_args, **_kwargs):
+        raise RuntimeError("https://target.invalid?token=credential-value")
+
+    monkeypatch.setattr(adapter.llm, "chat", failed_chat)
+    request = AdapterRequest("run", "case", "prompt", "Classify.", {"question": "hello"})
+    response = await adapter.execute(request)
+
+    assert response.is_error
+    assert response.error == "RuntimeError: classifier request failed"
+    assert "credential-value" not in caplog.text
 

@@ -4,8 +4,8 @@ The Judge can reuse the configured optimization model to evaluate answer quality
 when exact matching is insufficient.
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Mapping, Optional
 
 from packages.evaluation.metrics import MetricDirection
 
@@ -52,7 +52,7 @@ Return your evaluation as JSON with these fields:
         question: str,
         answer: str,
         expected_answer: str,
-        criteria: Optional[dict] = None,
+        criteria: dict | None = None,
     ) -> JudgeVerdict:
         """Evaluate an answer using the LLM judge.
 
@@ -71,7 +71,7 @@ Return your evaluation as JSON with these fields:
         question: str,
         answer: str,
         expected: str,
-        criteria: Optional[dict],
+        criteria: dict | None,
     ) -> str:
         prompt = f"""Question: {question}
 
@@ -125,9 +125,9 @@ class RegressionChecker:
         baseline_scores: dict[int, dict[str, float]],  # case_id -> metric scores
         candidate_scores: dict[int, dict[str, float]],
         regression_threshold: float = 0.95,
-        metric_directions: Optional[Mapping[str, MetricDirection | str]] = None,
-        metric_tolerances: Optional[Mapping[str, float]] = None,
-        absolute_tolerances: Optional[Mapping[str, float]] = None,
+        metric_directions: Mapping[str, MetricDirection | str] | None = None,
+        metric_tolerances: Mapping[str, float] | None = None,
+        absolute_tolerances: Mapping[str, float] | None = None,
     ) -> tuple[bool, list[str]]:
         """Compare raw per-case metrics using their declared direction.
 

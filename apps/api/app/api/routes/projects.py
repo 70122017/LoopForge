@@ -2,13 +2,11 @@
 
 import inspect
 import logging
-from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, SecretStr
-from sqlalchemy.orm import Session
 
-from apps.api.app.core.database import get_db
+from apps.api.app.api.dependencies import DbSession
 from apps.api.app.models import Project
 from packages.loop_core.llm_client import LLMConfig
 from packages.loop_core.runner import LoopRunner
@@ -32,15 +30,15 @@ class CreateProjectRequest(BaseModel):
 class ConnectionTestRequest(BaseModel):
     """Optional, request-scoped model overrides for a connectivity probe."""
 
-    provider: Optional[str] = None
-    model_name: Optional[str] = None
-    api_base: Optional[str] = None
+    provider: str | None = None
+    model_name: str | None = None
+    api_base: str | None = None
     api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
 
 
 def _connection_llm_config(
     project: Project,
-    body: Optional[ConnectionTestRequest],
+    body: ConnectionTestRequest | None,
 ) -> LLMConfig:
     adapter_config = project.adapter_config or {}
     target_config = project.target_model_config or {}
@@ -78,7 +76,7 @@ def _create_adapter_for_connection(project: Project, llm_config: LLMConfig):
 @router.post("")
 async def create_project(
     body: CreateProjectRequest,
-    db: Session = Depends(get_db),
+    db: DbSession,
 ):
     """Create a new project with adapter configuration."""
     sensitive_paths = find_sensitive_config_paths(body.adapter_config)
@@ -104,7 +102,7 @@ async def create_project(
 
 
 @router.get("")
-async def list_projects(db: Session = Depends(get_db)):
+async def list_projects(db: DbSession):
     projects = db.query(Project).order_by(Project.created_at.desc()).all()
     return [
         {
@@ -118,7 +116,7 @@ async def list_projects(db: Session = Depends(get_db)):
 
 
 @router.get("/{project_id}")
-async def get_project(project_id: int, db: Session = Depends(get_db)):
+async def get_project(project_id: int, db: DbSession):
     project = db.query(Project).filter(Project.id == project_id).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
@@ -137,8 +135,9 @@ async def get_project(project_id: int, db: Session = Depends(get_db)):
 @router.post("/{project_id}/connection-test")
 async def test_connection(
     project_id: int,
-    body: Optional[ConnectionTestRequest] = None,
-    db: Session = Depends(get_db),
+    body: ConnectionTestRequest | None = None,
+    *,
+    db: DbSession,
 ):
     """Test connectivity to the target AI application."""
     project = db.query(Project).filter(Project.id == project_id).first()

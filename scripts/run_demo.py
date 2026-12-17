@@ -14,19 +14,20 @@ import asyncio
 import copy
 import json
 import logging
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
+from typing import ClassVar
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from sqlalchemy import create_engine  # noqa: E402
-from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
-from apps.api.app.core.database import Base  # noqa: E402
-from apps.api.app.models import (  # noqa: E402
+from apps.api.app.core.database import Base
+from apps.api.app.models import (
     Artifact,
     ArtifactType,
     ArtifactVersion,
@@ -40,18 +41,18 @@ from apps.api.app.models import (  # noqa: E402
     TaskStatus,
     TestCase,
 )
-from packages.adapters.protocol import (  # noqa: E402
+from packages.adapters.protocol import (
     AdapterResponse,
     BaseAdapter,
     TraceData,
     UsageData,
 )
-from packages.evaluation.splits import (  # noqa: E402
+from packages.evaluation.splits import (
     FrozenDatasetSplit,
     compute_dataset_hash,
 )
-from packages.loop_core.llm_client import LLMResponse, LLMUsage  # noqa: E402
-from packages.loop_core.runner import LoopRunner  # noqa: E402
+from packages.loop_core.llm_client import LLMResponse, LLMUsage
+from packages.loop_core.runner import LoopRunner
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("loopforge.demo")
@@ -60,7 +61,7 @@ logger = logging.getLogger("loopforge.demo")
 class DemoAdapter(BaseAdapter):
     """Content-sensitive offline target that improves at LEVEL=1/2."""
 
-    REQUIRED_LEVEL = {
+    REQUIRED_LEVEL: ClassVar[dict[str, int]] = {
         "TRAIN-0": 0,
         "TRAIN-1": 0,
         "TRAIN-2": 0,

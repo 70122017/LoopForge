@@ -11,8 +11,8 @@ Run: python -m tests.integration.test_e2e_mock
 
 import asyncio
 import logging
-import sys
 import os
+import sys
 
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -23,17 +23,17 @@ from sqlalchemy.orm import Session, sessionmaker
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
     Artifact,
+    ArtifactType,
     ArtifactVersion,
     Candidate,
+    CaseType,
     Dataset,
     OptimizationTask,
     Project,
     Run,
     TaskStatus,
-    TestCase as EvaluationCase,
-    ArtifactType,
-    CaseType,
 )
+from apps.api.app.models import TestCase as EvaluationCase
 from packages.loop_core.runner import LoopRunner
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -178,11 +178,9 @@ async def main():
             logger.info("Rounds: %d", result["rounds"])
             logger.info("Candidates: %d", result["candidates"])
             logger.info("Tokens: %d", result["tokens_consumed"])
-        except Exception as e:
-            logger.error("Run failed: %s", e)
-            import traceback
-
-            traceback.print_exc()
+        except Exception:
+            logger.exception("Run failed")
+            raise
 
         # ── Step 7: Verify Results ──
         logger.info("=== Step 7: Verify Results ===")

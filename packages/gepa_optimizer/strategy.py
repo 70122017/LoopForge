@@ -5,7 +5,6 @@ algorithm.  The production execution path currently lives in ``LoopRunner``;
 this class remains as a compatibility scaffold for the strategy interface.
 """
 
-from typing import Optional
 
 from packages.loop_core.state_machine import LoopContext, LoopPhase, OptimizerStrategy
 
@@ -21,7 +20,7 @@ class NaiveReflectiveStrategy(OptimizerStrategy):
         self,
         model_provider: str = "openai",
         model_name: str = "gpt-4o",
-        model_config: Optional[dict] = None,
+        model_config: dict | None = None,
     ):
         self.model_provider = model_provider
         self.model_name = model_name
@@ -34,26 +33,22 @@ class NaiveReflectiveStrategy(OptimizerStrategy):
         ctx.phase = LoopPhase.VALIDATING
         # In MVP, validation is lightweight — check prerequisites exist
         # Real implementation will verify adapter health, dataset size, etc.
-        pass
 
     async def run_baseline(self, ctx: LoopContext):
         """Execute the starting artifact version against all test cases."""
         ctx.phase = LoopPhase.BASELINE
         # Load start artifact version, execute against all cases
         # Store results as Execution records
-        pass
 
     async def evaluate(self, ctx: LoopContext):
         """Score baseline (or candidate) executions."""
         ctx.phase = LoopPhase.EVALUATING
         # Compute metrics for all executions in the current round
-        pass
 
     async def analyze_failures(self, ctx: LoopContext):
         """Cluster failures and identify key failure patterns."""
         ctx.phase = LoopPhase.FAILURE_ANALYSIS
         # Group failing cases by error type, intent, etc.
-        pass
 
     async def reflect(self, ctx: LoopContext):
         """Analyze failures and propose improvement directions.
@@ -67,7 +62,6 @@ class NaiveReflectiveStrategy(OptimizerStrategy):
         # Call LLM with failure context to produce Reflection
         await self._call_reflector(ctx)
         # Store reflection, update context
-        pass
 
     async def mutate(self, ctx: LoopContext):
         """Generate candidate Prompt/Skills versions.
@@ -80,13 +74,11 @@ class NaiveReflectiveStrategy(OptimizerStrategy):
         # Use reflection results to generate candidates
         await self._call_mutator(ctx)
         # Store candidates
-        pass
 
     async def evaluate_candidates(self, ctx: LoopContext):
         """Execute all candidates against the evaluation dataset."""
         ctx.phase = LoopPhase.CANDIDATE_EVALUATION
         # Run each candidate against each test case
-        pass
 
     async def pareto_select(self, ctx: LoopContext):
         """Apply hard constraints and Pareto-frontier selection.
@@ -98,20 +90,17 @@ class NaiveReflectiveStrategy(OptimizerStrategy):
         # Filter by hard constraints
         # Compute Pareto dominance
         # Select elite candidates for next round
-        pass
 
     async def regression_test(self, ctx: LoopContext):
         """Verify that new candidates don't degrade baseline capabilities."""
         ctx.phase = LoopPhase.REGRESSION
         # Run candidates against regression cases
         # Flag any regressions
-        pass
 
     async def generate_report(self, ctx: LoopContext):
         """Generate the optimization analysis report."""
         ctx.phase = LoopPhase.REPORTING
         # Aggregate all round data into a report
-        pass
 
     # ── LLM interaction helpers ───────────────────────────────────────────
 

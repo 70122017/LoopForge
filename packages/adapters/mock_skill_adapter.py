@@ -4,11 +4,16 @@ Simulates a Skills-based AI application that returns tool calls,
 field mappings, and structured traces.
 """
 
+import asyncio
 import random
-import time
+from typing import ClassVar
 
 from packages.adapters.protocol import (
-    AdapterRequest, AdapterResponse, BaseAdapter, TraceData, UsageData,
+    AdapterRequest,
+    AdapterResponse,
+    BaseAdapter,
+    TraceData,
+    UsageData,
 )
 
 
@@ -21,7 +26,7 @@ class MockSkillAdapter(BaseAdapter):
     """
 
     # Simulated tools
-    TOOLS = {
+    TOOLS: ClassVar[dict[str, dict[str, str]]] = {
         "bond_info": {"name": "query_bond_info", "description": "查询债券基本信息"},
         "bond_trade": {"name": "query_bond_trades", "description": "查询债券成交数据"},
         "bond_price": {"name": "query_bond_price", "description": "查询债券价格"},
@@ -29,7 +34,7 @@ class MockSkillAdapter(BaseAdapter):
     }
 
     # Field mappings for different user expressions
-    FIELD_MAPPINGS = {
+    FIELD_MAPPINGS: ClassVar[dict[str, dict[str, str]]] = {
         "中介": {"field": "intermediary_trade_count", "source": "中介成交"},
         "XBOND": {"field": "xbond_trade_count", "source": "XBOND成交"},
         "中介成交笔数": {"field": "intermediary_trade_count", "source": "中介成交"},
@@ -47,7 +52,7 @@ class MockSkillAdapter(BaseAdapter):
 
     async def execute(self, request: AdapterRequest) -> AdapterResponse:
         self._call_count += 1
-        time.sleep(random.uniform(0.05, 0.2))
+        await asyncio.sleep(random.uniform(0.05, 0.2))
         latency_ms = random.uniform(300, 1200)
 
         question = request.input.get("question", "")

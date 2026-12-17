@@ -20,11 +20,11 @@ class AdapterRequest:
 class AdapterResponse:
     """Standardized response from the target AI application."""
 
-    answer: Optional[str] = None
+    answer: str | None = None
     trace: Optional["TraceData"] = None
     usage: Optional["UsageData"] = None
     latency_ms: float = 0.0
-    error: Optional[str] = None
+    error: str | None = None
 
     @property
     def is_error(self) -> bool:
@@ -34,7 +34,7 @@ class AdapterResponse:
 @dataclass
 class TraceData:
     """Structured execution trace from the target application."""
-    intent: Optional[str] = None
+    intent: str | None = None
     tool_calls: list[dict] = field(default_factory=list)
     field_mappings: list[dict] = field(default_factory=list)
     steps: list[dict] = field(default_factory=list)
@@ -62,7 +62,7 @@ class BaseAdapter:
         Stateless adapters can inherit this no-op.  Network-backed adapters
         override it so the runner can close every adapter uniformly.
         """
-        return None
+        return
 
     @property
     def capabilities(self) -> dict:

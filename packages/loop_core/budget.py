@@ -6,16 +6,16 @@ only prevents another candidate from being generated in the current round;
 ``start_round`` makes capacity available again.
 """
 
-from dataclasses import dataclass
 import time
-from typing import Callable, Optional
+from collections.abc import Callable
+from dataclasses import dataclass
 
 
 @dataclass
 class BudgetConfig:
     max_rounds: int = 6
-    max_tokens: Optional[int] = None
-    max_seconds: Optional[int] = None
+    max_tokens: int | None = None
+    max_seconds: int | None = None
     max_candidates_per_round: int = 8
 
     def __post_init__(self) -> None:
@@ -113,14 +113,14 @@ class BudgetTracker:
         """
         return self.resource_exhaustion_reason() is not None
 
-    def resource_exhaustion_reason(self) -> Optional[str]:
+    def resource_exhaustion_reason(self) -> str | None:
         if self.is_tokens_exhausted():
             return self.TOKEN_LIMIT
         if self.is_seconds_exhausted():
             return self.TIME_LIMIT
         return None
 
-    def exhaustion_reason(self) -> Optional[str]:
+    def exhaustion_reason(self) -> str | None:
         """Return the first exhausted run-level budget, if any."""
         if self.is_rounds_exhausted():
             return self.ROUND_LIMIT
@@ -131,7 +131,7 @@ class BudgetTracker:
         return None
 
     @property
-    def reason(self) -> Optional[str]:
+    def reason(self) -> str | None:
         """Compatibility-friendly property for status/reporting code."""
         return self.exhaustion_reason()
 
@@ -144,7 +144,7 @@ class BudgetTracker:
     def candidate_limit_reached(self) -> bool:
         return self.state.candidates_generated >= self.config.max_candidates_per_round
 
-    def remaining(self) -> dict[str, Optional[float]]:
+    def remaining(self) -> dict[str, float | None]:
         """Return remaining capacity using ``None`` for unlimited budgets."""
         elapsed = self.elapsed_seconds
         return {

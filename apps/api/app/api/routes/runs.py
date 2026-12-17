@@ -1,11 +1,9 @@
 """Run management API routes."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from typing import Optional
 
-from apps.api.app.core.database import get_db
+from apps.api.app.api.dependencies import DbSession
 from apps.api.app.models import Checkpoint, OptimizationTask, Run, RunPhase
 
 router = APIRouter(prefix="/api/runs", tags=["runs"])
@@ -13,20 +11,20 @@ router = APIRouter(prefix="/api/runs", tags=["runs"])
 
 class CreateRunRequest(BaseModel):
     run_label: str
-    start_artifact_version_id: Optional[int] = None
+    start_artifact_version_id: int | None = None
     max_rounds: int = Field(default=6, ge=1)
-    max_tokens: Optional[int] = Field(default=None, ge=1)
-    max_seconds: Optional[int] = Field(default=None, ge=1)
+    max_tokens: int | None = Field(default=None, ge=1)
+    max_seconds: int | None = Field(default=None, ge=1)
     split_seed: int = 0
-    optimizer_seed: Optional[int] = None
-    target_seed: Optional[int] = None
+    optimizer_seed: int | None = None
+    target_seed: int | None = None
 
 
 @router.post("/{task_id}/runs")
 async def create_run(
     task_id: int,
     body: CreateRunRequest,
-    db: Session = Depends(get_db),
+    db: DbSession,
 ):
     """Create a new optimization run for a task."""
     task = db.query(OptimizationTask).filter(OptimizationTask.id == task_id).first()
@@ -61,7 +59,7 @@ async def create_run(
 
 
 @router.post("/{run_id}/start")
-async def start_run(run_id: int, db: Session = Depends(get_db)):
+async def start_run(run_id: int, db: DbSession):
     """Start a run — executes the Loop in the background event loop."""
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -81,7 +79,7 @@ async def start_run(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/{run_id}/pause")
-async def pause_run(run_id: int, db: Session = Depends(get_db)):
+async def pause_run(run_id: int, db: DbSession):
     """Request a cooperative pause using a durable, non-phase signal."""
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -99,7 +97,7 @@ async def pause_run(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/{run_id}/resume")
-async def resume_run(run_id: int, db: Session = Depends(get_db)):
+async def resume_run(run_id: int, db: DbSession):
     """Resume a paused run from its latest complete Loop checkpoint."""
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -136,7 +134,7 @@ async def resume_run(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("")
-async def list_runs(db: Session = Depends(get_db)):
+async def list_runs(db: DbSession):
     """List all runs, newest first."""
     runs = db.query(Run).order_by(Run.id.desc()).limit(50).all()
     return [
@@ -157,11 +155,17 @@ async def list_runs(db: Session = Depends(get_db)):
 
 
 @router.delete("/{run_id}")
-async def delete_run(run_id: int, db: Session = Depends(get_db)):
+async def delete_run(run_id: int, db: DbSession):
     """Delete a run and all its associated data."""
     from apps.api.app.models import (
-        RunLog, Report, Reflection, Candidate, Checkpoint, Execution, Trace,
+        Candidate,
+        Checkpoint,
+        Execution,
         MetricResult,
+        Reflection,
+        Report,
+        RunLog,
+        Trace,
     )
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -184,7 +188,7 @@ async def delete_run(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{run_id}")
-async def get_run(run_id: int, db: Session = Depends(get_db)):
+async def get_run(run_id: int, db: DbSession):
     """Get run status and progress."""
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -205,7 +209,7 @@ async def get_run(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{run_id}/candidates")
-async def list_candidates(run_id: int, db: Session = Depends(get_db)):
+async def list_candidates(run_id: int, db: DbSession):
     """List candidates for a run，含每条用例的执行耗时统计。"""
     from apps.api.app.models import Candidate, Execution
     candidates = (
@@ -244,7 +248,7 @@ async def list_candidates(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{run_id}/logs")
-async def get_run_logs(run_id: int, db: Session = Depends(get_db)):
+async def get_run_logs(run_id: int, db: DbSession):
     """Get the log entries for a run."""
     from apps.api.app.models import RunLog
     logs = (
@@ -267,9 +271,9 @@ async def get_run_logs(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{run_id}/config")
-async def get_run_config(run_id: int, db: Session = Depends(get_db)):
+async def get_run_config(run_id: int, db: DbSession):
     """返回可编辑的 run 配置，敏感凭据始终留空。"""
-    from apps.api.app.models import ArtifactVersion, Dataset, TestCase, Project
+    from apps.api.app.models import ArtifactVersion, Dataset, Project, TestCase
 
     run = db.query(Run).filter(Run.id == run_id).first()
     if not run:
@@ -348,9 +352,9 @@ async def get_run_config(run_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{run_id}/report")
-async def get_report(run_id: int, db: Session = Depends(get_db)):
+async def get_report(run_id: int, db: DbSession):
     """Get the optimization report for a run (including recommended prompt content)."""
-    from apps.api.app.models import Report, Candidate
+    from apps.api.app.models import Candidate, Report
     report = db.query(Report).filter(Report.run_id == run_id).first()
     if not report:
         raise HTTPException(status_code=404, detail="Report not yet generated")

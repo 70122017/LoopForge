@@ -13,21 +13,20 @@ from enum import Enum
 from typing import Optional
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     Column,
     DateTime,
-    Enum as SAEnum,
     Float,
     ForeignKey,
     Integer,
-    JSON,
     String,
     Text,
 )
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, relationship
 
 from apps.api.app.core.database import Base
-
 
 # ── Enums ──────────────────────────────────────────────────────────────────────
 
@@ -90,16 +89,16 @@ class Project(Base):
 
     id: Mapped[int] = Column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = Column(String(200), nullable=False)
-    description: Mapped[Optional[str]] = Column(Text, nullable=True)
+    description: Mapped[str | None] = Column(Text, nullable=True)
 
     # Adapter configuration — stored as JSON for flexibility
     adapter_type: Mapped[str] = Column(String(50), nullable=False, default="http_api")
     adapter_config: Mapped[dict] = Column(JSON, nullable=False, default=dict)
 
     # Target model configuration (the model being optimized, not the GEPA model)
-    target_model_provider: Mapped[Optional[str]] = Column(String(50), nullable=True)
-    target_model_name: Mapped[Optional[str]] = Column(String(100), nullable=True)
-    target_model_config: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    target_model_provider: Mapped[str | None] = Column(String(50), nullable=True)
+    target_model_name: Mapped[str | None] = Column(String(100), nullable=True)
+    target_model_config: Mapped[dict | None] = Column(JSON, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
     updated_at: Mapped[datetime] = Column(DateTime, default=datetime.now, onupdate=datetime.now, nullable=False)
@@ -116,7 +115,7 @@ class OptimizationTask(Base):
     project_id: Mapped[int] = Column(Integer, ForeignKey("projects.id"), nullable=False)
     name: Mapped[str] = Column(String(200), nullable=False)
     artifact_type: Mapped[ArtifactType] = Column(SAEnum(ArtifactType), nullable=False)
-    optimization_goal: Mapped[Optional[str]] = Column(Text, nullable=True)
+    optimization_goal: Mapped[str | None] = Column(Text, nullable=True)
     status: Mapped[TaskStatus] = Column(SAEnum(TaskStatus), default=TaskStatus.DRAFT, nullable=False)
 
     # Snapshot of project config at creation time (frozen per D44)
@@ -143,7 +142,7 @@ class Run(Base):
     run_config: Mapped[dict] = Column(JSON, nullable=False, default=dict)
 
     # Starting artifact version for this run
-    start_artifact_version_id: Mapped[Optional[int]] = Column(
+    start_artifact_version_id: Mapped[int | None] = Column(
         Integer, ForeignKey("artifact_versions.id"), nullable=True
     )
 
@@ -155,10 +154,10 @@ class Run(Base):
     tokens_consumed: Mapped[int] = Column(Integer, default=0, nullable=False)
     elapsed_seconds: Mapped[float] = Column(Float, default=0.0, nullable=False)
 
-    stop_reason: Mapped[Optional[str]] = Column(String(200), nullable=True)
+    stop_reason: Mapped[str | None] = Column(String(200), nullable=True)
 
-    started_at: Mapped[Optional[datetime]] = Column(DateTime, nullable=True)
-    completed_at: Mapped[Optional[datetime]] = Column(DateTime, nullable=True)
+    started_at: Mapped[datetime | None] = Column(DateTime, nullable=True)
+    completed_at: Mapped[datetime | None] = Column(DateTime, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
 
@@ -196,11 +195,11 @@ class ArtifactVersion(Base):
     artifact_id: Mapped[int] = Column(Integer, ForeignKey("artifacts.id"), nullable=False)
     version_label: Mapped[str] = Column(String(50), nullable=False)
     content: Mapped[str] = Column(Text, nullable=False)
-    parent_version_id: Mapped[Optional[int]] = Column(
+    parent_version_id: Mapped[int | None] = Column(
         Integer, ForeignKey("artifact_versions.id"), nullable=True
     )
-    mutation_strategy: Mapped[Optional[str]] = Column(String(100), nullable=True)
-    change_summary: Mapped[Optional[str]] = Column(Text, nullable=True)
+    mutation_strategy: Mapped[str | None] = Column(String(100), nullable=True)
+    change_summary: Mapped[str | None] = Column(Text, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
 
@@ -234,18 +233,18 @@ class TestCase(Base):
     question: Mapped[str] = Column(Text, nullable=False)
 
     # Expected answer — user-provided or derived
-    expected_answer: Mapped[Optional[str]] = Column(Text, nullable=True)
+    expected_answer: Mapped[str | None] = Column(Text, nullable=True)
 
     # Structured evaluation metadata (auto-inferred per D13)
-    inferred_intent: Mapped[Optional[str]] = Column(String(200), nullable=True)
-    inferred_target_fields: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    inferred_tool_params: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    inferred_intent: Mapped[str | None] = Column(String(200), nullable=True)
+    inferred_target_fields: Mapped[dict | None] = Column(JSON, nullable=True)
+    inferred_tool_params: Mapped[dict | None] = Column(JSON, nullable=True)
 
     # Confidence level for auto-inferred metadata (0.0 - 1.0)
     confidence: Mapped[float] = Column(Float, default=1.0, nullable=False)
 
     # Derivative lineage
-    parent_case_id: Mapped[Optional[int]] = Column(Integer, ForeignKey("test_cases.id"), nullable=True)
+    parent_case_id: Mapped[int | None] = Column(Integer, ForeignKey("test_cases.id"), nullable=True)
 
     # Weight in scoring
     weight: Mapped[float] = Column(Float, default=1.0, nullable=False)
@@ -267,11 +266,11 @@ class Execution(Base):
     artifact_version_id: Mapped[int] = Column(Integer, ForeignKey("artifact_versions.id"), nullable=False)
     test_case_id: Mapped[int] = Column(Integer, ForeignKey("test_cases.id"), nullable=False)
 
-    answer: Mapped[Optional[str]] = Column(Text, nullable=True)
-    latency_ms: Mapped[Optional[float]] = Column(Float, nullable=True)
-    input_tokens: Mapped[Optional[int]] = Column(Integer, nullable=True)
-    output_tokens: Mapped[Optional[int]] = Column(Integer, nullable=True)
-    error_message: Mapped[Optional[str]] = Column(Text, nullable=True)
+    answer: Mapped[str | None] = Column(Text, nullable=True)
+    latency_ms: Mapped[float | None] = Column(Float, nullable=True)
+    input_tokens: Mapped[int | None] = Column(Integer, nullable=True)
+    output_tokens: Mapped[int | None] = Column(Integer, nullable=True)
+    error_message: Mapped[str | None] = Column(Text, nullable=True)
     is_error: Mapped[bool] = Column(Boolean, default=False, nullable=False)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
@@ -288,10 +287,10 @@ class Trace(Base):
         Integer, ForeignKey("executions.id"), unique=True, nullable=False
     )
 
-    intent: Mapped[Optional[str]] = Column(String(200), nullable=True)
-    tool_calls: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    field_mappings: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    steps: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    intent: Mapped[str | None] = Column(String(200), nullable=True)
+    tool_calls: Mapped[dict | None] = Column(JSON, nullable=True)
+    field_mappings: Mapped[dict | None] = Column(JSON, nullable=True)
+    steps: Mapped[dict | None] = Column(JSON, nullable=True)
 
     execution: Mapped[Execution] = relationship("Execution", back_populates="trace")
 
@@ -307,8 +306,8 @@ class MetricDefinition(Base):
     direction: Mapped[MetricDirection] = Column(SAEnum(MetricDirection), nullable=False)
     weight: Mapped[float] = Column(Float, default=1.0, nullable=False)
     is_hard_constraint: Mapped[bool] = Column(Boolean, default=False, nullable=False)
-    threshold: Mapped[Optional[float]] = Column(Float, nullable=True)
-    config: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    threshold: Mapped[float | None] = Column(Float, nullable=True)
+    config: Mapped[dict | None] = Column(JSON, nullable=True)
 
 
 class MetricResult(Base):
@@ -318,7 +317,7 @@ class MetricResult(Base):
     execution_id: Mapped[int] = Column(Integer, ForeignKey("executions.id"), nullable=False)
     metric_definition_id: Mapped[int] = Column(Integer, ForeignKey("metric_definitions.id"), nullable=False)
     score: Mapped[float] = Column(Float, nullable=False)
-    detail: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    detail: Mapped[dict | None] = Column(JSON, nullable=True)
 
 
 # ── Reflection ─────────────────────────────────────────────────────────────────
@@ -329,13 +328,13 @@ class Reflection(Base):
     id: Mapped[int] = Column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[int] = Column(Integer, ForeignKey("runs.id"), nullable=False)
     round_number: Mapped[int] = Column(Integer, nullable=False)
-    parent_candidate_id: Mapped[Optional[int]] = Column(
+    parent_candidate_id: Mapped[int | None] = Column(
         Integer, ForeignKey("candidates.id"), nullable=True
     )
 
-    failure_clusters: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    root_cause_analysis: Mapped[Optional[str]] = Column(Text, nullable=True)
-    improvement_suggestions: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    failure_clusters: Mapped[dict | None] = Column(JSON, nullable=True)
+    root_cause_analysis: Mapped[str | None] = Column(Text, nullable=True)
+    improvement_suggestions: Mapped[dict | None] = Column(JSON, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
 
@@ -348,7 +347,7 @@ class Candidate(Base):
     id: Mapped[int] = Column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[int] = Column(Integer, ForeignKey("runs.id"), nullable=False)
     artifact_version_id: Mapped[int] = Column(Integer, ForeignKey("artifact_versions.id"), nullable=False)
-    parent_candidate_id: Mapped[Optional[int]] = Column(
+    parent_candidate_id: Mapped[int | None] = Column(
         Integer, ForeignKey("candidates.id"), nullable=True
     )
     round_number: Mapped[int] = Column(Integer, nullable=False)
@@ -357,10 +356,10 @@ class Candidate(Base):
     is_pareto_optimal: Mapped[bool] = Column(Boolean, default=False, nullable=False)
     status: Mapped[CandidateStatus] = Column(SAEnum(CandidateStatus), default=CandidateStatus.GENERATED, nullable=False)
 
-    composite_score: Mapped[Optional[float]] = Column(Float, nullable=True)
-    scores: Mapped[Optional[dict]] = Column(JSON, nullable=True)
+    composite_score: Mapped[float | None] = Column(Float, nullable=True)
+    scores: Mapped[dict | None] = Column(JSON, nullable=True)
     passed_constraints: Mapped[bool] = Column(Boolean, default=True, nullable=False)
-    regression_passed: Mapped[Optional[bool]] = Column(Boolean, nullable=True)
+    regression_passed: Mapped[bool | None] = Column(Boolean, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
 
@@ -395,20 +394,20 @@ class Report(Base):
 
     id: Mapped[int] = Column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[int] = Column(Integer, ForeignKey("runs.id"), nullable=False)
-    recommended_candidate_id: Mapped[Optional[int]] = Column(
+    recommended_candidate_id: Mapped[int | None] = Column(
         Integer, ForeignKey("candidates.id"), nullable=True
     )
 
-    summary: Mapped[Optional[str]] = Column(Text, nullable=True)
-    metric_trends: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    candidate_comparison: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    resource_consumption: Mapped[Optional[dict]] = Column(JSON, nullable=True)
-    stop_reason_detail: Mapped[Optional[str]] = Column(Text, nullable=True)
+    summary: Mapped[str | None] = Column(Text, nullable=True)
+    metric_trends: Mapped[dict | None] = Column(JSON, nullable=True)
+    candidate_comparison: Mapped[dict | None] = Column(JSON, nullable=True)
+    resource_consumption: Mapped[dict | None] = Column(JSON, nullable=True)
+    stop_reason_detail: Mapped[str | None] = Column(Text, nullable=True)
 
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
 
     run: Mapped[Run] = relationship("Run", back_populates="reports")
-    recommended_candidate: Mapped[Optional[Candidate]] = relationship("Candidate")
+    recommended_candidate: Mapped[Candidate | None] = relationship("Candidate")
 
 
 # ── RunLog ─────────────────────────────────────────────────────────────────────
@@ -419,6 +418,6 @@ class RunLog(Base):
 
     id: Mapped[int] = Column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[int] = Column(Integer, ForeignKey("runs.id"), nullable=False)
-    phase: Mapped[Optional[str]] = Column(String(50), nullable=True)
+    phase: Mapped[str | None] = Column(String(50), nullable=True)
     message: Mapped[str] = Column(Text, nullable=False)
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)

@@ -8,7 +8,6 @@ Handles:
 """
 
 import logging
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -38,12 +37,10 @@ class RunController:
         db: Session = self.db_session_factory()
         try:
             run = db.query(Run).filter(Run.id == self.run_id).first()
-            if run and (
+            return run is not None and (
                 run.phase == RunPhase.PAUSED
                 or run.stop_reason == "pause_requested"
-            ):
-                return True
-            return False
+            )
         finally:
             db.close()
 
@@ -68,7 +65,7 @@ class RunController:
                 run_id=self.run_id,
                 round_number=round_num,
                 phase=RunPhase(phase),
-                idempotency_key="ck-{}-{}".format(self.run_id, uuid.uuid4().hex[:8]),
+                idempotency_key=f"ck-{self.run_id}-{uuid.uuid4().hex[:8]}",
                 state=state,
             )
             db.add(checkpoint)
@@ -79,7 +76,7 @@ class RunController:
         finally:
             db.close()
 
-    def load_latest_checkpoint(self) -> Optional[dict]:
+    def load_latest_checkpoint(self) -> dict | None:
         """Load the most recent checkpoint for this run."""
         db: Session = self.db_session_factory()
         try:

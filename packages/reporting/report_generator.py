@@ -1,7 +1,6 @@
 """Optimization report generation (D56 — core MVP output)."""
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -11,7 +10,7 @@ class ReportData:
     run_id: int
     task_name: str
     artifact_type: str
-    optimization_goal: Optional[str]
+    optimization_goal: str | None
 
     # Baseline
     baseline_version: str = ""

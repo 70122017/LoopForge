@@ -1,16 +1,17 @@
 """LoopForge API — FastAPI application entry point."""
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-import os
-from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import SQLAlchemyError
 
 from apps.api.app.api.router import api_router
 from apps.api.app.core.config import settings
-from apps.api.app.core.database import engine, Base
+from apps.api.app.core.database import Base, engine
 
 
 @asynccontextmanager
@@ -20,8 +21,8 @@ async def lifespan(app: FastAPI):
     try:
         Base.metadata.create_all(bind=engine)
         print("[STARTUP] Database tables created successfully")
-    except Exception as e:
-        print(f"[STARTUP] Warning: Could not create tables: {e}")
+    except SQLAlchemyError as e:
+        print(f"[STARTUP] Warning: Could not create tables: {type(e).__name__}")
     yield
 
 
@@ -54,7 +55,7 @@ async def health_check():
 
 
 @app.get("/", response_class=HTMLResponse)
-async def root():
+def root():
     """Serve the LoopForge UI prototype."""
     html_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))), "loop-gepa-platform.html")
     if os.path.exists(html_path):

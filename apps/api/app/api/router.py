@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from apps.api.app.api.routes import datasets, projects, runs, sse, tasks, optimization
+from apps.api.app.api.routes import datasets, optimization, projects, runs, sse, tasks
 
 api_router = APIRouter()
 api_router.include_router(projects.router)

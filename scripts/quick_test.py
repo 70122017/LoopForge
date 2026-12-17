@@ -9,8 +9,8 @@ Then edit the PROMPT and TEST_CASES below to test your own prompt.
 """
 
 import asyncio
-from pathlib import Path
 import sys
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -91,9 +91,8 @@ async def main():
         })
 
         status = "PASS" if verdict.is_correct else "FAIL"
-        print("  [{}] Q: {}".format(status, question))
-        print("       Expected: {}  |  Got: {}  |  Score: {:.1f}".format(
-            expected, resp.answer, verdict.score))
+        print(f"  [{status}] Q: {question}")
+        print(f"       Expected: {expected}  |  Got: {resp.answer}  |  Score: {verdict.score:.1f}")
 
     # Summary
     accuracy = correct / len(TEST_CASES) * 100
@@ -103,15 +102,15 @@ async def main():
     print("=" * 60)
     print("  RESULTS")
     print("=" * 60)
-    print("  Accuracy:     {:.1f}% ({}/{})".format(accuracy, correct, len(TEST_CASES)))
-    print("  Avg latency:  {:.1f}ms".format(avg_latency))
+    print(f"  Accuracy:     {accuracy:.1f}% ({correct}/{len(TEST_CASES)})")
+    print(f"  Avg latency:  {avg_latency:.1f}ms")
     print("  Score distribution:")
 
     scores = [r["score"] for r in results]
-    print("    1.0 (perfect):   {}".format(sum(1 for s in scores if s >= 1.0)))
-    print("    0.8 (mostly ok): {}".format(sum(1 for s in scores if 0.7 <= s < 1.0)))
-    print("    0.5 (partial):   {}".format(sum(1 for s in scores if 0.3 <= s < 0.7)))
-    print("    0.0 (wrong):     {}".format(sum(1 for s in scores if s < 0.3)))
+    print(f"    1.0 (perfect):   {sum(1 for s in scores if s >= 1.0)}")
+    print(f"    0.8 (mostly ok): {sum(1 for s in scores if 0.7 <= s < 1.0)}")
+    print(f"    0.5 (partial):   {sum(1 for s in scores if 0.3 <= s < 0.7)}")
+    print(f"    0.0 (wrong):     {sum(1 for s in scores if s < 0.3)}")
 
     # Failed cases detail
     failed = [r for r in results if not r["correct"]]
