@@ -7,11 +7,16 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          # Match the interpreter that produced the frozen upstream ScoreGate decisions.
+          python-version: "3.13.9"
           cache: pip
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev,phase2,skillopt]"
@@ -31,7 +36,18 @@ jobs:
           curl --retry 3 -fsSL "https://codeload.github.com/microsoft/SkillOpt/zip/$rev" -o "vendor-pkgs/skillopt-$rev.zip"
           python -c 'from packages.optimizers.skillopt_runtime import source_bytes; source_bytes()'
       - run: ruff check packages apps tests scripts
-      - run: pytest -q
+      - name: Run offline tests, keeping each module on one runner
+        env:
+          SHARD: ${{ matrix.shard }}
+          COUNT: ${{ strategy.job-total }}
+        run: |
+          suite=()
+          i=0
+          while IFS= read -r -d '' file; do
+            if (( i % COUNT == SHARD )); then suite+=("$file"); fi
+            i=$((i+1))
+          done < <(git ls-files -z 'tests/test_*.py' 'tests/*/test_*.py' 'tests/*_test.py')
+          pytest -q "${suite[@]}"
 
   frontend:
     runs-on: ubuntu-latest

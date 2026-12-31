@@ -19,6 +19,39 @@ from tests.integration.test_web_skillopt import site as site  # noqa: PLC0414
 from tests.integration.test_web_skillopt_defaults import business_job
 
 
+def _consume_edit(replies, system):
+    # SkillOpt runs the failure and success analysts concurrently. Never match
+    # across a merge, a sequential edit, or the next training step.
+    step, stage = replies[0][:2]
+    for i, (current, role, expected, _) in enumerate(replies):
+        if i and (stage != "analyst" or (current, role) != (step, stage)):
+            break
+        if system == expected:
+            return replies.pop(i)[3]
+    pytest.fail(f"Unexpected edit request in step {step}, stage {stage}")
+
+
+def test_parallel_replay_preserves_serial_and_round_boundaries():
+    replies = [
+        (1, "analyst", "success", "keep"),
+        (1, "analyst", "failure", "fix"),
+        (1, "merge", "merge", "both"),
+        (1, "analyst", "next batch", "check"),
+        (2, "analyst", "failure", "another fix"),
+    ]
+    assert _consume_edit(replies, "failure") == "fix"
+    for wrong in ("failure", "merge", "next batch"):
+        with pytest.raises(pytest.fail.Exception):
+            _consume_edit(replies, wrong)
+    assert _consume_edit(replies, "success") == "keep"
+    assert _consume_edit(replies, "merge") == "both"
+    with pytest.raises(pytest.fail.Exception):
+        _consume_edit(replies, "failure")
+    assert _consume_edit(replies, "next batch") == "check"
+    assert _consume_edit(replies, "failure") == "another fix"
+    assert not replies
+
+
 def test_default_skillopt_same_rollouts_and_gate_through_both_entries(site, tmp_path):
     """The legacy three-step parity fixture below cannot verify official epochs."""
     _, factory, models, execute = site
@@ -30,7 +63,7 @@ def test_default_skillopt_same_rollouts_and_gate_through_both_entries(site, tmp_
 
     def record(step, stage, messages, parent):
         response = edit(step, stage, messages, parent)
-        replies.append((messages[0], response))
+        replies.append((step, stage, messages[0], response))
         return response
 
     lane.model.edit = record
@@ -66,9 +99,7 @@ def test_default_skillopt_same_rollouts_and_gate_through_both_entries(site, tmp_
             assert not system.startswith("---")
             return lane.model.answer({"messages": [{"content": system}, {"content": user}]})
         assert not any(text in user for text in hidden)
-        expected_system, response = replies.pop(0)
-        assert system == expected_system
-        return response
+        return _consume_edit(replies, system)
 
     models.respond = replay
     _, summary, report = execute(body)

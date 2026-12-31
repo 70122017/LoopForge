@@ -120,11 +120,16 @@ def test_native_evidence_gate_uses_visible_input_and_partial_errors(tmp_path, ca
             }]})
 
     reflection = Reflector(LLMConfig())
+    subjects = {
+        "train": "Invitation from Example Ltd",
+        "val": "Interview scheduling at Northwind Studio",
+        "gate": "Harbor Press invites you to a final interview",
+    }
     result = run_loopforge(
         seed_prompt=ORIGINAL, train=[_case("train")], validation=[_case("val")], gate=[_case("gate")],
         evaluate=lambda prompt, case: {"prediction": {}, "score": 0.8 if prompt == ORIGINAL else 1.0},
         reflection=reflection, run_dir=tmp_path, seed=1, max_candidates=1,
-        visible_input=lambda case: "Invitation from Example Ltd",
+        visible_input=lambda case: subjects[case["case_id"]],
     )
     assert result["status"] == "completed"
     assert ("mutate" in calls) == allows_change

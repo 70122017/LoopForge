@@ -58,7 +58,8 @@ def test_create_project_rejects_persisted_credentials():
     )
 
     with pytest.raises(HTTPException) as exc_info:
-        asyncio.run(projects.create_project(request, db=object()))
+        db = SimpleNamespace(info={"actor": SimpleNamespace(admin=True)})
+        asyncio.run(projects.create_project(request, db=db))
 
     assert exc_info.value.status_code == 422
     assert "headers.Authorization" in exc_info.value.detail

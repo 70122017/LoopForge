@@ -245,7 +245,9 @@ def metrics(rows):
         "correct_fields": correct,
         "fields": total,
         "field_micro": correct / total if total else None,
-        "field_macro": sum(ratios) / len(ratios) if ratios else None,
+        # The serialized metric is part of the replay digest. Built-in float
+        # summation changed in Python 3.12.
+        "field_macro": math.fsum(ratios) / len(ratios) if ratios else None,
     }
 
 

@@ -52,7 +52,7 @@
 
 ## 快速启动
 
-需要 Python 3.11+ 和 Node.js 20+。以下命令在仓库根目录运行，适用于 macOS 和 Linux。首次安装依赖需要网络。**只看报告和离线复核无需 API Key、订阅或沙箱。**
+推荐使用 **CPython 3.13.9** 和 Node.js 20+。基础包要求 Python 3.11+，逐字节复核历史报告和官方选稿时请使用与 CI 相同的 3.13.9。以下命令适用于 macOS 和 Linux。首次安装依赖需要网络。**只看报告和离线复核无需 API Key、订阅或沙箱。**
 
 ```bash
 git clone https://github.com/70122017/LoopForge.git
@@ -401,7 +401,7 @@ vendor-pkgs/openevals-0.2.6/venv/bin/python -m pip install 'openevals==0.2.6'
 vendor-pkgs/repeat-env/bin/python -m pip install 'inspect-ai==0.3.298'
 ```
 
-浏览器联调需要 Chrome，公开工作簿和沙箱的专用测试还需要对应缓存及工具。版本与依赖以 [CI 配置](.github/workflows/ci.yml) 和 [前端锁文件](apps/web/package-lock.json) 为准。
+浏览器联调需要 Chrome，公开工作簿和沙箱的专用测试还需要对应缓存及工具。[CI](.github/workflows/ci.yml) 按文件把后端测试分成三组并行执行，本地用下列命令一次运行全部测试。前端依赖以[锁文件](apps/web/package-lock.json)为准。
 
 ```bash
 .venv/bin/ruff check packages apps tests scripts
@@ -426,6 +426,8 @@ npm --prefix apps/web run build
 | V1.2 工作簿 | 两次独立执行各 12 题、24 份交付。原样另存通过 0/12，固定脚本 12/12。固定脚本有 6 题缺必要公式，其中 5 题未随输入更新，1 题参考未校准 | `31011` 改 D6 后参考 R6 从 1323.8168 变为 1376.2169，交付仍为原值。独立检查不改变官方分 |
 | V1.3 执行与恢复 | 原站只读归档与新任务共用回执复算。核对误写后恢复、工具失败、回复与文件冲突、缺文件、任务中断及权限。[接口测试](tests/integration/test_evaluation_agent_execution.py) | 缺旧证据时不补推过程。没有运行新模型实验 |
 | 复答依赖核对 | 干净检出发现两项历史回放缺少独立 Inspect AI 解释器。按原版本补齐本机与 CI 安装步骤后，[历史两路及三路对照](tests/integration/test_skillopt_v1_study.py)、[复答评分](tests/integration/test_skillopt_offline.py)与[版本回放](tests/integration/test_skillopt_versions.py)共 14 项通过 | 使用本地模拟及冻结回执，未改评分或选稿 |
+| 旧测试兼容性 | [邮件反思测试](tests/unit/test_phase2_loopforge_arm.py)改用三个不同的模拟输入，[凭据拒存测试](tests/unit/test_sensitive_config.py)补齐当前账号上下文。后端单元测试 447 项通过、4 项跳过 | 保留跨分区查重、权限判断、评分逻辑和原有断言 |
+| 跨环境回放 | Python 3.11 顺序求和导致四条 GEPA 历史路径出现 56 处字段宏平均末位差异。[共用统计](packages/evaluation/comparison.py)改用 `math.fsum` 后与原摘要一致。[并行反思回放](tests/integration/test_optimizer_execution.py)在同一步连续分析请求内按系统指令逐个匹配，不跨越合并或下一轮。针对原失败入口的本地复核 247 项通过、2 项跳过 | 官方 SkillOpt 内部使用解释器求和。回放环境固定为原记录使用的 CPython 3.13.9，保留官方代码、原始分数和全部严格检查 |
 | 公开交付 · 2026-12-31 | 对照公开索引验证冷链导入 32 个题次，门店与图书 52 次执行的报告和逐次证据均逐字节一致。前端 48 项测试、构建与 Ruff 通过。星台回放与 G05 分区专项合计 130 项通过。 | 本次仅整理与离线复核，未调用真实模型、未修改官方优化器或历史成绩 |
 
 <a id="archive-index"></a>

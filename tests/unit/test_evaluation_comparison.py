@@ -2,9 +2,13 @@
 
 import json
 from dataclasses import asdict, replace
+from functools import reduce
+from operator import add
+from types import SimpleNamespace
 
 import pytest
 
+from packages.evaluation import comparison
 from packages.evaluation.comparison import (
     Candidate,
     Case,
@@ -18,6 +22,13 @@ from packages.evaluation.graders import Grader
 
 GOLD = '{"units":5,"paid":true}'
 JSON = Grader(kind="json")
+
+
+def test_replay_macro_matches_the_archive_with_sequential_float_addition(monkeypatch):
+    # Python 3.11 accumulates floats left to right. Reproduce this on newer runtimes.
+    monkeypatch.setattr(comparison, "sum", lambda items: reduce(add, items, 0), raising=False)
+    row = SimpleNamespace(correct="abc", fields="abcde", passed=False)
+    assert comparison.metrics([row] * 10)["field_macro"] == 0.6
 
 
 def plan_for(ids=("initial", "round/1"), gold=GOLD, grader=JSON):
