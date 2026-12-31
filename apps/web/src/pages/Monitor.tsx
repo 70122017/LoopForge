@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import RunPicker from "../components/RunPicker";
+import type { RunInfo } from "../hooks/useApi";
 
 interface ProgressEvent {
   run_id: number;
@@ -41,10 +43,18 @@ const PHASE_ORDER = [
   "regression", "reporting", "completed",
 ];
 
-export default function Monitor() {
+export default function Monitor({requested}:{requested?:number}) {
+  return <section className="view active">
+    <RunPicker view="monitor" requested={requested}>
+      {(id, info) => <LegacyMonitor runId={String(id)} iteration={info?.source_run_id ? info : undefined} />}
+    </RunPicker>
+  </section>;
+}
+
+function LegacyMonitor({runId, iteration}:{runId:string; iteration?:RunInfo}) {
   const [events, setEvents] = useState<ProgressEvent[]>([]);
   const [connected, setConnected] = useState(false);
-  const [runId, setRunId] = useState("");
+
   const [watching, setWatching] = useState(false);
   const eventSourceRef = useRef<EventSource | null>(null);
 
@@ -92,6 +102,7 @@ export default function Monitor() {
     };
   }, []);
 
+  const finished = iteration && ["completed", "failed", "paused"].includes(iteration.phase);
   const progressPct = latestEvent
     ? Math.round((currentPhaseIdx / Math.max(PHASE_ORDER.length - 1, 1)) * 100)
     : 0;
@@ -108,27 +119,25 @@ export default function Monitor() {
 
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="head">
-          <h3>连接监控</h3>
+          <h3>{iteration ? "自动迭代" : "连接监控"}</h3>
           <span className={"tag " + (connected ? "pill done" : "")}>
-            {connected ? "● 已连接" : "○ 未连接"}
+            {iteration ? (finished ? "已结束" : "自动刷新") : connected ? "● 已连接" : "○ 未连接"}
           </span>
         </div>
-        <div className="flex" style={{ gap: 10 }}>
-          <input
-            className="input"
-            style={{ maxWidth: 200 }}
-            placeholder="输入 Run ID"
-            value={runId}
-            onChange={(e) => setRunId(e.target.value)}
-            disabled={watching}
-          />
-          {!watching ? (
-            <button className="btn primary" onClick={startWatch} disabled={!runId}>
-              开始监控
-            </button>
-          ) : (
+        <div className="ev-actions">
+          <strong>运行 #{runId}</strong>
+          {iteration && <span role="status">
+            {PHASE_LABELS[iteration.phase] || "已提交"} · {iteration.current_round} / {iteration.max_rounds} 轮
+          </span>}
+          {(iteration?.phase === "completed" || currentPhase === "completed") &&
+            <a className="btn" href={"#report/" + runId}>查看优化报告 →</a>}
+          {watching ? (
             <button className="btn" onClick={stopWatch}>
               断开
+            </button>
+          ) : !finished && (
+            <button className="btn primary" onClick={startWatch} disabled={!runId}>
+              {iteration ? "查看实时日志" : "开始监控"}
             </button>
           )}
         </div>

@@ -1,0 +1,695 @@
+{
+  "stage": "shared_seed_incomplete",
+  "ledger": {
+    "attempts": [
+      {
+        "run": "observatory-study-01",
+        "requests": 28,
+        "settled": 18,
+        "settled_micro": 10692,
+        "ledger_sha": "4fe8081e4a2dcb1812d9edb4d571be3d51c470eee704d9a4b5fae3713efdeac5",
+        "reserved_or_spent_micro": 398112
+      },
+      {
+        "run": "observatory-study-01-recovery",
+        "requests": 28,
+        "settled": 0,
+        "settled_micro": 0,
+        "ledger_sha": "a5799143741bcfcb6c945a1530deb41da58f9ee44f7da8d37eea1d80ec5ed483",
+        "reserved_or_spent_micro": 1084736
+      },
+      {
+        "run": "observatory-study-01-continue",
+        "requests": 1,
+        "settled": 0,
+        "settled_micro": 0,
+        "ledger_sha": "bd777cd61f2c03d9b236597b6783736ce8c4598d512954af5dcfb853ece1446a",
+        "reserved_or_spent_micro": 38740
+      }
+    ],
+    "requests": 57,
+    "settled": 18,
+    "settled_micro": 10692,
+    "reserved_or_spent_micro": 1521588
+  },
+  "completed_lanes": 0,
+  "external_test_calls": 0,
+  "external_agent_calls": 0,
+  "traces": [
+    {
+      "plan_sha": "e6c409cf827bd894e5b7eca4c1031e7e2c718e319a6c3a12f498b5d27e9fe81d",
+      "run": "observatory-study-01",
+      "terminal_http_status": 429,
+      "reservations_and_usage": [
+        {
+          "n": 1,
+          "label": "shared",
+          "job": "f87a3d461b152cf65e922bc99145aebb4004e6e7f2fbcd8440170ab88cf96119",
+          "reserved": 38740
+        },
+        {
+          "n": 2,
+          "label": "shared",
+          "job": "84982e3a5fa7c3491d140417691985d9c59fc17706922917558e6cf35a24c5d5",
+          "reserved": 38738
+        },
+        {
+          "n": 3,
+          "label": "shared",
+          "job": "b9eadf80f7fcdbd759194661d11f5898f51ca09c5d566a102b1528cd362f6616",
+          "reserved": 38740
+        },
+        {
+          "n": 4,
+          "label": "shared",
+          "job": "f846b42a215cd6616b8e03c0fea51b1df5edd2c2d8095452cc529390a7f40776",
+          "reserved": 38738
+        },
+        {
+          "n": 5,
+          "label": "shared",
+          "job": "8eb8eabf83e5fefe3a17493eabca8fdbae679ec5155d43444179ddfa3f23fb39",
+          "reserved": 38738
+        },
+        {
+          "n": 6,
+          "label": "shared",
+          "job": "948ab8516d147014fa7a3ed5ff4e8b45c716054e8e60d9fa7af653a3789fda9e",
+          "reserved": 38740
+        },
+        {
+          "n": 7,
+          "label": "shared",
+          "job": "42d9e643603db17f3e080c6181c42d9fe0a9893f5af706838abe44db6d36265f",
+          "reserved": 38738
+        },
+        {
+          "n": 8,
+          "label": "shared",
+          "job": "2816345ae0be42899806d8873b7ad6ca815821a7badecb2d1bb69ed43b854552",
+          "reserved": 38740
+        },
+        {
+          "n": 9,
+          "label": "shared",
+          "job": "72b710de6c9c37ac4a73cc237bf67ec187f894b8f3ef39118558c31cd71e6bd7",
+          "reserved": 38738
+        },
+        {
+          "n": 10,
+          "label": "shared",
+          "job": "2e800f95ca5ccbc2f9b4e54da00cf4c07356b413656e88c1ef176424f7261a18",
+          "reserved": 38738
+        },
+        {
+          "n": 11,
+          "label": "shared",
+          "job": "cc037ef68ff03a1616048410bdf2fc6a7b712f0cc8e9cb0c45cb4e84afbd3f34",
+          "reserved": 38740
+        },
+        {
+          "n": 7,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 499
+        },
+        {
+          "n": 12,
+          "label": "shared",
+          "job": "330d8eea513e05d2aed94e66b2e058a01a3d3b5d6378f6ca94142d385539caf6",
+          "reserved": 38740
+        },
+        {
+          "n": 4,
+          "input": 205,
+          "output": 32,
+          "cost": 666,
+          "elapsed_ms": 526
+        },
+        {
+          "n": 13,
+          "label": "shared",
+          "job": "5dbe1c0ea1acea2a7510433a955ece1f4f267b1d7f92ad47627207d74cc59eb9",
+          "reserved": 38746
+        },
+        {
+          "n": 5,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 529
+        },
+        {
+          "n": 14,
+          "label": "shared",
+          "job": "64943c65a683f24358d7e64e262664dd6aca58063b1b99e4fcaf76ba40fed1a6",
+          "reserved": 38744
+        },
+        {
+          "n": 2,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 553
+        },
+        {
+          "n": 15,
+          "label": "shared",
+          "job": "7297be1b1ab5f0d3a732a0cf1c90494473210efc83d050550b1d14412a32f8fd",
+          "reserved": 38744
+        },
+        {
+          "n": 9,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 588
+        },
+        {
+          "n": 16,
+          "label": "shared",
+          "job": "99a3c61f81cc83394b0cdf6ad13318f99414043e4e3e61ff721e0aa93db4db82",
+          "reserved": 38744
+        },
+        {
+          "n": 17,
+          "label": "shared",
+          "job": "6f7ca71566a2ff5b36b1c445ca2a9c0313d5550909f884d0a23f0aca1fd64bcc",
+          "reserved": 38740
+        },
+        {
+          "n": 10,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 617
+        },
+        {
+          "n": 18,
+          "label": "shared",
+          "job": "ac76b5149352b33fe6b1058c0b0e07be79099e13e6f159823575a36f52f398ab",
+          "reserved": 38740
+        },
+        {
+          "n": 1,
+          "input": 205,
+          "output": 20,
+          "cost": 570,
+          "elapsed_ms": 698
+        },
+        {
+          "n": 19,
+          "label": "shared",
+          "job": "2218466128e4f0936c306a06246135ac3ff458d8b9ca80829722fb3e5cb631f3",
+          "reserved": 38738
+        },
+        {
+          "n": 20,
+          "label": "shared",
+          "job": "7c919dc66710668984a7bdd4f5a292f6c56627345acc2bf46032ec1a203e525e",
+          "reserved": 38738
+        },
+        {
+          "n": 21,
+          "label": "shared",
+          "job": "e817e8a354cb048c92832b9ee2b08075e53c32eeaa7c81323dece1afba05dc40",
+          "reserved": 38744
+        },
+        {
+          "n": 22,
+          "label": "shared",
+          "job": "0c1647fda8fc2b5cb443f8b4f4e3fc765322d69556887482ce76aac227a8f8c8",
+          "reserved": 38746
+        },
+        {
+          "n": 8,
+          "input": 206,
+          "output": 32,
+          "cost": 668,
+          "elapsed_ms": 830
+        },
+        {
+          "n": 23,
+          "label": "shared",
+          "job": "7e7dfae458236d328b0eeeeecf628f0fac16d4a57fdf7fd56a390964167281b1",
+          "reserved": 38744
+        },
+        {
+          "n": 12,
+          "input": 206,
+          "output": 21,
+          "cost": 580,
+          "elapsed_ms": 353
+        },
+        {
+          "n": 24,
+          "label": "shared",
+          "job": "0386a945b4d5207642e12b25cf3c2a1856cdadfa9250c10c7fdd1457254865a2",
+          "reserved": 38744
+        },
+        {
+          "n": 11,
+          "input": 206,
+          "output": 21,
+          "cost": 580,
+          "elapsed_ms": 584
+        },
+        {
+          "n": 25,
+          "label": "shared",
+          "job": "f255d0f7b0bf9f2cec38111e35e2bc6f24ec013a101da4240d3756222110d8f9",
+          "reserved": 38738
+        },
+        {
+          "n": 26,
+          "label": "shared",
+          "job": "92a8a4829ce5adf033a49735282563df0e55c3f4dc8f615120f9f7ec8ce49c8e",
+          "reserved": 38740
+        },
+        {
+          "n": 27,
+          "label": "shared",
+          "job": "1af3c34d1c40d86d2811b01e73fa5502dee9b169b2436600a5ddba590f1a810d",
+          "reserved": 38740
+        },
+        {
+          "n": 28,
+          "label": "shared",
+          "job": "cea71ff622448bc0a2d59b5548563ab4c44880a974b0f36eac5df3406e4c6c64",
+          "reserved": 38738
+        },
+        {
+          "n": 13,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 504
+        },
+        {
+          "n": 15,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 509
+        },
+        {
+          "n": 27,
+          "input": 204,
+          "output": 21,
+          "cost": 576,
+          "elapsed_ms": 355
+        },
+        {
+          "n": 20,
+          "input": 205,
+          "output": 20,
+          "cost": 570,
+          "elapsed_ms": 567
+        },
+        {
+          "n": 14,
+          "input": 206,
+          "output": 20,
+          "cost": 572,
+          "elapsed_ms": 790
+        },
+        {
+          "n": 19,
+          "input": 205,
+          "output": 20,
+          "cost": 570,
+          "elapsed_ms": 631
+        },
+        {
+          "n": 26,
+          "input": 204,
+          "output": 32,
+          "cost": 664,
+          "elapsed_ms": 428
+        },
+        {
+          "n": 28,
+          "input": 204,
+          "output": 33,
+          "cost": 672,
+          "elapsed_ms": 494
+        }
+      ],
+      "response_metadata": [
+        {
+          "id_sha": "8d2767c9baaa08669ebecd15e55ef169a2e4482308a0ed2680910c7c92c214a1",
+          "request_sha": "42d9e643603db17f3e080c6181c42d9fe0a9893f5af706838abe44db6d36265f",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "69a0535bb1c0ac69ec5a402b383a5be7e3ab01a84b4b9c788e2a663b82a9ced3",
+          "request_sha": "f846b42a215cd6616b8e03c0fea51b1df5edd2c2d8095452cc529390a7f40776",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 205,
+          "output": 32,
+          "cached": 0
+        },
+        {
+          "id_sha": "34b8637dfeb751410d4bd10f52b15e0ec67cf88011282c4f3473c091ec8610c3",
+          "request_sha": "8eb8eabf83e5fefe3a17493eabca8fdbae679ec5155d43444179ddfa3f23fb39",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "d3530f0b9aee9de1d59a19158bc91bfbb525de251207e39b53deec9ae1c6ba81",
+          "request_sha": "84982e3a5fa7c3491d140417691985d9c59fc17706922917558e6cf35a24c5d5",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "3163839875686d997d73c30edf0f16de06606bb02dd3bcbbbe832610a827d0df",
+          "request_sha": "72b710de6c9c37ac4a73cc237bf67ec187f894b8f3ef39118558c31cd71e6bd7",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "834bdb23860141cd62d0f20f8dad213161aaf97e1416aace2bf2ec2f430c3410",
+          "request_sha": "2e800f95ca5ccbc2f9b4e54da00cf4c07356b413656e88c1ef176424f7261a18",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "0ca25a43965eae0074c4e7b55fe8c3490cc20ba26387c176cacb8b968880bd01",
+          "request_sha": "f87a3d461b152cf65e922bc99145aebb4004e6e7f2fbcd8440170ab88cf96119",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 205,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "4ecb5a3461dc8a0c172af04a3decf8dc9f18318a98dfc80c1b30b485de8a513b",
+          "request_sha": "2816345ae0be42899806d8873b7ad6ca815821a7badecb2d1bb69ed43b854552",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 32,
+          "cached": 0
+        },
+        {
+          "id_sha": "aaa644de17964bb4f4dd160ecaa5365ee7f0962c8e92f53a53675ada61c0ad65",
+          "request_sha": "330d8eea513e05d2aed94e66b2e058a01a3d3b5d6378f6ca94142d385539caf6",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 21,
+          "cached": 0
+        },
+        {
+          "id_sha": "204a463b2a5cb6afbebefc8b7bda06db8325fa04193e52f13538e988fa666080",
+          "request_sha": "cc037ef68ff03a1616048410bdf2fc6a7b712f0cc8e9cb0c45cb4e84afbd3f34",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 21,
+          "cached": 0
+        },
+        {
+          "id_sha": "137a7f3dcbfeec2514d5279be8800d7d7d0d0f11790640c3ffec1c165a7edd52",
+          "request_sha": "5dbe1c0ea1acea2a7510433a955ece1f4f267b1d7f92ad47627207d74cc59eb9",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "0a748d55218cf5b6e5aa0825074900833d0dadcbc457f88aff2d64785e3fa1a1",
+          "request_sha": "7297be1b1ab5f0d3a732a0cf1c90494473210efc83d050550b1d14412a32f8fd",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "9eb1bb5a3a4939aa3b7bb5fb54103fd39412537498147f183d9063b4ddf11a63",
+          "request_sha": "1af3c34d1c40d86d2811b01e73fa5502dee9b169b2436600a5ddba590f1a810d",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 204,
+          "output": 21,
+          "cached": 0
+        },
+        {
+          "id_sha": "eda1c4b86d85289770fe4672e974d3556e93142e5808b6ffab004f66ea89530f",
+          "request_sha": "7c919dc66710668984a7bdd4f5a292f6c56627345acc2bf46032ec1a203e525e",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 205,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "f8418d1b0ca2efc1f0d9fbb903aa5015e68c2e48faaf3e13387703ef035566bf",
+          "request_sha": "64943c65a683f24358d7e64e262664dd6aca58063b1b99e4fcaf76ba40fed1a6",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 206,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "8a13912eabb9186cb736467196f1a8477643fd406019c433fe205f26289f1aec",
+          "request_sha": "2218466128e4f0936c306a06246135ac3ff458d8b9ca80829722fb3e5cb631f3",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 205,
+          "output": 20,
+          "cached": 0
+        },
+        {
+          "id_sha": "c3911d4643051fef051103b60220cc4c2a573b33f1d218d4c864d83dc4cf3b1d",
+          "request_sha": "92a8a4829ce5adf033a49735282563df0e55c3f4dc8f615120f9f7ec8ce49c8e",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 204,
+          "output": 32,
+          "cached": 0
+        },
+        {
+          "id_sha": "96245225bf0da60c241fd37c885f36a0afbda3199066842cf26648962bf181a2",
+          "request_sha": "cea71ff622448bc0a2d59b5548563ab4c44880a974b0f36eac5df3406e4c6c64",
+          "model": "deepseek-flash",
+          "finish": "stop",
+          "input": 204,
+          "output": 33,
+          "cached": 0
+        }
+      ]
+    },
+    {
+      "plan_sha": "b60955a9963f92d0e218d1e2e06768cfdc950cceb28a53ed2d9d978f1dbe1e64",
+      "run": "observatory-study-01-recovery",
+      "terminal_http_status": 402,
+      "reservations_and_usage": [
+        {
+          "n": 1,
+          "label": "shared",
+          "job": "f87a3d461b152cf65e922bc99145aebb4004e6e7f2fbcd8440170ab88cf96119",
+          "reserved": 38740
+        },
+        {
+          "n": 2,
+          "label": "shared",
+          "job": "948ab8516d147014fa7a3ed5ff4e8b45c716054e8e60d9fa7af653a3789fda9e",
+          "reserved": 38740
+        },
+        {
+          "n": 3,
+          "label": "shared",
+          "job": "b9eadf80f7fcdbd759194661d11f5898f51ca09c5d566a102b1528cd362f6616",
+          "reserved": 38740
+        },
+        {
+          "n": 4,
+          "label": "shared",
+          "job": "f846b42a215cd6616b8e03c0fea51b1df5edd2c2d8095452cc529390a7f40776",
+          "reserved": 38738
+        },
+        {
+          "n": 5,
+          "label": "shared",
+          "job": "8eb8eabf83e5fefe3a17493eabca8fdbae679ec5155d43444179ddfa3f23fb39",
+          "reserved": 38738
+        },
+        {
+          "n": 6,
+          "label": "shared",
+          "job": "84982e3a5fa7c3491d140417691985d9c59fc17706922917558e6cf35a24c5d5",
+          "reserved": 38738
+        },
+        {
+          "n": 7,
+          "label": "shared",
+          "job": "42d9e643603db17f3e080c6181c42d9fe0a9893f5af706838abe44db6d36265f",
+          "reserved": 38738
+        },
+        {
+          "n": 8,
+          "label": "shared",
+          "job": "2816345ae0be42899806d8873b7ad6ca815821a7badecb2d1bb69ed43b854552",
+          "reserved": 38740
+        },
+        {
+          "n": 9,
+          "label": "shared",
+          "job": "72b710de6c9c37ac4a73cc237bf67ec187f894b8f3ef39118558c31cd71e6bd7",
+          "reserved": 38738
+        },
+        {
+          "n": 10,
+          "label": "shared",
+          "job": "2e800f95ca5ccbc2f9b4e54da00cf4c07356b413656e88c1ef176424f7261a18",
+          "reserved": 38738
+        },
+        {
+          "n": 11,
+          "label": "shared",
+          "job": "cc037ef68ff03a1616048410bdf2fc6a7b712f0cc8e9cb0c45cb4e84afbd3f34",
+          "reserved": 38740
+        },
+        {
+          "n": 12,
+          "label": "shared",
+          "job": "330d8eea513e05d2aed94e66b2e058a01a3d3b5d6378f6ca94142d385539caf6",
+          "reserved": 38740
+        },
+        {
+          "n": 13,
+          "label": "shared",
+          "job": "5dbe1c0ea1acea2a7510433a955ece1f4f267b1d7f92ad47627207d74cc59eb9",
+          "reserved": 38746
+        },
+        {
+          "n": 14,
+          "label": "shared",
+          "job": "64943c65a683f24358d7e64e262664dd6aca58063b1b99e4fcaf76ba40fed1a6",
+          "reserved": 38744
+        },
+        {
+          "n": 15,
+          "label": "shared",
+          "job": "7297be1b1ab5f0d3a732a0cf1c90494473210efc83d050550b1d14412a32f8fd",
+          "reserved": 38744
+        },
+        {
+          "n": 16,
+          "label": "shared",
+          "job": "99a3c61f81cc83394b0cdf6ad13318f99414043e4e3e61ff721e0aa93db4db82",
+          "reserved": 38744
+        },
+        {
+          "n": 17,
+          "label": "shared",
+          "job": "6f7ca71566a2ff5b36b1c445ca2a9c0313d5550909f884d0a23f0aca1fd64bcc",
+          "reserved": 38740
+        },
+        {
+          "n": 18,
+          "label": "shared",
+          "job": "ac76b5149352b33fe6b1058c0b0e07be79099e13e6f159823575a36f52f398ab",
+          "reserved": 38740
+        },
+        {
+          "n": 19,
+          "label": "shared",
+          "job": "2218466128e4f0936c306a06246135ac3ff458d8b9ca80829722fb3e5cb631f3",
+          "reserved": 38738
+        },
+        {
+          "n": 20,
+          "label": "shared",
+          "job": "7c919dc66710668984a7bdd4f5a292f6c56627345acc2bf46032ec1a203e525e",
+          "reserved": 38738
+        },
+        {
+          "n": 21,
+          "label": "shared",
+          "job": "e817e8a354cb048c92832b9ee2b08075e53c32eeaa7c81323dece1afba05dc40",
+          "reserved": 38744
+        },
+        {
+          "n": 22,
+          "label": "shared",
+          "job": "0c1647fda8fc2b5cb443f8b4f4e3fc765322d69556887482ce76aac227a8f8c8",
+          "reserved": 38746
+        },
+        {
+          "n": 23,
+          "label": "shared",
+          "job": "7e7dfae458236d328b0eeeeecf628f0fac16d4a57fdf7fd56a390964167281b1",
+          "reserved": 38744
+        },
+        {
+          "n": 24,
+          "label": "shared",
+          "job": "0386a945b4d5207642e12b25cf3c2a1856cdadfa9250c10c7fdd1457254865a2",
+          "reserved": 38744
+        },
+        {
+          "n": 25,
+          "label": "shared",
+          "job": "f255d0f7b0bf9f2cec38111e35e2bc6f24ec013a101da4240d3756222110d8f9",
+          "reserved": 38738
+        },
+        {
+          "n": 26,
+          "label": "shared",
+          "job": "92a8a4829ce5adf033a49735282563df0e55c3f4dc8f615120f9f7ec8ce49c8e",
+          "reserved": 38740
+        },
+        {
+          "n": 27,
+          "label": "shared",
+          "job": "1af3c34d1c40d86d2811b01e73fa5502dee9b169b2436600a5ddba590f1a810d",
+          "reserved": 38740
+        },
+        {
+          "n": 28,
+          "label": "shared",
+          "job": "cea71ff622448bc0a2d59b5548563ab4c44880a974b0f36eac5df3406e4c6c64",
+          "reserved": 38738
+        }
+      ],
+      "response_metadata": []
+    },
+    {
+      "plan_sha": "292e8af63fb4323df110a776cf3742da95dcb340bc56522a667c2d49f6de9db8",
+      "run": "observatory-study-01-continue",
+      "terminal_http_status": 402,
+      "reservations_and_usage": [
+        {
+          "n": 1,
+          "label": "shared",
+          "job": "f87a3d461b152cf65e922bc99145aebb4004e6e7f2fbcd8440170ab88cf96119",
+          "reserved": 38740
+        }
+      ],
+      "response_metadata": []
+    }
+  ]
+}

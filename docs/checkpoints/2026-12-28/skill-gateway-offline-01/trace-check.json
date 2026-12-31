@@ -1,0 +1,70 @@
+{
+  "source_sha256": "20a92eb3e455876a5b5afc0b37719fe85d582980baf40588d6bd6794c9ee9d5a",
+  "mode": "historical traces only",
+  "events": [
+    {
+      "job": "rental-dispatch-opencode-with-r01-attempt002",
+      "label": "rental-B",
+      "group": "B",
+      "case": "r01",
+      "attempt": 2,
+      "requests": [
+        1,
+        3
+      ],
+      "last_completed": "skill",
+      "settled": true,
+      "local_failure": "tool scope",
+      "http_status": 403,
+      "retryable": false,
+      "rejected_tool": null,
+      "rejected_args": null,
+      "harbor_error": "NonZeroAgentExitCodeError",
+      "trace_sha": "77eae6b635041a411bb0f5298dcc86ed99988eb5b8cced5ecff209ce48aa5117"
+    },
+    {
+      "job": "rental-dispatch-opencode-without-r01-attempt001",
+      "label": "rental-B",
+      "group": "A",
+      "case": "r01",
+      "attempt": 1,
+      "requests": [
+        16,
+        17
+      ],
+      "last_completed": "read",
+      "settled": true,
+      "local_failure": "tool scope",
+      "http_status": 403,
+      "retryable": false,
+      "rejected_tool": null,
+      "rejected_args": null,
+      "harbor_error": "NonZeroAgentExitCodeError",
+      "trace_sha": "b9b0986901b540e17518923e6d216b55ad511d8ac669292e8ea5fd43f1173f96"
+    },
+    {
+      "job": "airing-clearance-opencode-without-a01-attempt002",
+      "label": "airing-B",
+      "group": "A",
+      "case": "a01",
+      "attempt": 2,
+      "requests": [
+        124,
+        126
+      ],
+      "last_completed": "read",
+      "settled": true,
+      "local_failure": "tool scope",
+      "http_status": 403,
+      "retryable": false,
+      "rejected_tool": null,
+      "rejected_args": null,
+      "harbor_error": "NonZeroAgentExitCodeError",
+      "trace_sha": "3475ae735eb3a252ec3dd9f64f5ee95a041874f8b4e5830e639f4e249b0ae34b"
+    }
+  ],
+  "old_simulated_tool_schemas_checked": {
+    "with": 14,
+    "without": 12
+  }
+}

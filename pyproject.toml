@@ -5,10 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "loopforge"
 version = "0.1.0"
-description = "LoopForge - Prompt & Skills Auto-Optimization Platform (reflective, GEPA-inspired baseline)"
+description = "Evaluate and iterate on prompts and skills, and audit agent actions and file delivery."
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110.0",
+    "openpyxl>=3.1.5,<4",
     "uvicorn[standard]>=0.27.0",
     "sqlalchemy>=2.0.25",
     "pymysql>=1.1.0",
@@ -16,13 +17,19 @@ dependencies = [
     "celery[redis]>=5.3.6",
     "redis>=5.0.1",
     "pydantic>=2.6.0",
+    "PyYAML>=6.0",
+    "jsonschema>=4.18,<5",
     "pydantic-settings>=2.1.0",
     "httpx[socks]>=0.27.0",
+    "cryptography>=43",
+    "httpcore>=1.0.5,<2",
     "sse-starlette>=1.8.2",
 ]
 
 [project.optional-dependencies]
 phase2 = ["gepa==0.1.4", "requests>=2.31"]
+skillopt = ["skillopt==0.2.0"]
+writing = ["openevals==0.2.6"]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
@@ -32,6 +39,12 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["apps", "apps.api", "apps.api.*", "apps.worker", "apps.worker.*", "packages", "packages.*", "phase2"]
+
+# The 0.2.0 wheel lacks the upstream Markdown templates for autonomous patch mode.
+[tool.setuptools.package-data]
+"packages.benchmark" = ["spreadsheet_probes.json"]
+"packages.optimizers" = ["skillopt_prompts/*.md", "skillopt_prompts/LICENSE"]
+"packages.benchmark.native_reproduction" = ["*.json", "gepa-source.zip"]
 
 [tool.ruff]
 line-length = 100

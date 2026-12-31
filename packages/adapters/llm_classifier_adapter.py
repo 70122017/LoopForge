@@ -15,7 +15,13 @@ from packages.adapters.protocol import (
     TraceData,
     UsageData,
 )
-from packages.loop_core.llm_client import LLMClient, LLMConfig
+from packages.loop_core.llm_client import (
+    LLMClient,
+    LLMConfig,
+    LLMOutputError,
+    LLMProviderError,
+    completion_error,
+)
 
 
 class LLMClassifierAdapter(BaseAdapter):
@@ -25,7 +31,8 @@ class LLMClassifierAdapter(BaseAdapter):
     让 LLM 输出分类结果。Prompt 质量直接决定分类准确率。
     """
 
-    def __init__(self, config: LLMConfig, log=None):
+    def __init__(self, config: LLMConfig, log=None, *, full_output: bool = False):
+        self.full_output = full_output
         self.config = config
         self.llm = LLMClient(config, log=log)
 
@@ -37,18 +44,33 @@ class LLMClassifierAdapter(BaseAdapter):
             {"role": "user", "content": question},
         ]
         try:
-            resp = await self.llm.chat(messages, temperature=0.0, max_tokens=60, tag="classifier")
-            answer = (resp.content or "").strip()
+            full_limit = self.config.max_tokens
+            if not self.config.exchange:
+                full_limit = min(1024, full_limit)
+            resp = await self.llm.chat(
+                messages, temperature=0.0,
+                max_tokens=full_limit if self.full_output else 60,
+                response_format={"type": "json_object"} if self.config.json_output else None,
+                tag="classifier",
+            )
+            answer = (resp.content or "") if self.full_output else (resp.content or "").strip()
             intent = self._extract_intent(answer)
             latency_ms = (time.time() - start) * 1000
             return AdapterResponse(
                 answer=answer,
                 trace=TraceData(intent=intent, tool_calls=[], field_mappings=[], steps=[]),
-                usage=UsageData(
-                    input_tokens=resp.usage.input_tokens,
-                    output_tokens=resp.usage.output_tokens,
+                error=completion_error(resp.finish_reason) if self.full_output else None,
+                usage=(
+                    UsageData(resp.usage.input_tokens, resp.usage.output_tokens)
+                    if resp.usage.reported else None
                 ),
                 latency_ms=latency_ms,
+            )
+        except LLMOutputError as exc:
+            return AdapterResponse(
+                error=str(exc),
+                usage=UsageData(exc.usage.input_tokens, exc.usage.output_tokens),
+                latency_ms=(time.time() - start) * 1000,
             )
         except ADAPTER_REQUEST_ERRORS as e:
             latency_ms = (time.time() - start) * 1000
@@ -107,7 +129,7 @@ class LLMClassifierAdapter(BaseAdapter):
                 tag="health_check",
             )
             return True
-        except ADAPTER_REQUEST_ERRORS:
+        except (*ADAPTER_REQUEST_ERRORS, LLMProviderError):
             return False
 
     async def close(self) -> None:

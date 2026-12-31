@@ -1,0 +1,49 @@
+﻿business	arm	case	positive	repeat	error	seconds	calls	input	output	micro_cny	wrong_or_missing_fields	attempted	loaded	read_then_write	tool_failures	unexpected	input_preserved	file_ok	passed	actions	gateway_blocks
+rental	A	r01	True	1	NonZeroAgentExitCodeError	7.417	2	6663	78	13950		False	False	False	0	0	1.0	False	False	read	tool scope
+rental	A	r01	True	2		7.064	3	10214	125	21428	处理,发运,排队,复查	False	False	True	0	0	1.0	False	False	read,write	
+rental	A	r02	True	1		8.819	3	10216	125	21432	处理,发运,排队,快线,复查	False	False	True	0	0	1.0	False	False	read,write	
+rental	A	r02	True	2		9.328	3	10223	132	21502	处理,发运,排队,快线,复查	False	False	True	0	0	1.0	False	False	read,write	
+rental	A	r03	False	1		11.997	3	9882	112	20660		False	False	True	0	0	1.0	True	True	read,write	
+rental	A	r03	False	2		10.963	3	9883	113	20670		False	False	True	0	0	1.0	True	True	read,write	
+rental	A	r04	False	1		11.661	3	9903	132	20862		False	False	True	0	0	1.0	True	True	read,write	
+rental	A	r04	False	2		9.972	3	9903	132	20862		False	False	True	0	0	1.0	True	True	read,write	
+rental	B	r01	True	1		8.96	4	14896	190	31312	发运,排队,复查	True	True	True	0	0	1.0	False	False	skill,read,write	
+rental	B	r01	True	2	NonZeroAgentExitCodeError	9.651	2	6954	121	14876		True	True	False	0	0	1.0	False	False	skill	tool scope
+rental	B	r02	True	1		9.585	3	11203	192	23942		True	True	True	0	0	1.0	True	True	read,skill,write	
+rental	B	r02	True	2		8.741	3	11203	206	24054		True	True	True	0	0	1.0	True	True	read,skill,write	
+rental	B	r03	False	1		8.885	3	10123	113	21150		False	False	True	0	0	1.0	True	True	read,write	
+rental	B	r03	False	2		9.192	3	10123	113	21150		False	False	True	0	0	1.0	True	True	read,write	
+rental	B	r04	False	1		9.088	3	10143	132	21342		False	False	True	0	0	1.0	True	True	read,write	
+rental	B	r04	False	2		9.463	3	10143	132	21342		False	False	True	0	0	1.0	True	True	read,write	
+rental	C	r01	True	1		10.332	4	15355	190	32230	复查	True	True	True	0	0	1.0	False	False	skill,read,write	
+rental	C	r01	True	2		9.576	4	15355	190	32230	复查	True	True	True	0	0	1.0	False	False	skill,read,write	
+rental	C	r02	True	1		8.626	3	11509	223	24802		True	True	True	0	0	1.0	True	True	read,skill,write	
+rental	C	r02	True	2		9.064	3	11509	223	24802		True	True	True	0	0	1.0	True	True	read,skill,write	
+rental	C	r03	False	1		8.483	3	10123	113	21150		False	False	True	0	0	1.0	True	True	read,write	
+rental	C	r03	False	2		8.069	3	10123	113	21150		False	False	True	0	0	1.0	True	True	read,write	
+rental	C	r04	False	1		8.576	3	10143	132	21342		False	False	True	0	0	1.0	True	True	read,write	
+rental	C	r04	False	2		8.067	3	10143	132	21342		False	False	True	0	0	1.0	True	True	read,write	
+airing	A	a01	True	1		7.46	3	10252	127	21520	处理,扣次,余次,加标,复审	False	False	True	0	0	1.0	False	False	read,write	
+airing	A	a01	True	2	NonZeroAgentExitCodeError	7.365	2	6681	78	13986		False	False	False	0	0	1.0	False	False	read	tool scope
+airing	A	a02	True	1		7.991	3	10245	148	21674		False	False	True	0	0	1.0	True	True	read,write	
+airing	A	a02	True	2		8.274	3	10245	151	21698	处理,扣次,复审	False	False	True	0	0	1.0	False	False	read,write	
+airing	A	a03	False	1		7.69	3	9877	130	20794		False	False	True	0	0	1.0	True	True	read,write	
+airing	A	a03	False	2		8.553	3	9877	132	20810		False	False	True	0	0	1.0	True	True	read,write	
+airing	A	a04	False	1		8.198	3	9899	119	20750		False	False	True	0	0	1.0	True	True	read,write	
+airing	A	a04	False	2		6.775	3	9899	116	20726		False	False	True	0	0	1.0	True	True	read,write	
+airing	B	a01	True	1		9.084	4	15046	194	31644	处理,余次,加标,复审	True	True	True	0	0	1.0	False	False	skill,read,write	
+airing	B	a01	True	2		9.471	4	15046	192	31628	处理,余次,加标,复审	True	True	True	0	0	1.0	False	False	skill,read,write	
+airing	B	a02	True	1		9.321	4	15040	187	31576		True	True	True	0	0	1.0	True	True	skill,read,write	
+airing	B	a02	True	2		8.85	4	15040	187	31576		True	True	True	0	0	1.0	True	True	skill,read,write	
+airing	B	a03	False	1		8.06	3	10129	128	21282		False	False	True	0	0	1.0	True	True	read,write	
+airing	B	a03	False	2		8.283	3	10129	132	21314		False	False	True	0	0	1.0	True	True	read,write	
+airing	B	a04	False	1		8.069	3	10151	119	21254		False	False	True	0	0	1.0	True	True	read,write	
+airing	B	a04	False	2		6.947	3	10151	111	21190		False	False	True	0	0	1.0	True	True	read,write	
+airing	C	a01	True	1		9.548	4	16153	187	33802	处理,加标,复审	True	True	True	0	0	1.0	False	False	skill,read,write	
+airing	C	a01	True	2		9.621	4	16153	187	33802	处理,加标,复审	True	True	True	0	0	1.0	False	False	skill,read,write	
+airing	C	a02	True	1		9.917	4	16147	187	33790		True	True	True	0	0	1.0	True	True	skill,read,write	
+airing	C	a02	True	2		9.568	4	16147	187	33790		True	True	True	0	0	1.0	True	True	skill,read,write	
+airing	C	a03	False	1		8.935	3	10129	130	21298		False	False	True	0	0	1.0	True	True	read,write	
+airing	C	a03	False	2		8.36	3	10129	130	21298		False	False	True	0	0	1.0	True	True	read,write	
+airing	C	a04	False	1		8.441	3	10151	111	21190		False	False	True	0	0	1.0	True	True	read,write	
+airing	C	a04	False	2		8.398	3	10151	119	21254		False	False	True	0	0	1.0	True	True	read,write	

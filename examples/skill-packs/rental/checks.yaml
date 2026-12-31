@@ -1,0 +1,32 @@
+# Public output contracts. Each profile matches field names in the request.
+- fields:
+    处理: {type: string, enum: [关闭, 等款, 候补, 分发, 全发]}
+    发运: {type: integer, minimum: 0}
+    排队: {type: integer, minimum: 0}
+    快线: {type: boolean}
+    复查: {type: boolean}
+  rules:
+    - when: {properties: {处理: {const: 分发}}}
+      require: {properties: {发运: {minimum: 1}, 排队: {minimum: 1}, 复查: {const: true}}}
+      hint: 分发应同时有发运和排队数量，并须复查。请重新核对库存和分支。
+    - when: {properties: {处理: {const: 全发}}}
+      require: {properties: {发运: {minimum: 1}, 排队: {const: 0}}}
+      hint: 全发时应有发运且没有排队。
+    - when: {properties: {处理: {enum: [关闭, 等款]}}}
+      require: {properties: {发运: {const: 0}, 排队: {const: 0}}}
+      hint: 关闭或等款时不发运也不排队。
+    - when: {properties: {处理: {const: 候补}}}
+      require: {properties: {发运: {const: 0}, 排队: {minimum: 1}}}
+      hint: 候补时不发运，未满足需求进队。
+    - when: {properties: {快线: {const: true}}}
+      require: {properties: {发运: {minimum: 2}}}
+      hint: 核对快线所需的最低发运量。
+- fields:
+    不同批号数: {type: integer, minimum: 0}
+- fields:
+    运单号: {type: string}
+    库位: {type: string}
+- fields:
+    修好灯具: {type: integer, minimum: 0}
+- fields:
+    退出客户: {type: string}

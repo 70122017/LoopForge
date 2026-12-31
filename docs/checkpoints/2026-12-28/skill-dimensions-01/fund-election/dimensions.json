@@ -1,0 +1,407 @@
+{
+  "arms": {
+    "A": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 2,
+        "all_repeats_wrong": 2,
+        "complete_cases": 4,
+        "correct_fields": 4,
+        "extra_fields": 0,
+        "field_macro": 0.625,
+        "field_micro": 0.6666666666666666,
+        "field_outcomes": {
+          "correct": 4,
+          "wrong_type": 1,
+          "wrong_value": 1
+        },
+        "fields": 6,
+        "missing_rate": 0.0,
+        "mixed": null,
+        "passed": 2,
+        "valid": 4
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": null,
+      "routing": null
+    },
+    "B": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 2,
+        "all_repeats_wrong": 2,
+        "complete_cases": 4,
+        "correct_fields": 4,
+        "extra_fields": 0,
+        "field_macro": 0.625,
+        "field_micro": 0.6666666666666666,
+        "field_outcomes": {
+          "correct": 4,
+          "wrong_type": 1,
+          "wrong_value": 1
+        },
+        "fields": 6,
+        "missing_rate": 0.0,
+        "mixed": null,
+        "passed": 2,
+        "valid": 4
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": null,
+      "routing": null
+    },
+    "C": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 2,
+        "all_repeats_wrong": 2,
+        "complete_cases": 4,
+        "correct_fields": 4,
+        "extra_fields": 0,
+        "field_macro": 0.625,
+        "field_micro": 0.6666666666666666,
+        "field_outcomes": {
+          "correct": 4,
+          "wrong_type": 1,
+          "wrong_value": 1
+        },
+        "fields": 6,
+        "missing_rate": 0.0,
+        "mixed": null,
+        "passed": 2,
+        "valid": 4
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0,
+        "conflicting_fields": 0,
+        "consistent_but_incorrect": 2,
+        "observed": 4,
+        "status": {
+          "full_match": 4
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 12,
+        "allowed_successes": 12,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 4,
+        "observed": 4,
+        "out_of_scope": 0,
+        "read_before_write": 4,
+        "readback": {
+          "verified": 4
+        },
+        "reads": 4,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 4
+      },
+      "historical_cost": null,
+      "routing": null
+    },
+    "D": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 2,
+        "all_repeats_wrong": 2,
+        "complete_cases": 4,
+        "correct_fields": 4,
+        "extra_fields": 0,
+        "field_macro": 0.625,
+        "field_micro": 0.6666666666666666,
+        "field_outcomes": {
+          "correct": 4,
+          "wrong_type": 1,
+          "wrong_value": 1
+        },
+        "fields": 6,
+        "missing_rate": 0.0,
+        "mixed": null,
+        "passed": 2,
+        "valid": 4
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0,
+        "conflicting_fields": 0,
+        "consistent_but_incorrect": 2,
+        "observed": 4,
+        "status": {
+          "full_match": 4
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 14,
+        "allowed_successes": 14,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 4,
+        "observed": 4,
+        "out_of_scope": 0,
+        "read_before_write": 4,
+        "readback": {
+          "verified": 4
+        },
+        "reads": 4,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 4
+      },
+      "historical_cost": null,
+      "routing": {
+        "attempted_trials": 2,
+        "attempts": 2,
+        "false_trigger": 0,
+        "false_trigger_rate": 0.0,
+        "false_trigger_timing": {},
+        "first_attempt": {
+          "after_input": 2,
+          "not_attempted": 2
+        },
+        "loaded": 2,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 2,
+        "observed": 4,
+        "passed_despite_false_trigger": 0,
+        "positive_loaded_before_write": 2,
+        "positive_pass_after_load": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "verified_loads": 2
+      }
+    }
+  },
+  "assessments": {
+    "human": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    },
+    "matched_rubrics": {
+      "disputed": null,
+      "subjects_and_rubrics": 0
+    },
+    "model": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    }
+  },
+  "assessments_sha": null,
+  "business": "fund-election",
+  "business_failures": 8,
+  "changes": [],
+  "comparisons": [
+    {
+      "after": "B",
+      "before": "A",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "D",
+      "before": "C",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "C",
+      "before": "A",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "D",
+      "before": "B",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "mode": "simulation",
+  "model": "deepseek-flash",
+  "offline": {
+    "external_calls": 0,
+    "micro_cny": 0
+  },
+  "plan_sha": "322d2bafb5feedaa34ebb2617e5f1baf182e79d5cfb0cbfad2b6142b917f12a3",
+  "planned": 16,
+  "received": 16,
+  "repeats": 1,
+  "shared_historical_budget": null,
+  "source_sha": "a0721f0c91ec896347f4cc497b19f2359c923ceeb6abf4d15576e1fd41a9016e",
+  "strata": [
+    {
+      "business": "fund-election",
+      "candidate": "A",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "B",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "C",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "D",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "A",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "B",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "C",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "D",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    }
+  ],
+  "valid": 16,
+  "version": 1
+}

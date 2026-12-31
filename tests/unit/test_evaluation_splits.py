@@ -9,6 +9,7 @@ from packages.evaluation.splits import (
     cases_for_ids,
     compute_dataset_hash,
     create_frozen_split,
+    explicit_split,
     validate_frozen_split,
 )
 
@@ -76,6 +77,56 @@ def test_small_dataset_is_explicit_demo_without_locked_test():
     assert split.validation_ids == expected_ids
     assert split.locked_test_ids == ()
     validate_frozen_split(split, cases)
+
+
+@pytest.mark.parametrize("destination", ["validation_ids", "locked_test_ids"])
+def test_renamed_input_cannot_cross_partitions_at_creation_or_reload(destination):
+    cases = make_cases(6)
+    original = create_frozen_split(cases, seed=0)
+    source = original.train_ids[0] - 1
+    target = getattr(original, destination)[0] - 1
+    cases[source] = replace(
+        cases[source], question='{"id":"one","prompt":"task","input":{"b":1,"a":2}}'
+    )
+    cases[target] = replace(
+        cases[target], question='{"prompt":" task ","input":{"a":2,"b":1},"id":"two"}'
+    )
+    with pytest.raises(ValueError, match="同一输入不能跨分区"):
+        create_frozen_split(cases, seed=0)
+
+    # A previously frozen plan can have a correct dataset digest and still leak a copy.
+    persisted = replace(original, dataset_hash=compute_dataset_hash(cases))
+    with pytest.raises(ValueError, match="同一输入不能跨分区"):
+        validate_frozen_split(persisted, cases)
+
+    @dataclass
+    class Assignment:
+        partition: str
+        family_id: str
+
+    groups = {i: "train" for i in original.train_ids}
+    groups.update({i: "validation" for i in original.validation_ids})
+    groups.update({i: "locked_test" for i in original.locked_test_ids})
+    assignments = [Assignment(groups[c.id], str(c.id)) for c in cases]
+    with pytest.raises(ValueError, match="同一输入不能跨分区"):
+        explicit_split(cases, assignments, seed=0)
+
+
+def test_duplicate_check_only_compares_distinct_partitions_and_exact_inputs():
+    cases = make_cases(6)
+    split = create_frozen_split(cases, seed=0)
+    for i in split.train_ids:
+        cases[i - 1] = replace(cases[i - 1], question='{"id":"x","prompt":"task","input":"A"}')
+    for i in split.validation_ids:
+        cases[i - 1] = replace(cases[i - 1], question='{"id":"x","prompt":"task","input":"a"}')
+    for i in split.locked_test_ids:
+        cases[i - 1] = replace(cases[i - 1], question='{"id":"x","prompt":"task","input":"A "}')
+    separate = create_frozen_split(cases, seed=0)
+    validate_frozen_split(separate, cases)
+    demo = create_frozen_split(cases[:5], seed=0)
+    validate_frozen_split(demo, cases[:5])
+    fixed = replace(demo, mode="fixed", train_ids=())
+    validate_frozen_split(fixed, cases[:5])
 
 
 def test_persisted_snapshot_round_trip_and_dataset_hash_drift_detection():

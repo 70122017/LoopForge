@@ -1,0 +1,54 @@
+{
+  "prompt_content": "Return the identifier as digits.",
+  "optimization_goal": "Format IDs",
+  "mock_rewrite": "Return the identifier as digits. Pad to three digits with leading zeros.",
+  "grader": {
+    "kind": "exact"
+  },
+  "optimizer_seed": 13,
+  "split_seed": 15,
+  "max_rounds": 1,
+  "max_candidates_per_round": 1,
+  "test_cases": [
+    {
+      "question": "Record-1!",
+      "expected_answer": "001"
+    },
+    {
+      "question": "Record-2!",
+      "expected_answer": "002"
+    },
+    {
+      "question": "Record-3!",
+      "expected_answer": "003"
+    },
+    {
+      "question": "Record-4!",
+      "expected_answer": "004"
+    },
+    {
+      "question": "Record-5!",
+      "expected_answer": "005"
+    },
+    {
+      "question": "Record-6!",
+      "expected_answer": "006"
+    },
+    {
+      "question": "Record-7!",
+      "expected_answer": "007"
+    },
+    {
+      "question": "Record-8!",
+      "expected_answer": "008"
+    },
+    {
+      "question": "Record-9!",
+      "expected_answer": "009"
+    },
+    {
+      "question": "Record-10!",
+      "expected_answer": "010"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+﻿business	arm	round	candidate	action	parent_validation	validation	digest	changed	recommended	tested_as	evidence
+rental	direct	1	1	accept_new_best	1	7	dfbfd5133f513068cba42064d3d50538e31d5a006969ea04ddd07bc2b5586ac8	True	True	direct-r2,direct-final,direct-first	measured
+rental	direct	2	2	reject	7	7	dfbfd5133f513068cba42064d3d50538e31d5a006969ea04ddd07bc2b5586ac8	False	True	direct-r2,direct-final,direct-first	measured
+rental	direct	3	3	reject	7	7	601cb9d108f376dca8023279ec976b3b14d46abcf621db28a5e5c5cdd1788056	True	False		unknown
+rental	direct	4	4	reject	7	7	2f0769be0215c654111062dac1bca91ca0dce60dd7857f214e3f9c6a93328f9c	True	False		unknown
+rental	official	1	1	accept_new_best	1	5	25a8ff42e13af83f3269b3629503aa22169c34601b31fa7576eab33c5f5d038a	True	False	official-first	measured
+rental	official	2	2	accept_new_best	5	7	5a577f2a8d60dc40e1b33d047ab11186dd3f8e8eb92667e5cd210d12080206d7	True	True	official-r2,official-final	measured
+rental	official	3	3	reject	7	6	140b046eaace7eb1ba30b96855d37442140b08a483e47666a01ca7e77a0f71f6	True	False		unknown
+rental	official	4	4	reject	7	5	127b4d3083c485df5115cef32d546a214842399523c0f855fdb6ad9becd919af	True	False		unknown
+rental	single	1	1-0	selected	1	8	91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22	True	True	single-r2,single-final,single-first	measured
+rental	single	2	2-0	rejected	8		91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22	False	True	single-r2,single-final,single-first	measured
+rental	single	3	3-0	rejected	8		91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22	False	True	single-r2,single-final,single-first	measured
+rental	single	4	4-0	selected	8	7	14f14c34b914a34b7f0eb3b93927e917649146abd95485f72e9f19d5553f9dba	True	False		unknown
+rental	double	1	1-0	selected	1	7	42ddc374d619c8308389a67948edc185238e130219bc06ee998d1b722c133e57	True	True	double-r2,double-final,double-first	measured
+rental	double	1	1-1	selected	1	6	d02630fe6e34d71c85998dc29a2a02ce4d051d058558f27e66f1f0763f272159	True	False		unknown
+rental	double	2	2-0	selected	1	7	ff0cd43e55ccecbc130bb1d8864a92f622d813e2e1f954c61c12e0646cb08f34	True	False		unknown
+rental	double	2	2-1	selected	1	3	20e0dd46925a0a9f74d400141124f0452be98374bcc14dc8d5b336dcd7cd4652	True	False		unknown
+rental	double	3	3-0	selected	7	3	771f9cdf5b4f7b85132f7b325917afa0eba423e8e10d24b166426b9f39b7ad0d	True	False		unknown
+rental	double	3	3-1	rejected	7		339b302b7161f4ac58a596d2a1888eb5d79eecfafaef67d2ecf29ed706a56378	True	False		unknown
+rental	double	4	4-0	selected	7	7	c9e02f56354f9f3794587cbc5ec6dde75816d1c0d59b9e3b66f728430e61311f	True	False		unknown
+rental	double	4	4-1	selected	7	7	cde96a326f6b7d56349508db8dac18c1b102325f3671972abc6bc9aa7ddebdcd	True	False		unknown
+airing	direct	1	1	reject	8	6	a518a82bd24a62e49dae376cd6cb3abf2c6ab818faa6cb65b2834cac236d6ff2	True	False		unknown
+airing	direct	2	2	reject	8	5	1fabb8e309cc18b8a4127e6b257333d04607310e694ce3fc7fa8c043e70fefd0	True	False		unknown
+airing	direct	3	3	reject	8	6	bd78371806564056026510c571de601716d9605dd16302d2be10e9f0ac2b3206	True	False		unknown
+airing	direct	4	4	reject	8	6	f504d4879a5bfe95be58ddff61e8cd8c09eb2e1b9282fd819177cd4360b2abfd	True	False		unknown
+airing	official	1	1	reject	8	8	37d693cae3437d8c8f51952d16aa2678c917cbbad34156ae62a0be21fd305d5d	True	False		unknown
+airing	official	2	2	reject	8	6	48faa54ff34200de93de7db6f82110b91c8505d65886d603d27d992263510cb7	True	False		unknown
+airing	official	3		skip_no_rewrite							skipped
+airing	official	4	3	reject	8	5	8a0bb433c7629cd1944017b07ee33293a5da3793b434c028db836a503ece2b7f	True	False		unknown
+airing	single	1	1-0	rejected	8		85a50c866028a74fd439136a5a65379cf020e2d11ca4dd5dedb553b12c58998b	True	False		unknown
+airing	single	2	2-0	selected	8	7	b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	single	3	3-0	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	single	4	4-0	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	1	1-0	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	1	1-1	selected	8	7	b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	2	2-0	selected	8	8	b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	2	2-1	rejected	8		5eda82b40399c03666f7feabb0933a82718dafce7a30d0a4c4e5b5100dda1dea	True	False		unknown
+airing	double	3	3-0	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	3	3-1	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	4	4-0	rejected	8		b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51	False	True	original,official-r2,official-final,direct-r2,direct-final,single-r2,single-final,single-first,double-r2,double-final,double-first	measured
+airing	double	4	4-1	rejected	8		aa0c1009f514f13b0acabbae3c0ea3ec9dafb5904e0c4cd236f6325552b90c2e	True	False		unknown

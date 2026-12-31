@@ -8,7 +8,20 @@ only prevents another candidate from being generated in the current round;
 
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+
+class ResourceBudgetExhausted(Exception):
+    """Control signal distinct from adapter/network exceptions."""
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(f"Resource budget exhausted: {reason}")
+
+
+def paired_acceptance_calls(case_count: int) -> int:
+    """One baseline and one frozen winner on the same independent cases."""
+    return 2 * case_count
 
 
 @dataclass
@@ -17,6 +30,8 @@ class BudgetConfig:
     max_tokens: int | None = None
     max_seconds: int | None = None
     max_candidates_per_round: int = 8
+    max_target_calls: int | None = None
+    max_optimizer_calls: int | None = None
 
     def __post_init__(self) -> None:
         if self.max_rounds <= 0:
@@ -35,6 +50,8 @@ class BudgetState:
     tokens_used: int = 0
     seconds_elapsed: float = 0.0
     candidates_generated: int = 0
+    calls: dict[str, int] = field(default_factory=dict)
+    retries: int = 0
 
 
 class BudgetTracker:
@@ -53,6 +70,7 @@ class BudgetTracker:
     ):
         self.config = config
         self.state = BudgetState()
+        self._reserved_targets = 0
         self._clock = clock
         self._started_at = clock()
 
@@ -74,6 +92,54 @@ class BudgetTracker:
         if count < 0:
             raise ValueError("token count cannot be negative")
         self.state.tokens_used += count
+
+    def remaining_tokens(self) -> int | None:
+        limit = self.config.max_tokens
+        return None if limit is None else max(0, limit - self.state.tokens_used)
+
+    @property
+    def token_overrun(self) -> int:
+        limit = self.config.max_tokens
+        return 0 if limit is None else max(0, self.state.tokens_used - limit)
+
+    def require_token_fit(self) -> None:
+        """Check a charged response, including the final one. Exact fits are valid."""
+        if self.token_overrun:
+            raise ResourceBudgetExhausted(self.TOKEN_LIMIT)
+
+    def reserve_targets(self, count: int) -> None:
+        """Keep capacity for a later phase without billing any unmade calls."""
+        if count < 0:
+            raise ValueError("negative target reservation")
+        self._reserved_targets = count
+
+    def batch_limit(self, targets: int = 0, optimizer: int = 0) -> str | None:
+        """Check the whole next batch, including attempts already spent on retries."""
+        calls = self.state.calls
+        used_targets = calls.get("target", 0)
+        if (
+            self.config.max_target_calls is not None
+            and used_targets + targets + self._reserved_targets > self.config.max_target_calls
+        ):
+            return "max_target_calls"
+        used_optimizer = sum(calls.values()) - used_targets
+        if (
+            self.config.max_optimizer_calls is not None
+            and used_optimizer + optimizer > self.config.max_optimizer_calls
+        ):
+            return "max_optimizer_calls"
+        return self.resource_exhaustion_reason()
+
+    def require_batch(self, targets: int = 0, optimizer: int = 0):
+        reason = self.batch_limit(targets, optimizer)
+        if reason:
+            raise ResourceBudgetExhausted(reason)
+
+    def record_call(self, role: str, *, retry: bool = False):
+        self.require_batch(targets=int(role == "target"), optimizer=int(role != "target"))
+        self.state.calls[role] = self.state.calls.get(role, 0) + 1
+        if retry:
+            self.state.retries += 1
 
     def record_round(self, count: int = 1):
         if count < 0:
@@ -122,6 +188,9 @@ class BudgetTracker:
 
     def exhaustion_reason(self) -> str | None:
         """Return the first exhausted run-level budget, if any."""
+        # A real overrun must remain visible even after the final training round.
+        if self.token_overrun:
+            return self.TOKEN_LIMIT
         if self.is_rounds_exhausted():
             return self.ROUND_LIMIT
         if self.is_tokens_exhausted():
@@ -149,11 +218,7 @@ class BudgetTracker:
         elapsed = self.elapsed_seconds
         return {
             "rounds": float(max(0, self.config.max_rounds - self.state.rounds_used)),
-            "tokens": (
-                None
-                if self.config.max_tokens is None
-                else float(max(0, self.config.max_tokens - self.state.tokens_used))
-            ),
+            "tokens": self.remaining_tokens(),
             "seconds": (
                 None
                 if self.config.max_seconds is None
@@ -162,8 +227,7 @@ class BudgetTracker:
             "candidates_this_round": float(
                 max(
                     0,
-                    self.config.max_candidates_per_round
-                    - self.state.candidates_generated,
+                    self.config.max_candidates_per_round - self.state.candidates_generated,
                 )
             ),
         }
@@ -172,8 +236,14 @@ class BudgetTracker:
         """Return a serializable status snapshot for checkpoints and reports."""
         self._refresh_elapsed()
         return {
+            "calls": dict(self.state.calls),
+            "retries_included": self.state.retries,
+            "max_target_calls": self.config.max_target_calls,
+            "max_optimizer_calls": self.config.max_optimizer_calls,
             "rounds_used": self.state.rounds_used,
+            "max_tokens": self.config.max_tokens,
             "tokens_used": self.state.tokens_used,
+            "token_overrun": self.token_overrun,
             "seconds_elapsed": self.state.seconds_elapsed,
             "candidates_this_round": self.state.candidates_generated,
             "remaining": self.remaining(),
@@ -202,4 +272,6 @@ class BudgetTracker:
         self.state.tokens_used = tokens_used
         self.state.seconds_elapsed = seconds_elapsed
         self.state.candidates_generated = candidates_generated
+        self.state.calls = dict(snapshot.get("calls", {}))
+        self.state.retries = int(snapshot.get("retries_included", 0))
         self._started_at = self._clock() - seconds_elapsed

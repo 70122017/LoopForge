@@ -1,0 +1,356 @@
+{
+  "protocol": "full-development-fields-v2",
+  "external_calls": 0,
+  "micro_cny": 0,
+  "editor": "scripted",
+  "training_answers": "archived by request digest, pooled across simulated arms",
+  "cases": {
+    "iteration-offline-01": {
+      "old_training_sha": "6560220aa5b7da2d6f7b6b29a8ddcfd73e7cdbbcc235b2a2d0c99ed0380afd03",
+      "new_training_sha": "8ded830eafce0a9a1f1f1215ca5105927a1c2030dfcd7e3bb852d2f7b836d100",
+      "unique_archived_training_requests": 28,
+      "old_gepa_development_batches": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "new_gepa_development_batches": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "history_before": [
+        {
+          "event": "history",
+          "step": 1,
+          "patterns": [
+            {
+              "pattern": "json_mismatch",
+              "count": 2,
+              "task_ids": [
+                "1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "history",
+          "step": 2,
+          "patterns": [
+            {
+              "pattern": "json_mismatch",
+              "count": 1,
+              "task_ids": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "history_after": [
+        {
+          "event": "history",
+          "step": 1,
+          "patterns": [
+            {
+              "pattern": "json_mismatch[[\"办理方式\", \"wrong_value\"], [\"通知\", \"wrong_value\"]]",
+              "count": 2,
+              "task_ids": [
+                "1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "history",
+          "step": 2,
+          "patterns": [
+            {
+              "pattern": "json_mismatch[[\"办理方式\", \"wrong_value\"], [\"通知\", \"wrong_value\"]]",
+              "count": 1,
+              "task_ids": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "lanes": {
+        "prompt-direct": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 28,
+          "new_target_calls": 28,
+          "edit_calls": 3
+        },
+        "prompt-gepa": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 24,
+          "new_target_calls": 24,
+          "edit_calls": 3
+        },
+        "skill-direct": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 28,
+          "new_target_calls": 28,
+          "edit_calls": 3
+        },
+        "skill-skillopt": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 22,
+          "new_target_calls": 22,
+          "edit_calls": 9
+        }
+      },
+      "unchanged_delivery_sha": "1662ee4e5b5c4ad638d8060349da746b215d24d0ab5026d522ddc2a4b63aff17",
+      "scripted_acceptance_trials": 72,
+      "identical_replay_outputs": [
+        "confirmation.json",
+        "frozen.json",
+        "opened.json",
+        "report.json",
+        "summary.json",
+        "training.json"
+      ]
+    },
+    "iteration-transfer-01/iteration": {
+      "old_training_sha": "be1c239f1500bef711e10585a0e899ebaeb10ffdc4886bf42ac30f47fcddfe0b",
+      "new_training_sha": "a9e98c92d88dae7754821bb6ee931383ee6cef9f5bdc67545c015eca54bc8617",
+      "unique_archived_training_requests": 48,
+      "old_gepa_development_batches": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "new_gepa_development_batches": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "history_before": [
+        {
+          "event": "history",
+          "step": 1,
+          "patterns": [
+            {
+              "pattern": "json_mismatch",
+              "count": 3,
+              "task_ids": [
+                "0",
+                "1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "history",
+          "step": 2,
+          "patterns": [
+            {
+              "pattern": "json_mismatch",
+              "count": 1,
+              "task_ids": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "history_after": [
+        {
+          "event": "history",
+          "step": 1,
+          "patterns": [
+            {
+              "pattern": "json_mismatch[[\"处置\", \"wrong_value\"], [\"开顶\", \"wrong_value\"], [\"拍摄分钟\", \"wrong_value\"], [\"曝光帧\", \"wrong_value\"]]",
+              "count": 2,
+              "task_ids": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "pattern": "json_mismatch[[\"处置\", \"wrong_value\"]]",
+              "count": 1,
+              "task_ids": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "history",
+          "step": 2,
+          "patterns": [
+            {
+              "pattern": "json_mismatch[[\"处置\", \"wrong_value\"], [\"开顶\", \"wrong_value\"], [\"拍摄分钟\", \"wrong_value\"], [\"曝光帧\", \"wrong_value\"]]",
+              "count": 1,
+              "task_ids": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "lanes": {
+        "prompt-direct": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 48,
+          "new_target_calls": 48,
+          "edit_calls": 3
+        },
+        "prompt-gepa": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 33,
+          "new_target_calls": 42,
+          "edit_calls": 3
+        },
+        "skill-direct": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 48,
+          "new_target_calls": 48,
+          "edit_calls": 3
+        },
+        "skill-skillopt": {
+          "parent": [
+            0,
+            1,
+            1
+          ],
+          "retained": [
+            1,
+            1,
+            3
+          ],
+          "final": 3,
+          "old_target_calls": 36,
+          "new_target_calls": 36,
+          "edit_calls": 9
+        }
+      },
+      "unchanged_delivery_sha": "a3c088d55e8c52a95b773f117fd0f5604b47178b680ffe1d628b4e0fdb5945fe",
+      "scripted_acceptance_trials": 120,
+      "identical_replay_outputs": [
+        "confirmation.json",
+        "frozen.json",
+        "opened.json",
+        "report.json",
+        "summary.json",
+        "training.json"
+      ]
+    }
+  },
+  "observatory_fake_transport": {
+    "development_per_round": {
+      "prompt-direct": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "prompt-gepa": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "skill-direct": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "skill-skillopt": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "gepa_edit_calls": 4
+  }
+}

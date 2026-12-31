@@ -1,0 +1,192 @@
+{
+  "settings": {
+    "protocol": "G04-v1",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "target": {
+      "model": "deepseek-flash",
+      "thinking": {
+        "type": "disabled"
+      },
+      "temperature": 0.0,
+      "max_tokens": 192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "edit": {
+      "model": "deepseek-flash",
+      "thinking": {
+        "type": "disabled"
+      },
+      "temperature": 0.7,
+      "max_tokens": 4096,
+      "seed": 13
+    },
+    "grader": {
+      "kind": "numeric",
+      "abs_tol": 1e-05,
+      "rel_tol": 0.001,
+      "numeric_key": "answer",
+      "version": 1
+    },
+    "direct_editor_sha256": "a12ec0f076c9bc6edaf81e9ceddb12b987cdccd3473771485d54b7ee16752407",
+    "direct_max_bytes": 64000,
+    "original_sha256": "75a829b23efd78857d644b62d5183401c6f23c2208c163f8d34577c364d6a2a5",
+    "goal": "Improve numerical accuracy on financial reports. Preserve the JSON output contract, units and decimal percentages. Do not embed examples or answers in the instructions.",
+    "gepa": "0.1.4",
+    "batch_protocol": "independent_epoch_v1",
+    "selection": "pareto",
+    "reflection": "standard",
+    "optimizer_seed": 13,
+    "batch_size": 3,
+    "run_limits": {
+      "max_rounds": 10,
+      "max_candidates_per_round": 1,
+      "max_tokens": 2000000,
+      "max_seconds": 7200
+    },
+    "limits": {
+      "search": {
+        "GK": {
+          "target": 180,
+          "optimizer": 10
+        },
+        "S": {
+          "target": 30,
+          "optimizer": 1
+        }
+      },
+      "acceptance": {
+        "target": 104
+      }
+    },
+    "stages": {
+      "search": {
+        "calls": 221,
+        "micro_cny": 2000000
+      },
+      "acceptance": {
+        "calls": 104,
+        "micro_cny": 2000000
+      }
+    },
+    "pairs": [
+      [
+        "G1",
+        "GK"
+      ],
+      [
+        "S",
+        "GK"
+      ],
+      [
+        "P0",
+        "S"
+      ],
+      [
+        "P0",
+        "G1"
+      ],
+      [
+        "P0",
+        "GK"
+      ]
+    ],
+    "prices": {
+      "checked": "2026-12-21",
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "currency": "CNY",
+      "basis": "peak, per million",
+      "uncached": 2,
+      "cached": 0.04,
+      "output": 8
+    },
+    "retries": 0,
+    "disputed_validation_position": 1
+  },
+  "source_sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
+  "g02_sha256": "2e4a6f70bc09c983e7a565daa42112c7d4a4d91c66c7154e03cdb907e8b8200d",
+  "review_sha256": "2eed7ca82f6f07cca376e9a2da85fce12ef7776b64de015fffb7104310edd507",
+  "audit": {
+    "source": 6251,
+    "prior_companies": 81,
+    "pool": 48,
+    "pool_reports": 37,
+    "pool_companies": 26,
+    "selected": {
+      "both": 1,
+      "multi": 9,
+      "mixed": 16
+    },
+    "excluded": {
+      "prior_company": 5136,
+      "difficulty": 1009,
+      "size": 27,
+      "reference": 31,
+      "duplicate_in_pool": 22
+    }
+  },
+  "train": [
+    "1b5b60e9ae04b81b4763efe3346d36dbb35492225b218a49fab4119abb04185b",
+    "4b3fb34d33749eaf9375595331716599d78d555b7e221e51445d1629192f4516",
+    "2e015d294f5f5cd0eadd8dfbb2018f8e3c27ab68a63deecb87a579382aa0846c",
+    "d4fdb733cec57c68b10751040b5e0008ec100e64417295abc34e558aa6da7fb7",
+    "ee143c877e5a9398067c07c68b280bc80759608d78c4566e9ebfa1050d05e8a3",
+    "a6772561f2eb267aee39dc5cfa4b27f26b7f85c1edcb734d7e4ab5ea0bdafab3",
+    "10b6d4b88c515bfa00270925033c7afa5a207148c7170b5f47264545ee1f7ec2",
+    "69fdb5e383a262acef55285cbf5d3fc86558141b160fc38b6c66af15ff34a4a6",
+    "54f02e0155cc2327c0c089896962244fed6448b785c71a7f2ef75ac082978f48",
+    "067f942f50460b0a011ea1aebe13403492874c1879375603453d26f3ac05123a",
+    "04aa112d7b31d8801e5429d03d58b991cbb587ef2c76b14ace9d5baba40f71c6",
+    "b89b46e25c894916156655a48aae1afc83b87a135bb03e1d27db65ddccaf49c6",
+    "5cd3540c1933d8930286d5fd31ca6ae897f0c7e113126ed7d4a9505179fa4a4c",
+    "5185b5a9f298bf0046584504a37142251fdd71c4d34da43bfb8deba529e6fce9",
+    "18ff221760c752326e2228da63135efd5b96ab1f9954c66c8f0ab4e472a59c8c",
+    "c48715fac422fc832bf2b0889a34a6015c64662e6ff010fe28ef4be914c5afdc",
+    "65e15b928eb3052292e946bdfd2f596950043b7d5e673b14be395a46a422a2ad",
+    "73ce14492a1ab4bb68d79432033b4b9aef114c9bea5c42ca28c5947d9e412d6f"
+  ],
+  "validation": [
+    "fe75635304be1658cb5c180cb6bbfb02a022bc451bc060a1729527f6b677245a",
+    "ad6fb1ecd1fea38ac8d64291eac5010f13925cdb669892b748194222e8b867c7",
+    "0626d281d34aa775a58506c2481abd56a3aa55e72ae07cd041135a244697a68e",
+    "daf741c444bf38437b3468193b355c59857f00609358b2d2ec59d1f793a9ab22",
+    "ae4e6920a26f3bc254e5facdbe57509eea065f58aadca5d3f33c0baec7879e72",
+    "956b30e705dd051bd5c6729e4a27fb4ad33ad696a691bb2405df4edf7af7df06",
+    "254e9f85d19913ac9816a0040ff2854102a4eafccd22f7ae82059832d1f15bb6",
+    "14b0dfb2bd63503cb18b957732401a03b4caaf014b916e7469268c9f72b3aff1",
+    "21b8f82c2f21d22ed1fad6937fb298584658cf957004c78772ca6e802ed6c0e2",
+    "b42ead74e5f5283972a5de0c1a1eb2b28ac3c138595a26bb646b5116058d2abf",
+    "69eae31b8ca0f7cc0d5802097feb33a7d6922423e6c40a15adcfbd3e04e0bb6b",
+    "452cd062686f7716fe396d3b9e07547d97e4507ecc71c71242740e63369b9d63"
+  ],
+  "locked_source_ids_sha256": "841faadfe80c8b100ed07bdcfc37d0c19e64ad617639b11f9054840665d2625b",
+  "locked_test": [
+    "efb57af8bbb8bbbba17c81b79d6ab79ca23052a3cdbaeadd4f0d9fe4a84518cd",
+    "5a9ddec9356c092abe61d0172533c78454fd583ca868309f38a927f2f20c9902",
+    "4b6bc986805240aef1f689879273d2781504d616168f4ac74bf258c20d2cc756",
+    "5b34c53fd16ab335edbcf72c8400e2eb2ff695d8e8ec521a2f21d54fa2a5a8ee",
+    "6c011fe0ba8346a5db0faee39cb18b4cb42aea8e34fd2f2d28fc8494015ae15e",
+    "cd7d760e7f11131105ef6511b7c3d7cfd9c71899a98c76b592849ba2c01a3154",
+    "980bfd5136dae5f97ad036f397fc8385c486787dd10ab08b2f41bc8cbd1eb7ba",
+    "9c9aaae1aa28bf4d05de074d510644996e7c54e835b6b1a4c3af05b3cbe82e2a",
+    "4882c1e997903994907c0e0b8512062bf5e58bb41798cf08b411e983e1dae4da",
+    "828c833db05d16835a208b261e78224cdf9ced36bc7c43eff7c64bec1b721d19",
+    "44aa720a5d97165e6d497e41771f3e1165eebf5fdd40c7d0f4effccc0f60b5c6",
+    "968c3ff203af8c6e6c0cae4e58588dae59f3540a57a1350c0f060a7da6bdfad2",
+    "8ef2580cb4e19e1cba3a454c36f8cba4181746580364b37d218e1ec5a2c254d0",
+    "bbd683253c0037a2dd6ef71356c4ac1ba6070f7ac46559e614b49b369ad33272",
+    "3bb9621daf1186ca52f281e564dadd930f74daf628d3d51fbdb54397cbf4eb9b",
+    "1d556309130236149dcbc5d4dd4fa2c7f40100e3e33e302d5bc2a319cac3928c",
+    "2b8d414adb572873f6ec8174d2dee2bc7cf716b0aae95ddf86608bde876a9367",
+    "850d15be71e7a9c72820247825b10e0d15c8f8ca64273a38310e74bae8dee6b8",
+    "f602f7718134f637a9c827bb2481080d1120368d8740be083eefed45786d648c",
+    "aedaa29ad206c2035622447251e4a54b490fc65f8d01f50f7d9eef329a05fe6e",
+    "eada6228fcd68f8120877402618dc1048fce8342dceb61c0b8cefc74f9f1d064",
+    "eb2e7f902dd8e2b03d10a67427a955ed83fddd880952d77f207484dfed1260d4",
+    "3bd0da4b6eb2a1d4f4d1284d49dd0572693ba567bf7d866868eca94ec5d64c3e",
+    "bcfcad23c7e92d90eeaa86db17d4316046017ba81d7ebae200a357a08f883012",
+    "71238d4d45fa8d419523f2c29502cd9c7abb688a538be42577f3b9855f2f04b0",
+    "da48c4bf54b0a45480b81824643dcb02ef98027e68e7c2c986256269a5bb0d70"
+  ]
+}

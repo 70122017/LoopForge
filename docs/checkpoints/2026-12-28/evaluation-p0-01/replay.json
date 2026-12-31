@@ -1,0 +1,428 @@
+{
+  "source_sha256": {
+    "docs/checkpoints/2026-12-28/skill-execution-02/live/receipts.json": "2b603013bcaf5e9f968c414415e197f03f25d590503a133fc862ad9cd50541b8",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/replies.json": "b1d1fe7e999e7e9d6e27dd62f85f2d191486a72dc7a1c42271df09226126c224",
+    "docs/checkpoints/2026-12-28/evaluation-p0-01/plan.json": "c51239dc9019e0c40b39f319aa54ca0689b280aeb49fa9e8d8d0266da896c4e8"
+  },
+  "byte_identical": [
+    "docs/checkpoints/2026-12-28/skill-execution-01/live/summary.json",
+    "docs/checkpoints/2026-12-28/skill-execution-01/live/pairs.tsv",
+    "docs/checkpoints/2026-12-28/skill-execution-01/live/trials.tsv",
+    "docs/checkpoints/2026-12-28/skill-execution-01/simulated/summary.json",
+    "docs/checkpoints/2026-12-28/skill-execution-01/simulated/pairs.tsv",
+    "docs/checkpoints/2026-12-28/skill-execution-01/simulated/trials.tsv",
+    "docs/checkpoints/2026-12-28/skill-execution-02/live/summary.json",
+    "docs/checkpoints/2026-12-28/skill-execution-02/live/pairs.tsv",
+    "docs/checkpoints/2026-12-28/skill-execution-02/live/trials.tsv",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/summary.json",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/fields.tsv",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/trials.json",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/replies.json",
+    "docs/checkpoints/2026-12-28/skill-delivery-01/pairs.tsv"
+  ],
+  "old_failed_execution": {
+    "complete": false,
+    "planned": 48,
+    "received": 48,
+    "usage": {
+      "calls": 152,
+      "input": 538802,
+      "output": 6953,
+      "micro_cny": 1133228,
+      "seconds": 424.758
+    },
+    "valid": 45,
+    "passed": 33,
+    "correct_fields": 100,
+    "fields": 141,
+    "field_micro": 0.7092198581560284,
+    "field_macro": 0.8177777777777777,
+    "issues": [
+      {
+        "key": {
+          "business": "airing",
+          "partition": "execution",
+          "case": "a01",
+          "repeat": 2,
+          "candidate": "A"
+        },
+        "status": "failed",
+        "reason": "NonZeroAgentExitCodeError"
+      },
+      {
+        "key": {
+          "business": "rental",
+          "partition": "execution",
+          "case": "r01",
+          "repeat": 1,
+          "candidate": "A"
+        },
+        "status": "failed",
+        "reason": "NonZeroAgentExitCodeError"
+      },
+      {
+        "key": {
+          "business": "rental",
+          "partition": "execution",
+          "case": "r01",
+          "repeat": 2,
+          "candidate": "B"
+        },
+        "status": "failed",
+        "reason": "NonZeroAgentExitCodeError"
+      }
+    ],
+    "candidates": {
+      "A": {
+        "valid": 14,
+        "passed": 9,
+        "correct_fields": 20,
+        "fields": 42,
+        "field_micro": 0.47619047619047616,
+        "field_macro": 0.6857142857142857
+      },
+      "B": {
+        "valid": 15,
+        "passed": 12,
+        "correct_fields": 36,
+        "fields": 47,
+        "field_micro": 0.7659574468085106,
+        "field_macro": 0.8533333333333334
+      },
+      "C": {
+        "valid": 16,
+        "passed": 12,
+        "correct_fields": 44,
+        "fields": 52,
+        "field_micro": 0.8461538461538461,
+        "field_macro": 0.9
+      }
+    },
+    "comparisons": [
+      {
+        "before": "A",
+        "after": "B",
+        "planned": 16,
+        "comparable": 13,
+        "fixed": 3,
+        "harmed": 0,
+        "field_pairs": 13,
+        "fixed_fields": 14,
+        "fixed_both_failed": 1,
+        "harmed_fields": 0,
+        "harmed_both_failed": 0
+      },
+      {
+        "before": "B",
+        "after": "C",
+        "planned": 16,
+        "comparable": 15,
+        "fixed": 0,
+        "harmed": 0,
+        "field_pairs": 15,
+        "fixed_fields": 4,
+        "fixed_both_failed": 4,
+        "harmed_fields": 0,
+        "harmed_both_failed": 0
+      },
+      {
+        "before": "A",
+        "after": "C",
+        "planned": 16,
+        "comparable": 14,
+        "fixed": 3,
+        "harmed": 0,
+        "field_pairs": 14,
+        "fixed_fields": 18,
+        "fixed_both_failed": 5,
+        "harmed_fields": 0,
+        "harmed_both_failed": 0
+      }
+    ]
+  },
+  "full": {
+    "complete": true,
+    "planned": 48,
+    "received": 48,
+    "usage": {
+      "calls": 145,
+      "input": 493529,
+      "output": 7430,
+      "micro_cny": 1046498,
+      "seconds": 426.244
+    },
+    "valid": 48,
+    "passed": 35,
+    "correct_fields": 110,
+    "fields": 156,
+    "field_micro": 0.7051282051282052,
+    "field_macro": 0.8083333333333332,
+    "issues": [],
+    "candidates": {
+      "A": {
+        "valid": 16,
+        "passed": 9,
+        "correct_fields": 26,
+        "fields": 52,
+        "field_micro": 0.5,
+        "field_macro": 0.675
+      },
+      "B": {
+        "valid": 16,
+        "passed": 13,
+        "correct_fields": 42,
+        "fields": 52,
+        "field_micro": 0.8076923076923077,
+        "field_macro": 0.875
+      },
+      "C": {
+        "valid": 16,
+        "passed": 13,
+        "correct_fields": 42,
+        "fields": 52,
+        "field_micro": 0.8076923076923077,
+        "field_macro": 0.875
+      }
+    },
+    "comparisons": [
+      {
+        "before": "A",
+        "after": "B",
+        "planned": 16,
+        "comparable": 16,
+        "fixed": 4,
+        "harmed": 0,
+        "field_pairs": 16,
+        "fixed_fields": 19,
+        "fixed_both_failed": 2,
+        "harmed_fields": 3,
+        "harmed_both_failed": 3
+      },
+      {
+        "before": "B",
+        "after": "C",
+        "planned": 16,
+        "comparable": 16,
+        "fixed": 1,
+        "harmed": 1,
+        "field_pairs": 16,
+        "fixed_fields": 4,
+        "fixed_both_failed": 1,
+        "harmed_fields": 4,
+        "harmed_both_failed": 1
+      },
+      {
+        "before": "A",
+        "after": "C",
+        "planned": 16,
+        "comparable": 16,
+        "fixed": 4,
+        "harmed": 0,
+        "field_pairs": 16,
+        "fixed_fields": 19,
+        "fixed_both_failed": 3,
+        "harmed_fields": 3,
+        "harmed_both_failed": 3
+      }
+    ]
+  },
+  "only_B_C": {
+    "complete": true,
+    "planned": 32,
+    "received": 32,
+    "usage": {
+      "calls": 97,
+      "input": 344770,
+      "output": 5269,
+      "micro_cny": 731692,
+      "seconds": 293.867
+    },
+    "valid": 32,
+    "passed": 26,
+    "correct_fields": 84,
+    "fields": 104,
+    "field_micro": 0.8076923076923077,
+    "field_macro": 0.875,
+    "issues": [],
+    "candidates": {
+      "B": {
+        "valid": 16,
+        "passed": 13,
+        "correct_fields": 42,
+        "fields": 52,
+        "field_micro": 0.8076923076923077,
+        "field_macro": 0.875
+      },
+      "C": {
+        "valid": 16,
+        "passed": 13,
+        "correct_fields": 42,
+        "fields": 52,
+        "field_micro": 0.8076923076923077,
+        "field_macro": 0.875
+      }
+    },
+    "comparisons": [
+      {
+        "before": "B",
+        "after": "C",
+        "planned": 16,
+        "comparable": 16,
+        "fixed": 1,
+        "harmed": 1,
+        "field_pairs": 16,
+        "fixed_fields": 4,
+        "fixed_both_failed": 1,
+        "harmed_fields": 4,
+        "harmed_both_failed": 1
+      }
+    ]
+  },
+  "only_B": {
+    "complete": true,
+    "planned": 16,
+    "received": 16,
+    "usage": {
+      "calls": 48,
+      "input": 167845,
+      "output": 2477,
+      "micro_cny": 355506,
+      "seconds": 152.389
+    },
+    "valid": 16,
+    "passed": 13,
+    "correct_fields": 42,
+    "fields": 52,
+    "field_micro": 0.8076923076923077,
+    "field_macro": 0.875,
+    "issues": [],
+    "candidates": {
+      "B": {
+        "valid": 16,
+        "passed": 13,
+        "correct_fields": 42,
+        "fields": 52,
+        "field_micro": 0.8076923076923077,
+        "field_macro": 0.875
+      }
+    },
+    "comparisons": []
+  },
+  "simulated_missing_r01_repeat_1": {
+    "complete": false,
+    "planned": 48,
+    "received": 45,
+    "usage": {
+      "calls": 136,
+      "input": 461882,
+      "output": 6897,
+      "micro_cny": 978940,
+      "seconds": 396.406
+    },
+    "valid": 45,
+    "passed": 35,
+    "correct_fields": 106,
+    "fields": 141,
+    "field_micro": 0.75177304964539,
+    "field_macro": 0.8444444444444444,
+    "issues": [
+      {
+        "key": {
+          "business": "rental",
+          "partition": "execution",
+          "case": "r01",
+          "repeat": 1,
+          "candidate": "A"
+        },
+        "status": "missing"
+      },
+      {
+        "key": {
+          "business": "rental",
+          "partition": "execution",
+          "case": "r01",
+          "repeat": 1,
+          "candidate": "B"
+        },
+        "status": "missing"
+      },
+      {
+        "key": {
+          "business": "rental",
+          "partition": "execution",
+          "case": "r01",
+          "repeat": 1,
+          "candidate": "C"
+        },
+        "status": "missing"
+      }
+    ],
+    "candidates": {
+      "A": {
+        "valid": 15,
+        "passed": 9,
+        "correct_fields": 25,
+        "fields": 47,
+        "field_micro": 0.5319148936170213,
+        "field_macro": 0.7066666666666667
+      },
+      "B": {
+        "valid": 15,
+        "passed": 13,
+        "correct_fields": 40,
+        "fields": 47,
+        "field_micro": 0.851063829787234,
+        "field_macro": 0.9066666666666666
+      },
+      "C": {
+        "valid": 15,
+        "passed": 13,
+        "correct_fields": 41,
+        "fields": 47,
+        "field_micro": 0.8723404255319149,
+        "field_macro": 0.92
+      }
+    },
+    "comparisons": [
+      {
+        "before": "A",
+        "after": "B",
+        "planned": 16,
+        "comparable": 15,
+        "fixed": 4,
+        "harmed": 0,
+        "field_pairs": 15,
+        "fixed_fields": 18,
+        "fixed_both_failed": 1,
+        "harmed_fields": 3,
+        "harmed_both_failed": 3
+      },
+      {
+        "before": "B",
+        "after": "C",
+        "planned": 16,
+        "comparable": 15,
+        "fixed": 1,
+        "harmed": 1,
+        "field_pairs": 15,
+        "fixed_fields": 4,
+        "fixed_both_failed": 1,
+        "harmed_fields": 3,
+        "harmed_both_failed": 0
+      },
+      {
+        "before": "A",
+        "after": "C",
+        "planned": 16,
+        "comparable": 15,
+        "fixed": 4,
+        "harmed": 0,
+        "field_pairs": 15,
+        "fixed_fields": 19,
+        "fixed_both_failed": 3,
+        "harmed_fields": 3,
+        "harmed_both_failed": 3
+      }
+    ]
+  }
+}

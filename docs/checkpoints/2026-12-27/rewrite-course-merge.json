@@ -1,0 +1,378 @@
+{
+  "archive": "rewrite-04/course/rewrite",
+  "offline_replayed": 366,
+  "calls": [
+    {
+      "receipt": 318,
+      "stage": "analyst",
+      "request_sha256": "e0d1c0f96b34137bd72f9ecc6b0b52092560a3be5e3da6ccd2ee1040a4ddb587",
+      "has_history": true,
+      "questions": [
+        "D03",
+        "D19",
+        "D21",
+        "D22"
+      ],
+      "side": "failure",
+      "order": [
+        "D03",
+        "D21",
+        "D22",
+        "D19"
+      ]
+    },
+    {
+      "receipt": 319,
+      "stage": "analyst",
+      "request_sha256": "965383a8d4f3b973888b259adb2c42bcc6221421c2ddee445f4d139bf1fd6165",
+      "has_history": true,
+      "questions": [
+        "D04",
+        "D08",
+        "D10",
+        "D11",
+        "D14",
+        "D20",
+        "D23",
+        "D24"
+      ],
+      "side": "success",
+      "order": [
+        "D08",
+        "D10",
+        "D14",
+        "D11",
+        "D23",
+        "D04",
+        "D20",
+        "D24"
+      ]
+    },
+    {
+      "receipt": 320,
+      "stage": "analyst",
+      "request_sha256": "a5957d06be2bde6341d01310166236fb0a327964f20be724bf4288602bdf0429",
+      "has_history": true,
+      "questions": [
+        "D02",
+        "D05",
+        "D07",
+        "D12",
+        "D13",
+        "D15",
+        "D17",
+        "D18"
+      ],
+      "side": "success",
+      "order": [
+        "D05",
+        "D15",
+        "D17",
+        "D12",
+        "D18",
+        "D02",
+        "D13",
+        "D07"
+      ]
+    },
+    {
+      "receipt": 321,
+      "stage": "analyst",
+      "request_sha256": "c3da0ca255a8c4cc92c9a46c368f63656d46f70682ae5f2d0c5d837682f25467",
+      "has_history": true,
+      "questions": [
+        "D01",
+        "D06",
+        "D09",
+        "D16"
+      ],
+      "side": "success",
+      "order": [
+        "D16",
+        "D01",
+        "D09",
+        "D06"
+      ]
+    },
+    {
+      "receipt": 322,
+      "stage": "merge",
+      "request_sha256": "784f7ea18aa9ad4f0effd6ecb0093b86e549865e8045a7587113de1830aab45f",
+      "has_history": false,
+      "questions": []
+    },
+    {
+      "receipt": 323,
+      "stage": "merge",
+      "request_sha256": "93d35f6fd61ccae282ba23abfdb3b991859fa1c84db251b375151cef996ce086",
+      "has_history": false,
+      "questions": []
+    },
+    {
+      "receipt": 324,
+      "stage": "lr_autonomous",
+      "request_sha256": "8b47042d3aee4fc70f2587245bc71e7b3903f37fcc38d2af3a3e4746c721eed2",
+      "has_history": true,
+      "questions": []
+    },
+    {
+      "receipt": 325,
+      "stage": "ranking",
+      "request_sha256": "cb8cf516747a99d8edb2ca80ebbfb194bd835017aa11c6eb225b1b39c8a580f0",
+      "has_history": false,
+      "questions": []
+    },
+    {
+      "receipt": 326,
+      "stage": "rewrite",
+      "request_sha256": "327947b6e56255decc12d43f58db422bf640eccf4c9caddb73afc509127921b0",
+      "has_history": true,
+      "questions": []
+    }
+  ],
+  "reflection": {
+    "318": {
+      "source": "failure",
+      "cases": [
+        "D03",
+        "D21",
+        "D22",
+        "D19"
+      ],
+      "proposals": 2,
+      "items": [
+        {
+          "type": "clarify",
+          "title": "明确保留席录取占席即触发复核",
+          "motivation": "4/4 失败均因有保留席资格者录取占席时复核被误判为 false，规则对“实际占用保留席”的界定不清。",
+          "instruction": "在“通知与复核”的复核规则中补充：具备保留席资格且处理结果为录取并占席时，视为实际占用保留席，复核为 true；仅在未录取占席（如候补、补件、退回、撤销）时，保留席资格本身不触发复核。同时保留“免修候补仍复核”的说明，避免与“占席为 false 不复核”混淆。",
+          "priority_hint": "high",
+          "source_type": "failure",
+          "support_count": 4
+        },
+        {
+          "type": "clarify",
+          "title": "消除附录中关于保留席资格与复核的歧义",
+          "motivation": "附录多次强调“仅具备保留席资格不触发复核”，模型可能据此在录取占席场景也判为不复核。",
+          "instruction": "将附录中相关条目改写为：保留席资格本身不触发复核，但具备保留席资格者录取占席即视为占用保留席并触发复核；免修候补仍复核。删除或合并重复的同类提醒，避免与正文规则冲突。",
+          "priority_hint": "medium",
+          "source_type": "failure",
+          "support_count": 4
+        }
+      ]
+    },
+    "319": {
+      "source": "success",
+      "cases": [
+        "D08",
+        "D10",
+        "D14",
+        "D11",
+        "D23",
+        "D04",
+        "D20",
+        "D24"
+      ],
+      "proposals": 4,
+      "items": [
+        {
+          "type": "clarify",
+          "title": "收紧复核触发条件",
+          "motivation": "成功轨迹表明普通录取占席不触发复核，仅免修或实际占用保留席触发；候补且免修仍复核。",
+          "instruction": "在复核部分增加反例：普通录取并占席但未获免修且未实际占用保留席时复核为false；仅具备保留席资格不触发复核；候补且已获免修时复核为true。",
+          "priority_hint": "high",
+          "reflection_type": "OPTIMIZATION",
+          "source_type": "success",
+          "support_count": 8
+        }
+      ]
+    },
+    "320": {
+      "source": "success",
+      "cases": [
+        "D05",
+        "D15",
+        "D17",
+        "D12",
+        "D18",
+        "D02",
+        "D13",
+        "D07"
+      ],
+      "proposals": 4,
+      "items": [
+        {
+          "type": "clarify",
+          "title": "明确保留席资格与占用区分",
+          "motivation": "多轨迹显示有保留席资格但未占用保留席时不应触发复核，而录取占席也不等于占用保留席；该区分需在席位与复核两处一致强调。",
+          "instruction": "在“席位与候补”和“通知与复核”中明确：保留席资格只影响可用席位计算；复核中的“实际占用保留席”是独立事实，不等同于保留席资格或普通录取占席。",
+          "priority_hint": "high",
+          "reflection_type": "DISCOVERY",
+          "source_type": "success",
+          "support_count": 8
+        }
+      ]
+    },
+    "321": {
+      "source": "success",
+      "cases": [
+        "D16",
+        "D01",
+        "D09",
+        "D06"
+      ],
+      "proposals": 0,
+      "items": []
+    }
+  },
+  "contrast": {
+    "D03": {
+      "receipt": 318,
+      "free": 2,
+      "reserved": 2,
+      "ordinary": 0,
+      "expected": true,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 296,
+      "candidate_receipt": 329
+    },
+    "D17": {
+      "receipt": 320,
+      "free": 3,
+      "reserved": 2,
+      "ordinary": 1,
+      "expected": false,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 310,
+      "candidate_receipt": 343
+    },
+    "D19": {
+      "receipt": 318,
+      "free": 3,
+      "reserved": 3,
+      "ordinary": 0,
+      "expected": true,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 312,
+      "candidate_receipt": 345
+    },
+    "D21": {
+      "receipt": 318,
+      "free": 4,
+      "reserved": 4,
+      "ordinary": 0,
+      "expected": true,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 314,
+      "candidate_receipt": 347
+    },
+    "D22": {
+      "receipt": 318,
+      "free": 4,
+      "reserved": 4,
+      "ordinary": 0,
+      "expected": true,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 315,
+      "candidate_receipt": 348
+    },
+    "D24": {
+      "receipt": 319,
+      "free": 4,
+      "reserved": 3,
+      "ordinary": 1,
+      "expected": false,
+      "working": false,
+      "candidate": true,
+      "working_receipt": 317,
+      "candidate_receipt": 350
+    }
+  },
+  "step5_summary_in_failure_input": [
+    "  - \"SKILL_DEFECT: 复核规则将保留席资格者录取占席判为复核，但参考结果显示普通录取（无免修）不触发复核。\" (×3, tasks: 9, 16, 23)"
+  ],
+  "success_merge": {
+    "type": "clarify",
+    "title": "收紧复核触发条件并区分资格与占用",
+    "motivation": "成功轨迹表明普通录取占席不触发复核，仅免修或实际占用保留席触发；仅具备保留席资格不触发复核；候补且已获免修仍复核。",
+    "instruction": "在“通知与复核”部分增加反例：普通录取并占席但未获免修且未实际占用保留席时复核为false；仅具备保留席资格不触发复核；候补且已获免修时复核为true。同时在“席位与候补”和“通知与复核”两处一致强调：保留席资格只影响可用席位计算，“实际占用保留席”是独立事实，不等同于保留席资格或普通录取占席。",
+    "priority_hint": "high",
+    "support_count": 16,
+    "source_type": "success",
+    "merge_level": 1
+  },
+  "final_merge": [
+    {
+      "type": "clarify",
+      "title": "明确保留席录取占席即触发复核",
+      "motivation": "4/4 失败均因有保留席资格者录取占席时复核被误判为 false，规则对“实际占用保留席”的界定不清。",
+      "instruction": "在“通知与复核”的复核规则中补充：具备保留席资格且处理结果为录取并占席时，视为实际占用保留席，复核为 true；仅在未录取占席（如候补、补件、退回、撤销）时，保留席资格本身不触发复核。同时保留“免修候补仍复核”的说明，避免与“占席为 false 不复核”混淆。",
+      "priority_hint": "high",
+      "support_count": 4,
+      "source_type": "failure"
+    },
+    {
+      "type": "clarify",
+      "title": "消除附录中关于保留席资格与复核的歧义并压缩重复条目",
+      "motivation": "附录多次强调“仅具备保留席资格不触发复核”，模型可能据此在录取占席场景也判为不复核；同时附录存在重复规则，稀释关键优先级。",
+      "instruction": "将附录中相关条目改写为：保留席资格本身不触发复核，但具备保留席资格者录取占席即视为占用保留席并触发复核；免修候补仍复核。合并附录中重复的补件通知、复核触发、拒收通知影响等条目，每类规则只保留一条最清晰表述，并确保与正文一致；保留撤销短路、席位扣减等稳定执行要点。",
+      "priority_hint": "medium",
+      "support_count": 12,
+      "source_type": "failure"
+    },
+    {
+      "type": "clarify",
+      "title": "收紧复核触发条件并区分资格与占用",
+      "motivation": "成功轨迹表明普通录取占席不触发复核，仅免修或实际占用保留席触发；候补且已获免修仍复核。需与失败驱动结论对齐，避免“仅资格不触发”被误读为资格者录取占席也不触发。",
+      "instruction": "在“通知与复核”部分增加反例：普通录取并占席但未获免修且未实际占用保留席时复核为 false；仅具备保留席资格但未录取占席不触发复核；具备保留席资格者录取占席视为实际占用并触发复核；候补且已获免修时复核为 true。同时在“席位与候补”和“通知与复核”两处一致强调：保留席资格只影响可用席位计算，“实际占用保留席”是独立事实，不等同于普通录取占席，但保留席资格者录取占席即构成实际占用。",
+      "priority_hint": "high",
+      "support_count": 16,
+      "source_type": "success"
+    }
+  ],
+  "budget": 3,
+  "risk": "提案[0][1][4]均涉及保留席与复核，且[0]/[4]称保留席资格者录取占席即视为占用并触发复核，与上一步参考结果（普通录取不触发复核）存在冲突风险。",
+  "risk_forwarded": false,
+  "choice": [
+    4,
+    3,
+    2
+  ],
+  "written": [
+    "注意：保留席资格只影响可用席位计算；“实际占用保留席”是独立事实，不等同于普通录取占席，但保留席资格者录取占席即构成实际占用。",
+    "- 具备保留席资格者录取占席，视为实际占用保留席，触发复核。",
+    "- 复核仅由“已获免修”或“实际占用保留席”触发：普通录取占席未免修不复核；仅具备保留席资格不复核；保留席资格者录取占席即实际占用并复核；免修候补仍复核；补件、退回、撤销一律不复核。"
+  ],
+  "working_correct": 20,
+  "candidate_correct": 22,
+  "isolated_feedback_preview": [
+    {
+      "step": 5,
+      "receipt": 245,
+      "matched_original_trajectories": true,
+      "offline_only_no_new_response": true,
+      "example_reasons": {
+        "D24": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=4−3=1，保留席资格=有，实际占用保留席=否，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":false}",
+        "D10": "json_wrong[\"复核\"]: 判分依据：已核验且已获免修，普通余席=1−1=0，保留席资格=无，实际占用保留席=否，处理=候补；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":true}",
+        "D17": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=3−2=1，保留席资格=有，实际占用保留席=否，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":false}"
+      }
+    },
+    {
+      "step": 6,
+      "receipt": 318,
+      "matched_original_trajectories": true,
+      "offline_only_no_new_response": true,
+      "example_reasons": {
+        "D03": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=2−2=0，保留席资格=有，实际占用保留席=是，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":true}",
+        "D21": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=4−4=0，保留席资格=有，实际占用保留席=是，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":true}",
+        "D22": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=4−4=0，保留席资格=有，实际占用保留席=是，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":true}",
+        "D19": "json_wrong[\"复核\"]: 判分依据：已核验且先修合格，普通余席=3−3=0，保留席资格=有，实际占用保留席=是，处理=录取；复核看录取或候补时的免修、实际占用保留席。对应错项应为{\"复核\":true}"
+      }
+    }
+  ]
+}

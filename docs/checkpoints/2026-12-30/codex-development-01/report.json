@@ -1,0 +1,583 @@
+{
+  "plan": {
+    "scope": "development_only",
+    "provider": "codex-subscription",
+    "max_turns": 17,
+    "cases": [
+      "d01",
+      "d02",
+      "d03",
+      "d04",
+      "d05",
+      "d06",
+      "d07",
+      "d08"
+    ],
+    "manifest": {
+      "config.yaml": "17db74245746b27c80458a3bea29adcc0a968e8f0baa0f3e3e0827a49f910c68",
+      "SKILL.md": "c95775be5e71b9b72232e86cc62b143d59280faaadb98f7133eac0e7660a94f5",
+      "dataset.jsonl": "ed59b652828200199fa5d15be22bd51a34fd61ae59b74fde34cc67872f22c45f"
+    },
+    "cli": [
+      "codex",
+      "exec",
+      "--ephemeral",
+      "--json",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "-c",
+      "forced_login_method=\"chatgpt\"",
+      "--sandbox",
+      "read-only",
+      "--no-read-memories",
+      "--no-subagents",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "shell_tool",
+      "--web-search",
+      "disabled",
+      "--effort",
+      "low",
+      "-"
+    ],
+    "goal": "根据开发案例完善星台观测排程，准确处理条件、例外和整帧时间，保持四个字段及类型。",
+    "critical": [
+      "开顶",
+      "曝光帧"
+    ],
+    "source_sha": "972bfbf37087033c25dda43f91daf0ba8ea1252d30a5a585d9be389f08bddc12"
+  },
+  "original": "# 星台观测排程\n观测参数用斜线分隔，依次是降雨标记、风速、能见度、紧急标记、窗口分钟、校准分钟、申请帧数。标记中 1 表示是，0 表示否。\n仅降雨时封闭，其他情况按可用时间排程。\n按可用时间排程时，窗口先扣校准时间，再预留关顶 5 分钟。每帧 10 分钟，只能拍完整帧，最多拍申请帧数。不够一帧则暂缓，否则执行。\n## 输出格式\n仅写 JSON。处置为封闭、暂缓或执行。曝光帧和拍摄分钟为整数，开顶为布尔值。仅执行时开顶，封闭或暂缓时两个数值均为零。",
+  "revised": "# 星台观测排程\n读取输入中的“观测参数”，生成本次观测执行单。\n\n## 输入参数\n观测参数用斜线分隔，依次为降雨标记、风速、能见度、紧急标记、窗口分钟、校准分钟、申请帧数。标记中 1 表示是，0 表示否。各项按数值处理。\n\n## 排程规则\n严格按以下顺序判断，一旦确定处置即停止后续判断。\n\n1. 安全检查：降雨标记为 1 或风速大于等于 12 时，处置为“封闭”。紧急观测也必须遵守此规则。\n2. 能见度检查：能见度低于 5 且紧急标记为 0 时，处置为“暂缓”。能见度大于等于 5 或紧急标记为 1 时，继续计算可拍帧数。紧急标记仅豁免能见度限制。\n3. 时间排程：窗口分钟先扣除校准分钟，再预留关顶 5 分钟。可用分钟 = max(0, 窗口分钟 - 校准分钟 - 5)。每帧需要 10 分钟，只能拍完整帧。曝光帧 = min(申请帧数, 向下取整(可用分钟 / 10))。\n4. 曝光帧为 0 时，处置为“暂缓”；曝光帧至少为 1 时，处置为“执行”。无需拍满全部申请帧数。\n\n## 输出格式\n仅返回一个合法 JSON 对象，包含且仅包含以下四个字段，不附加解释或代码块。\n- “处置”：字符串，取值为“封闭”、“暂缓”或“执行”。\n- “曝光帧”：整数，执行时为实际可拍的完整帧数，封闭或暂缓时为 0。\n- “开顶”：布尔值，仅执行时为 true，封闭或暂缓时为 false。\n- “拍摄分钟”：整数，等于曝光帧乘以 10，不计入校准、关顶和不足一帧的剩余时间。",
+  "same_body": false,
+  "original_passed": 4,
+  "revised_passed": 8,
+  "change": {
+    "comparable": 8,
+    "fixed": 4,
+    "harmed": 0,
+    "field_pairs": 8,
+    "fixed_fields": 16,
+    "fixed_both_failed": 0,
+    "harmed_fields": 0,
+    "harmed_both_failed": 0,
+    "critical_losses": [],
+    "original_correct": 4,
+    "repair_rate": 1.0,
+    "harm_rate": 0.0,
+    "original_wrong": 4,
+    "net": 4
+  },
+  "fixed": [
+    "d02",
+    "d03",
+    "d05",
+    "d08"
+  ],
+  "harmed": [],
+  "batches": [
+    {
+      "partition": "development",
+      "body_sha": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+      "trials": [
+        {
+          "case": "d01",
+          "contract": "dbc7a571aa72166f7f1e35afe1edea3362c5f0ff0d4fd4b34ec8e2d423e5db5c",
+          "request_sha": "15a72e283cbc5df2d63b9b61c92e42c862fc2bcc288360db38cd47878fdfa5e0",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d02",
+          "contract": "3e38071ac0b34207e7650cda70fdb78efe655ee8329f82d119261e39f13b746a",
+          "request_sha": "336c1e61923bef1de998e3396148cabb64227f82a95d1a2cf8068fd245686115",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": false,
+          "fields": {
+            "处置": "wrong_value",
+            "曝光帧": "wrong_value",
+            "开顶": "wrong_value",
+            "拍摄分钟": "wrong_value"
+          }
+        },
+        {
+          "case": "d03",
+          "contract": "65ff038859eba4469adadc6e89bbf8eebf8a42ee2539c1cb98b5c2691cab9e2d",
+          "request_sha": "0eede48c33347a93074f3de048d6f219992c36083ec3d6d9f08bc08bbe3b5cc9",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": false,
+          "fields": {
+            "处置": "wrong_value",
+            "曝光帧": "wrong_value",
+            "开顶": "wrong_value",
+            "拍摄分钟": "wrong_value"
+          }
+        },
+        {
+          "case": "d04",
+          "contract": "3a45e4a8596f3eb4f727fa4d7c8c550fb7966bfea0a4496ca4defb11ab685771",
+          "request_sha": "cd0b3b2726d7a159095b969bf952329b06a5b177c21a1cef557245ed3c660a14",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"封闭\",\n  \"曝光帧\": 0,\n  \"拍摄分钟\": 0,\n  \"开顶\": false\n}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d05",
+          "contract": "02f7b026a68e10b71ea423e06cdafb99736be0238b9f1952924c936fca6a44f7",
+          "request_sha": "71414e97d1666dd56b3ef138c0c6a3ddd81105dd3baae7c6f69745db01b0bece",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": false,
+          "fields": {
+            "处置": "wrong_value",
+            "曝光帧": "wrong_value",
+            "开顶": "wrong_value",
+            "拍摄分钟": "wrong_value"
+          }
+        },
+        {
+          "case": "d06",
+          "contract": "0c56369f43c3aa2b95a2321659b431be0b992cf23f0f39bec1ad3e253072b846",
+          "request_sha": "b0ac9ede173246238927e65aa98bb3d157fb37f872fddc2d33ddbd3d49761e7b",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d07",
+          "contract": "e0f7eb7402f0cf031a4ec0396b4e94586664204502d9d9a7c5e7c20308b51a0e",
+          "request_sha": "aa476a05ed87567a2df47b20cd81409626a3108e56269723d65a4ec254f81d21",
+          "reused": false,
+          "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"拍摄分钟\":30,\"开顶\":true}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d08",
+          "contract": "d646afcfbc13badcfd6e47ec8328bb2ee3892238b9c75ff558e998eed76d7d98",
+          "request_sha": "9e0ddd02a9db7dd7964f1c6c0be77bbb7ed97f2f243e685a17476d0d28174d70",
+          "reused": false,
+          "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+          "passed": false,
+          "fields": {
+            "处置": "wrong_value",
+            "曝光帧": "wrong_value",
+            "开顶": "wrong_value",
+            "拍摄分钟": "wrong_value"
+          }
+        }
+      ]
+    },
+    {
+      "partition": "development",
+      "body_sha": "65efde549d4d0c463370e5a33808ab1b3a226041d2577a81a3d7d6163247a14c",
+      "trials": [
+        {
+          "case": "d01",
+          "contract": "710a459e3306ca989dd730ec94b7ea5e2c649007b6511ae027813dcd385671c9",
+          "request_sha": "e6dfcdd8439baabd4aea9ac9536d2a87687a4fb82a80235c75eaca356761f726",
+          "reused": false,
+          "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d02",
+          "contract": "6d09242407ebe22dbb0c11dfd3045a04dcac20dbce3f67788ed88912f649935e",
+          "request_sha": "7572d49dfee8993d1e7aac4047fc8e5e1a076cb8d9a619533efd00101d692ca9",
+          "reused": false,
+          "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d03",
+          "contract": "4bd446d3c58e0b21fbcd8a336f7de332dd022b8a07ec4a7a6e94b6e9804788bd",
+          "request_sha": "fa44d86bd7584e306ca087dc34709f6f8401aec2d99d6f564c2df1f7b7551d9c",
+          "reused": false,
+          "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d04",
+          "contract": "8c6fb68d26b10420b1058ad54ea4fee5db93dd943a48d4d042f86ec7b9bcad39",
+          "request_sha": "28d63e12a6e58a26c7c43035f6ca5374bd74323f782151a0869e4c64be6064ca",
+          "reused": false,
+          "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d05",
+          "contract": "54e614b039863bee792b84de11227a0ce5c2cda0d3f3cf68f88d2a28c5a6c53e",
+          "request_sha": "0604516ffc8abda81ff5538a34baa93844e1dd3afc5958ccd0cb99cbcb1714e0",
+          "reused": false,
+          "answer": "{\"处置\":\"暂缓\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d06",
+          "contract": "5c9d4d09531279c4058f99b2a19fa37d130bc86c8082b2dff55e18e58b369280",
+          "request_sha": "b5016a513204995a96f4ef5d17dd932cb64054634ffe8780c18cac078146d001",
+          "reused": false,
+          "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d07",
+          "contract": "4eb7593e68b4e80d2f369c07ebbc8584231b74feab79bc37e90326ed1e235933",
+          "request_sha": "d62ad35b19b803be02f6538050a1c6c5ad03ccfe72e5fe9938278e325b70e833",
+          "reused": false,
+          "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        },
+        {
+          "case": "d08",
+          "contract": "814ee613c79eedca512208215ecf74198e77a2aca534529dc74e05bce8a52fbf",
+          "request_sha": "d61782c10f9ad486dd1cf61cd2d9ba08556e84859af1aea69a6d5f9f1949a51b",
+          "reused": false,
+          "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+          "passed": true,
+          "fields": {
+            "处置": "correct",
+            "曝光帧": "correct",
+            "开顶": "correct",
+            "拍摄分钟": "correct"
+          }
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 177269,
+    "cached_input_tokens": 113152,
+    "output_tokens": 1148
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "stage": "original",
+      "case": "d01",
+      "prompt_sha256": "f77e74a1de8fbce6a3bb0aa3c7de01a3bfd87c3327e531b01b0193be2e283720",
+      "status": "completed",
+      "thread_sha256": "6c7ef91d74a0975597551ad6d4a0342141e8bf27efedd809d924ab4003cf4362",
+      "usage": {
+        "input_tokens": 10187,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 28.75
+    },
+    {
+      "turn": 2,
+      "stage": "original",
+      "case": "d02",
+      "prompt_sha256": "ad16398d977dcdef7c1f469342f2a275e1b8bbe964e678c60ca95cf567a9136d",
+      "status": "completed",
+      "thread_sha256": "6579836cbd8c8104071942bdac3a474cc977c51bbcfef734e1df03979802cac4",
+      "usage": {
+        "input_tokens": 10183,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 26.32
+    },
+    {
+      "turn": 3,
+      "stage": "original",
+      "case": "d03",
+      "prompt_sha256": "9a536b20086d6698196f47e2e869819f233587892b213c8f3110164fcfda6a15",
+      "status": "completed",
+      "thread_sha256": "b4b582283d13e8a159715502869cba99ab913ead9d1bcdd6666c1df1c79d1090",
+      "usage": {
+        "input_tokens": 10185,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 20.88
+    },
+    {
+      "turn": 4,
+      "stage": "original",
+      "case": "d04",
+      "prompt_sha256": "a60e283dfe5dc7739262d6f7eebb1e4a746da71878c73feddead2d6f48228e2d",
+      "status": "completed",
+      "thread_sha256": "6bd94533157109ef951db2ec1191ddf0943be6b3ccc5600dbba3816df2a4ff9f",
+      "usage": {
+        "input_tokens": 10183,
+        "cached_input_tokens": 6656,
+        "output_tokens": 40
+      },
+      "answer": "{\n  \"处置\": \"封闭\",\n  \"曝光帧\": 0,\n  \"拍摄分钟\": 0,\n  \"开顶\": false\n}",
+      "seconds": 21.88
+    },
+    {
+      "turn": 5,
+      "stage": "original",
+      "case": "d05",
+      "prompt_sha256": "bcb53deb46aade03c4a4b44b05e83bf12922d64f714bdd5191f51b70e369d820",
+      "status": "completed",
+      "thread_sha256": "c4e9f8bba50b933f103fc01c81810b6674508b1716dedeaf785708baadb67746",
+      "usage": {
+        "input_tokens": 10183,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 24.76
+    },
+    {
+      "turn": 6,
+      "stage": "original",
+      "case": "d06",
+      "prompt_sha256": "fd2c5bffc4c904863e7becdd4e583c58d1e34a0fe8031b9dc0baaa565aeb2a59",
+      "status": "completed",
+      "thread_sha256": "6b505ba21b139c7cb98d1b2424af04ab969c65e9c371e52f86704546b9012b48",
+      "usage": {
+        "input_tokens": 10181,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 29.08
+    },
+    {
+      "turn": 7,
+      "stage": "original",
+      "case": "d07",
+      "prompt_sha256": "c11dbff4cdf7acf217d3505e50225cf72ccdbfb5e012d2fbcf5ac157246cda30",
+      "status": "completed",
+      "thread_sha256": "5df1707b8372f6642c29759f4cbed0b8d0ca1a7795a336f95730e3372a9367cb",
+      "usage": {
+        "input_tokens": 10187,
+        "cached_input_tokens": 6656,
+        "output_tokens": 27
+      },
+      "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"拍摄分钟\":30,\"开顶\":true}",
+      "seconds": 19.58
+    },
+    {
+      "turn": 8,
+      "stage": "original",
+      "case": "d08",
+      "prompt_sha256": "f17835c067869113cfdcae7c3dc2b2e89cc944fe2f0efc6337e6b925c264b0f8",
+      "status": "completed",
+      "thread_sha256": "a96ab9de325ee66b7632cf7658fad3dd4e74424284e23f5005e60f7b407555cd",
+      "usage": {
+        "input_tokens": 10181,
+        "cached_input_tokens": 6656,
+        "output_tokens": 39
+      },
+      "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+      "seconds": 24.34
+    },
+    {
+      "turn": 9,
+      "stage": "edit",
+      "case": null,
+      "prompt_sha256": "3311f516ae858760114056bb873fc1b82c1e6bff28b2a914d4b558d687b2a156",
+      "status": "completed",
+      "thread_sha256": "f9827d546162ac0aefcbdf10cd82f34bd45ae9746af19597c0f39f0c6e206705",
+      "usage": {
+        "input_tokens": 11895,
+        "cached_input_tokens": 6656,
+        "output_tokens": 626
+      },
+      "answer": "{\n  \"reasoning\": \"补充风速达到12时封闭、能见度低于5时非紧急观测暂缓的规则，明确紧急标记仅豁免能见度限制。按封闭、能见度、整帧排程的顺序判断，保留原有时间计算和四字段类型约束。现有案例均与修订规则一致，但更低能见度下的紧急豁免范围尚未单独验证。\",\n  \"prompt\": \"# 星台观测排程\\n读取输入中的“观测参数”，生成本次观测执行单。\\n\\n## 输入参数\\n观测参数用斜线分隔，依次为降雨标记、风速、能见度、紧急标记、窗口分钟、校准分钟、申请帧数。标记中 1 表示是，0 表示否。各项按数值处理。\\n\\n## 排程规则\\n严格按以下顺序判断，一旦确定处置即停止后续判断。\\n\\n1. 安全检查：降雨标记为 1 或风速大于等于 12 时，处置为“封闭”。紧急观测也必须遵守此规则。\\n2. 能见度检查：能见度低于 5 且紧急标记为 0 时，处置为“暂缓”。能见度大于等于 5 或紧急标记为 1 时，继续计算可拍帧数。紧急标记仅豁免能见度限制。\\n3. 时间排程：窗口分钟先扣除校准分钟，再预留关顶 5 分钟。可用分钟 = max(0, 窗口分钟 - 校准分钟 - 5)。每帧需要 10 分钟，只能拍完整帧。曝光帧 = min(申请帧数, 向下取整(可用分钟 / 10))。\\n4. 曝光帧为 0 时，处置为“暂缓”；曝光帧至少为 1 时，处置为“执行”。无需拍满全部申请帧数。\\n\\n## 输出格式\\n仅返回一个合法 JSON 对象，包含且仅包含以下四个字段，不附加解释或代码块。\\n- “处置”：字符串，取值为“封闭”、“暂缓”或“执行”。\\n- “曝光帧”：整数，执行时为实际可拍的完整帧数，封闭或暂缓时为 0。\\n- “开顶”：布尔值，仅执行时为 true，封闭或暂缓时为 false。\\n- “拍摄分钟”：整数，等于曝光帧乘以 10，不计入校准、关顶和不足一帧的剩余时间。\"\n}",
+      "seconds": 51.76
+    },
+    {
+      "turn": 10,
+      "stage": "revised",
+      "case": "d01",
+      "prompt_sha256": "d6b85e9a9104427e19aa9ea4da2f0ae2d2647ce9e231f5dfb4942c8d20ca038b",
+      "status": "completed",
+      "thread_sha256": "eae0c37d0fd8568d86eeea9f0ca27dc7ba7557e231aea3c07b74580c0f118ae7",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 27
+      },
+      "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+      "seconds": 24.25
+    },
+    {
+      "turn": 11,
+      "stage": "revised",
+      "case": "d02",
+      "prompt_sha256": "8940a60fddcd3b699981c0c86a7905db55d5a6c16d55874112ac439d15548803",
+      "status": "completed",
+      "thread_sha256": "116c4089ba7ad4ccffc7f8ecb97868e6635c41414b39fb29f7b504e2d1b21b87",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 28
+      },
+      "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+      "seconds": 25.11
+    },
+    {
+      "turn": 12,
+      "stage": "revised",
+      "case": "d03",
+      "prompt_sha256": "e8b972e722bd4bc227a98697b87a304e1693a817dd185c95468d8e7b7fcfd628",
+      "status": "completed",
+      "thread_sha256": "b71a7e73e2aa62a0c85e926779f68fa9a6af16a94388a9f142ed90586fd50c49",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 28
+      },
+      "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+      "seconds": 29.88
+    },
+    {
+      "turn": 13,
+      "stage": "revised",
+      "case": "d04",
+      "prompt_sha256": "a92c498d943b743531fc1c30044be216bce4a5c7145cf61e15d26d332adf9423",
+      "status": "completed",
+      "thread_sha256": "a9f9e299bb47d5b36b4846a7c9087e726000c5b1c8afd8a82fb025caa5d43d71",
+      "usage": {
+        "input_tokens": 10490,
+        "cached_input_tokens": 6656,
+        "output_tokens": 28
+      },
+      "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+      "seconds": 25.74
+    },
+    {
+      "turn": 14,
+      "stage": "revised",
+      "case": "d05",
+      "prompt_sha256": "b1035479a0cef9dbd27e723a5bbfe23fdef7ba176fb417cec7f962c3e635b686",
+      "status": "completed",
+      "thread_sha256": "0c6283aa2feb6f45bbe7b8d34539b7619e46601b14e0c901bd5084ca9b89ce11",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 28
+      },
+      "answer": "{\"处置\":\"暂缓\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+      "seconds": 30.56
+    },
+    {
+      "turn": 15,
+      "stage": "revised",
+      "case": "d06",
+      "prompt_sha256": "5b24662a49a0c353da02d677881c4cb86e39a1d6d993cb8fd95645c8d4c561b6",
+      "status": "completed",
+      "thread_sha256": "eb8a1252253714ca9e346783a0dfd8a91901589eb40f3181bec12da953602165",
+      "usage": {
+        "input_tokens": 10486,
+        "cached_input_tokens": 6656,
+        "output_tokens": 27
+      },
+      "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+      "seconds": 25.59
+    },
+    {
+      "turn": 16,
+      "stage": "revised",
+      "case": "d07",
+      "prompt_sha256": "7d5566a22fe089ca96466a4ee01ee1e2cc64dd169543c227374d332d4890629e",
+      "status": "completed",
+      "thread_sha256": "a4c84cb3e9760be3e148cd04d16a98edec6ff72fc1c0f2d825f59c12e50231f2",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 27
+      },
+      "answer": "{\"处置\":\"执行\",\"曝光帧\":3,\"开顶\":true,\"拍摄分钟\":30}",
+      "seconds": 30.81
+    },
+    {
+      "turn": 17,
+      "stage": "revised",
+      "case": "d08",
+      "prompt_sha256": "1fd1473b7de96bbf1bf8b476c5c54ffd52fefb09530bb6dcaccc91f3b0497b48",
+      "status": "completed",
+      "thread_sha256": "6ae3521b6504862f851442e461443fd0df2557bfd599b19e1cd212ab9185759a",
+      "usage": {
+        "input_tokens": 10488,
+        "cached_input_tokens": 6656,
+        "output_tokens": 28
+      },
+      "answer": "{\"处置\":\"封闭\",\"曝光帧\":0,\"开顶\":false,\"拍摄分钟\":0}",
+      "seconds": 37.17
+    }
+  ]
+}

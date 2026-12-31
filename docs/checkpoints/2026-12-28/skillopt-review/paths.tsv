@@ -1,0 +1,90 @@
+﻿series	study	task	arm	status	stop	rounds	accepted_steps	has_slow_update	validation_accepts	validation_hurt	validation_lost	validation_answers	v_final_net	v_final_fixed	v_final_hurt	v_final_lost	v_final_clean	size	seed	first	final	changed	first_net	first_fixed	first_hurt	first_lost	first_clean	final_net	final_fixed	final_hurt	final_lost	final_clean	later_net	later_fixed	later_hurt	later_lost	later_clean	first_repairs	missing_at_end	last_hurt_cases	last_lost_check_count_on_seed_errors	r2_source	r2_has_selection	r2_changed	r2_explicit	r2	after2_net	after2_fixed	after2_hurt	after2_lost	after2_clean
+cycles	epoch-study	course	17-A	paired	max_rounds_reached	6	1,3,5	False	3	1	1	84	7	7	0	0	True	20	13	16	16	True	3	5	2	7	False	3	4	1	3	False	0	1	1	6	False	5	1	T06	2	17-A-first	True	True	False	16	0	1	1	6	False
+cycles	epoch-study	course	17-B	paired	max_rounds_reached	6	1,3,5	False	3	1	2	84	6	6	0	2	False	20	13	14	16	True	1	2	1	4	False	3	4	1	2	False	2	4	2	4	False	2	1	T05	0	17-B-first	True	True	False	14	2	4	2	4	False
+cycles	epoch-study	course	17-C	incomplete	no_supported_prompt_change	5	1,2	True	2	1	1	72	5	6	1	2	False																																		
+cycles	epoch-study	course	41-A	paired	max_rounds_reached	6	1,2	False	2	1	2	72	6	6	0	2	False	20	13	15	17	True	2	2	0	1	False	4	5	1	2	False	2	4	2	7	False	2	1	T20	0	41-A-final	True	False	False	17	0	0	0	0	False
+cycles	epoch-study	course	41-B	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-study	course	41-C	incomplete	no_supported_prompt_change	2	1	False	1	0	0	24	5	5	0	0	True																																		
+cycles	epoch-study	print	17-A	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-study	print	17-B	incomplete	no_supported_prompt_change	3	1,2	False	2	0	1	36	7	7	0	3	False																																		
+cycles	epoch-study	print	17-C	incomplete	no_supported_prompt_change	3	1,2	False	2	0	0	36	7	7	0	0	True																																		
+cycles	epoch-study	print	41-A	paired	max_rounds_reached	6	1	False	1	0	0	84	9	9	0	0	True	20	2	12	12	False	10	11	1	4	False	10	11	1	4	False	0	0	0	0	False			T05	3	41-A-first	True	False	False	12	0	0	0	0	False
+cycles	epoch-study	print	41-B	incomplete	no_supported_prompt_change	5	1,2	False	2	0	0	60	5	5	0	0	True																																		
+cycles	epoch-study	print	41-C	incomplete	budget_exhausted:CNY	6	1,4,6	True	3	2	2	96	10	10	0	0	True																																		
+cycles	epoch-repeat	course	17-A	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-repeat	course	17-B	paired	max_rounds_reached	6	1,2,5	False	3	1	2	84	7	7	0	0	True	20	16	15	18	True	-1	2	3	3	False	2	4	2	2	False	3	4	1	2	False	2	0	T03,T17	0	unmeasured	True	True	False						
+cycles	epoch-repeat	course	17-C	paired	target_reached	6	1,2,6	True	3	0	0	108	7	7	0	0	True	20	16	18	19	True	2	3	1	3	False	3	3	0	1	False	1	2	1	1	False	3	1		1	unmeasured	True	True	False						
+cycles	epoch-repeat	course	41-A	paired	max_rounds_reached	6	1,5	False	2	0	0	84	4	4	0	0	True	20	16	16	17	True	0	2	2	5	False	1	3	2	5	False	1	1	0	0	True	2	0	T01,T03	0	41-A-first	True	True	False	16	1	1	0	0	True
+cycles	epoch-repeat	course	41-B	paired	max_rounds_reached	6	1,2,4	False	3	2	2	84	6	6	0	0	True	20	16	15	19	True	-1	1	2	5	False	3	3	0	0	True	4	4	0	0	True	1	0		0	unmeasured	True	True	False						
+cycles	epoch-repeat	course	41-C	paired	max_rounds_reached	6	1,2	True	2	1	1	108	6	6	0	0	True	20	16	15	19	True	-1	2	3	7	False	3	3	0	0	True	4	4	0	0	True	2	0		0	41-C-final	True	False	False	19	0	0	0	0	False
+cycles	epoch-repeat	print	17-A	incomplete	incomplete_rollout	4	1,2,3	False	3	1	3	48	9	9	0	1	False																																		
+cycles	epoch-repeat	print	17-B	paired	max_rounds_reached	6	1	False	1	0	1	72	6	6	0	3	False	20	2	8	8	False	6	6	0	2	False	6	6	0	2	False	0	0	0	0	False				2	17-B-first	True	False	False	8	0	0	0	0	False
+cycles	epoch-repeat	print	17-C	incomplete	no_supported_prompt_change	4	1	True	1	0	1	60	7	7	0	2	False																																		
+cycles	epoch-repeat	print	41-A	paired	max_rounds_reached	6	1,4	False	2	1	2	84	7	7	0	0	True	20	2	6	8	True	4	4	0	2	False	6	6	0	1	False	2	3	1	3	False	4	1		1	41-A-first	True	True	False	6	2	3	1	3	False
+cycles	epoch-repeat	print	41-B	paired	max_rounds_reached	6	1,2,3	False	3	0	1	84	11	11	0	0	True	20	2	9	13	True	7	8	1	4	False	11	12	1	1	False	4	4	0	0	True	8	0	T18	0	unmeasured	True	True	False						
+cycles	epoch-repeat	print	41-C	incomplete	no_supported_prompt_change	5	1,2,4,4	True	4	2	3	72	9	9	0	2	False																																		
+cycles	epoch-pairs	course	17-A	paired	max_rounds_reached	6	1	False	1	0	0	72	3	3	0	0	True	20	13	13	13	False	0	1	1	2	False	0	1	1	2	False	0	0	0	0	False			T18	1	17-A-first	True	False	False	13	0	0	0	0	False
+cycles	epoch-pairs	course	17-B	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-pairs	course	17-C	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-pairs	course	41-A	paired	max_rounds_reached	6	1,2,3	False	3	1	2	84	7	7	0	0	True	20	13	15	17	True	2	4	2	8	False	4	5	1	1	False	2	3	1	1	False	4	1	T02	0	unmeasured	True	True	False						
+cycles	epoch-pairs	course	41-B	paired	max_rounds_reached	6	1,2,4	False	3	3	3	84	6	8	2	3	False	20	13	12	17	True	-1	3	4	10	False	4	7	3	8	False	5	5	0	2	False	3	0	T02,T04,T18	0	unmeasured	True	True	False						
+cycles	epoch-pairs	course	41-C	paired	max_rounds_reached	6	1,2,3	True	3	1	1	108	6	6	0	0	True	20	13	14	18	True	1	3	2	10	False	5	5	0	0	True	4	4	0	0	True	3	0		0	unmeasured	True	True	False						
+cycles	epoch-pairs	print	17-A	paired	max_rounds_reached	6	1,2,5	False	3	2	3	84	9	9	0	1	False	20	3	8	9	True	5	5	0	1	False	6	6	0	1	False	1	3	2	7	False	5	2		1	unmeasured	True	True	False						
+cycles	epoch-pairs	print	17-B	paired	max_rounds_reached	6	1,2,3,4	False	4	1	4	84	9	9	0	0	True	20	3	10	7	True	7	7	0	4	False	4	4	0	2	False	-3	1	4	13	False	7	4		2	unmeasured	True	True	False						
+cycles	epoch-pairs	print	17-C	paired	max_rounds_reached	6	1,3,4	True	3	1	3	108	10	10	0	0	True	20	3	9	15	True	6	7	1	3	False	12	13	1	2	False	6	6	0	0	True	7	0	T18	1	17-C-first	True	True	False	9	6	6	0	0	True
+cycles	epoch-pairs	print	41-A	paired	max_rounds_reached	6	1	False	1	0	0	72	7	7	0	0	True	20	3	5	5	False	2	2	0	3	False	2	2	0	3	False	0	0	0	0	False				3	41-A-first	True	False	False	5	0	0	0	0	False
+cycles	epoch-pairs	print	41-B	incomplete	no_supported_prompt_change	1		False	0	0	0	12	0	0	0	0	False																																		
+cycles	epoch-pairs	print	41-C	paired	max_rounds_reached	6	1,2,4,6	True	4	0	3	108	11	11	0	0	True	20	3	4	8	True	1	1	0	4	False	5	6	1	4	False	4	5	1	4	False	1	0	T18	3	unmeasured	True	True	False						
+reflection	sar-01	course	ordinary	paired	max_rounds_reached	6	1,2,6	False	3	0	0	112	11	11	0	0	True	40	18	29	30	True	11	11	0	0	True	12	13	1	4	False	1	5	4	8	False	11	3	T34	3	unmeasured	True	True	False						
+reflection	sar-01	course	sar	paired	max_rounds_reached	6	1,3	False	2	1	2	112	7	7	0	1	False	40	18	23	31	True	5	6	1	5	False	13	13	0	3	False	8	8	0	1	False	6	0		3	sar-first	True	True	False	23	8	8	0	1	False
+reflection	sar-01	print	ordinary	incomplete	no_supported_prompt_change	1		False	0	0	0	16	0	0	0	0	False																																		
+reflection	sar-01	print	sar	paired	max_rounds_reached	6	1,3	False	2	0	1	112	7	7	0	2	False	40	6	12	15	True	6	9	3	14	False	9	10	1	9	False	3	6	3	7	False	9	3	T33	8	sar-first	True	True	False	12	3	6	3	7	False
+reflection	failure-only-01	course	off	not_tested	max_rounds_reached	6	1,4,6	False	3	0	0	112	11	11	0	0	True																																		
+reflection	failure-only-01	course	on	not_tested	max_rounds_reached	6	1,2,5	False	3	1	2	80	7	7	0	1	False																																		
+reflection	failure-only-01	print	off	paired	max_rounds_reached	6	1,2	False	2	1	2	112	9	10	1	1	False	40	5	9	17	True	4	6	2	8	False	12	14	2	9	False	8	10	2	8	False	6	1	T01,T15	7	off-final	True	False	False	17	0	0	0	0	False
+reflection	failure-only-01	print	on	paired	max_rounds_reached	6	1,2,6	False	3	2	2	112	8	8	0	1	False	40	5	8	15	True	3	5	2	12	False	10	13	3	13	False	7	11	4	19	False	5	1	T01,T13,T15	10	unmeasured	True	True	False						
+reflection	rewrite-01	course	patch	not_tested	max_rounds_reached	6	1	False	1	1	1	112	6	8	2	6	False																																		
+reflection	rewrite-01	course	rewrite	incomplete	no_supported_prompt_change	5	1,2,3	False	3	1	2	80	7	8	1	6	False																																		
+reflection	rewrite-01	print	patch	incomplete	no_supported_prompt_change	3	1	False	1	1	1	64	8	9	1	1	False																																		
+reflection	rewrite-01	print	rewrite	not_tested	max_rounds_reached	6	1,2,6	False	3	2	2	96	7	8	1	4	False																																		
+reflection	rewrite-02	course	patch	incomplete	protection_failed:appendix_flush	5	1,2,3	False	3	2	2	96	11	12	1	1	False																																		
+reflection	rewrite-02	course	rewrite	not_tested	max_rounds_reached	6	1,2	False	2	1	2	112	9	9	0	1	False																																		
+reflection	rewrite-02	print	patch	not_tested	max_rounds_reached	6	1,4	False	2	1	1	112	5	5	0	0	True																																		
+reflection	rewrite-02	print	rewrite	incomplete	protection_failed:rewrite_result	2	1	False	1	1	1	32	5	6	1	1	False																																		
+reflection	rewrite-03	course	patch	not_tested	max_rounds_reached	6	1,2,3	False	3	2	3	112	9	10	1	5	False																																		
+reflection	rewrite-03	course	rewrite	incomplete	protection_failed:rewrite_result	6	1,4	False	2	1	2	96	7	9	2	5	False																																		
+reflection	rewrite-03	print	patch	not_tested	max_rounds_reached	6	1	False	1	0	1	112	3	3	0	4	False																																		
+reflection	rewrite-03	print	rewrite	incomplete	protection_failed:rewrite_result	6	1,3	False	2	0	2	96	6	6	0	2	False																																		
+reflection	rewrite-04	course	patch	paired	max_rounds_reached	6	1,3,5	False	3	3	3	112	9	10	1	3	False	40	14	21	32	True	7	13	6	36	False	18	21	3	8	False	11	11	0	0	True	13	0	T01,T02,T05	5	patch-first	True	True	False	21	11	11	0	0	True
+reflection	rewrite-04	course	rewrite	paired	max_rounds_reached	6	1,2,3,5,6	False	5	4	5	96	9	9	0	0	True	40	14	22	28	True	8	9	1	2	False	14	16	2	9	False	6	9	3	13	False	9	2	T07,T39	4	unmeasured	True	True	False						
+reflection	rewrite-04	print	patch	paired	max_rounds_reached	6	1,2	False	2	0	1	112	8	8	0	0	True	40	5	10	8	True	5	8	3	9	False	3	6	3	5	False	-2	2	4	21	False	8	4	T01,T13,T15	2	patch-final	True	False	False	8	0	0	0	0	False
+reflection	rewrite-04	print	rewrite	paired	max_rounds_reached	6	1,2,3	False	3	0	2	112	6	6	0	2	False	40	5	7	9	True	2	5	3	10	False	4	7	3	6	False	2	3	1	2	False	5	1	T01,T13,T15	3	unmeasured	True	True	False						
+reflection	basis-01	course	plain	paired	max_rounds_reached	6	1,4,5	False	3	2	2	112	11	11	0	0	True	40	20	30	38	True	10	10	0	1	False	18	18	0	0	True	8	8	0	0	True	10	0		0	plain-first	True	True	False	30	8	8	0	0	True
+reflection	basis-01	course	basis	paired	max_rounds_reached	6	1,2,3	False	3	2	2	112	10	10	0	1	False	40	20	36	38	True	16	16	0	0	True	18	20	2	7	False	2	4	2	7	False	16	0	T01,T03	0	unmeasured	True	True	False						
+reflection	basis-01	print	plain	paired	max_rounds_reached	6	1,2	False	2	1	2	112	11	11	0	1	False	40	4	10	17	True	6	8	2	9	False	13	15	2	9	False	7	9	2	16	False	8	2	T03,T23	7	plain-final	True	False	False	17	0	0	0	0	False
+reflection	basis-01	print	basis	paired	max_rounds_reached	6	1,5,6	False	3	1	2	112	10	11	1	1	False	40	4	17	28	True	13	15	2	10	False	24	25	1	5	False	11	16	5	7	False	15	4	T34	4	basis-first	True	True	False	17	11	16	5	7	False
+reflection	minibatch-01	course	m8	paired	max_rounds_reached	6	1	False	1	0	0	112	9	9	0	0	True	40	21	32	32	False	11	12	1	2	False	11	12	1	2	False	0	0	0	0	False			T09	1	m8-first	True	False	False	32	0	0	0	0	False
+reflection	minibatch-01	course	m24	paired	max_rounds_reached	6	1,3	False	2	0	1	112	9	9	0	0	True	40	21	34	32	True	13	13	0	0	True	11	12	1	3	False	-2	0	2	5	False	13	1	T09	0	m24-first	True	True	False	34	-2	0	2	5	False
+reflection	minibatch-01	print	m8	paired	max_rounds_reached	6	1,2,3	False	3	2	3	112	10	10	0	0	True	40	4	15	19	True	11	12	1	7	False	15	16	1	4	False	4	5	1	2	False	12	1	T03	3	unmeasured	True	True	False						
+reflection	minibatch-01	print	m24	paired	max_rounds_reached	6	1,2,5	False	3	2	3	112	10	11	1	1	False	40	4	18	21	True	14	17	3	6	False	17	20	3	6	False	3	4	1	2	False	17	1	T02,T24,T34	3	unmeasured	True	True	False						
+reflection	evidence-01	course	official	paired	max_rounds_reached	6	1,2	False	2	1	2	112	10	10	0	5	False	40	22	17	32	True	-5	3	8	23	False	10	13	3	17	False	15	16	1	10	False	3	1	T08,T10,T23	8	official-final	True	False	False	32	0	0	0	0	False
+reflection	evidence-01	course	evidence_v1	paired	max_rounds_reached	6	1,2,4	False	3	2	2	112	6	6	0	4	False	40	22	24	25	True	2	8	6	17	False	3	12	9	20	False	1	4	3	5	False	8	0	T04,T08,T10,T11,T21,T22,T23,T37,T39	0	unmeasured	True	True	False						
+reflection	evidence-01	print	official	paired	max_rounds_reached	6	1,2,3,4,5	False	5	3	4	112	10	10	0	1	False	40	3	14	23	True	11	13	2	11	False	20	22	2	9	False	9	9	0	2	False	13	0	T03,T23	7	unmeasured	True	True	False						
+reflection	evidence-01	print	evidence_v1	paired	max_rounds_reached	6	1,4	False	2	0	1	112	4	4	0	0	True	40	3	4	5	True	1	3	2	9	False	2	4	2	6	False	1	1	0	2	False	3	0	T03,T23	4	evidence_v1-first	True	True	False	4	1	1	0	2	False
+transfer	paired-skill-01	rental	B	paired	max_rounds_reached	4	1	False	1	0	1	60	6	6	0	9	False	32	7	7	7	False	0	4	4	20	False	0	4	4	20	False	0	0	0	0	False			T02,T05,T08,T23	13	B-first	True	False	False	7	0	0	0	0	False
+transfer	paired-skill-01	rental	C	paired	max_rounds_reached	4	1	False	1	0	1	60	6	6	0	8	False	32	7	15	15	False	8	9	1	18	False	8	9	1	18	False	0	0	0	0	False			T23	13	C-first	True	False	False	15	0	0	0	0	False
+transfer	paired-skill-01	airing	B	no_selection	max_rounds_reached	4		False	0	0	0	60	0	0	0	0	False																																		
+transfer	paired-skill-01	airing	C	paired	max_rounds_reached	4	3	False	1	1	1	60	1	2	1	1	False	32	13	14	14	False	1	3	2	12	False	1	3	2	12	False	0	0	0	0	False			T18,T32	5	original	False	True	False	13	1	3	2	12	False
+transfer	rotating-skill-01	rental	A	paired	max_rounds_reached	4	1	False	1	0	1	60	6	6	0	8	False	32	4	13	13	False	9	9	0	13	False	9	9	0	13	False	0	0	0	0	False				13	A-first	True	False	False	13	0	0	0	0	False
+transfer	rotating-skill-01	rental	B	paired	max_rounds_reached	4	1,2	False	2	0	2	60	5	5	0	8	False	32	4	9	13	True	5	6	1	20	False	9	10	1	21	False	4	5	1	12	False	6	1	T14	19	B-final	True	False	False	13	0	0	0	0	False
+transfer	rotating-skill-01	airing	A	no_selection	max_rounds_reached	4		False	0	0	0	60	0	0	0	0	False																																		
+transfer	rotating-skill-01	airing	B	no_selection	max_rounds_reached	4		False	0	0	0	60	0	0	0	0	False																																		
+transfer	retention-skill-01	rental	v1	paired	max_rounds_reached	4	1,2	False	2	0	1	60	4	4	0	5	False	32	8	12	15	True	4	7	3	17	False	7	8	1	13	False	3	3	0	4	False	7	0	T14	12	v1-r2	True	False	True	15	0	0	0	0	False
+transfer	retention-skill-01	rental	v2	paired	max_rounds_reached	4	1,4	False	2	0	2	60	6	6	0	4	False	32	8	9	12	True	1	5	4	17	False	4	7	3	17	False	3	4	1	6	False	5	1	T14,T27,T30	11	v2-r2	True	True	True	9	3	4	1	6	False
+transfer	retention-skill-01	airing	v1	paired	max_rounds_reached	4	4	False	1	0	1	60	2	2	0	3	False	32	4	4	4	False	0	0	0	6	False	0	0	0	6	False	0	0	0	0	False				6	v1-r2	False	True	True	4	0	0	0	6	False
+transfer	retention-skill-01	airing	v2	no_selection	max_rounds_reached	4		False	0	0	0	60	0	0	0	0	False																																		
+transfer	appendix-skill-01	rental	off	paired	max_rounds_reached	4	1,2	False	2	0	2	60	6	6	0	7	False	32	6	6	9	True	0	3	3	10	False	3	4	1	11	False	3	6	3	18	False	3	2	T08	7	off-r2	True	False	True	9	0	0	0	0	False
+transfer	appendix-skill-01	rental	on	paired	max_rounds_reached	4	1,2,4	False	3	0	3	60	7	7	0	6	False	32	6	6	10	True	0	3	3	10	False	4	4	0	6	False	4	6	2	16	False	3	2		6	on-r2	True	True	True	6	4	4	0	4	False
+transfer	appendix-skill-01	airing	off	paired	max_rounds_reached	4	1	False	1	0	0	60	1	1	0	0	True	32	0	1	1	False	1	1	0	3	False	1	1	0	3	False	0	0	0	0	False				3	off-r2	True	False	True	1	0	0	0	0	False
+transfer	appendix-skill-01	airing	on	paired	max_rounds_reached	4	1	False	1	0	0	60	1	1	0	0	True	32	0	1	1	False	1	1	0	3	False	1	1	0	3	False	0	0	0	0	False				3	on-r2	True	False	True	1	0	0	0	0	False
+public	banking77-01	banking	B	paired	max_rounds_reached	4	1	False	1	0	0	120	1	1	0	0	True	154	124	127	127	False	3	5	2	2	False	3	5	2	2	False	0	0	0	0	False			T068,T122	0	B-r2	True	False	True	127	0	0	0	0	False

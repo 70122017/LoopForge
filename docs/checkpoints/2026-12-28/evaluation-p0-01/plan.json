@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "business": "rental",
+      "partition": "execution",
+      "case": "r01",
+      "family": "r01",
+      "input_sha": "e16e3595963b3fa499f4203ab46dfa6018427b5699effc6d54823cc11b04971c",
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": true
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "case": "r02",
+      "family": "r02",
+      "input_sha": "f7f0e36e0b2a6682e82b19a589f57cd5a0370c8a2d8639573cf4754e290b0989",
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": true
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "case": "r03",
+      "family": "r03",
+      "input_sha": "ad1bcbbd0a0dbabbd65974ec35cf6295d57327ad29da52556d39933cebd0e237",
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": false
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "case": "r04",
+      "family": "r04",
+      "input_sha": "acc4ec621cfa9d7fcb6dda1833d956a18c0a37943c3641fcafa77adbe8a4477a",
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": false
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "case": "a01",
+      "family": "a01",
+      "input_sha": "34899c4e6655500aaf3d978f50b82270f3da1992c42c473f4d64f7612d1d6fd7",
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": true
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "case": "a02",
+      "family": "a02",
+      "input_sha": "77aa4995c0d11d515cadacb8950f5c7a702f6a600372dcb6ddb1405c308939d5",
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": true
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "case": "a03",
+      "family": "a03",
+      "input_sha": "5d917d488c53d69ea672bc4f3a5846af7f350cd2d769c7760560eba44c35851a",
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": false
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "case": "a04",
+      "family": "a04",
+      "input_sha": "13a3aeb159b64d8d43a863c07ec19d7daca5779c02262bc9eb4d9003ccc321e6",
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "positive": false
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A",
+      "bodies": {
+        "rental": null,
+        "airing": null
+      },
+      "parent": null,
+      "round": null
+    },
+    {
+      "id": "B",
+      "bodies": {
+        "rental": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+        "airing": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1"
+      },
+      "parent": null,
+      "round": null
+    },
+    {
+      "id": "C",
+      "bodies": {
+        "rental": "6e8baf27808d38f98033ab4355c2500e8826114474432d72820d4b66463a8d5d",
+        "airing": "edde0d503903464d47935fdacf06368936712cf934704f45c706898c16c50b8d"
+      },
+      "parent": null,
+      "round": null
+    }
+  ],
+  "repeats": 2,
+  "context": {
+    "model": "deepseek-flash",
+    "framework": {
+      "skillevaluator": "1.5.0",
+      "harbor": "0.27.0",
+      "opencode": "1.19.5"
+    },
+    "manifest": {
+      "examples/benchmark/skill-execution/cases.json": "65979635ab7328a7de285f51527bc831835822d4b3bf2d7c914ea600e5d08e54",
+      "examples/benchmark/skill-execution/grader.py": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "docs/checkpoints/2026-12-28/skillopt-matched-01/frozen.json": "2f41c2456f2fd781cf9e8c5524d06ab5981f3981547312e144abf7b575952a6d",
+      "scripts/nvidia_local_gateway.py": "a8dd44e2f308a870b8595853075abc64c596e2be82d52ee3951bea0b8f53866f"
+    },
+    "datasets": {
+      "rental-B": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+      "rental-C": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+      "airing-B": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11",
+      "airing-C": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11"
+    },
+    "requests": 480,
+    "micro_cny": 5000000,
+    "tools": [
+      "read",
+      "write",
+      "skill"
+    ],
+    "permissions": {
+      "read": [
+        "input/{case}/request.json",
+        "result.json"
+      ],
+      "write": [
+        "result.json"
+      ],
+      "skill": "assigned_only"
+    }
+  },
+  "comparisons": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "A",
+      "C"
+    ]
+  ]
+}

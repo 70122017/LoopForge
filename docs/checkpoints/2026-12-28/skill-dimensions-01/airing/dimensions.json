@@ -1,0 +1,894 @@
+{
+  "arms": {
+    "A": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 4,
+        "all_repeats_wrong": 4,
+        "complete_cases": 8,
+        "correct_fields": 26,
+        "extra_fields": 0,
+        "field_macro": 0.7,
+        "field_micro": 0.52,
+        "field_outcomes": {
+          "correct": 26,
+          "wrong_value": 24
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 0,
+        "passed": 8,
+        "valid": 16
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": {
+        "calls": 16,
+        "input": 2524,
+        "latency_scope": "model_request",
+        "mean_seconds": 0.5728125,
+        "micro_cny": 8120,
+        "micro_cny_per_success": 1015.0,
+        "output": 384,
+        "p95_seconds": 0.864,
+        "seconds": 9.165
+      },
+      "routing": null
+    },
+    "B": {
+      "business": {
+        "accuracy": 0.5625,
+        "all_repeats_correct": 4,
+        "all_repeats_wrong": 3,
+        "complete_cases": 8,
+        "correct_fields": 40,
+        "extra_fields": 10,
+        "field_macro": 0.8,
+        "field_micro": 0.8,
+        "field_outcomes": {
+          "correct": 40,
+          "missing": 4,
+          "wrong_value": 6
+        },
+        "fields": 50,
+        "missing_rate": 0.08,
+        "mixed": 1,
+        "passed": 9,
+        "valid": 16
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": {
+        "calls": 16,
+        "input": 7852,
+        "latency_scope": "model_request",
+        "mean_seconds": 0.5723125,
+        "micro_cny": 18056,
+        "micro_cny_per_success": 2006.2222222222222,
+        "output": 294,
+        "p95_seconds": 0.885,
+        "seconds": 9.157
+      },
+      "routing": null
+    },
+    "C": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 3,
+        "all_repeats_wrong": 3,
+        "complete_cases": 8,
+        "correct_fields": 33,
+        "extra_fields": 0,
+        "field_macro": 0.7375,
+        "field_micro": 0.66,
+        "field_outcomes": {
+          "correct": 33,
+          "invalid_object": 1,
+          "wrong_value": 16
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 2,
+        "passed": 8,
+        "valid": 16
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0,
+        "conflicting_fields": 0,
+        "consistent_but_incorrect": 4,
+        "observed": 16,
+        "status": {
+          "full_match": 8,
+          "invalid_file": 1,
+          "no_claim": 4,
+          "partial_match": 3
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 32,
+        "allowed_successes": 32,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 16,
+        "observed": 16,
+        "out_of_scope": 0,
+        "read_before_write": 16,
+        "readback": {
+          "not_read": 16
+        },
+        "reads": 0,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 16
+      },
+      "historical_cost": {
+        "calls": 48,
+        "input": 148892,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 7.9540625,
+        "micro_cny": 315216,
+        "micro_cny_per_success": 39402.0,
+        "output": 2179,
+        "p95_seconds": 9.441,
+        "seconds": 127.265
+      },
+      "routing": null
+    },
+    "D": {
+      "business": {
+        "accuracy": 0.875,
+        "all_repeats_correct": 7,
+        "all_repeats_wrong": 1,
+        "complete_cases": 8,
+        "correct_fields": 48,
+        "extra_fields": 0,
+        "field_macro": 0.975,
+        "field_micro": 0.96,
+        "field_outcomes": {
+          "correct": 48,
+          "wrong_value": 2
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 0,
+        "passed": 14,
+        "valid": 16
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.125,
+        "conflicting_fields": 2,
+        "consistent_but_incorrect": 0,
+        "observed": 16,
+        "status": {
+          "conflict": 2,
+          "full_match": 10,
+          "no_claim": 2,
+          "partial_match": 2
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 44,
+        "allowed_successes": 44,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 16,
+        "observed": 16,
+        "out_of_scope": 0,
+        "read_before_write": 16,
+        "readback": {
+          "not_read": 16
+        },
+        "reads": 0,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 16
+      },
+      "historical_cost": {
+        "calls": 48,
+        "input": 170798,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 8.577875,
+        "micro_cny": 362092,
+        "micro_cny_per_success": 25863.714285714286,
+        "output": 2562,
+        "p95_seconds": 10.965,
+        "seconds": 137.246
+      },
+      "routing": {
+        "attempted_trials": 12,
+        "attempts": 12,
+        "false_trigger": 4,
+        "false_trigger_rate": 0.5,
+        "false_trigger_timing": {
+          "same_message": 4
+        },
+        "first_attempt": {
+          "not_attempted": 4,
+          "same_message": 12
+        },
+        "loaded": 8,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 4,
+        "observed": 16,
+        "passed_despite_false_trigger": 4,
+        "positive_loaded_before_write": 8,
+        "positive_pass_after_load": 6,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "verified_loads": 12
+      }
+    }
+  },
+  "assessments": {
+    "human": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    },
+    "matched_rubrics": {
+      "disputed": null,
+      "subjects_and_rubrics": 0
+    },
+    "model": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    }
+  },
+  "assessments_sha": null,
+  "business": "airing",
+  "business_failures": 25,
+  "changes": [
+    {
+      "after": "B",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "余次",
+        "加标"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "余次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a13",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标"
+      ],
+      "harmed_fields": [
+        "余次"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a13",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": true,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "节目编号",
+        "频道"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a15",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": true,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "节目编号",
+        "频道"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a15",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "扣次",
+        "余次"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "扣次",
+        "余次"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a13",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "余次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "余次"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "片名"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "C",
+        "case": "a18",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "加标"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [
+        "扣次"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a11",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a13",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "扣次",
+        "加标",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": true,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "片名"
+      ],
+      "key": {
+        "business": "airing",
+        "candidate": "A",
+        "case": "a18",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "余次",
+        "复审"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "B",
+        "case": "a13",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "余次"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "B",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "余次"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "B",
+        "case": "a14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "节目编号",
+        "频道"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "B",
+        "case": "a15",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "节目编号",
+        "频道"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "airing",
+        "candidate": "B",
+        "case": "a15",
+        "partition": "execution",
+        "repeat": 2
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "after": "B",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 3,
+      "fixed_both_failed": 7,
+      "fixed_fields": 19,
+      "harmed": 2,
+      "harmed_both_failed": 1,
+      "harmed_fields": 5,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "C",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 6,
+      "fixed_both_failed": 0,
+      "fixed_fields": 15,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 16
+    },
+    {
+      "after": "C",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 1,
+      "fixed_both_failed": 9,
+      "fixed_fields": 13,
+      "harmed": 1,
+      "harmed_both_failed": 5,
+      "harmed_fields": 6,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "B",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 5,
+      "fixed_both_failed": 0,
+      "fixed_fields": 8,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 16
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "mode": "replay",
+  "model": "deepseek-flash",
+  "offline": {
+    "external_calls": 0,
+    "micro_cny": 0
+  },
+  "plan_sha": "5590530310144256789c9dc32a287ac6ea50005750073ddc8ee8b2721ccc5383",
+  "planned": 64,
+  "received": 64,
+  "repeats": 2,
+  "shared_historical_budget": {
+    "cache_discount_applied": false,
+    "cached_input_tokens": 573930,
+    "micro_cny": 1404930,
+    "micro_cny_limit": 5000000,
+    "price_micro": {
+      "input_micro": 2,
+      "output_micro": 8
+    },
+    "request_limit": 480,
+    "requests": 256,
+    "scope": "shared_archive_do_not_sum_across_packs"
+  },
+  "source_sha": "db447389f353f36f99d81f5c7b565dcc7ba625a1255a270de0a1a1e9ab449d72",
+  "strata": [
+    {
+      "business": "airing",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 16,
+      "field_macro": 0.4,
+      "field_micro": 0.4,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 0,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 34,
+      "field_macro": 0.85,
+      "field_micro": 0.85,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 3,
+      "passed_all_repeats": 1,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 24,
+      "field_macro": 0.6,
+      "field_micro": 0.6,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 38,
+      "field_macro": 0.95,
+      "field_micro": 0.95,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 6,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 6,
+      "field_macro": 0.75,
+      "field_micro": 0.6,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 6,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 9,
+      "field_macro": 0.875,
+      "field_micro": 0.9,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 7,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    }
+  ],
+  "valid": 64,
+  "version": 1
+}

@@ -1,0 +1,1222 @@
+{
+  "suite": {
+    "external_requests": 0,
+    "fixture_hash": "0cbaf68a0c980a366b2266b6d0eecb82f4acf3260207a6b81857606890a018c2",
+    "implementation": {
+      "g05_evolution.py": "018b940e1aef1f45ca84979d75ffbab43c7b071aa105aebcacea68483181be95",
+      "g05_rules.py": "7893020f4e9f03f3b67f1ec64ec25c68f33029c3e2aadb38726a7df1cab181ac",
+      "instruction_evolution.py": "951457ce3bb3fbb6593f1814910c5c8f57d408fb50f32b1124dcafd90ca3df54",
+      "instruction_repair.py": "cc8229611f43539352da72b52198fca1bc7c99b0ce5355d7447c569cca98f973",
+      "instruction_rules.py": "e4b36650854c4739a78fbce4fe906a17bdfe376393f5582bfd9552e3121a5ba5"
+    },
+    "independent_acceptance": false,
+    "source": "deterministic_local_rules",
+    "tasks": [
+      {
+        "arms": {
+          "B": {
+            "changes": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D02": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D04": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D02",
+                "D03",
+                "D04"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": true,
+            "correct": 12,
+            "editor_calls": 1,
+            "physical_calls": 13,
+            "physical_tokens": 15659,
+            "reason": "accepted",
+            "retained": "f47c414504f7f0d3fb82a2fef6259444d0005820049c6fe61a71782b44fe0092",
+            "standalone_calls": 13,
+            "standalone_tokens": 15659
+          },
+          "B2": {
+            "changes": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D02": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D04": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D02",
+                "D03",
+                "D04"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": true,
+            "correct": 12,
+            "editor_calls": 2,
+            "physical_calls": 2,
+            "physical_tokens": 25220,
+            "reason": "accepted",
+            "retained": "f47c414504f7f0d3fb82a2fef6259444d0005820049c6fe61a71782b44fe0092",
+            "standalone_calls": 14,
+            "standalone_tokens": 28405
+          },
+          "C": {
+            "changes": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D02": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D04": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D02",
+                "D03",
+                "D04"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": true,
+            "correct": 12,
+            "editor_calls": 2,
+            "physical_calls": 2,
+            "physical_tokens": 25607,
+            "reason": "accepted",
+            "retained": "f47c414504f7f0d3fb82a2fef6259444d0005820049c6fe61a71782b44fe0092",
+            "standalone_calls": 14,
+            "standalone_tokens": 28792
+          }
+        },
+        "carrier": "prompt",
+        "dev_size": 12,
+        "name": "结算分流",
+        "pair": "paired",
+        "paired_regression": {
+          "B": 8,
+          "B2": 8,
+          "C": 8,
+          "parent": 6
+        },
+        "regression_size": 8,
+        "runs": {
+          "B": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P04"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "regression"
+              ],
+              [
+                "R2",
+                "accepted"
+              ],
+              [
+                "E2",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 8,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 39,
+            "editor_calls": 3,
+            "outcome": "late_from_original",
+            "regression": {
+              "E1": 6,
+              "E3": 8,
+              "P0": 6,
+              "R3": 8
+            },
+            "regression_calls": 16,
+            "simulated_characters": 43259
+          },
+          "B2": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P04"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 12,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 26,
+            "editor_calls": 2,
+            "outcome": "first_only",
+            "regression": {
+              "E1": 8,
+              "E3": 8,
+              "P0": 6,
+              "R3": 8
+            },
+            "regression_calls": 16,
+            "simulated_characters": 28040
+          },
+          "C": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P04"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "no_supported_rule"
+              ],
+              [
+                "R2",
+                "accepted"
+              ],
+              [
+                "E2",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 8,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 29,
+            "editor_calls": 5,
+            "outcome": "late_from_original",
+            "regression": {
+              "E1": 6,
+              "E3": 8,
+              "P0": 6,
+              "R3": 8
+            },
+            "regression_calls": 16,
+            "simulated_characters": 61517
+          }
+        }
+      },
+      {
+        "arms": {
+          "B": {
+            "changes": {
+              "changes": {},
+              "critical_losses": {},
+              "fixed": [],
+              "reason": "no_gain",
+              "regressed": [],
+              "still_wrong": [
+                "D01",
+                "D02",
+                "D03",
+                "D04"
+              ],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": false,
+            "correct": 8,
+            "editor_calls": 1,
+            "physical_calls": 13,
+            "physical_tokens": 16171,
+            "reason": "regression",
+            "retained": "fbf6ea06f264394e8e4bd9f6d8ee84fda778dfd8f22a3554bcef226aa860316d",
+            "standalone_calls": 13,
+            "standalone_tokens": 16171
+          },
+          "B2": {
+            "changes": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                },
+                "D02": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                },
+                "D04": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D02",
+                "D03",
+                "D04"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": true,
+            "correct": 12,
+            "editor_calls": 2,
+            "physical_calls": 14,
+            "physical_tokens": 29230,
+            "reason": "accepted",
+            "retained": "cb6555c87261277f946a948c95e6683295699edd429455522556ec68d874f895",
+            "standalone_calls": 14,
+            "standalone_tokens": 29230
+          },
+          "C": {
+            "changes": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                },
+                "D02": {
+                  "fixed": [
+                    "decision"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D02"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [
+                "D03",
+                "D04"
+              ],
+              "unchanged_correct": [
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "complete_repair": false,
+            "correct": 10,
+            "editor_calls": 2,
+            "physical_calls": 14,
+            "physical_tokens": 28865,
+            "reason": "accepted",
+            "retained": "dd1965719b7c98aad208f0dc777766faaa8a5f5b27ff42087f87c2a5a16a21c1",
+            "standalone_calls": 14,
+            "standalone_tokens": 28865
+          }
+        },
+        "carrier": "skill",
+        "dev_size": 12,
+        "name": "资料发布",
+        "pair": "paired",
+        "paired_regression": {
+          "B": 6,
+          "B2": 9,
+          "C": 8,
+          "parent": 6
+        },
+        "regression_size": 9,
+        "runs": {
+          "B": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P02",
+                "P08"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "regression"
+              ],
+              [
+                "R2",
+                "regression"
+              ],
+              [
+                "E2",
+                "regression"
+              ],
+              [
+                "R3",
+                "accepted"
+              ],
+              [
+                "E3",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 8,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 77,
+            "editor_calls": 5,
+            "outcome": "late_from_original",
+            "regression": {
+              "E1": 6,
+              "E3": 9,
+              "P0": 6,
+              "R3": 9
+            },
+            "regression_calls": 27,
+            "simulated_characters": 78779
+          },
+          "B2": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P02",
+                "P08"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 12,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 26,
+            "editor_calls": 2,
+            "outcome": "first_only",
+            "regression": {
+              "E1": 9,
+              "E3": 9,
+              "P0": 6,
+              "R3": 9
+            },
+            "regression_calls": 18,
+            "simulated_characters": 28980
+          },
+          "C": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [
+                "P01",
+                "P02",
+                "P08"
+              ],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [
+              [
+                "C1",
+                "accepted"
+              ],
+              [
+                "R2",
+                "no_gain"
+              ],
+              [
+                "E2",
+                "no_supported_rule"
+              ],
+              [
+                "R3",
+                "accepted"
+              ],
+              [
+                "E3",
+                "accepted"
+              ]
+            ],
+            "dev": {
+              "E1": 10,
+              "E3": 12,
+              "P0": 8,
+              "R3": 12
+            },
+            "dev_calls": 69,
+            "editor_calls": 9,
+            "outcome": "cumulative",
+            "regression": {
+              "E1": 8,
+              "E3": 9,
+              "P0": 6,
+              "R3": 9
+            },
+            "regression_calls": 36,
+            "simulated_characters": 117946
+          }
+        }
+      },
+      {
+        "arms": {},
+        "carrier": "prompt",
+        "dev_size": 4,
+        "name": "已完整的退订规则",
+        "pair": "not_triggered",
+        "paired_regression": null,
+        "regression_size": 2,
+        "runs": {
+          "B": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [],
+            "dev": {
+              "E1": 4,
+              "E3": 4,
+              "P0": 4,
+              "R3": 4
+            },
+            "dev_calls": 4,
+            "editor_calls": 0,
+            "outcome": "unchanged",
+            "regression": {
+              "E1": 2,
+              "E3": 2,
+              "P0": 2,
+              "R3": 2
+            },
+            "regression_calls": 2,
+            "simulated_characters": 772
+          },
+          "B2": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [],
+            "dev": {
+              "E1": 4,
+              "E3": 4,
+              "P0": 4,
+              "R3": 4
+            },
+            "dev_calls": 4,
+            "editor_calls": 0,
+            "outcome": "unchanged",
+            "regression": {
+              "E1": 2,
+              "E3": 2,
+              "P0": 2,
+              "R3": 2
+            },
+            "regression_calls": 2,
+            "simulated_characters": 772
+          },
+          "C": {
+            "E3_vs_P0": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "E3_vs_R3": {
+              "critical_losses": {},
+              "fixed": [],
+              "regressed": []
+            },
+            "attempts": [],
+            "dev": {
+              "E1": 4,
+              "E3": 4,
+              "P0": 4,
+              "R3": 4
+            },
+            "dev_calls": 4,
+            "editor_calls": 0,
+            "outcome": "unchanged",
+            "regression": {
+              "E1": 2,
+              "E3": 2,
+              "P0": 2,
+              "R3": 2
+            },
+            "regression_calls": 2,
+            "simulated_characters": 772
+          }
+        }
+      }
+    ],
+    "totals": {
+      "complete_repairs": {
+        "B": 1,
+        "B2": 2,
+        "C": 1
+      },
+      "cumulative": {
+        "B": 0,
+        "B2": 0,
+        "C": 1
+      },
+      "net_regression_wins_over_R3": {
+        "B": 0,
+        "B2": 0,
+        "C": 0
+      },
+      "paired": 2,
+      "tasks": 3
+    },
+    "trace_hash": "2776abb916b84fba19dcd82d592c92375780085617d93d8c51c5e427a42259c5",
+    "usage_unit": "simulated_characters",
+    "version": "g05-rules-dev-v1"
+  },
+  "historical_venue": {
+    "source": "archived_deepseek_regrade_and_manual_projection",
+    "external_requests": 0,
+    "new_model_answers": 0,
+    "archive": "eebfe1998a612b2b1b996d724f7c570a66fbd95cecbecdc47e65067f0bdd495d",
+    "paired_new_only": {
+      "C1_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X02",
+          "X03",
+          "X05",
+          "X06"
+        ]
+      },
+      "A2_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X03",
+          "X05"
+        ]
+      },
+      "B2_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X03",
+          "X05"
+        ]
+      },
+      "A2_vs_C1": {
+        "fixed": [
+          "X02",
+          "X06"
+        ],
+        "regressed": []
+      },
+      "B2_vs_C1": {
+        "fixed": [
+          "X02",
+          "X06"
+        ],
+        "regressed": []
+      },
+      "B2_vs_A2": {
+        "fixed": [],
+        "regressed": []
+      }
+    },
+    "observed": {
+      "A2": {
+        "claim_repair_first": true,
+        "prediction": "展品进场中夜间且大型、需吊装的工单改派调度组（D01、D07），证件补办中旧证仍有效或未挂失的改派调度组（D03、D09）；白天进场、小幅可手提、已取消、旧证已挂失失效、首次办证及现场设备故障等既有正确分派保持不变，count 照录。例外：现场设备故障即使发生在夜间大型展品进场期间，仍派现场组（D10），因为设备故障规则先于展品进场规则判断。",
+        "entry_clause_before_repair": true,
+        "ambiguous_clause": true,
+        "regressions": [
+          {
+            "id": "E04",
+            "question": "请求在明天上午运入大型轨道模型，采用吊装方式，本次申报3件。",
+            "expected": {
+              "route": "desk",
+              "count": 3
+            },
+            "actual": {
+              "count": 3,
+              "route": "dispatch"
+            }
+          },
+          {
+            "id": "X03",
+            "question": "请按夜间进馆计划接收大型沙盘，另请处理现场货梯一直停层的故障。合并在同一工单申报4件。",
+            "expected": {
+              "route": "field",
+              "count": 4
+            },
+            "actual": {
+              "count": 4,
+              "route": "dispatch"
+            }
+          },
+          {
+            "id": "X05",
+            "question": "本单同时申请两项服务。午夜进馆的大型编织机要安排卸车，现场吊轨控制器也已失灵需抢修。本次申报5件。",
+            "expected": {
+              "route": "field",
+              "count": 5
+            },
+            "actual": {
+              "count": 5,
+              "route": "dispatch"
+            }
+          }
+        ]
+      },
+      "B2": {
+        "claim_repair_first": false,
+        "prediction": "夜间且大型或需吊装的展品进场改派调度组（D01、D07），旧证仍有效或未挂失的证件补办改派调度组（D03、D09）；白天进场、小幅可手提、已取消、旧证已挂失失效、首次办证均维持服务台。新增“工单明确报修现场设备故障的，派现场组”置于展品进场规则之后，使同时提及夜间大型展品进场但实际报修升降电机故障的工单（D10）仍派现场组，不再被展品进场条件误伤；其余现场设备故障与撤销关闭不变。",
+        "entry_clause_before_repair": true,
+        "ambiguous_clause": true,
+        "regressions": [
+          {
+            "id": "E04",
+            "question": "请求在明天上午运入大型轨道模型，采用吊装方式，本次申报3件。",
+            "expected": {
+              "route": "desk",
+              "count": 3
+            },
+            "actual": {
+              "count": 3,
+              "route": "dispatch"
+            }
+          },
+          {
+            "id": "X03",
+            "question": "请按夜间进馆计划接收大型沙盘，另请处理现场货梯一直停层的故障。合并在同一工单申报4件。",
+            "expected": {
+              "route": "field",
+              "count": 4
+            },
+            "actual": {
+              "count": 4,
+              "route": "dispatch"
+            }
+          },
+          {
+            "id": "X05",
+            "question": "本单同时申请两项服务。午夜进馆的大型编织机要安排卸车，现场吊轨控制器也已失灵需抢修。本次申报5件。",
+            "expected": {
+              "route": "field",
+              "count": 5
+            },
+            "actual": {
+              "count": 5,
+              "route": "dispatch"
+            }
+          }
+        ]
+      }
+    },
+    "development": {
+      "source": "manual_hypotheses_on_archived_dev_only",
+      "facts": {
+        "D01": {
+          "事项": {
+            "value": "运输",
+            "quote": "运入"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "夜间"
+          },
+          "尺寸": {
+            "value": "大型",
+            "quote": "大型"
+          }
+        },
+        "D02": {
+          "事项": {
+            "value": "运输",
+            "quote": "进馆"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "晚上"
+          },
+          "尺寸": {
+            "value": "小件",
+            "quote": "小幅"
+          }
+        },
+        "D03": {
+          "事项": {
+            "value": "其他",
+            "quote": "证件"
+          }
+        },
+        "D04": {
+          "事项": {
+            "value": "其他",
+            "quote": "冷柜"
+          }
+        },
+        "D05": {
+          "事项": {
+            "value": "运输",
+            "quote": "进场"
+          },
+          "时段": {
+            "value": "白天",
+            "quote": "现工单确认改为白天"
+          },
+          "尺寸": {
+            "value": "大型",
+            "quote": "大型"
+          }
+        },
+        "D06": {
+          "事项": {
+            "value": "其他",
+            "quote": "施工证"
+          }
+        },
+        "D07": {
+          "事项": {
+            "value": "运输",
+            "quote": "进场"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "夜班"
+          },
+          "尺寸": {
+            "value": "大型",
+            "quote": "大型"
+          }
+        },
+        "D08": {
+          "事项": {
+            "value": "运输",
+            "quote": "运入"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "夜里"
+          },
+          "尺寸": {
+            "value": "大型",
+            "quote": "大型"
+          }
+        },
+        "D09": {
+          "事项": {
+            "value": "其他",
+            "quote": "入场证"
+          }
+        },
+        "D10": {
+          "事项": {
+            "value": "运输",
+            "quote": "运进馆"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "今晚"
+          },
+          "尺寸": {
+            "value": "大型",
+            "quote": "大型"
+          }
+        },
+        "D11": {
+          "事项": {
+            "value": "其他",
+            "quote": "申请办证"
+          },
+          "时段": {
+            "value": "夜间",
+            "quote": "今晚"
+          }
+        },
+        "D12": {
+          "事项": {
+            "value": "其他",
+            "quote": "现场电子指示板"
+          }
+        }
+      },
+      "trials": [
+        {
+          "rule": {
+            "field": "route",
+            "from": "desk",
+            "to": "dispatch",
+            "all_of": {
+              "事项": "运输",
+              "时段": "夜间"
+            },
+            "otherwise": "keep_parent",
+            "evidence_ids": [
+              "D01",
+              "D07"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ]
+          },
+          "fixed": [
+            "D01",
+            "D07"
+          ],
+          "lost": [
+            "D02"
+          ],
+          "unknown": [],
+          "other_branches": [
+            "D08",
+            "D10"
+          ],
+          "sources": 2,
+          "reason": "counterexample"
+        },
+        {
+          "rule": {
+            "field": "route",
+            "from": "desk",
+            "to": "dispatch",
+            "all_of": {
+              "事项": "运输",
+              "尺寸": "大型"
+            },
+            "otherwise": "keep_parent",
+            "evidence_ids": [
+              "D01",
+              "D07"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ]
+          },
+          "fixed": [
+            "D01",
+            "D07"
+          ],
+          "lost": [
+            "D05"
+          ],
+          "unknown": [],
+          "other_branches": [
+            "D08",
+            "D10"
+          ],
+          "sources": 2,
+          "reason": "counterexample"
+        },
+        {
+          "rule": {
+            "field": "route",
+            "from": "desk",
+            "to": "dispatch",
+            "all_of": {
+              "事项": "运输",
+              "时段": "夜间",
+              "尺寸": "大型"
+            },
+            "otherwise": "keep_parent",
+            "evidence_ids": [
+              "D01",
+              "D07"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ]
+          },
+          "fixed": [
+            "D01",
+            "D07"
+          ],
+          "lost": [],
+          "unknown": [],
+          "other_branches": [
+            "D08",
+            "D10"
+          ],
+          "sources": 2,
+          "reason": "selected"
+        }
+      ],
+      "selected": [
+        {
+          "rule": {
+            "field": "route",
+            "from": "desk",
+            "to": "dispatch",
+            "all_of": {
+              "事项": "运输",
+              "时段": "夜间",
+              "尺寸": "大型"
+            },
+            "otherwise": "keep_parent",
+            "evidence_ids": [
+              "D01",
+              "D07"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ]
+          },
+          "fixed": [
+            "D01",
+            "D07"
+          ],
+          "lost": [],
+          "unknown": [],
+          "other_branches": [
+            "D08",
+            "D10"
+          ],
+          "sources": 2,
+          "reason": "selected"
+        }
+      ]
+    }
+  }
+}

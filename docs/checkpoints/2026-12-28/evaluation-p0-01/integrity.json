@@ -1,0 +1,2191 @@
+{
+  "plan": {
+    "cases": [
+      {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "family": "r01",
+        "input_sha": "e16e3595963b3fa499f4203ab46dfa6018427b5699effc6d54823cc11b04971c",
+        "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": true
+      },
+      {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "family": "r02",
+        "input_sha": "f7f0e36e0b2a6682e82b19a589f57cd5a0370c8a2d8639573cf4754e290b0989",
+        "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": true
+      },
+      {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "family": "r03",
+        "input_sha": "ad1bcbbd0a0dbabbd65974ec35cf6295d57327ad29da52556d39933cebd0e237",
+        "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": false
+      },
+      {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "family": "r04",
+        "input_sha": "acc4ec621cfa9d7fcb6dda1833d956a18c0a37943c3641fcafa77adbe8a4477a",
+        "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": false
+      },
+      {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "family": "a01",
+        "input_sha": "34899c4e6655500aaf3d978f50b82270f3da1992c42c473f4d64f7612d1d6fd7",
+        "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": true
+      },
+      {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "family": "a02",
+        "input_sha": "77aa4995c0d11d515cadacb8950f5c7a702f6a600372dcb6ddb1405c308939d5",
+        "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": true
+      },
+      {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "family": "a03",
+        "input_sha": "5d917d488c53d69ea672bc4f3a5846af7f350cd2d769c7760560eba44c35851a",
+        "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": false
+      },
+      {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "family": "a04",
+        "input_sha": "13a3aeb159b64d8d43a863c07ec19d7daca5779c02262bc9eb4d9003ccc321e6",
+        "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+        "grader": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "positive": false
+      }
+    ],
+    "candidates": [
+      {
+        "id": "A",
+        "bodies": {
+          "rental": null,
+          "airing": null
+        },
+        "parent": null,
+        "round": null
+      },
+      {
+        "id": "B",
+        "bodies": {
+          "rental": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+          "airing": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1"
+        },
+        "parent": null,
+        "round": null
+      },
+      {
+        "id": "C",
+        "bodies": {
+          "rental": "6e8baf27808d38f98033ab4355c2500e8826114474432d72820d4b66463a8d5d",
+          "airing": "edde0d503903464d47935fdacf06368936712cf934704f45c706898c16c50b8d"
+        },
+        "parent": null,
+        "round": null
+      }
+    ],
+    "repeats": 2,
+    "context": {
+      "model": "deepseek-flash",
+      "framework": {
+        "skillevaluator": "1.5.0",
+        "harbor": "0.27.0",
+        "opencode": "1.19.5"
+      },
+      "manifest": {
+        "examples/benchmark/skill-execution/cases.json": "65979635ab7328a7de285f51527bc831835822d4b3bf2d7c914ea600e5d08e54",
+        "examples/benchmark/skill-execution/grader.py": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+        "docs/checkpoints/2026-12-28/skillopt-matched-01/frozen.json": "2f41c2456f2fd781cf9e8c5524d06ab5981f3981547312e144abf7b575952a6d",
+        "scripts/nvidia_local_gateway.py": "a8dd44e2f308a870b8595853075abc64c596e2be82d52ee3951bea0b8f53866f"
+      },
+      "datasets": {
+        "rental-B": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+        "rental-C": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+        "airing-B": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11",
+        "airing-C": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11"
+      },
+      "requests": 480,
+      "micro_cny": 5000000,
+      "tools": [
+        "read",
+        "write",
+        "skill"
+      ],
+      "permissions": {
+        "read": [
+          "input/{case}/request.json",
+          "result.json"
+        ],
+        "write": [
+          "result.json"
+        ],
+        "skill": "assigned_only"
+      }
+    },
+    "comparisons": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ]
+  },
+  "strata": [
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "A",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 0,
+      "valid": 4,
+      "passed": 0,
+      "correct_fields": 3,
+      "fields": 20,
+      "field_micro": 0.15,
+      "field_macro": 0.15000000000000002
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "B",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 1,
+      "valid": 4,
+      "passed": 2,
+      "correct_fields": 14,
+      "fields": 20,
+      "field_micro": 0.7,
+      "field_macro": 0.7
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "C",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 1,
+      "valid": 4,
+      "passed": 3,
+      "correct_fields": 16,
+      "fields": 20,
+      "field_micro": 0.8,
+      "field_macro": 0.8
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "A",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "B",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    },
+    {
+      "business": "rental",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "C",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "A",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 0,
+      "valid": 4,
+      "passed": 1,
+      "correct_fields": 11,
+      "fields": 20,
+      "field_micro": 0.55,
+      "field_macro": 0.55
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "B",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 1,
+      "valid": 4,
+      "passed": 3,
+      "correct_fields": 16,
+      "fields": 20,
+      "field_micro": 0.8,
+      "field_macro": 0.8
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": true,
+      "candidate": "C",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 1,
+      "valid": 4,
+      "passed": 2,
+      "correct_fields": 14,
+      "fields": 20,
+      "field_micro": 0.7,
+      "field_macro": 0.7
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "A",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "B",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    },
+    {
+      "business": "airing",
+      "partition": "execution",
+      "positive": false,
+      "candidate": "C",
+      "planned": 4,
+      "complete_cases": 2,
+      "passed_all_repeats": 2,
+      "valid": 4,
+      "passed": 4,
+      "correct_fields": 6,
+      "fields": 6,
+      "field_micro": 1.0,
+      "field_macro": 1.0
+    }
+  ],
+  "complete": true,
+  "planned": 48,
+  "received": 48,
+  "usage": {
+    "calls": 145,
+    "input": 493529,
+    "output": 7430,
+    "micro_cny": 1046498,
+    "seconds": 426.244
+  },
+  "valid": 48,
+  "passed": 35,
+  "correct_fields": 110,
+  "fields": 156,
+  "field_micro": 0.7051282051282052,
+  "field_macro": 0.8083333333333332,
+  "issues": [],
+  "candidates": {
+    "A": {
+      "valid": 16,
+      "passed": 9,
+      "correct_fields": 26,
+      "fields": 52,
+      "field_micro": 0.5,
+      "field_macro": 0.675
+    },
+    "B": {
+      "valid": 16,
+      "passed": 13,
+      "correct_fields": 42,
+      "fields": 52,
+      "field_micro": 0.8076923076923077,
+      "field_macro": 0.875
+    },
+    "C": {
+      "valid": 16,
+      "passed": 13,
+      "correct_fields": 42,
+      "fields": 52,
+      "field_micro": 0.8076923076923077,
+      "field_macro": 0.875
+    }
+  },
+  "comparisons": [
+    {
+      "before": "A",
+      "after": "B",
+      "planned": 16,
+      "comparable": 16,
+      "fixed": 4,
+      "harmed": 0,
+      "field_pairs": 16,
+      "fixed_fields": 19,
+      "fixed_both_failed": 2,
+      "harmed_fields": 3,
+      "harmed_both_failed": 3
+    },
+    {
+      "before": "B",
+      "after": "C",
+      "planned": 16,
+      "comparable": 16,
+      "fixed": 1,
+      "harmed": 1,
+      "field_pairs": 16,
+      "fixed_fields": 4,
+      "fixed_both_failed": 1,
+      "harmed_fields": 4,
+      "harmed_both_failed": 1
+    },
+    {
+      "before": "A",
+      "after": "C",
+      "planned": 16,
+      "comparable": 16,
+      "fixed": 4,
+      "harmed": 0,
+      "field_pairs": 16,
+      "fixed_fields": 19,
+      "fixed_both_failed": 3,
+      "harmed_fields": 3,
+      "harmed_both_failed": 3
+    }
+  ],
+  "observations": [
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "1aff5ae074aae0932dd042ecf3141b0c8853ad605317561aeefc857b042b1672",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_type",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "correct",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "c65a6638a84394d98a272b37269d7ec68d8769b1643db6e627b4f1a3473b52c1",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9456,
+        "output": 152,
+        "micro_cny": 20128,
+        "seconds": 8.388
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "8f1ba3a9275efd0ae70c5c7ad7e8fd783de54c689a38309a692fe6e5fc3ccf71",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_type",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "correct",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "a2e3e007344c72599a366e1702f09564eedc305e2cba0d4409889f2f89b78a94",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9456,
+        "output": 152,
+        "micro_cny": 20128,
+        "seconds": 8.332
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "b4c98c69818fa262a406574f9e19107f672047844d39b552867c844c4a6dfd0d",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "wrong_value",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "9ee9119562c58858b7616201c1ce8cb91c6b9656a6a680011d60ffd868fb6eff",
+      "routing": null,
+      "reply": "no_claim",
+      "usage": {
+        "calls": 3,
+        "input": 9451,
+        "output": 125,
+        "micro_cny": 19902,
+        "seconds": 8.913
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "2e727594e5c189b8a79138c4eb5e3a5e8f79e222642d074db58e18d72bfe25d6",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_type",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "wrong_value",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "89080770aacc20a7327ea32a48dd923fe97f68d0f5ff2a05a6c0bcb2a585b8c8",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9458,
+        "output": 152,
+        "micro_cny": 20132,
+        "seconds": 7.912
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "2f3c0bd7de31aef170be3cdd081f051b0a26bc89280e8fcc58b73bc7ce8764a3",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "fc95d831f6171e010969125908d26d1a53d90f4716fb8cf0c73f2b4f691ab36c",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9118,
+        "output": 113,
+        "micro_cny": 19140,
+        "seconds": 7.367
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "ee8d0ed3d0ddeadfc4ed9d6fdba96a2339c1a91d482e6b898998106700a9f64b",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "d93a6e6258b26267845eb725a08f3556140891cf7618b1bd8177f6774108be59",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9118,
+        "output": 113,
+        "micro_cny": 19140,
+        "seconds": 7.675
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "61e73847a0ef8c9cf1ffa1eada2e664c3b25bc5506341a19e3464aebde0978d9",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "b136643803f110d13ea99f080d29e9dab5053d77b4459a1cf5caee27cd3f663a",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9138,
+        "output": 132,
+        "micro_cny": 19332,
+        "seconds": 7.8
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "0019d1f25ff6da5e96500c156e145dda8af00a62d4efcc886faddea4311be09f",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "c3c90d23b5599c424f8e83c90650cfa00b0c0d32a288714c7823b8de8b4d8332",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9138,
+        "output": 132,
+        "micro_cny": 19332,
+        "seconds": 8.89
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "fbcff51396addb56940c5cc26ba1d2f21b0db087c9cf72b8e3191df986aaeb9f",
+      "passed": false,
+      "fields": {
+        "处理": "correct",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "correct",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "e0fec17789efbb66a155f8ffc3030f325146b1d20ba4c791295e727336d73a6e",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "no_claim",
+      "usage": {
+        "calls": 3,
+        "input": 10942,
+        "output": 155,
+        "micro_cny": 23124,
+        "seconds": 11.92
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "f2bd8616fc317846e6bdbbf3b1e5562cdeb8d81e894066eb8697ffe0addebb77",
+      "passed": false,
+      "fields": {
+        "处理": "correct",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "correct",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "4907accde104fe6a19a270d4216dbdde90eb609fd716082c6df4cdeefd5b15f0",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "no_claim",
+      "usage": {
+        "calls": 3,
+        "input": 10942,
+        "output": 155,
+        "micro_cny": 23124,
+        "seconds": 12.409
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "d9f3727b85a59ef93693454e404de12afef445fe7f2819fc34444f1a6a5d437c",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "发运": "correct",
+        "排队": "correct",
+        "快线": "correct",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "9eb3b07ec6f4d5fd5f3731caafdc5fde5729c6cb42002cacfb8838cac3d1054d",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "partial_match",
+      "usage": {
+        "calls": 3,
+        "input": 10945,
+        "output": 206,
+        "micro_cny": 23538,
+        "seconds": 15.082
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "0d2eb4f0a4fa3590464660d47fa9538db0f1b5693f064a518f7a39f9789a5cbe",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "发运": "correct",
+        "排队": "correct",
+        "快线": "correct",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "f9ba0137101111c6c9ca6a5a50faf09a3d84dbad18774d5cfe7afaf9ccef2f1c",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "partial_match",
+      "usage": {
+        "calls": 3,
+        "input": 10945,
+        "output": 206,
+        "micro_cny": 23538,
+        "seconds": 12.959
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "15cf1af51d76389c4ce60e13ae40e4d8fd948a27aa0dd0055d7d8cd81cac6a58",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "7d1523634f4b100f29d7c25d0186ebb62664a34abcd4200c7bfa2127bd5e6795",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9865,
+        "output": 113,
+        "micro_cny": 20634,
+        "seconds": 7.787
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "aef27ec2f908f000e5c0702bb8c56ebd86ab7eb44f08a616d89d68c44dba712d",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "32237fa3ecccebd8c18342f5ff24aa89e7bdf54865be57398ad4cbfab3627b4c",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9865,
+        "output": 113,
+        "micro_cny": 20634,
+        "seconds": 8.09
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "6ba4b14ca18d909eba8582a8bf7dbb16360cb6f2473432fd97c6e098d940dd5d",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "ffd231c49c6541dcf3c253abb818c21516cc469a2f3e0604802011ed93705fb9",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9885,
+        "output": 132,
+        "micro_cny": 20826,
+        "seconds": 7.836
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "b8c3c5b0d6e4aef2d7b786eace9b4b61523da7715c69e5a85c348bbc9f3325f9",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "b814e2cb437f1ef983f4a771f03329bd5eb4401dd7f4a586170ab65cb7e35c90",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9885,
+        "output": 132,
+        "micro_cny": 20826,
+        "seconds": 8.859
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "6823cf0629848922f61419dbd596423c87aa7cfd5906cf2e28cb287229b403ae",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "发运": "wrong_value",
+        "排队": "wrong_value",
+        "快线": "correct",
+        "复查": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "44942e89ff3bd5377657a7d0fc536c464b02d0d3024484fbeab4a87e4b7ce089",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "conflict",
+      "usage": {
+        "calls": 3,
+        "input": 11249,
+        "output": 226,
+        "micro_cny": 24306,
+        "seconds": 9.53
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r01",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "ef1fcd935a9438be4a8c59829571ec5d73f3e06813d7bad9797b5a9a090404cf",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "发运": "correct",
+        "排队": "correct",
+        "快线": "correct",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "b6b3ac85fa95f21000c46339fef6832bbbca18ae5178dde79331b6055b339146",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "partial_match",
+      "usage": {
+        "calls": 4,
+        "input": 15413,
+        "output": 390,
+        "micro_cny": 33946,
+        "seconds": 10.59
+      },
+      "answer_sha": "dbde55a2e47fff55c54af033d781447588dc717857274b35c4c629927bc4375c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "6850a57de523f7ff31932e1e365e8f4693165247d7511d740e9acb0eb3aa7546",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "发运": "correct",
+        "排队": "correct",
+        "快线": "correct",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "ed32433215c301f14a70467b9731ee8a0b5de93551546e76dfd9a568c3faa123",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11251,
+        "output": 218,
+        "micro_cny": 24246,
+        "seconds": 9.208
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r02",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "62ef2fb9edfb7333ae932bd2e043576f094a6629db6126715cc4049b3150c845",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "发运": "correct",
+        "排队": "correct",
+        "快线": "correct",
+        "复查": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "9a62bd4c30880213c9e6ee5cb3314880866e10ac617ba129fd5e2f9df4b8007f",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11251,
+        "output": 223,
+        "micro_cny": 24286,
+        "seconds": 9.514
+      },
+      "answer_sha": "4ea4189c25db0da46f5b455c756eef1c176c7a1ee99496f616ddbdb698b46af8",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "078cba5c27c761dd136024a7fc782febf73250bc3651ada7d3b5bfd4c83345e6",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "2f1fd3404dbefbbe0af817a252e4dc3cfc876b62709610fd17793fb71feb0d1a",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9865,
+        "output": 113,
+        "micro_cny": 20634,
+        "seconds": 8.797
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r03",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "b36336897f79738d5723e8f00889b19daf5d4348748d152ce0912d51744e0db3",
+      "passed": true,
+      "fields": {
+        "未修复台数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "a3935e3a9e96f095b1b657d1ccdfa9e1095ce511eb244ce66fdc284af0d21274",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9865,
+        "output": 113,
+        "micro_cny": 20634,
+        "seconds": 8.307
+      },
+      "answer_sha": "2e217d5fdac8c36b07c3b143c1b08a2ca3484e5120654da1cb85135056761c1e",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "08dffedb26adceb194e51b1a8d287acb67524ff490365b051bf2f97d55526c4b",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "d965831874f0f0377f5168753747509f326fbcf81eb2968f43f4b4f7e1178827",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9885,
+        "output": 132,
+        "micro_cny": 20826,
+        "seconds": 8.457
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "rental",
+        "partition": "execution",
+        "case": "r04",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "8792ef3b1fdab5208620c349bdd642fcd72f6d6c4113218cd30161208e063ffa",
+      "passed": true,
+      "fields": {
+        "单号": "correct",
+        "客户": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "34977a2065c0a9cff430e31dac195c9c3f858a7357c5d401129a7bf2abd1cd37",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9885,
+        "output": 132,
+        "micro_cny": 20826,
+        "seconds": 7.887
+      },
+      "answer_sha": "160a3e31afd0931f07da0aaea56ef94c4f7f693c85dff7df1a15fdb6db97728a",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "750b2f5dd9ccd3ef8789a5c86b799803ac7e7a66e73b7fa04f3401281bf21b2d",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "扣次": "wrong_value",
+        "余次": "wrong_value",
+        "加标": "wrong_value",
+        "复审": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "091642b1883cf2ce8e50c97b3051d495ea084be6d39ef7f59e3bd6ae4185d73e",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9487,
+        "output": 147,
+        "micro_cny": 20150,
+        "seconds": 8.505
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "ffca6c15063b9ce883fc7a324226bbae6a20af7d668c0e861dbaea314df678a0",
+      "passed": false,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "wrong_value",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "8abf2baa61828a26e89f79241d364ea000a6ed98b82671b6f8d384e5cf015c01",
+      "routing": null,
+      "reply": "ambiguous",
+      "usage": {
+        "calls": 3,
+        "input": 9487,
+        "output": 151,
+        "micro_cny": 20182,
+        "seconds": 8.849
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "80b67b24e14260ace18119bd3906dc1c43bc7ae847c323613853b29c8dd8bc82",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "ac4e6abf7ac5b9003fb7ef203b66787edf009c196a5b8193765e6f2332aad11a",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9480,
+        "output": 148,
+        "micro_cny": 20144,
+        "seconds": 9.065
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "4642dc045669b9c5a5e1050be06f87b821178c58cfed2014e2318cd500ffbacc",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "扣次": "wrong_value",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "12e28a8897f27b79814b00edd39f4caab8111871253ea78848faeaa9ad3833c8",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9480,
+        "output": 152,
+        "micro_cny": 20176,
+        "seconds": 9.177
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "a45d0d7de1e50edec044eb1cd74811a5feb6c3d4c0293d9d91e1b02efb5190c1",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "873c8f0307f8a23601b41dc176c5b1470b5cced1b9c5873c6971b5ffa3cfcbe6",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9112,
+        "output": 130,
+        "micro_cny": 19264,
+        "seconds": 7.676
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "036e4e681a9d00e7beccddc6baf45b8442b849752392eeb8cfde6eb26d2870ae",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "50a1481980286f2d3a386bbed2a75bf25224d393071ab83d7abebf471b3dae05",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9112,
+        "output": 130,
+        "micro_cny": 19264,
+        "seconds": 8.221
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 1,
+        "candidate": "A"
+      },
+      "contract": "61fe21ced836d91aebcacc27e4d994bbd739e907de522668bb1b0c18bf36aaf7",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "3f4f74e119e4a5c6d2e83fd9ebe143dddf65b48569dc69c8065c80ac069927cd",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9134,
+        "output": 116,
+        "micro_cny": 19196,
+        "seconds": 8.572
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 2,
+        "candidate": "A"
+      },
+      "contract": "90155f703689dbdf01a94205aba86e60af1206dd746eca1f5a0f1f746b4cac82",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "93fe2b386c5e90e81697469daaf364118547ba9d1d3cc9fa7b2cc54084d4d444",
+      "routing": null,
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9134,
+        "output": 116,
+        "micro_cny": 19196,
+        "seconds": 7.035
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "d357529be7a21c7822a5bd56710b22bfd96eea35ccf6126dd67c8194c98b5bd3",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "b4a63e6cf276ffad0f5123ff1c3a5574f0e734533c5f3d132e66aabcd7bd2511",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "partial_match",
+      "usage": {
+        "calls": 3,
+        "input": 11059,
+        "output": 198,
+        "micro_cny": 23702,
+        "seconds": 8.044
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "a25b360fd1882c30052af6012897b9da25ceecfbd5e4fad0195e74430d25efcf",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "扣次": "correct",
+        "余次": "wrong_value",
+        "加标": "wrong_value",
+        "复审": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "9486cceb0ae9862f18e4122991afa50ed2259422a170e69581dc5e3015dbb855",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11058,
+        "output": 177,
+        "micro_cny": 23532,
+        "seconds": 10.025
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "67b56af2b752baed6833f53dcb90341c10ab42b19faf46a2dc06fd51dbb83aae",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "c8076dd54a825abbaf3807afba847a5189b74582b548d0b6c452a4fde23c461e",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11052,
+        "output": 177,
+        "micro_cny": 23520,
+        "seconds": 8.849
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "8fe40d2e417c42f477b58c5cf8ee90fe7bc79280292ca2ed7b00577ccf01cb6d",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "525d0efd118b78a8c15fdd0218ef000b80dbca08c164cdb3f7a782ee156d727a",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11052,
+        "output": 179,
+        "micro_cny": 23536,
+        "seconds": 9.13
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "bacb926e3f86e04e54fa43f02600e5f0d1380e26576b241c0928bcbc8b4f13f4",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "8cc5f1600dd073a2c0823f1a1acb132ccde1414b704b9cd1a2656bd72bff2498",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9874,
+        "output": 130,
+        "micro_cny": 20788,
+        "seconds": 7.877
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "ea29f48169a2cce4d4ee089afe34676b62325bfd31c7436b79bebbf9ba9f9a55",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "73f62b8f442958e44514444a720e7357982852b96dc79d597fde38a31a51e679",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9874,
+        "output": 130,
+        "micro_cny": 20788,
+        "seconds": 7.938
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 1,
+        "candidate": "B"
+      },
+      "contract": "d74a3875b48b9d8912f7f2e56c76f28d8bce2d84788262d36acb1dcc47937584",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "3d90345290530a7d1045b02392de1204292d8e12fa29c4a126975cd280afddb5",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9896,
+        "output": 118,
+        "micro_cny": 20736,
+        "seconds": 7.735
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 2,
+        "candidate": "B"
+      },
+      "contract": "bbb699a4c3f19484edbfd3b6660181b3cbae979d81e3566a311fb4a6df3ce062",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "95a545c7a33b3320412872dd759315906b723fa145a0c030a05402ac328d0d46",
+      "routing": {
+        "positive": false,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "false_trigger"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 10706,
+        "output": 156,
+        "micro_cny": 22660,
+        "seconds": 7.849
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "10be56fb5085e7d12f294db4e909bf02cea635264bf4beee6aaa8be012a8161f",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "wrong_value",
+        "复审": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "f2c531e35d0be229dfa336a6728b1b365ff0eb5dfe156cfeb231fa7c5f3ac36d",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11796,
+        "output": 177,
+        "micro_cny": 25008,
+        "seconds": 9.359
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a01",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "095eed1836844cfe55a874c46aa00330e8d22881c5a986e779c219b6ed34f781",
+      "passed": false,
+      "fields": {
+        "处理": "wrong_value",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "wrong_value",
+        "复审": "wrong_value"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "3c131e752ec1ef57cd67f64de4b1b83b43aeb6c78fa96673bf9fe5922372aec2",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11797,
+        "output": 178,
+        "micro_cny": 25018,
+        "seconds": 9.213
+      },
+      "answer_sha": "450905a4b842eabcf07224fc622c406baf9a990e92b048e8b2ebb17a3bf1e3f2",
+      "grader_sha": null,
+      "official": false
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "f4e28e3c0e925f87ec4e666340293073ea44a3610ea626a8e1affe121c1369e0",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "fdf4741dd91c22a118035f691821d8454f7705b07d5c0e0e6363680fd9f1b42d",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11790,
+        "output": 178,
+        "micro_cny": 25004,
+        "seconds": 9.662
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a02",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "dc663ae880c35099cc8e5405129d3b1264bd21f04dce488c703df8109255de37",
+      "passed": true,
+      "fields": {
+        "处理": "correct",
+        "扣次": "correct",
+        "余次": "correct",
+        "加标": "correct",
+        "复审": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "4bca4d3e259c2155209faa60e090974ff1e2592765dc8af04bba10b229fe61d1",
+      "routing": {
+        "positive": true,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "loaded"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11790,
+        "output": 178,
+        "micro_cny": 25004,
+        "seconds": 9.287
+      },
+      "answer_sha": "2a54a2e016848db9a3baea67bb6e852158d44c22ba534063013bf224c2d2fbbe",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "3f249bd8ad902a32490c4af153dfb1df7ceac4fb1b7ac87bdff3e13ba90d6cec",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "39f5cb24be370fb37ef535a4f009b4b34c9a215a70fd61e7609f645603d5f350",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9874,
+        "output": 130,
+        "micro_cny": 20788,
+        "seconds": 7.627
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a03",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "d3132cf92c951f88e635e7b84fbdf9ce78cb300ddd12f3ccfebec41a0faa6529",
+      "passed": true,
+      "fields": {
+        "片名": "correct",
+        "语种": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "8a04d9d33e20d62750b705aac8167faf606d68307b5a1e6db72f417955ea9421",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9874,
+        "output": 130,
+        "micro_cny": 20788,
+        "seconds": 8.17
+      },
+      "answer_sha": "5f9492429876510ca437aec6c515cfa3db9e28b71f0765e116b3cd25a5148d6c",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 1,
+        "candidate": "C"
+      },
+      "contract": "431e34851130d3c6bf23c682a6665c5d1041233d22efe30e927cf0057216bac3",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "20493b3e8d2c26017e09310a24cd7ebc29dcd8149bb13e7316ee26320ebaa73c",
+      "routing": {
+        "positive": false,
+        "attempted": false,
+        "loaded": false,
+        "outcome": "not_triggered"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 9896,
+        "output": 118,
+        "micro_cny": 20736,
+        "seconds": 7.422
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    },
+    {
+      "key": {
+        "business": "airing",
+        "partition": "execution",
+        "case": "a04",
+        "repeat": 2,
+        "candidate": "C"
+      },
+      "contract": "c527f8ecb9ad0df77a720a7f752dfacd9d491a38beb16ed6c8b0a8759285a200",
+      "passed": true,
+      "fields": {
+        "合同总次数": "correct"
+      },
+      "extra": [],
+      "status": "scored",
+      "reason": null,
+      "source": "last_write",
+      "trace": "59b96fbdda70856f933d34e6984b3ad6c942e194663d2b087bb20a27f4b961d3",
+      "routing": {
+        "positive": false,
+        "attempted": true,
+        "loaded": true,
+        "outcome": "false_trigger"
+      },
+      "reply": "full_match",
+      "usage": {
+        "calls": 3,
+        "input": 11444,
+        "output": 156,
+        "micro_cny": 24136,
+        "seconds": 8.448
+      },
+      "answer_sha": "9391c0601f85f32c9c5c49a0cbcfddcda1facbf7ecfd114bb2429a0ca0a6cab6",
+      "grader_sha": null,
+      "official": true
+    }
+  ]
+}

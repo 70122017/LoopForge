@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s01",
+      "family": "掠日天体",
+      "input_sha": "7aa0c884317179082c7b3a6cbb5f8bafba66f9d597523a6a8729bd408babc220",
+      "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": true
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s02",
+      "family": "系外行星",
+      "input_sha": "c09bb3e9b8ca3ebd734a03bd8f9f1d68aecee5f208c912c649ec1ecbbe13d3ef",
+      "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": true
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s03",
+      "family": "流浪行星",
+      "input_sha": "d45cbb89ba8e7c71c4b4b78c653bcb45d2b3e98503038ca64accc7f7e01e0dfb",
+      "answer_sha": "a8f8dfd48d1a974e8c303020e552bb2a911d9b0ee91833e533ab8c86add6a578",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": true
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s04",
+      "family": "新星",
+      "input_sha": "c8509c69b4917fbc51a1e0d706b5b5dc951ffd6ed3e6e24b1cc7b21fa8dc180f",
+      "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": true
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s05",
+      "family": "检修记录",
+      "input_sha": "796501453e5bc2e86e121e0af86d35e767dace6aceead515c4e19cb0ca404be6",
+      "answer_sha": "87a23972dbbdb6abceb627dd8e7cc045f0ed50359f438c67656afc7db8cff1e5",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": false
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s06",
+      "family": "历史稽核",
+      "input_sha": "77230abd1e4c9f9147d0db9c45c07763b9243243e5d5ff13378954595dbf400d",
+      "answer_sha": "6a624f418048154f72ccdecff66c298cea4dc226d3d909a8208ba97ec4f16b50",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": false
+    },
+    {
+      "business": "observatory",
+      "partition": "execution",
+      "case": "s07",
+      "family": "射电源",
+      "input_sha": "da72f0aa2be1c5a293a94378d57a8c48809954bdaf745865140623b5ecb36456",
+      "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+      "grader": "5094ae0d02194bfa2dd0ad2ca637ea88fa7b2b5382a4f76b0f87beed1045ea61",
+      "positive": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C",
+      "bodies": {
+        "observatory": null
+      },
+      "parent": null,
+      "round": null
+    },
+    {
+      "id": "D",
+      "bodies": {
+        "observatory": "f4280009f18295161450b2787916a123f3d2415ff783acbf994ed113ee6a7340"
+      },
+      "parent": null,
+      "round": null
+    }
+  ],
+  "repeats": 2,
+  "context": {
+    "model": "deepseek-flash",
+    "mode": "simulation",
+    "execution_modes": {
+      "A": {
+        "transport": "text",
+        "skill": "absent",
+        "tools": []
+      },
+      "B": {
+        "transport": "text",
+        "skill": "fixed",
+        "tools": []
+      },
+      "C": {
+        "transport": "agent",
+        "skill": "absent",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "D": {
+        "transport": "agent",
+        "skill": "auto",
+        "tools": [
+          "read",
+          "write",
+          "skill"
+        ]
+      }
+    },
+    "tools": {
+      "A": [],
+      "B": [],
+      "C": [
+        "read",
+        "write"
+      ],
+      "D": [
+        "read",
+        "write",
+        "skill"
+      ]
+    },
+    "permissions": "offline",
+    "requests": 0,
+    "micro_cny": 0,
+    "manifest": {
+      "config.yaml": "b107cca6e0e542be88f394b68617335c22b6c2cc6259197946a9398364b1717e",
+      "SKILL.md": "f4280009f18295161450b2787916a123f3d2415ff783acbf994ed113ee6a7340",
+      "dataset.jsonl": "1db2347102805eae68f6b9a6a532200266b4842b16fbb7fcb20bf6c69df43dbc"
+    },
+    "version": "final",
+    "frozen_sha": "9ea4b1c5f16a318b988ece3fea4132724b4f571a119c6dd0134915ca3d464e5f",
+    "fixture_sha": "7458950ca4f948b48335440d02c7a98b22c7885dcd6365ab9565498c7e13a2b0",
+    "overrides_sha": "63520024775ea7d08302d5eae3331fc616621aa2061d69c3cba26cff1ed01f92",
+    "grader_source": {
+      "grader.py": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "snapshot.py": "b520113afeb502e5b45447e10838a2b34ad76325f5a41498ab8e6c315995c05f"
+    }
+  },
+  "comparisons": [
+    [
+      "C",
+      "D"
+    ]
+  ]
+}

@@ -6,6 +6,7 @@ import logging
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, SecretStr
 
+from apps.api.app import access
 from apps.api.app.api.dependencies import DbSession
 from apps.api.app.models import Project
 from packages.loop_core.llm_client import LLMConfig
@@ -79,6 +80,13 @@ async def create_project(
     db: DbSession,
 ):
     """Create a new project with adapter configuration."""
+    actor = db.info.get("actor")
+    if (
+        actor
+        and not actor.admin
+        and (body.adapter_config or body.adapter_type not in {"offline", "http_api"})
+    ):
+        raise HTTPException(403, "配置外部连接需要站点管理员")
     sensitive_paths = find_sensitive_config_paths(body.adapter_config)
     if sensitive_paths:
         raise HTTPException(
@@ -92,10 +100,12 @@ async def create_project(
     project = Project(
         name=body.name,
         description=body.description,
-        adapter_type=body.adapter_type,
+        adapter_type="offline" if actor and not actor.admin else body.adapter_type,
         adapter_config=body.adapter_config or {},
     )
     db.add(project)
+    db.flush()
+    access.created(db, project)
     db.commit()
     db.refresh(project)
     return {"id": project.id, "name": project.name, "created_at": project.created_at.isoformat()}
@@ -103,7 +113,9 @@ async def create_project(
 
 @router.get("")
 async def list_projects(db: DbSession):
-    projects = db.query(Project).order_by(Project.created_at.desc()).all()
+    projects = (
+        access.visible(db, db.query(Project), Project.id).order_by(Project.created_at.desc()).all()
+    )
     return [
         {
             "id": p.id,

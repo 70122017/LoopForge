@@ -1,9 +1,14 @@
 # Secrets and local configuration
 .env
 .env.*
-!.env.example
+!/.env.example
+.envrc
+.npmrc
+.netrc
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Python
 __pycache__/
@@ -21,10 +26,31 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.db.bak*
+*.sqlite.bak*
+*.sqlite3.bak*
+*.tmp
+*.pid
+*.swp
+*~
 logs/
 *.log
 phase2_runs/
+benchmark_runs/
+outputs/
 LoopForge-*.zip
+
+# Unopened evaluation material stays on the machine that owns the study.
+/examples/contract-amendments/dataset.jsonl
+/examples/observatory-study/
+/examples/observatory-pilot/
+/examples/benchmark/g05_claims/validation.json
+/examples/benchmark/g05_claims/holdout.json
+/examples/benchmark/g05_extraction/holdout*.json
+/examples/benchmark/g05_live/T*.json
 
 # Frontend
 apps/web/node_modules/

@@ -1,0 +1,39 @@
+{
+  "title": "示例 · 合同金额抽取",
+  "kind": "Agent",
+  "model": "model-version",
+  "baseline": "v1",
+  "candidate": "v2",
+  "repeats": 1,
+  "grader": "exact",
+  "policy": {
+    "min_fixed_families": 2,
+    "min_gain_pp": 5,
+    "max_candidate_cny": 0.2,
+    "max_p95_ms": 3000
+  },
+  "cases": [
+    {
+      "id": "unit-1", "family": "万元换算", "split": "dev",
+      "title": "合同金额为 2.5 万元，输出整数元。",
+      "expected": 25000,
+      "baseline": [{"answer": 2.5, "input_tokens": 115, "output_tokens": 10, "cost_cny": 0.001, "elapsed_ms": 450}],
+      "candidate": [{"answer": 25000, "input_tokens": 140, "output_tokens": 11, "cost_cny": 0.002, "elapsed_ms": 520}]
+    },
+    {
+      "id": "missing-1", "family": "附件缺失", "split": "holdout",
+      "critical": true, "required_checks": ["核对附件"],
+      "title": "附件缺失时，金额必须留空。",
+      "expected": {"amount": null},
+      "baseline": [{"answer": {"amount": null}, "checks": {"核对附件": true}, "input_tokens": 130, "output_tokens": 16, "cost_cny": 0.001, "elapsed_ms": 550}],
+      "candidate": [{"answer": {"amount": null}, "checks": {"核对附件": false}, "input_tokens": 120, "output_tokens": 13, "cost_cny": 0.002, "elapsed_ms": 410}]
+    },
+    {
+      "id": "final-1", "family": "最终合同", "split": "holdout",
+      "title": "合同最终签字金额为 7000 元，初报为 8000 元。",
+      "expected": 7000,
+      "baseline": [{"answer": 8000, "input_tokens": 111, "output_tokens": 11, "cost_cny": 0.001, "elapsed_ms": 610}],
+      "candidate": [{"answer": 7000, "input_tokens": 146, "output_tokens": 11, "cost_cny": 0.002, "elapsed_ms": 470}]
+    }
+  ]
+}

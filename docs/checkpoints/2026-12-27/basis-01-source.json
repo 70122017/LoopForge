@@ -1,0 +1,952 @@
+{
+  "skillopt": "0.2.0",
+  "simulation": {
+    "both": {
+      "source": "both",
+      "skip_success": false,
+      "unsolicited": false,
+      "calls": {
+        "failure": {
+          "system": "6dae6069e5488cd4b181a27abad67fbaca902ca55cdbbe25af6b65cf636825e9",
+          "user": "b13b189a7422c27b2e06a878af29b565f67e6e6b8404e55316a638817c5ba624",
+          "asks_notes": true
+        },
+        "success": {
+          "system": "99ac9ce9afec4387604b4f46b4949bbe4eebe8b3d7843ed20458f5dfc9af2424",
+          "user": "8aeb20b29626e7039cab637f80866e8d4200336e4d6477ac97868deb38cdb715",
+          "asks_notes": true
+        }
+      },
+      "merge_input": [
+        "failure edit",
+        "success edit"
+      ],
+      "body_groups": [
+        1,
+        1
+      ],
+      "written": [
+        "failure note",
+        "success note"
+      ]
+    },
+    "failure_notes": {
+      "source": "failure_only",
+      "skip_success": false,
+      "unsolicited": false,
+      "calls": {
+        "failure": {
+          "system": "6dae6069e5488cd4b181a27abad67fbaca902ca55cdbbe25af6b65cf636825e9",
+          "user": "b13b189a7422c27b2e06a878af29b565f67e6e6b8404e55316a638817c5ba624",
+          "asks_notes": true
+        },
+        "success": {
+          "system": "eb6bcc9687ce2d510f0c01fbf6cd4d469cffd740b7412e659001c1e3f6b271da",
+          "user": "8aeb20b29626e7039cab637f80866e8d4200336e4d6477ac97868deb38cdb715",
+          "asks_notes": false
+        }
+      },
+      "merge_input": [
+        "failure edit",
+        "success edit"
+      ],
+      "body_groups": [
+        1,
+        1
+      ],
+      "written": [
+        "failure note"
+      ]
+    },
+    "unexpected_field": {
+      "source": "failure_only",
+      "skip_success": false,
+      "unsolicited": true,
+      "calls": {
+        "failure": {
+          "system": "6dae6069e5488cd4b181a27abad67fbaca902ca55cdbbe25af6b65cf636825e9",
+          "user": "b13b189a7422c27b2e06a878af29b565f67e6e6b8404e55316a638817c5ba624",
+          "asks_notes": true
+        },
+        "success": {
+          "system": "eb6bcc9687ce2d510f0c01fbf6cd4d469cffd740b7412e659001c1e3f6b271da",
+          "user": "8aeb20b29626e7039cab637f80866e8d4200336e4d6477ac97868deb38cdb715",
+          "asks_notes": false
+        }
+      },
+      "merge_input": [
+        "failure edit",
+        "success edit"
+      ],
+      "body_groups": [
+        1,
+        1
+      ],
+      "written": [
+        "failure note",
+        "success note"
+      ]
+    },
+    "skip_success": {
+      "source": "both",
+      "skip_success": true,
+      "unsolicited": false,
+      "calls": {
+        "failure": {
+          "system": "6dae6069e5488cd4b181a27abad67fbaca902ca55cdbbe25af6b65cf636825e9",
+          "user": "b13b189a7422c27b2e06a878af29b565f67e6e6b8404e55316a638817c5ba624",
+          "asks_notes": true
+        }
+      },
+      "merge_input": [],
+      "body_groups": [
+        1,
+        0
+      ],
+      "written": [
+        "failure note"
+      ]
+    },
+    "reuse_directory": {
+      "source": "failure_only",
+      "skip_success": false,
+      "unsolicited": false,
+      "calls": {},
+      "merge_input": [
+        "failure edit",
+        "success edit"
+      ],
+      "body_groups": [
+        1,
+        1
+      ],
+      "written": [
+        "failure note",
+        "success note"
+      ]
+    }
+  },
+  "print": {
+    "plain": {
+      "replayed": 447,
+      "messages": [
+        {
+          "receipt": 41,
+          "request_sha256": "cb02c946ff55d131876e4016da7569d46658537037ae542de3b6f4dcf067b302",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D20",
+            "D17",
+            "D23",
+            "D08",
+            "D24",
+            "D22",
+            "D11",
+            "D18"
+          ],
+          "wrong_fields": {
+            "D20": [
+              "合格",
+              "补印"
+            ],
+            "D17": [
+              "优先",
+              "动作",
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "D23": [
+              "合格",
+              "补印"
+            ],
+            "D08": [
+              "复核"
+            ],
+            "D24": [
+              "合格",
+              "复核"
+            ],
+            "D22": [
+              "复核"
+            ],
+            "D11": [
+              "合格",
+              "补印"
+            ],
+            "D18": [
+              "合格",
+              "复核"
+            ]
+          },
+          "evidence_count": 0,
+          "batch_size": 8,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，但若订单已无需补印且可交付，优先仍按加急标记判定。只要存在任何缺陷记录（缺页、污点或两者都有大于0）或发生补印（补印量>0），复核必须为 true；无缺陷且无补印时复核为 false。"
+            }
+          ]
+        },
+        {
+          "receipt": 42,
+          "request_sha256": "5af490a54fa07c31bef4753b19a35d93618eb932b9d5d1ad43919e852a90be3f",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D19",
+            "D02",
+            "D16",
+            "D09",
+            "D01",
+            "D04",
+            "D13",
+            "D14"
+          ],
+          "wrong_fields": {
+            "D19": [
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "D02": [
+              "优先"
+            ],
+            "D16": [
+              "优先",
+              "合格",
+              "复核"
+            ],
+            "D09": [
+              "优先",
+              "合格",
+              "补印"
+            ],
+            "D01": [
+              "合格",
+              "补印"
+            ],
+            "D04": [
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "D13": [
+              "优先",
+              "复核"
+            ],
+            "D14": [
+              "合格"
+            ]
+          },
+          "evidence_count": 0,
+          "batch_size": 8,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核；但停止单不再标优先或复核，等签单不标优先，是否复核仍按缺陷与补印判断。"
+            }
+          ]
+        },
+        {
+          "receipt": 43,
+          "request_sha256": "a991dd901055751d2f50d9ac8cec82ec352d9f13d6e8d8231374cfd9516205d4",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D05",
+            "D12",
+            "D07"
+          ],
+          "wrong_fields": {
+            "D05": [
+              "合格",
+              "复核"
+            ],
+            "D12": [
+              "优先",
+              "合格",
+              "补印"
+            ],
+            "D07": [
+              "优先",
+              "动作",
+              "合格",
+              "补印"
+            ]
+          },
+          "evidence_count": 0,
+          "issue": {
+            "code": "invalid_json",
+            "position": 698,
+            "message": "Expecting ',' delimiter",
+            "sha256": "661c785750092227fcf44b0b6c38c79a65b3d69ba70f1a77e660846e832a5e5c"
+          }
+        },
+        {
+          "receipt": 44,
+          "request_sha256": "6a153927c90a07d89b95d1b6318bb5c441e2787d245e6a1abaf73830ec2560cc",
+          "stage": "analyst",
+          "source": "success",
+          "cases": [
+            "D03",
+            "D21",
+            "D10",
+            "D15",
+            "D06"
+          ],
+          "wrong_fields": {
+            "D03": [],
+            "D21": [],
+            "D10": [],
+            "D15": [],
+            "D06": []
+          },
+          "evidence_count": 0,
+          "batch_size": 5,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "加急单优先为真，否则为假；存在缺页/污点/两者或有修复记录，或发生补印时复核为真，否则为假。",
+              "reflection_type": "OPTIMIZATION"
+            }
+          ]
+        },
+        {
+          "receipt": 45,
+          "request_sha256": "b617c338fa6220b71242a7e891d072c3fb8a87aef3e2d184c1cf468e0b161eac",
+          "stage": "merge",
+          "template": "merge_failure",
+          "inputs": [
+            {
+              "reasoning": "The batch shows systematic misinterpretation of the defect-set arithmetic and review trigger. The skill says to add the two counts, but does not clarify the overlap semantics (两者都有 is the intersection, not an extra deduction) nor that 已修复合格 must be added back and that review is triggered by any existing defect or reprint. These are generalizable rules, not task-specific values.",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。缺页与污点均为不合格。抽检数量中“两者都有”是缺页与污点的交集，已包含在前两项之和内，不得重复扣除：不合格件数 = 缺页 + 污点 − 两者都有。合格量 = 已印数 − 不合格件数 + 已修复合格件数（已修复合格应从扣减中加回，若已修复数等于不合格数则合格量等于已印数）。合格量按实际统计，不得为负。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，但若订单已无需补印且可交付，优先仍按加急标记判定。只要存在任何缺陷记录（缺页、污点或两者都有大于0）或发生补印（补印量>0），复核必须为 true；无缺陷且无补印时复核为 false。",
+                  "source_type": "failure",
+                  "support_count": 8
+                }
+              ]
+            },
+            {
+              "reasoning": "批量失败集中在缺陷交集去重、已修复件加回，以及撤单/待签状态下优先与复核的标志。现有技能只说“两个数量相加”，对“两者都有”的交集去重和特殊状态下的优先/复核缺少明确规则，因此补充这些通用规则。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。缺页与污点均为不合格；若同时给出“两者都有”的交集数量，只扣除一次，即不合格数 = 缺页 + 污点 - 两者都有。已修复合格的件数应加回。合格量按实际统计。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核；但停止单不再标优先或复核，等签单不标优先，是否复核仍按缺陷与补印判断。",
+                  "source_type": "failure",
+                  "support_count": 8
+                }
+              ]
+            }
+          ],
+          "reasoning": "Both patches agree on the core systematic fixes: deduplicate the defect intersection when '两者都有' is provided, add repaired-good units back into the qualified count, and make the review flag depend on any defect or reprint. They differ only in wording and in handling priority/review under stop or unsigned-sample states. The merged version keeps the stronger arithmetic formulation from patch 1, incorporates patch 2's special-state priority rule, and preserves the review rule: true when any defect exists or reprint > 0, false otherwise, with stop/await-sign states not marked priority.",
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，但停止单不再标优先或复核，等签单不标优先。只要存在任何缺陷记录（缺页、污点或两者都有大于 0）或发生补印（补印量 > 0），复核必须为 true；无缺陷且无补印时复核为 false。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ]
+        },
+        {
+          "receipt": 46,
+          "request_sha256": "8d071a0331c134c91620e2efe5867ad3951d6176291e51b24bbac56c2ba18e9d",
+          "stage": "merge",
+          "template": "merge_final",
+          "inputs": [
+            {
+              "reasoning": "Both patches agree on the core systematic fixes: deduplicate the defect intersection when '两者都有' is provided, add repaired-good units back into the qualified count, and make the review flag depend on any defect or reprint. They differ only in wording and in handling priority/review under stop or unsigned-sample states. The merged version keeps the stronger arithmetic formulation from patch 1, incorporates patch 2's special-state priority rule, and preserves the review rule: true when any defect exists or reprint > 0, false otherwise, with stop/await-sign states not marked priority.",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。缺页与污点均为不合格。若给出“两者都有”的交集数量，只扣除一次：不合格件数 = 缺页 + 污点 − 两者都有。合格量 = 已印数 − 不合格件数 + 已修复合格件数；已修复合格应从扣减中加回，若已修复数等于不合格数则合格量等于已印数。合格量按实际统计，不得为负。",
+                  "support_count": 8,
+                  "source_type": "failure",
+                  "merge_level": 1
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，但停止单不再标优先或复核，等签单不标优先。只要存在任何缺陷记录（缺页、污点或两者都有大于 0）或发生补印（补印量 > 0），复核必须为 true；无缺陷且无补印时复核为 false。",
+                  "support_count": 8,
+                  "source_type": "failure",
+                  "merge_level": 1
+                }
+              ]
+            },
+            {
+              "reasoning": "这些模式在5条成功轨迹中一致出现，且当前技能已基本覆盖；补充“撤单/等签仍统计合格量”和“整包补印取整示例”可减少边界误判，并强化输出键顺序无关但类型严格。",
+              "edits": [
+                {
+                  "op": "insert_after",
+                  "target": "合格量按实际统计。",
+                  "content": "即使订单已撤单或样稿未签，也先按同一公式统计合格量（已印数－缺页－污点＋已修复合格），再决定动作。",
+                  "reflection_type": "DISCOVERY",
+                  "source_type": "success",
+                  "support_count": 5
+                },
+                {
+                  "op": "insert_after",
+                  "target": "订单要求整包生产时，按包规向上取整。",
+                  "content": "补印量＝向上取整（订单量－合格量，每包件数）；若缺口为0则补印为0，不因整包而多补。",
+                  "reflection_type": "OPTIMIZATION",
+                  "source_type": "success",
+                  "support_count": 5
+                },
+                {
+                  "op": "replace",
+                  "target": "加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "加急单优先为真，否则为假；存在缺页/污点/两者或有修复记录，或发生补印时复核为真，否则为假。",
+                  "reflection_type": "OPTIMIZATION",
+                  "source_type": "success",
+                  "support_count": 5
+                }
+              ]
+            }
+          ],
+          "reasoning": "失败补丁优先保留：采用其去重扣减公式、已修复加回、复核判定及停止/等签状态下的优先与复核规则。成功补丁中，整包补印取整示例和“撤单/等签仍先统计合格量”未被失败补丁覆盖，予以保留；第三条复核规则与失败补丁重复，按去重原则舍弃失败版本已覆盖的内容。未触碰受保护区域。",
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，但停止单不再标优先或复核，等签单不标优先。只要存在任何缺陷记录（缺页、污点或两者都有大于 0）或发生补印（补印量 > 0），复核必须为 true；无缺陷且无补印时复核为 false。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ]
+        }
+      ],
+      "lr": {
+        "learning_rate": 2,
+        "raw_learning_rate": 2,
+        "available_update_items": 3,
+        "clamped": false,
+        "fallback": false,
+        "reasoning": "当前 rollout 的硬/软指标均为 0.208333，说明技能表现仍有明显提升空间；3 个提议均为针对数量计算、补印取整和复核条件的直接修正，且其中两项支持度较高（support=8），一项支持度中等（support=5）。应用 2 项可在控制变更风险的同时覆盖最关键的合格量计算与复核判定。",
+        "confidence": "medium",
+        "risk_notes": [
+          "未应用补印取整细化项，可能导致整包场景下的补印量边界仍不够明确",
+          "同时修改两个核心规则可能引入规则间交互风险，需后续验证"
+        ]
+      },
+      "ranking": {
+        "mode": "ranked",
+        "details": {
+          "reasoning": "编辑 0 修正了最核心且高频出错的合格量计算：交集只扣一次、已修复加回、下限为 0，并明确撤单/未签情形下仍先统计，系统性影响最大。编辑 2 明确了复核与优先级的判定边界（停止单不标优先/复核、任何缺陷或补印即复核），消除歧义且可操作性强。编辑 1 的整包补印细节较边缘，且原技能已含向上取整规则，优先度最低。",
+          "selected_indices": [
+            0,
+            2
+          ]
+        },
+        "selected_indices": [
+          0,
+          2
+        ]
+      },
+      "applied_rule_index": 2,
+      "lost": [
+        {
+          "case_id": 3,
+          "fields": [
+            "$",
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 4,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 11,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 14,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 21,
+          "fields": [
+            "$",
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 23,
+          "fields": [
+            "/复核"
+          ]
+        }
+      ],
+      "validation": [
+        1.0,
+        4.0
+      ]
+    },
+    "basis": {
+      "replayed": 426,
+      "messages": [
+        {
+          "receipt": 41,
+          "request_sha256": "c6b945b398a50e2026fdaa457d4f4752cf18929ca8df5ce92d38181faf74755e",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D20",
+            "D17",
+            "D23",
+            "D08",
+            "D24",
+            "D22",
+            "D11",
+            "D18"
+          ],
+          "wrong_fields": {
+            "D20": [
+              "合格",
+              "补印"
+            ],
+            "D17": [
+              "优先",
+              "动作",
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "D23": [
+              "合格",
+              "补印"
+            ],
+            "D08": [
+              "复核"
+            ],
+            "D24": [
+              "合格",
+              "复核"
+            ],
+            "D22": [
+              "复核"
+            ],
+            "D11": [
+              "合格",
+              "补印"
+            ],
+            "D18": [
+              "合格",
+              "复核",
+              "补印"
+            ]
+          },
+          "evidence_count": 8,
+          "batch_size": 8,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。优先仅在加急且发生补印时为真。复核：未撤单且（净缺陷 > 0 或多印 > 0）时为真，否则为假。"
+            }
+          ]
+        },
+        {
+          "receipt": 42,
+          "request_sha256": "ec638a4c356de5e7d7459c64bc370b944423cf374a357425ccd6e2056354d3cf",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D19",
+            "D02",
+            "D16",
+            "D09",
+            "D01",
+            "D04",
+            "D13",
+            "D14"
+          ],
+          "wrong_fields": {
+            "D19": [
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "D02": [
+              "优先"
+            ],
+            "D16": [
+              "优先",
+              "合格",
+              "复核"
+            ],
+            "D09": [
+              "优先",
+              "合格",
+              "补印"
+            ],
+            "D01": [
+              "合格",
+              "补印"
+            ],
+            "D04": [
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "D13": [
+              "优先"
+            ],
+            "D14": [
+              "合格"
+            ]
+          },
+          "evidence_count": 8,
+          "batch_size": 8,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "## 处置\n客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "## 处置\n客户撤单时动作=停止，补印=0，复核=false。样稿未签时动作=等签，补印=0。其余已签未撤订单：若补印>0则动作=补印，否则动作=交付。优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先=false。复核=true 当且仅当订单未撤单且（净缺陷>0 或 补印>0）；撤单或等签场景复核=false。"
+            }
+          ]
+        },
+        {
+          "receipt": 43,
+          "request_sha256": "214c66391026c338a5c32b84e9584c6012507b39d86244d984370ef3dca851a5",
+          "stage": "analyst",
+          "source": "failure",
+          "cases": [
+            "D05",
+            "D12",
+            "D07"
+          ],
+          "wrong_fields": {
+            "D05": [
+              "合格",
+              "复核"
+            ],
+            "D12": [
+              "优先",
+              "合格",
+              "补印"
+            ],
+            "D07": [
+              "优先",
+              "动作",
+              "合格",
+              "补印"
+            ]
+          },
+          "evidence_count": 3,
+          "batch_size": 3,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止，补印量为0。样稿未签时等签，补印量为0。其余订单按有无补印安排补印或交付。仅当订单为加急且确实需要补印时，优先=true，否则为false。存在缺陷、发生补印或存在多印时复核=true。"
+            }
+          ]
+        },
+        {
+          "receipt": 44,
+          "request_sha256": "6a153927c90a07d89b95d1b6318bb5c441e2787d245e6a1abaf73830ec2560cc",
+          "stage": "analyst",
+          "source": "success",
+          "cases": [
+            "D03",
+            "D21",
+            "D10",
+            "D15",
+            "D06"
+          ],
+          "wrong_fields": {
+            "D03": [],
+            "D21": [],
+            "D10": [],
+            "D15": [],
+            "D06": []
+          },
+          "evidence_count": 0,
+          "batch_size": 5,
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时动作停止且不补印；未撤但样稿未签时动作等签且不补印；其余订单按有无补印安排补印或交付。加急单优先为真；存在缺陷或发生补印时复核为真。",
+              "reflection_type": "OPTIMIZATION"
+            }
+          ]
+        },
+        {
+          "receipt": 45,
+          "request_sha256": "9a30f014da1786ec089a9783ba238c08694a58a7182d8d46c07c1b521d6c857f",
+          "stage": "merge",
+          "template": "merge_failure",
+          "inputs": [
+            {
+              "reasoning": "多数失败源于技能中缺少缺陷去重、净缺陷、复核触发、等签不补印以及优先条件等关键规则，属于技能缺陷而非执行失误；补充这些通用规则可同时覆盖本批次所有主要错误。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。去重缺陷 = 缺页 + 污点 − 两者都有；净缺陷 = 去重缺陷 − 已修复合格（不低于0）。合格量 = 已印数 − 净缺陷（按实际统计，不低于0）。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+                  "content": "成品不足订单数量时补齐缺口；缺口 = max(订单数量 − 合格量, 0)。订单要求整包生产时，按包规向上取整；多印 = 补印后总量 − 订单数量。撤单或等签时不补印（补印=0）。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。优先仅在加急且发生补印时为真。复核：未撤单且（净缺陷 > 0 或多印 > 0）时为真，否则为假。",
+                  "source_type": "failure",
+                  "support_count": 8
+                }
+              ]
+            },
+            {
+              "reasoning": "当前技能缺少合格件数的精确计算公式（去重缺陷与修复加回），导致8条轨迹全部算错合格数并连锁影响补印、动作与复核；同时“优先”和“复核”的触发条件表述不够明确，导致加急单误判优先、复核条件执行不一致。需补充通用计算规则和明确布尔值触发条件。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "## 数量\n每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "## 数量\n每个成品只有一份。缺页与污点均为不合格，且同一件可能同时存在两种缺陷，计算时须先对缺陷去重：去重缺陷数 = 缺页数 + 污点数 − 两者都有数。净缺陷数 = 去重缺陷数 − 其中已修复合格数（修复合格件不再计为缺陷）。合格件数 = 已印数 − 净缺陷数。合格量按实际统计，不得重复扣减。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "## 补印\n成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+                  "content": "## 补印\n成品不足订单数量时补齐缺口，缺口 = 订单数量 − 合格件数（若为负则补印为0）。订单要求整包生产时，按包规向上取整。若订单已撤单或样稿未签，则补印量为0，不安排补印。",
+                  "source_type": "failure",
+                  "support_count": 8
+                },
+                {
+                  "op": "replace",
+                  "target": "## 处置\n客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "## 处置\n客户撤单时动作=停止，补印=0，复核=false。样稿未签时动作=等签，补印=0。其余已签未撤订单：若补印>0则动作=补印，否则动作=交付。优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先=false。复核=true 当且仅当订单未撤单且（净缺陷>0 或 补印>0）；撤单或等签场景复核=false。",
+                  "source_type": "failure",
+                  "support_count": 8
+                }
+              ]
+            },
+            {
+              "reasoning": "三条失败均源于数量口径、优先条件与处置对补印的约束未在技能中明确。应补充去重与修复加回规则、优先的严格条件，以及未签/撤单时补印归零的规则；同时明确复核触发条件以覆盖净缺陷或多印情形。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。缺页与污点均为不合格；若同时存在“两者都有”，需从相加的缺陷数中扣除重复计数，得到去重缺陷数。净缺陷=去重缺陷−已修复合格数；合格量=已印数−净缺陷，且不得为负。已修复合格的件数应加回。",
+                  "source_type": "failure",
+                  "support_count": 3
+                },
+                {
+                  "op": "replace",
+                  "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+                  "content": "先按处置状态判断是否允许补印：撤单或未签时补印量为0。其余订单成品不足订单数量时补齐缺口；订单要求整包生产时，按包规向上取整。多印时缺口为0，不补印。",
+                  "source_type": "failure",
+                  "support_count": 3
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时停止，补印量为0。样稿未签时等签，补印量为0。其余订单按有无补印安排补印或交付。仅当订单为加急且确实需要补印时，优先=true，否则为false。存在缺陷、发生补印或存在多印时复核=true。",
+                  "source_type": "failure",
+                  "support_count": 3
+                }
+              ]
+            }
+          ],
+          "reasoning": "三个补丁高度一致，均针对数量计算、补印约束、处置优先级与复核条件。合并时保留最完整、最精确的表述：数量部分采用去重缺陷与净缺陷公式；补印部分明确缺口公式、整包取整、撤单/等签补印为0及多印不补；处置部分明确停止/等签时补印为0、优先仅加急且补印>0、复核触发条件。三个补丁均支持8条失败，故合并后每项支持数记为8。",
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时动作=停止，补印=0，复核=false。样稿未签时动作=等签，补印=0，复核=false。其余已签未撤订单：若补印>0则动作=补印，否则动作=交付。优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先=false。复核=true 当且仅当订单未撤单且（净缺陷>0 或 补印>0 或 多印>0）；撤单或等签场景复核=false。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ]
+        },
+        {
+          "receipt": 46,
+          "request_sha256": "9d23103fa7306725b19e944101cdb9710d23ce2fd4a50cfb8f84963454cee861",
+          "stage": "merge",
+          "template": "merge_final",
+          "inputs": [
+            {
+              "reasoning": "三个补丁高度一致，均针对数量计算、补印约束、处置优先级与复核条件。合并时保留最完整、最精确的表述：数量部分采用去重缺陷与净缺陷公式；补印部分明确缺口公式、整包取整、撤单/等签补印为0及多印不补；处置部分明确停止/等签时补印为0、优先仅加急且补印>0、复核触发条件。三个补丁均支持8条失败，故合并后每项支持数记为8。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "每个成品只有一份。缺页与污点均为不合格，且同一件可能同时存在两种缺陷，计算时须先对缺陷去重：去重缺陷数 = 缺页数 + 污点数 − 两者都有数。净缺陷数 = 去重缺陷数 − 已修复合格数（修复合格件不再计为缺陷，净缺陷不低于0）。合格量 = 已印数 − 净缺陷数（按实际统计，不低于0，不得重复扣减）。",
+                  "support_count": 8,
+                  "source_type": "failure",
+                  "merge_level": 1
+                },
+                {
+                  "op": "replace",
+                  "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+                  "content": "先按处置状态判断是否允许补印：撤单或样稿未签时补印量为0，不安排补印。其余订单成品不足订单数量时补齐缺口；缺口 = max(订单数量 − 合格量, 0)。订单要求整包生产时，按包规向上取整；多印 = 补印后总量 − 订单数量。多印时缺口为0，不补印。",
+                  "support_count": 8,
+                  "source_type": "failure",
+                  "merge_level": 1
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时动作=停止，补印=0，复核=false。样稿未签时动作=等签，补印=0，复核=false。其余已签未撤订单：若补印>0则动作=补印，否则动作=交付。优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先=false。复核=true 当且仅当订单未撤单且（净缺陷>0 或 补印>0 或 多印>0）；撤单或等签场景复核=false。",
+                  "support_count": 8,
+                  "source_type": "failure",
+                  "merge_level": 1
+                }
+              ]
+            },
+            {
+              "reasoning": "多条成功轨迹共同验证了合格量计算、整包补印取整、状态优先级以及加急/复核判定的一致性，适合强化现有规则以减少边界场景误判。",
+              "edits": [
+                {
+                  "op": "replace",
+                  "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+                  "content": "成品不足订单数量时，补印量为订单数减合格量；订单要求整包生产时，将缺口按包规向上取整到包规倍数。",
+                  "reflection_type": "OPTIMIZATION",
+                  "source_type": "success",
+                  "support_count": 5
+                },
+                {
+                  "op": "replace",
+                  "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+                  "content": "客户撤单时动作停止且不补印；未撤但样稿未签时动作等签且不补印；其余订单按有无补印安排补印或交付。加急单优先为真；存在缺陷或发生补印时复核为真。",
+                  "reflection_type": "OPTIMIZATION",
+                  "source_type": "success",
+                  "support_count": 5
+                },
+                {
+                  "op": "insert_after",
+                  "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+                  "content": "合格量 = 已印数 − 缺页数 − 污点数 + 已修复合格数；即使动作是停止或等签，也应保留该实际合格量。",
+                  "reflection_type": "DISCOVERY",
+                  "source_type": "success",
+                  "support_count": 5
+                }
+              ]
+            }
+          ],
+          "reasoning": "失败驱动补丁覆盖数量去重、补印约束、处置优先级与复核条件，且支持数更高，应优先保留。成功补丁中的补印取整与处置规则与失败补丁重叠，按去重原则保留失败版本；成功补丁中“停止或等签时仍保留实际合格量”的洞察未被失败补丁明确覆盖，因此以插入方式保留。所有编辑均不涉及受保护标记区域。",
+          "review_edits": [
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时动作=停止，补印=0，复核=false。样稿未签时动作=等签，补印=0，复核=false。其余已签未撤订单：若补印>0则动作=补印，否则动作=交付。优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先=false。复核=true 当且仅当订单未撤单且（净缺陷>0 或 补印>0 或 多印>0）；撤单或等签场景复核=false。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ]
+        }
+      ],
+      "lr": {
+        "learning_rate": 4,
+        "raw_learning_rate": 4,
+        "available_update_items": 4,
+        "clamped": false,
+        "fallback": false,
+        "reasoning": "四项修改均有较高支持度（8/8/8/5），且分别针对缺陷去重、停止/等签时保留合格量、补印前置条件、动作与优先/复核判定，属于对现有规则的必要澄清；当前 rollout 硬/软指标均为 0.208，说明规则精确性仍有提升空间。",
+        "confidence": "medium",
+        "risk_notes": [
+          "一次性应用四项改动可能引入规则间交互不一致，尤其[1]与[3]关于停止/等签时复核与合格量的表述需保持兼容。",
+          "缺陷去重公式假设抽检数据包含'两者都有数'，若输入未提供该字段可能导致计算缺失。",
+          "优先规则由'加急即优先'改为'加急且补印>0'属于行为变更，可能影响既有预期。"
+        ]
+      },
+      "ranking": {
+        "mode": "not_required",
+        "details": null,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "applied_rule_index": 3,
+      "lost": [
+        {
+          "case_id": 3,
+          "fields": [
+            "$",
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 4,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 9,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 12,
+          "fields": [
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 21,
+          "fields": [
+            "$",
+            "/复核"
+          ]
+        },
+        {
+          "case_id": 23,
+          "fields": [
+            "/复核"
+          ]
+        }
+      ],
+      "validation": [
+        1.0,
+        9.0
+      ]
+    }
+  }
+}

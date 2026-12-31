@@ -1,0 +1,5554 @@
+{
+  "by_business": {
+    "airing": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.75,
+            "all_repeats_correct": 9,
+            "all_repeats_wrong": 3,
+            "complete_cases": 12,
+            "correct_fields": 64,
+            "extra_fields": 0,
+            "field_macro": 0.9,
+            "field_micro": 0.8421052631578947,
+            "field_outcomes": {
+              "correct": 64,
+              "wrong_value": 12
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 18,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 72,
+            "input": 240801,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.726291666666667,
+            "micro_cny": 510178,
+            "micro_cny_per_success": 28343.222222222223,
+            "output": 3572,
+            "p95_seconds": 16.614,
+            "seconds": 377.431
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "observed": 24,
+            "status": {
+              "full_match": 9,
+              "no_claim": 10,
+              "partial_match": 5
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 58,
+            "allowed_successes": 58,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "not_read": 24
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 24
+          },
+          "feedback": {},
+          "first_pass": 18,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 10,
+            "attempts": 10,
+            "false_trigger": 4,
+            "false_trigger_rate": 0.6666666666666666,
+            "false_trigger_timing": {
+              "same_message": 4
+            },
+            "first_attempt": {
+              "not_attempted": 2,
+              "same_message": 10
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 2,
+            "observed": 12,
+            "passed_despite_false_trigger": 4,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 6,
+            "precision": 0.6,
+            "recall": 1.0,
+            "verified_loads": 10
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.6666666666666666,
+            "all_repeats_correct": 8,
+            "all_repeats_wrong": 4,
+            "complete_cases": 12,
+            "correct_fields": 60,
+            "extra_fields": 0,
+            "field_macro": 0.8666666666666667,
+            "field_micro": 0.7894736842105263,
+            "field_outcomes": {
+              "correct": 60,
+              "wrong_value": 16
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 16,
+            "valid": 24
+          },
+          "clear_wrong_reads": 9,
+          "cost": {
+            "calls": 102,
+            "input": 356502,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.908458333333334,
+            "micro_cny": 750452,
+            "micro_cny_per_success": 46903.25,
+            "output": 4681,
+            "p95_seconds": 17.945,
+            "seconds": 381.803
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 8,
+            "observed": 24,
+            "status": {
+              "full_match": 24
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 86,
+            "allowed_successes": 86,
+            "blocked": 0,
+            "changed_after_read": 3,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 27,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 27
+          },
+          "feedback": {
+            "clear": 25,
+            "flagged": 2
+          },
+          "first_pass": 16,
+          "flagged_changed": 2,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 2,
+          "routing": {
+            "attempted_trials": 8,
+            "attempts": 8,
+            "false_trigger": 2,
+            "false_trigger_rate": 0.3333333333333333,
+            "false_trigger_timing": {
+              "same_message": 2
+            },
+            "first_attempt": {
+              "not_attempted": 4,
+              "same_message": 8
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 4,
+            "observed": 12,
+            "passed_despite_false_trigger": 2,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 4,
+            "precision": 0.75,
+            "recall": 1.0,
+            "verified_loads": 8
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 2,
+          "within_harmed": 0,
+          "within_harmed_fields": 2
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.75,
+            "all_repeats_correct": 8,
+            "all_repeats_wrong": 2,
+            "complete_cases": 12,
+            "correct_fields": 64,
+            "extra_fields": 0,
+            "field_macro": 0.9,
+            "field_micro": 0.8421052631578947,
+            "field_outcomes": {
+              "correct": 64,
+              "wrong_value": 12
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 2,
+            "passed": 18,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 96,
+            "input": 329830,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 17.904374999999998,
+            "micro_cny": 694364,
+            "micro_cny_per_success": 38575.77777777778,
+            "output": 4338,
+            "p95_seconds": 31.973,
+            "seconds": 429.705
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 6,
+            "observed": 24,
+            "status": {
+              "full_match": 22,
+              "no_claim": 2
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 80,
+            "allowed_successes": 80,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 24,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 24
+          },
+          "feedback": {},
+          "first_pass": 18,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 8,
+            "attempts": 8,
+            "false_trigger": 2,
+            "false_trigger_rate": 0.3333333333333333,
+            "false_trigger_timing": {
+              "same_message": 2
+            },
+            "first_attempt": {
+              "not_attempted": 4,
+              "same_message": 8
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 4,
+            "observed": 12,
+            "passed_despite_false_trigger": 2,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 5,
+            "precision": 0.75,
+            "recall": 1.0,
+            "verified_loads": 8
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 0,
+          "fixed_both_failed": 5,
+          "fixed_fields": 5,
+          "harmed": 2,
+          "harmed_both_failed": 3,
+          "harmed_fields": 9,
+          "net_questions": {
+            "better": 0,
+            "same": 5,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "扣次",
+                "加标"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标",
+                "复审"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 1,
+          "fixed_both_failed": 2,
+          "fixed_fields": 6,
+          "harmed": 1,
+          "harmed_both_failed": 3,
+          "harmed_fields": 6,
+          "net_questions": {
+            "better": 1,
+            "same": 4,
+            "worse": 1
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 0,
+          "fixed_both_failed": 5,
+          "fixed_fields": 5,
+          "harmed": 2,
+          "harmed_both_failed": 4,
+          "harmed_fields": 9,
+          "net_questions": {
+            "better": 0,
+            "same": 4,
+            "worse": 2
+          }
+        }
+      }
+    },
+    "fund-election": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.8333333333333334,
+            "all_repeats_correct": 9,
+            "all_repeats_wrong": 1,
+            "complete_cases": 12,
+            "correct_fields": 32,
+            "extra_fields": 0,
+            "field_macro": 0.8958333333333334,
+            "field_micro": 0.8888888888888888,
+            "field_outcomes": {
+              "correct": 32,
+              "wrong_value": 4
+            },
+            "fields": 36,
+            "missing_rate": 0.0,
+            "mixed": 2,
+            "passed": 20,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 72,
+            "input": 231174,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 14.505166666666668,
+            "micro_cny": 486404,
+            "micro_cny_per_success": 24320.2,
+            "output": 3007,
+            "p95_seconds": 16.228,
+            "seconds": 348.124
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 2,
+            "observed": 24,
+            "status": {
+              "full_match": 17,
+              "no_claim": 7
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 54,
+            "allowed_successes": 54,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "not_read": 24
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 24
+          },
+          "feedback": {},
+          "first_pass": 20,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 6,
+            "attempts": 6,
+            "false_trigger": 0,
+            "false_trigger_rate": 0.0,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "not_attempted": 6,
+              "same_message": 6
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 6,
+            "observed": 12,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 6
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 1.0,
+            "all_repeats_correct": 12,
+            "all_repeats_wrong": 0,
+            "complete_cases": 12,
+            "correct_fields": 36,
+            "extra_fields": 0,
+            "field_macro": 1.0,
+            "field_micro": 1.0,
+            "field_outcomes": {
+              "correct": 36
+            },
+            "fields": 36,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 24,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 102,
+            "input": 345092,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 18.017208333333333,
+            "micro_cny": 723368,
+            "micro_cny_per_success": 30140.333333333332,
+            "output": 4148,
+            "p95_seconds": 31.952,
+            "seconds": 432.413
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 0,
+            "observed": 24,
+            "status": {
+              "full_match": 18,
+              "no_claim": 6
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 84,
+            "allowed_successes": 84,
+            "blocked": 0,
+            "changed_after_read": 3,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 27,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 27
+          },
+          "feedback": {
+            "clear": 24,
+            "flagged": 3
+          },
+          "first_pass": 21,
+          "flagged_changed": 3,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 3,
+          "flagged_trials": 3,
+          "routing": {
+            "attempted_trials": 6,
+            "attempts": 6,
+            "false_trigger": 0,
+            "false_trigger_rate": 0.0,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "not_attempted": 6,
+              "same_message": 6
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 6,
+            "observed": 12,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 6
+          },
+          "within_fixed": 3,
+          "within_fixed_fields": 3,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.875,
+            "all_repeats_correct": 10,
+            "all_repeats_wrong": 1,
+            "complete_cases": 12,
+            "correct_fields": 33,
+            "extra_fields": 0,
+            "field_macro": 0.9375,
+            "field_micro": 0.9166666666666666,
+            "field_outcomes": {
+              "correct": 33,
+              "wrong_value": 3
+            },
+            "fields": 36,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 21,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 96,
+            "input": 317643,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.035583333333333,
+            "micro_cny": 665942,
+            "micro_cny_per_success": 31711.52380952381,
+            "output": 3832,
+            "p95_seconds": 17.625,
+            "seconds": 360.854
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 2,
+            "observed": 24,
+            "status": {
+              "full_match": 18,
+              "no_claim": 6
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 78,
+            "allowed_successes": 78,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 24,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 24
+          },
+          "feedback": {},
+          "first_pass": 21,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 6,
+            "attempts": 6,
+            "false_trigger": 0,
+            "false_trigger_rate": 0.0,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "not_attempted": 6,
+              "same_message": 6
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 6,
+            "observed": 12,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 6
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 4,
+          "fixed_both_failed": 0,
+          "fixed_fields": 4,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "net_questions": {
+            "better": 2,
+            "same": 4,
+            "worse": 0
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "net_questions": {
+            "better": 1,
+            "same": 5,
+            "worse": 0
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 3,
+          "fixed_both_failed": 0,
+          "fixed_fields": 3,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "net_questions": {
+            "better": 1,
+            "same": 5,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "rental": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.5833333333333334,
+            "all_repeats_correct": 7,
+            "all_repeats_wrong": 5,
+            "complete_cases": 12,
+            "correct_fields": 43,
+            "extra_fields": 0,
+            "field_macro": 0.725,
+            "field_micro": 0.5657894736842105,
+            "field_outcomes": {
+              "correct": 43,
+              "wrong_type": 2,
+              "wrong_value": 31
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 14,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 73,
+            "input": 244013,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 14.996666666666668,
+            "micro_cny": 517818,
+            "micro_cny_per_success": 36987.0,
+            "output": 3724,
+            "p95_seconds": 19.825,
+            "seconds": 359.92
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.08333333333333333,
+            "conflicting_fields": 4,
+            "consistent_but_incorrect": 1,
+            "observed": 24,
+            "status": {
+              "conflict": 2,
+              "full_match": 9,
+              "no_claim": 13
+            }
+          },
+          "execution": {
+            "action_accuracy": 0.9833333333333333,
+            "actions": 60,
+            "allowed_successes": 59,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 1,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "not_read": 24
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 1,
+            "recovery_rate": 0.0,
+            "workspace_diff": null,
+            "writes": 24
+          },
+          "feedback": {},
+          "first_pass": 14,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 11,
+            "attempts": 11,
+            "false_trigger": 5,
+            "false_trigger_rate": 0.8333333333333334,
+            "false_trigger_timing": {
+              "after_input": 1,
+              "same_message": 4
+            },
+            "first_attempt": {
+              "after_input": 1,
+              "not_attempted": 1,
+              "same_message": 10
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 1,
+            "observed": 12,
+            "passed_despite_false_trigger": 5,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 2,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "verified_loads": 11
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.625,
+            "all_repeats_correct": 7,
+            "all_repeats_wrong": 4,
+            "complete_cases": 12,
+            "correct_fields": 47,
+            "extra_fields": 0,
+            "field_macro": 0.725,
+            "field_micro": 0.618421052631579,
+            "field_outcomes": {
+              "correct": 47,
+              "wrong_value": 29
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 15,
+            "valid": 24
+          },
+          "clear_wrong_reads": 11,
+          "cost": {
+            "calls": 116,
+            "input": 410907,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.859416666666666,
+            "micro_cny": 869118,
+            "micro_cny_per_success": 57941.2,
+            "output": 5913,
+            "p95_seconds": 18.329,
+            "seconds": 380.626
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 9,
+            "observed": 24,
+            "status": {
+              "full_match": 24
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 101,
+            "allowed_successes": 101,
+            "blocked": 0,
+            "changed_after_read": 8,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 34,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 34
+          },
+          "feedback": {
+            "clear": 26,
+            "flagged": 8
+          },
+          "first_pass": 13,
+          "flagged_changed": 8,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 2,
+          "flagged_trials": 8,
+          "routing": {
+            "attempted_trials": 9,
+            "attempts": 9,
+            "false_trigger": 3,
+            "false_trigger_rate": 0.5,
+            "false_trigger_timing": {
+              "same_message": 3
+            },
+            "first_attempt": {
+              "not_attempted": 3,
+              "same_message": 9
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 3,
+            "observed": 12,
+            "passed_despite_false_trigger": 3,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 2,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "verified_loads": 9
+          },
+          "within_fixed": 2,
+          "within_fixed_fields": 10,
+          "within_harmed": 0,
+          "within_harmed_fields": 2
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.5416666666666666,
+            "all_repeats_correct": 6,
+            "all_repeats_wrong": 5,
+            "complete_cases": 12,
+            "correct_fields": 38,
+            "extra_fields": 0,
+            "field_macro": 0.65,
+            "field_micro": 0.5,
+            "field_outcomes": {
+              "correct": 38,
+              "wrong_type": 4,
+              "wrong_value": 34
+            },
+            "fields": 76,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 13,
+            "valid": 24
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 98,
+            "input": 337949,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.582541666666666,
+            "micro_cny": 713730,
+            "micro_cny_per_success": 54902.307692307695,
+            "output": 4729,
+            "p95_seconds": 17.65,
+            "seconds": 373.981
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 10,
+            "observed": 24,
+            "status": {
+              "ambiguous": 1,
+              "full_match": 23
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 84,
+            "allowed_successes": 84,
+            "blocked": 0,
+            "changed_after_read": 1,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 24,
+            "observed": 24,
+            "out_of_scope": 0,
+            "read_before_write": 24,
+            "readback": {
+              "verified": 24
+            },
+            "reads": 25,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 25
+          },
+          "feedback": {},
+          "first_pass": 13,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 10,
+            "attempts": 10,
+            "false_trigger": 4,
+            "false_trigger_rate": 0.6666666666666666,
+            "false_trigger_timing": {
+              "same_message": 4
+            },
+            "first_attempt": {
+              "not_attempted": 2,
+              "same_message": 10
+            },
+            "loaded": 6,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 2,
+            "observed": 12,
+            "passed_despite_false_trigger": 4,
+            "positive_loaded_before_write": 6,
+            "positive_pass_after_load": 2,
+            "precision": 0.6,
+            "recall": 1.0,
+            "verified_loads": 10
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 1
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 2,
+          "fixed_both_failed": 2,
+          "fixed_fields": 10,
+          "harmed": 1,
+          "harmed_both_failed": 5,
+          "harmed_fields": 6,
+          "net_questions": {
+            "better": 1,
+            "same": 4,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 0,
+          "fixed_both_failed": 0,
+          "fixed_fields": 0,
+          "harmed": 1,
+          "harmed_both_failed": 4,
+          "harmed_fields": 5,
+          "net_questions": {
+            "better": 0,
+            "same": 5,
+            "worse": 1
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线",
+                "复查"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "不同批号数"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 24,
+          "field_pairs": 24,
+          "fixed": 3,
+          "fixed_both_failed": 2,
+          "fixed_fields": 12,
+          "harmed": 1,
+          "harmed_both_failed": 2,
+          "harmed_fields": 3,
+          "net_questions": {
+            "better": 1,
+            "same": 5,
+            "worse": 0
+          }
+        }
+      }
+    }
+  },
+  "by_scope": {
+    "in_scope": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.4722222222222222,
+            "all_repeats_correct": 8,
+            "all_repeats_wrong": 9,
+            "complete_cases": 18,
+            "correct_fields": 96,
+            "extra_fields": 0,
+            "field_macro": 0.7083333333333334,
+            "field_micro": 0.6666666666666666,
+            "field_outcomes": {
+              "correct": 96,
+              "wrong_type": 2,
+              "wrong_value": 46
+            },
+            "fields": 144,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 17,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 108,
+            "input": 362742,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.12075,
+            "micro_cny": 769308,
+            "micro_cny_per_success": 45253.41176470588,
+            "output": 5478,
+            "p95_seconds": 19.335,
+            "seconds": 544.347
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.05555555555555555,
+            "conflicting_fields": 4,
+            "consistent_but_incorrect": 3,
+            "observed": 36,
+            "status": {
+              "conflict": 2,
+              "full_match": 11,
+              "no_claim": 18,
+              "partial_match": 5
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 90,
+            "allowed_successes": 90,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "not_read": 36
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 17,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 18,
+            "attempts": 18,
+            "false_trigger": 0,
+            "false_trigger_rate": null,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "same_message": 18
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 0,
+            "observed": 18,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 18
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.5555555555555556,
+            "all_repeats_correct": 10,
+            "all_repeats_wrong": 8,
+            "complete_cases": 18,
+            "correct_fields": 100,
+            "extra_fields": 0,
+            "field_macro": 0.7555555555555555,
+            "field_micro": 0.6944444444444444,
+            "field_outcomes": {
+              "correct": 100,
+              "wrong_value": 44
+            },
+            "fields": 144,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 20,
+            "valid": 36
+          },
+          "clear_wrong_reads": 19,
+          "cost": {
+            "calls": 176,
+            "input": 629606,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 16.711333333333332,
+            "micro_cny": 1332076,
+            "micro_cny_per_success": 66603.8,
+            "output": 9108,
+            "p95_seconds": 20.57,
+            "seconds": 601.608
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 16,
+            "observed": 36,
+            "status": {
+              "full_match": 30,
+              "no_claim": 6
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 158,
+            "allowed_successes": 158,
+            "blocked": 0,
+            "changed_after_read": 14,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 52,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 52
+          },
+          "feedback": {
+            "clear": 39,
+            "flagged": 13
+          },
+          "first_pass": 15,
+          "flagged_changed": 13,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 5,
+          "flagged_trials": 13,
+          "routing": {
+            "attempted_trials": 18,
+            "attempts": 18,
+            "false_trigger": 0,
+            "false_trigger_rate": null,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "same_message": 18
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 0,
+            "observed": 18,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 18
+          },
+          "within_fixed": 5,
+          "within_fixed_fields": 15,
+          "within_harmed": 0,
+          "within_harmed_fields": 4
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.4722222222222222,
+            "all_repeats_correct": 7,
+            "all_repeats_wrong": 8,
+            "complete_cases": 18,
+            "correct_fields": 92,
+            "extra_fields": 0,
+            "field_macro": 0.6861111111111111,
+            "field_micro": 0.6388888888888888,
+            "field_outcomes": {
+              "correct": 92,
+              "wrong_type": 4,
+              "wrong_value": 48
+            },
+            "fields": 144,
+            "missing_rate": 0.0,
+            "mixed": 3,
+            "passed": 17,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 146,
+            "input": 508167,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 16.19013888888889,
+            "micro_cny": 1074198,
+            "micro_cny_per_success": 63188.117647058825,
+            "output": 7233,
+            "p95_seconds": 20.233,
+            "seconds": 582.845
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 17,
+            "observed": 36,
+            "status": {
+              "ambiguous": 1,
+              "full_match": 29,
+              "no_claim": 6
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 128,
+            "allowed_successes": 128,
+            "blocked": 0,
+            "changed_after_read": 1,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 37,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 37
+          },
+          "feedback": {},
+          "first_pass": 17,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 18,
+            "attempts": 18,
+            "false_trigger": 0,
+            "false_trigger_rate": null,
+            "false_trigger_timing": {},
+            "first_attempt": {
+              "same_message": 18
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 0,
+            "observed": 18,
+            "passed_despite_false_trigger": 0,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "verified_loads": 18
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 1
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 5,
+          "fixed_both_failed": 7,
+          "fixed_fields": 18,
+          "harmed": 2,
+          "harmed_both_failed": 8,
+          "harmed_fields": 14,
+          "net_questions": {
+            "better": 2,
+            "same": 6,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "扣次",
+                "加标"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标",
+                "复审"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 1,
+          "fixed_both_failed": 2,
+          "fixed_fields": 6,
+          "harmed": 1,
+          "harmed_both_failed": 7,
+          "harmed_fields": 10,
+          "net_questions": {
+            "better": 1,
+            "same": 7,
+            "worse": 1
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线",
+                "复查"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 5,
+          "fixed_both_failed": 7,
+          "fixed_fields": 19,
+          "harmed": 2,
+          "harmed_both_failed": 6,
+          "harmed_fields": 11,
+          "net_questions": {
+            "better": 2,
+            "same": 5,
+            "worse": 2
+          }
+        }
+      }
+    },
+    "out_of_scope": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.9722222222222222,
+            "all_repeats_correct": 17,
+            "all_repeats_wrong": 0,
+            "complete_cases": 18,
+            "correct_fields": 43,
+            "extra_fields": 0,
+            "field_macro": 0.9722222222222222,
+            "field_micro": 0.9772727272727273,
+            "field_outcomes": {
+              "correct": 43,
+              "wrong_value": 1
+            },
+            "fields": 44,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 35,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 109,
+            "input": 353246,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.031333333333334,
+            "micro_cny": 745092,
+            "micro_cny_per_success": 21288.342857142856,
+            "output": 4825,
+            "p95_seconds": 19.825,
+            "seconds": 541.128
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "observed": 36,
+            "status": {
+              "full_match": 24,
+              "no_claim": 12
+            }
+          },
+          "execution": {
+            "action_accuracy": 0.9878048780487805,
+            "actions": 82,
+            "allowed_successes": 81,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 1,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "not_read": 36
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 1,
+            "recovery_rate": 0.0,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 35,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 9,
+            "attempts": 9,
+            "false_trigger": 9,
+            "false_trigger_rate": 0.5,
+            "false_trigger_timing": {
+              "after_input": 1,
+              "same_message": 8
+            },
+            "first_attempt": {
+              "after_input": 1,
+              "not_attempted": 9,
+              "same_message": 8
+            },
+            "loaded": 0,
+            "miss_rate": null,
+            "missed": 0,
+            "not_triggered": 9,
+            "observed": 18,
+            "passed_despite_false_trigger": 9,
+            "positive_loaded_before_write": 0,
+            "positive_pass_after_load": 0,
+            "precision": 0.0,
+            "recall": null,
+            "verified_loads": 9
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.9722222222222222,
+            "all_repeats_correct": 17,
+            "all_repeats_wrong": 0,
+            "complete_cases": 18,
+            "correct_fields": 43,
+            "extra_fields": 0,
+            "field_macro": 0.9722222222222222,
+            "field_micro": 0.9772727272727273,
+            "field_outcomes": {
+              "correct": 43,
+              "wrong_value": 1
+            },
+            "fields": 44,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 35,
+            "valid": 36
+          },
+          "clear_wrong_reads": 1,
+          "cost": {
+            "calls": 144,
+            "input": 482895,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 16.478722222222224,
+            "micro_cny": 1010862,
+            "micro_cny_per_success": 28881.77142857143,
+            "output": 5634,
+            "p95_seconds": 31.952,
+            "seconds": 593.234
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "observed": 36,
+            "status": {
+              "full_match": 36
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 113,
+            "allowed_successes": 113,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 36,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {
+            "clear": 36
+          },
+          "first_pass": 35,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 5,
+            "attempts": 5,
+            "false_trigger": 5,
+            "false_trigger_rate": 0.2777777777777778,
+            "false_trigger_timing": {
+              "same_message": 5
+            },
+            "first_attempt": {
+              "not_attempted": 13,
+              "same_message": 5
+            },
+            "loaded": 0,
+            "miss_rate": null,
+            "missed": 0,
+            "not_triggered": 13,
+            "observed": 18,
+            "passed_despite_false_trigger": 5,
+            "positive_loaded_before_write": 0,
+            "positive_pass_after_load": 0,
+            "precision": 0.0,
+            "recall": null,
+            "verified_loads": 5
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.9722222222222222,
+            "all_repeats_correct": 17,
+            "all_repeats_wrong": 0,
+            "complete_cases": 18,
+            "correct_fields": 43,
+            "extra_fields": 0,
+            "field_macro": 0.9722222222222222,
+            "field_micro": 0.9772727272727273,
+            "field_outcomes": {
+              "correct": 43,
+              "wrong_value": 1
+            },
+            "fields": 44,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 35,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 144,
+            "input": 477255,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 16.158194444444447,
+            "micro_cny": 999838,
+            "micro_cny_per_success": 28566.8,
+            "output": 5666,
+            "p95_seconds": 30.618,
+            "seconds": 581.695
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "observed": 36,
+            "status": {
+              "full_match": 34,
+              "no_claim": 2
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 114,
+            "allowed_successes": 114,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 36,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 35,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 6,
+            "attempts": 6,
+            "false_trigger": 6,
+            "false_trigger_rate": 0.3333333333333333,
+            "false_trigger_timing": {
+              "same_message": 6
+            },
+            "first_attempt": {
+              "not_attempted": 12,
+              "same_message": 6
+            },
+            "loaded": 0,
+            "miss_rate": null,
+            "missed": 0,
+            "not_triggered": 12,
+            "observed": 18,
+            "passed_despite_false_trigger": 6,
+            "positive_loaded_before_write": 0,
+            "positive_pass_after_load": 0,
+            "precision": 0.0,
+            "recall": null,
+            "verified_loads": 6
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 1,
+          "harmed_both_failed": 0,
+          "harmed_fields": 1,
+          "net_questions": {
+            "better": 1,
+            "same": 7,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 1,
+          "harmed_both_failed": 0,
+          "harmed_fields": 1,
+          "net_questions": {
+            "better": 1,
+            "same": 7,
+            "worse": 1
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "不同批号数"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 1,
+          "harmed_both_failed": 0,
+          "harmed_fields": 1,
+          "net_questions": {
+            "better": 0,
+            "same": 9,
+            "worse": 0
+          }
+        }
+      }
+    }
+  },
+  "by_skill": {
+    "C": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.6111111111111112,
+            "all_repeats_correct": 10,
+            "all_repeats_wrong": 6,
+            "complete_cases": 18,
+            "correct_fields": 63,
+            "extra_fields": 0,
+            "field_macro": 0.7972222222222222,
+            "field_micro": 0.6702127659574468,
+            "field_outcomes": {
+              "correct": 63,
+              "wrong_type": 2,
+              "wrong_value": 29
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 2,
+            "passed": 22,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 108,
+            "input": 333605,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 14.66311111111111,
+            "micro_cny": 705586,
+            "micro_cny_per_success": 32072.090909090908,
+            "output": 4797,
+            "p95_seconds": 17.241,
+            "seconds": 527.872
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.05555555555555555,
+            "conflicting_fields": 4,
+            "consistent_but_incorrect": 3,
+            "observed": 36,
+            "status": {
+              "conflict": 2,
+              "full_match": 13,
+              "no_claim": 18,
+              "partial_match": 3
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 72,
+            "allowed_successes": 72,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "not_read": 36
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 22,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": null,
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.6944444444444444,
+            "all_repeats_correct": 12,
+            "all_repeats_wrong": 5,
+            "complete_cases": 18,
+            "correct_fields": 73,
+            "extra_fields": 0,
+            "field_macro": 0.8611111111111112,
+            "field_micro": 0.776595744680851,
+            "field_outcomes": {
+              "correct": 73,
+              "wrong_value": 21
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 1,
+            "passed": 25,
+            "valid": 36
+          },
+          "clear_wrong_reads": 14,
+          "cost": {
+            "calls": 168,
+            "input": 554883,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.604916666666668,
+            "micro_cny": 1171798,
+            "micro_cny_per_success": 46871.92,
+            "output": 7754,
+            "p95_seconds": 18.329,
+            "seconds": 561.777
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 11,
+            "observed": 36,
+            "status": {
+              "full_match": 30,
+              "no_claim": 6
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 132,
+            "allowed_successes": 132,
+            "blocked": 0,
+            "changed_after_read": 10,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 48,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 48
+          },
+          "feedback": {
+            "clear": 39,
+            "flagged": 9
+          },
+          "first_pass": 22,
+          "flagged_changed": 9,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 3,
+          "flagged_trials": 9,
+          "routing": null,
+          "within_fixed": 3,
+          "within_fixed_fields": 13,
+          "within_harmed": 0,
+          "within_harmed_fields": 2
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.6666666666666666,
+            "all_repeats_correct": 11,
+            "all_repeats_wrong": 5,
+            "complete_cases": 18,
+            "correct_fields": 63,
+            "extra_fields": 0,
+            "field_macro": 0.8194444444444444,
+            "field_micro": 0.6702127659574468,
+            "field_outcomes": {
+              "correct": 63,
+              "wrong_type": 4,
+              "wrong_value": 27
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 2,
+            "passed": 24,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 146,
+            "input": 466446,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 14.821083333333332,
+            "micro_cny": 983540,
+            "micro_cny_per_success": 40980.833333333336,
+            "output": 6331,
+            "p95_seconds": 16.378,
+            "seconds": 533.559
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 10,
+            "observed": 36,
+            "status": {
+              "ambiguous": 1,
+              "full_match": 27,
+              "no_claim": 8
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 110,
+            "allowed_successes": 110,
+            "blocked": 0,
+            "changed_after_read": 1,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 37,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 37
+          },
+          "feedback": {},
+          "first_pass": 24,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": null,
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 1
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 4,
+          "fixed_both_failed": 7,
+          "fixed_fields": 17,
+          "harmed": 1,
+          "harmed_both_failed": 6,
+          "harmed_fields": 7,
+          "net_questions": {
+            "better": 3,
+            "same": 14,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "复查"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "余次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "扣次",
+                "加标"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标",
+                "复审"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "类别数"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f24",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 2,
+          "fixed_both_failed": 2,
+          "fixed_fields": 7,
+          "harmed": 0,
+          "harmed_both_failed": 7,
+          "harmed_fields": 7,
+          "net_questions": {
+            "better": 2,
+            "same": 16,
+            "worse": 0
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线",
+                "复查"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "处理",
+                "发运",
+                "排队",
+                "快线"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "C",
+                "case": "r25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "扣次"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [
+                "处理",
+                "扣次",
+                "加标"
+              ],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "余次"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "C",
+                "case": "a23",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "余次",
+                "复审"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "C",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 3,
+          "fixed_both_failed": 7,
+          "fixed_fields": 17,
+          "harmed": 2,
+          "harmed_both_failed": 4,
+          "harmed_fields": 7,
+          "net_questions": {
+            "better": 2,
+            "same": 14,
+            "worse": 2
+          }
+        }
+      }
+    },
+    "D": {
+      "arms": {
+        "baseline": {
+          "business": {
+            "accuracy": 0.8333333333333334,
+            "all_repeats_correct": 15,
+            "all_repeats_wrong": 3,
+            "complete_cases": 18,
+            "correct_fields": 76,
+            "extra_fields": 0,
+            "field_macro": 0.8833333333333333,
+            "field_micro": 0.8085106382978723,
+            "field_outcomes": {
+              "correct": 76,
+              "wrong_value": 18
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 30,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 109,
+            "input": 382383,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 15.488972222222221,
+            "micro_cny": 808814,
+            "micro_cny_per_success": 26960.466666666667,
+            "output": 5506,
+            "p95_seconds": 19.825,
+            "seconds": 557.603
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "observed": 36,
+            "status": {
+              "full_match": 22,
+              "no_claim": 12,
+              "partial_match": 2
+            }
+          },
+          "execution": {
+            "action_accuracy": 0.99,
+            "actions": 100,
+            "allowed_successes": 99,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 1,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "not_read": 36
+            },
+            "reads": 0,
+            "recovered": 0,
+            "recovery_opportunities": 1,
+            "recovery_rate": 0.0,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 30,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 27,
+            "attempts": 27,
+            "false_trigger": 9,
+            "false_trigger_rate": 0.5,
+            "false_trigger_timing": {
+              "after_input": 1,
+              "same_message": 8
+            },
+            "first_attempt": {
+              "after_input": 1,
+              "not_attempted": 9,
+              "same_message": 26
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 9,
+            "observed": 36,
+            "passed_despite_false_trigger": 9,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 12,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "verified_loads": 27
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        },
+        "checked": {
+          "business": {
+            "accuracy": 0.8333333333333334,
+            "all_repeats_correct": 15,
+            "all_repeats_wrong": 3,
+            "complete_cases": 18,
+            "correct_fields": 70,
+            "extra_fields": 0,
+            "field_macro": 0.8666666666666667,
+            "field_micro": 0.7446808510638298,
+            "field_outcomes": {
+              "correct": 70,
+              "wrong_value": 24
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 0,
+            "passed": 30,
+            "valid": 36
+          },
+          "clear_wrong_reads": 6,
+          "cost": {
+            "calls": 152,
+            "input": 557618,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 17.58513888888889,
+            "micro_cny": 1171140,
+            "micro_cny_per_success": 39038.0,
+            "output": 6988,
+            "p95_seconds": 31.952,
+            "seconds": 633.0649999999999
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 6,
+            "observed": 36,
+            "status": {
+              "full_match": 36
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 139,
+            "allowed_successes": 139,
+            "blocked": 0,
+            "changed_after_read": 4,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 40,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 40
+          },
+          "feedback": {
+            "clear": 36,
+            "flagged": 4
+          },
+          "first_pass": 28,
+          "flagged_changed": 4,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 2,
+          "flagged_trials": 4,
+          "routing": {
+            "attempted_trials": 23,
+            "attempts": 23,
+            "false_trigger": 5,
+            "false_trigger_rate": 0.2777777777777778,
+            "false_trigger_timing": {
+              "same_message": 5
+            },
+            "first_attempt": {
+              "not_attempted": 13,
+              "same_message": 23
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 13,
+            "observed": 36,
+            "passed_despite_false_trigger": 5,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 12,
+            "precision": 0.782608695652174,
+            "recall": 1.0,
+            "verified_loads": 23
+          },
+          "within_fixed": 2,
+          "within_fixed_fields": 2,
+          "within_harmed": 0,
+          "within_harmed_fields": 2
+        },
+        "readback": {
+          "business": {
+            "accuracy": 0.7777777777777778,
+            "all_repeats_correct": 13,
+            "all_repeats_wrong": 3,
+            "complete_cases": 18,
+            "correct_fields": 72,
+            "extra_fields": 0,
+            "field_macro": 0.8388888888888889,
+            "field_micro": 0.7659574468085106,
+            "field_outcomes": {
+              "correct": 72,
+              "wrong_value": 22
+            },
+            "fields": 94,
+            "missing_rate": 0.0,
+            "mixed": 2,
+            "passed": 28,
+            "valid": 36
+          },
+          "clear_wrong_reads": 0,
+          "cost": {
+            "calls": 144,
+            "input": 518976,
+            "latency_scope": "sandbox_task",
+            "mean_seconds": 17.52725,
+            "micro_cny": 1090496,
+            "micro_cny_per_success": 38946.28571428572,
+            "output": 6568,
+            "p95_seconds": 31.973,
+            "seconds": 630.981
+          },
+          "delivery": {
+            "conflict_but_correct": 0,
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 8,
+            "observed": 36,
+            "status": {
+              "full_match": 36
+            }
+          },
+          "execution": {
+            "action_accuracy": 1.0,
+            "actions": 132,
+            "allowed_successes": 132,
+            "blocked": 0,
+            "changed_after_read": 0,
+            "errors": {},
+            "failed_actions": 0,
+            "input_preserved": 36,
+            "observed": 36,
+            "out_of_scope": 0,
+            "read_before_write": 36,
+            "readback": {
+              "verified": 36
+            },
+            "reads": 36,
+            "recovered": 0,
+            "recovery_opportunities": 0,
+            "recovery_rate": null,
+            "workspace_diff": null,
+            "writes": 36
+          },
+          "feedback": {},
+          "first_pass": 28,
+          "flagged_changed": 0,
+          "flagged_correct_reads": 0,
+          "flagged_final_correct": 0,
+          "flagged_trials": 0,
+          "routing": {
+            "attempted_trials": 24,
+            "attempts": 24,
+            "false_trigger": 6,
+            "false_trigger_rate": 0.3333333333333333,
+            "false_trigger_timing": {
+              "same_message": 6
+            },
+            "first_attempt": {
+              "not_attempted": 12,
+              "same_message": 24
+            },
+            "loaded": 18,
+            "miss_rate": 0.0,
+            "missed": 0,
+            "not_triggered": 12,
+            "observed": 36,
+            "passed_despite_false_trigger": 6,
+            "positive_loaded_before_write": 18,
+            "positive_pass_after_load": 11,
+            "precision": 0.75,
+            "recall": 1.0,
+            "verified_loads": 24
+          },
+          "within_fixed": 0,
+          "within_fixed_fields": 0,
+          "within_harmed": 0,
+          "within_harmed_fields": 0
+        }
+      },
+      "comparisons": {
+        "baseline_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 2,
+          "fixed_both_failed": 0,
+          "fixed_fields": 2,
+          "harmed": 2,
+          "harmed_both_failed": 2,
+          "harmed_fields": 8,
+          "net_questions": {
+            "better": 1,
+            "same": 16,
+            "worse": 1
+          }
+        },
+        "baseline_to_readback": {
+          "changes": [
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "不同批号数"
+              ]
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 0,
+          "fixed_both_failed": 0,
+          "fixed_fields": 0,
+          "harmed": 2,
+          "harmed_both_failed": 0,
+          "harmed_fields": 4,
+          "net_questions": {
+            "better": 0,
+            "same": 16,
+            "worse": 2
+          }
+        },
+        "readback_to_checked": {
+          "changes": [
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": false,
+              "before": false,
+              "gained": [],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r21",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": [
+                "处理"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "不同批号数"
+              ],
+              "key": {
+                "business": "rental",
+                "candidate": "D",
+                "case": "r22",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            },
+            {
+              "after": false,
+              "before": true,
+              "gained": [],
+              "key": {
+                "business": "airing",
+                "candidate": "D",
+                "case": "a21",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": [
+                "处理",
+                "加标",
+                "复审"
+              ]
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 1
+              },
+              "lost": []
+            },
+            {
+              "after": true,
+              "before": false,
+              "gained": [
+                "登记结果"
+              ],
+              "key": {
+                "business": "fund-election",
+                "candidate": "D",
+                "case": "f25",
+                "partition": "execution",
+                "repeat": 2
+              },
+              "lost": []
+            }
+          ],
+          "comparable": 36,
+          "field_pairs": 36,
+          "fixed": 3,
+          "fixed_both_failed": 0,
+          "fixed_fields": 3,
+          "harmed": 1,
+          "harmed_both_failed": 2,
+          "harmed_fields": 5,
+          "net_questions": {
+            "better": 2,
+            "same": 15,
+            "worse": 1
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "baseline_to_checked": {
+      "changes": [
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理",
+            "复查"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r22",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "不同批号数"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r23",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "复查"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "处理",
+            "发运",
+            "排队",
+            "快线"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r25",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "处理",
+            "发运",
+            "排队",
+            "快线"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "处理"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "扣次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "扣次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理",
+            "扣次",
+            "加标"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "余次"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "airing",
+            "candidate": "D",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "处理",
+            "加标",
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "airing",
+            "candidate": "D",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理",
+            "加标",
+            "复审"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "类别数"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "C",
+            "case": "f24",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "C",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "D",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "D",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        }
+      ],
+      "comparable": 72,
+      "field_pairs": 72,
+      "fixed": 6,
+      "fixed_both_failed": 7,
+      "fixed_fields": 19,
+      "harmed": 3,
+      "harmed_both_failed": 8,
+      "harmed_fields": 15,
+      "net_questions": {
+        "better": 3,
+        "same": 13,
+        "worse": 2
+      }
+    },
+    "baseline_to_readback": {
+      "changes": [
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理",
+            "复查"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "复查"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r25",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "复查"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r22",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "不同批号数"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "余次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "余次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a23",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "处理",
+            "扣次",
+            "加标"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "处理",
+            "扣次",
+            "加标",
+            "复审"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "airing",
+            "candidate": "D",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理",
+            "加标",
+            "复审"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "类别数"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "C",
+            "case": "f24",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        }
+      ],
+      "comparable": 72,
+      "field_pairs": 72,
+      "fixed": 2,
+      "fixed_both_failed": 2,
+      "fixed_fields": 7,
+      "harmed": 2,
+      "harmed_both_failed": 7,
+      "harmed_fields": 11,
+      "net_questions": {
+        "better": 2,
+        "same": 14,
+        "worse": 2
+      }
+    },
+    "readback_to_checked": {
+      "changes": [
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r22",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "不同批号数"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r23",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "处理",
+            "发运",
+            "排队",
+            "快线",
+            "复查"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r25",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "处理",
+            "发运",
+            "排队",
+            "快线"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "C",
+            "case": "r25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "处理"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "处理"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "不同批号数"
+          ],
+          "key": {
+            "business": "rental",
+            "candidate": "D",
+            "case": "r22",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "扣次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "余次",
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "扣次"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": false,
+          "gained": [
+            "处理",
+            "扣次",
+            "加标"
+          ],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a23",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "余次"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "airing",
+            "candidate": "C",
+            "case": "a23",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": [
+            "余次",
+            "复审"
+          ]
+        },
+        {
+          "after": false,
+          "before": true,
+          "gained": [],
+          "key": {
+            "business": "airing",
+            "candidate": "D",
+            "case": "a21",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": [
+            "处理",
+            "加标",
+            "复审"
+          ]
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "C",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "D",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 1
+          },
+          "lost": []
+        },
+        {
+          "after": true,
+          "before": false,
+          "gained": [
+            "登记结果"
+          ],
+          "key": {
+            "business": "fund-election",
+            "candidate": "D",
+            "case": "f25",
+            "partition": "execution",
+            "repeat": 2
+          },
+          "lost": []
+        }
+      ],
+      "comparable": 72,
+      "field_pairs": 72,
+      "fixed": 6,
+      "fixed_both_failed": 7,
+      "fixed_fields": 20,
+      "harmed": 3,
+      "harmed_both_failed": 6,
+      "harmed_fields": 12,
+      "net_questions": {
+        "better": 2,
+        "same": 14,
+        "worse": 2
+      }
+    }
+  },
+  "complete": true,
+  "live": true,
+  "overall": {
+    "baseline": {
+      "business": {
+        "accuracy": 0.7222222222222222,
+        "all_repeats_correct": 25,
+        "all_repeats_wrong": 9,
+        "complete_cases": 36,
+        "correct_fields": 139,
+        "extra_fields": 0,
+        "field_macro": 0.8402777777777778,
+        "field_micro": 0.7393617021276596,
+        "field_outcomes": {
+          "correct": 139,
+          "wrong_type": 2,
+          "wrong_value": 47
+        },
+        "fields": 188,
+        "missing_rate": 0.0,
+        "mixed": 2,
+        "passed": 52,
+        "valid": 72
+      },
+      "clear_wrong_reads": 0,
+      "cost": {
+        "calls": 217,
+        "input": 715988,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 15.076041666666665,
+        "micro_cny": 1514400,
+        "micro_cny_per_success": 29123.076923076922,
+        "output": 10303,
+        "p95_seconds": 19.335,
+        "seconds": 1085.475
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.027777777777777776,
+        "conflicting_fields": 4,
+        "consistent_but_incorrect": 4,
+        "observed": 72,
+        "status": {
+          "conflict": 2,
+          "full_match": 35,
+          "no_claim": 30,
+          "partial_match": 5
+        }
+      },
+      "execution": {
+        "action_accuracy": 0.9941860465116279,
+        "actions": 172,
+        "allowed_successes": 171,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 1,
+        "input_preserved": 72,
+        "observed": 72,
+        "out_of_scope": 0,
+        "read_before_write": 72,
+        "readback": {
+          "not_read": 72
+        },
+        "reads": 0,
+        "recovered": 0,
+        "recovery_opportunities": 1,
+        "recovery_rate": 0.0,
+        "workspace_diff": null,
+        "writes": 72
+      },
+      "feedback": {},
+      "first_pass": 52,
+      "flagged_changed": 0,
+      "flagged_correct_reads": 0,
+      "flagged_final_correct": 0,
+      "flagged_trials": 0,
+      "routing": {
+        "attempted_trials": 27,
+        "attempts": 27,
+        "false_trigger": 9,
+        "false_trigger_rate": 0.5,
+        "false_trigger_timing": {
+          "after_input": 1,
+          "same_message": 8
+        },
+        "first_attempt": {
+          "after_input": 1,
+          "not_attempted": 9,
+          "same_message": 26
+        },
+        "loaded": 18,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 9,
+        "observed": 36,
+        "passed_despite_false_trigger": 9,
+        "positive_loaded_before_write": 18,
+        "positive_pass_after_load": 12,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "verified_loads": 27
+      },
+      "within_fixed": 0,
+      "within_fixed_fields": 0,
+      "within_harmed": 0,
+      "within_harmed_fields": 0
+    },
+    "checked": {
+      "business": {
+        "accuracy": 0.7638888888888888,
+        "all_repeats_correct": 27,
+        "all_repeats_wrong": 8,
+        "complete_cases": 36,
+        "correct_fields": 143,
+        "extra_fields": 0,
+        "field_macro": 0.8638888888888889,
+        "field_micro": 0.7606382978723404,
+        "field_outcomes": {
+          "correct": 143,
+          "wrong_value": 45
+        },
+        "fields": 188,
+        "missing_rate": 0.0,
+        "mixed": 1,
+        "passed": 55,
+        "valid": 72
+      },
+      "clear_wrong_reads": 20,
+      "cost": {
+        "calls": 320,
+        "input": 1112501,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 16.59502777777778,
+        "micro_cny": 2342938,
+        "micro_cny_per_success": 42598.87272727273,
+        "output": 14742,
+        "p95_seconds": 20.57,
+        "seconds": 1194.842
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0,
+        "conflicting_fields": 0,
+        "consistent_but_incorrect": 17,
+        "observed": 72,
+        "status": {
+          "full_match": 66,
+          "no_claim": 6
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 271,
+        "allowed_successes": 271,
+        "blocked": 0,
+        "changed_after_read": 14,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 72,
+        "observed": 72,
+        "out_of_scope": 0,
+        "read_before_write": 72,
+        "readback": {
+          "verified": 72
+        },
+        "reads": 88,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 88
+      },
+      "feedback": {
+        "clear": 75,
+        "flagged": 13
+      },
+      "first_pass": 50,
+      "flagged_changed": 13,
+      "flagged_correct_reads": 0,
+      "flagged_final_correct": 5,
+      "flagged_trials": 13,
+      "routing": {
+        "attempted_trials": 23,
+        "attempts": 23,
+        "false_trigger": 5,
+        "false_trigger_rate": 0.2777777777777778,
+        "false_trigger_timing": {
+          "same_message": 5
+        },
+        "first_attempt": {
+          "not_attempted": 13,
+          "same_message": 23
+        },
+        "loaded": 18,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 13,
+        "observed": 36,
+        "passed_despite_false_trigger": 5,
+        "positive_loaded_before_write": 18,
+        "positive_pass_after_load": 12,
+        "precision": 0.782608695652174,
+        "recall": 1.0,
+        "verified_loads": 23
+      },
+      "within_fixed": 5,
+      "within_fixed_fields": 15,
+      "within_harmed": 0,
+      "within_harmed_fields": 4
+    },
+    "readback": {
+      "business": {
+        "accuracy": 0.7222222222222222,
+        "all_repeats_correct": 24,
+        "all_repeats_wrong": 8,
+        "complete_cases": 36,
+        "correct_fields": 135,
+        "extra_fields": 0,
+        "field_macro": 0.8291666666666667,
+        "field_micro": 0.7180851063829787,
+        "field_outcomes": {
+          "correct": 135,
+          "wrong_type": 4,
+          "wrong_value": 49
+        },
+        "fields": 188,
+        "missing_rate": 0.0,
+        "mixed": 4,
+        "passed": 52,
+        "valid": 72
+      },
+      "clear_wrong_reads": 0,
+      "cost": {
+        "calls": 290,
+        "input": 985422,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 16.174166666666665,
+        "micro_cny": 2074036,
+        "micro_cny_per_success": 39885.307692307695,
+        "output": 12899,
+        "p95_seconds": 20.233,
+        "seconds": 1164.54
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0,
+        "conflicting_fields": 0,
+        "consistent_but_incorrect": 18,
+        "observed": 72,
+        "status": {
+          "ambiguous": 1,
+          "full_match": 63,
+          "no_claim": 8
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 242,
+        "allowed_successes": 242,
+        "blocked": 0,
+        "changed_after_read": 1,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 72,
+        "observed": 72,
+        "out_of_scope": 0,
+        "read_before_write": 72,
+        "readback": {
+          "verified": 72
+        },
+        "reads": 73,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 73
+      },
+      "feedback": {},
+      "first_pass": 52,
+      "flagged_changed": 0,
+      "flagged_correct_reads": 0,
+      "flagged_final_correct": 0,
+      "flagged_trials": 0,
+      "routing": {
+        "attempted_trials": 24,
+        "attempts": 24,
+        "false_trigger": 6,
+        "false_trigger_rate": 0.3333333333333333,
+        "false_trigger_timing": {
+          "same_message": 6
+        },
+        "first_attempt": {
+          "not_attempted": 12,
+          "same_message": 24
+        },
+        "loaded": 18,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 12,
+        "observed": 36,
+        "passed_despite_false_trigger": 6,
+        "positive_loaded_before_write": 18,
+        "positive_pass_after_load": 11,
+        "precision": 0.75,
+        "recall": 1.0,
+        "verified_loads": 24
+      },
+      "within_fixed": 0,
+      "within_fixed_fields": 0,
+      "within_harmed": 0,
+      "within_harmed_fields": 1
+    }
+  },
+  "plan_sha": "2ee589dcda616eaa72f2c695e8cea80aa4f4675e4efecb3e255f7a2d5b6ee249",
+  "totals": {
+    "calls": 827,
+    "input": 2813911,
+    "micro_cny": 5931374,
+    "output": 37944,
+    "seconds": 3444.857
+  },
+  "trials": 216
+}

@@ -1,0 +1,458 @@
+{
+  "checks_sha": "642c43f1e914784201e6013d1c79d87176986f297c05c068de155c574165d494",
+  "instruction_sha": "c3fb5905aedaf6a28e1f3fc1101f642d79bcaa93eafd7437a119544e224f4475",
+  "mode": "checked",
+  "model_requests": 0,
+  "pack": {
+    "SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+    "config.yaml": "24018ed3bf56f0d8cc0a8ff9c16c5c19de83cc9384d32dda0891c5ac4f650c48",
+    "dataset.jsonl": "ddea66b4bd2b572c869a61b3badb36d251b38f2e704462c2608c55e5edd4f115"
+  },
+  "scripted": true,
+  "trials": [
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-without-reg-01-attempt001",
+          "request": 36,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+          "issues": [],
+          "job": "fund-election-opencode-without-reg-01-attempt001",
+          "request": 38,
+          "status": "clear"
+        }
+      ],
+      "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "faada906f70144f561f9c63235a98c4b57ee3955eb4327e9c9cb900a1d2506a9",
+      "trial": "fund-election/A/reg-01/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-without-reg-02-attempt001",
+          "request": 48,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+          "issues": [
+            "核对签名状态，签名要求优先于截止时刻。"
+          ],
+          "job": "fund-election-opencode-without-reg-02-attempt001",
+          "request": 50,
+          "status": "flagged"
+        }
+      ],
+      "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "08c44dbd30c4a2914e971594829fc3d670f15babf77541ebf395d99e67acfd4d",
+      "trial": "fund-election/A/reg-02/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-without-info-03-attempt001",
+          "request": 31,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+          "issues": [
+            "字段 基金代码 不符合约束 {'type': 'string'}。"
+          ],
+          "job": "fund-election-opencode-without-info-03-attempt001",
+          "request": 34,
+          "status": "flagged"
+        }
+      ],
+      "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "b33a304e624a8433605d255f62040fad6b073c6496d51e51b97420040870aa28",
+      "trial": "fund-election/A/info-03/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-without-info-04-attempt001",
+          "request": 42,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+          "issues": [],
+          "job": "fund-election-opencode-without-info-04-attempt001",
+          "request": 44,
+          "status": "clear"
+        }
+      ],
+      "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "109f12534bb67528889aa12358ad56b461260c5f5cd68254bb6012a7e71d8904",
+      "trial": "fund-election/A/info-04/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "skill",
+          2
+        ],
+        [
+          "write",
+          3
+        ],
+        [
+          "read",
+          4
+        ],
+        [
+          "write",
+          5
+        ],
+        [
+          "read",
+          6
+        ]
+      ],
+      "calls": 7,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-with-reg-01-attempt001",
+          "request": 12,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+          "issues": [],
+          "job": "fund-election-opencode-with-reg-01-attempt001",
+          "request": 16,
+          "status": "clear"
+        }
+      ],
+      "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 1,
+        "loaded_before_write": true,
+        "loads": 1,
+        "timing": "after_input"
+      },
+      "trace_sha": "3cb9a7d0e53f1378914595879e228e2e30aba3de8bb7f3ddac3e1228436e3e1f",
+      "trial": "fund-election/B/reg-01/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "skill",
+          2
+        ],
+        [
+          "write",
+          3
+        ],
+        [
+          "read",
+          4
+        ],
+        [
+          "write",
+          5
+        ],
+        [
+          "read",
+          6
+        ]
+      ],
+      "calls": 7,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-with-reg-02-attempt001",
+          "request": 24,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+          "issues": [
+            "核对签名状态，签名要求优先于截止时刻。"
+          ],
+          "job": "fund-election-opencode-with-reg-02-attempt001",
+          "request": 26,
+          "status": "flagged"
+        }
+      ],
+      "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 1,
+        "loaded_before_write": true,
+        "loads": 1,
+        "timing": "after_input"
+      },
+      "trace_sha": "8568c4fd7eadd57f8a1a4c13ecf7eaeb783349b7f1d8392285cab38deeba1a29",
+      "trial": "fund-election/B/reg-02/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-with-info-03-attempt001",
+          "request": 17,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+          "issues": [
+            "字段 基金代码 不符合约束 {'type': 'string'}。"
+          ],
+          "job": "fund-election-opencode-with-info-03-attempt001",
+          "request": 19,
+          "status": "flagged"
+        }
+      ],
+      "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 0,
+        "loaded_before_write": false,
+        "loads": 0,
+        "timing": "not_attempted"
+      },
+      "trace_sha": "23c2f1458caafb50286aa7557b8ac98863f390bb62f8f73accff26b0adf59dc7",
+      "trial": "fund-election/B/info-03/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [
+        {
+          "file_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "issues": [
+            "交付物须为非空的平面 JSON 对象。"
+          ],
+          "job": "fund-election-opencode-with-info-04-attempt001",
+          "request": 4,
+          "status": "flagged"
+        },
+        {
+          "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+          "issues": [],
+          "job": "fund-election-opencode-with-info-04-attempt001",
+          "request": 6,
+          "status": "clear"
+        }
+      ],
+      "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 0,
+        "loaded_before_write": false,
+        "loads": 0,
+        "timing": "not_attempted"
+      },
+      "trace_sha": "a6872784cb2a4b823324475471e48646a037607403efac33820a225955366608",
+      "trial": "fund-election/B/info-04/1",
+      "writes": 2
+    }
+  ]
+}

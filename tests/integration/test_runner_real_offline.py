@@ -11,6 +11,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from apps.api.app.api.routes.run_review import compare_run
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
     Artifact,
@@ -241,6 +242,7 @@ class RecordingFakeLLM:
 def _run_fixture(
     *,
     regress_locked=False,
+    grader=None,
     max_tokens=None,
     hard_accuracy_threshold=None,
     include_token_metric=False,
@@ -349,6 +351,8 @@ def _run_fixture(
         "minimum_improvement": 0.0,
         "metrics": configured_metrics,
     }
+    if grader:
+        run_config["grader"] = grader
     if persist_split:
         run_config["dataset_split"] = split.to_dict()
     if max_tokens is not None:
@@ -511,6 +515,12 @@ def test_real_runner_evolves_parent_and_keeps_locked_test_out_of_optimization():
         assert all(candidate.status == CandidateStatus.ELIMINATED for candidate in bad_candidates)
 
         assert report.recommended_candidate_id == round2_good.id
+        review = compare_run(fixture["db"], report.run_id, round2_good.id)
+        assert review["splits"]["holdout"]["paired"] == 3
+        assert review["splits"]["holdout"]["fixed"] == 2
+        assert "LOCKED_SECRET" not in json.dumps(review)
+        earlier = compare_run(fixture["db"], report.run_id, round1_good.id)
+        assert earlier["splits"]["holdout"]["missing"] == 3
         assert round2_good.regression_passed is True
         assert round2_good.passed_constraints is True
         summary = json.loads(report.summary)
@@ -568,6 +578,10 @@ def test_locked_test_rejects_a_higher_average_that_regresses_a_baseline_case():
         assert summary["locked_test_candidate_score"] > summary["locked_test_baseline_score"]
         assert summary["locked_test_passed"] is False
         assert summary["locked_test_regression_violations"]
+        rejected = next(c for c in fixture["candidates"] if "LEVEL=2" in c.artifact_version.content)
+        comparison = compare_run(fixture["db"], report.run_id, rejected.id)
+        assert comparison["splits"]["holdout"]["regressed"] == 1
+        assert comparison["splits"]["holdout"]["fixed"] == 2
         assert report.recommended_candidate_id is None
         assert fixture["result"]["recommended_candidate_id"] is None
         assert fixture["result"]["best_score"] == fixture["result"]["baseline_score"]
@@ -774,5 +788,18 @@ def test_train_partition_critical_case_is_not_silently_ignored():
             for candidate in local_candidates
         )
         assert result["recommended_candidate_id"] is None
+    finally:
+        _close_fixture(fixture)
+
+def test_explicit_grader_runs_search_and_acceptance_without_llm_judging():
+    fixture = _run_fixture(grader={"kind": "exact"}, llm_options={"fail_on_judge": True})
+    try:
+        assert fixture["result"]["status"] == "completed"
+        assert fixture["resources"]["llm"].mutate_calls
+        report = fixture["report"]
+        assert json.loads(report.summary)["grader"]["kind"] == "exact"
+        assert report.recommended_candidate_id is not None
+        result = compare_run(fixture["db"], report.run_id, report.recommended_candidate_id)
+        assert result["splits"]["holdout"]["fixed"] == 2
     finally:
         _close_fixture(fixture)

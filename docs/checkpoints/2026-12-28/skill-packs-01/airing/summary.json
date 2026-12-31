@@ -1,0 +1,318 @@
+{
+  "candidates": {
+    "A": {
+      "both_or_all_correct": 4,
+      "correct_fields": 26,
+      "field_macro": 0.7,
+      "field_micro": 0.52,
+      "fields": 50,
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 8,
+      "planned": 16,
+      "success_rate": 0.5,
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 16
+    },
+    "B": {
+      "both_or_all_correct": 4,
+      "correct_fields": 40,
+      "field_macro": 0.8,
+      "field_micro": 0.8,
+      "fields": 50,
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 9,
+      "planned": 16,
+      "success_rate": 0.5625,
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 16
+    },
+    "C": {
+      "both_or_all_correct": 3,
+      "correct_fields": 33,
+      "field_macro": 0.7375,
+      "field_micro": 0.66,
+      "fields": 50,
+      "file": {
+        "verified_write": 16
+      },
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 8,
+      "planned": 16,
+      "reply": {
+        "unavailable": 16
+      },
+      "success_rate": 0.5,
+      "tools": {
+        "action_accuracy": 1.0,
+        "actions": 32,
+        "allowed_successes": 32,
+        "read_before_write": 16,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null
+      },
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 16
+    },
+    "D": {
+      "both_or_all_correct": 7,
+      "correct_fields": 48,
+      "field_macro": 0.975,
+      "field_micro": 0.96,
+      "fields": 50,
+      "file": {
+        "verified_write": 16
+      },
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 14,
+      "planned": 16,
+      "reply": {
+        "unavailable": 16
+      },
+      "routing": {
+        "accuracy": 0.75,
+        "attempted": 12,
+        "false_trigger": 4,
+        "loaded": 8,
+        "not_triggered": 4
+      },
+      "success_rate": 0.875,
+      "tools": {
+        "action_accuracy": 1.0,
+        "actions": 44,
+        "allowed_successes": 44,
+        "read_before_write": 16,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null
+      },
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 16
+    }
+  },
+  "comparisons": [
+    {
+      "after": "B",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 3,
+      "fixed_both_failed": 7,
+      "fixed_fields": 19,
+      "harmed": 2,
+      "harmed_both_failed": 1,
+      "harmed_fields": 5,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "C",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 6,
+      "fixed_both_failed": 0,
+      "fixed_fields": 15,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 16
+    },
+    {
+      "after": "C",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 1,
+      "fixed_both_failed": 9,
+      "fixed_fields": 13,
+      "harmed": 1,
+      "harmed_both_failed": 5,
+      "harmed_fields": 6,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "B",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 5,
+      "fixed_both_failed": 0,
+      "fixed_fields": 8,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 16
+    }
+  ],
+  "complete": true,
+  "complete_live_comparison": false,
+  "correct_fields": 147,
+  "external_calls_this_run": 0,
+  "field_macro": 0.803125,
+  "field_micro": 0.735,
+  "fields": 200,
+  "issues": [],
+  "mode": "replay",
+  "passed": 39,
+  "plan_sha": "5590530310144256789c9dc32a287ac6ea50005750073ddc8ee8b2721ccc5383",
+  "planned": 64,
+  "received": 64,
+  "strata": [
+    {
+      "business": "airing",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 16,
+      "field_macro": 0.4,
+      "field_micro": 0.4,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 0,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 34,
+      "field_macro": 0.85,
+      "field_micro": 0.85,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 3,
+      "passed_all_repeats": 1,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 24,
+      "field_macro": 0.6,
+      "field_micro": 0.6,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 38,
+      "field_macro": 0.95,
+      "field_micro": 0.95,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 6,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 6,
+      "field_macro": 0.75,
+      "field_micro": 0.6,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 6,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 9,
+      "field_macro": 0.875,
+      "field_micro": 0.9,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 7,
+      "passed_all_repeats": 3,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "airing",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    }
+  ],
+  "usage": {
+    "calls": null,
+    "input": null,
+    "micro_cny": null,
+    "output": null,
+    "seconds": null
+  },
+  "valid": 64
+}

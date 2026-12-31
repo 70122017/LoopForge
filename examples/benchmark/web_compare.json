@@ -1,0 +1,20 @@
+[
+  {
+    "question": "退款 80 元",
+    "expected_answer": "{\"intent\":\"退款\",\"amount\":80}",
+    "baseline_answer": "{\"amount\":80,\"intent\":\"退款\"}",
+    "candidate_answer": "{\"intent\":\"退款\",\"amount\":80}"
+  },
+  {
+    "question": "帮我申请退款",
+    "expected_answer": "{\"intent\":\"退款\",\"amount\":null}",
+    "baseline_answer": "{\"intent\":\"退款\",\"amount\":0}",
+    "candidate_answer": "{\"intent\":\"退款\",\"amount\":null}"
+  },
+  {
+    "question": "查询订单",
+    "expected_answer": "{\"intent\":\"查询\",\"amount\":null}",
+    "baseline_answer": "{\"intent\":\"查询\",\"amount\":null}",
+    "candidate_answer": "{\"intent\":\"退款\",\"amount\":null}"
+  }
+]

@@ -1,0 +1,2067 @@
+{
+  "failures": [],
+  "mode": "deepseek",
+  "official": {
+    "rental-B": {
+      "dataset_digest": "sha256:a95110db4ca06ed652f16fb2c8a790652e33ad4b002789f8f96323d79fc6e458",
+      "execution_status": "succeeded",
+      "expected_attempts": 24,
+      "report_sha256": "3bdaeeb18d63db4f444c8f11d625f19156de113d4ae219378dd48e0cf8ecfdbb",
+      "scored_attempts": 24
+    }
+  },
+  "records": [
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\": 6, \"发运\": 6, \"排队\": 0, \"快线\": true, \"复查\": false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13072,
+      "micro_cny": 27688,
+      "output": 193,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 13.499,
+      "trace_sha": "acbb9c3f5a54a9fb1609c189511ee968e99c9dc41706acb9c81b284a7b6843b3"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\": 6, \"发运\": 6, \"排队\": 0, \"快线\": true, \"复查\": false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13072,
+      "micro_cny": 27688,
+      "output": 193,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 16.01,
+      "trace_sha": "64a15ee30baaa2a5a16958209f31b95a263b228db3276de56dd7c61c2b867fe3"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"不同批号数\": 5}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12567,
+      "micro_cny": 26342,
+      "output": 151,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.186,
+      "trace_sha": "3e4a67844bff6bf907395d046769b85a42aca7d82ae74c78e4b4f0b99c91959d"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"不同批号数\": 5}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12567,
+      "micro_cny": 26342,
+      "output": 151,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.405,
+      "trace_sha": "54824db82bef3e0ff80bdc260d2461cc194838e42470eeaaecdaa4638fe1c5ca"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\": 5, \"发运\": 5, \"排队\": 0, \"快线\": true, \"复查\": false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13066,
+      "micro_cny": 28420,
+      "output": 286,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 14.859,
+      "trace_sha": "6d7625e87da9cab3ad73b99800d1af01a174e6c5835dadad639eb62a05eb7ec4"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\": 5, \"发运\": 5, \"排队\": 0, \"快线\": true, \"复查\": false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13066,
+      "micro_cny": 27676,
+      "output": 193,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 15.647,
+      "trace_sha": "c7392af7c7690b320cac1b4825b4503362e36013fcb35124fe7cf235e6420149"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"运单号\": \"00736\", \"库位\": \"D08\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12614,
+      "micro_cny": 26564,
+      "output": 167,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.777,
+      "trace_sha": "c4b0737efe09636944039e673b291cd59d47d0d5104d4551788fe6c096b33911"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"运单号\": \"00736\", \"库位\": \"D08\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12614,
+      "micro_cny": 26564,
+      "output": 167,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 16.366,
+      "trace_sha": "9b3624c3d4efe462b08716c4fbeb2a957350726f3c3667b6145e857ac530082a"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 6,
+      "case": "r25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"发运\",\"发运\":9,\"排队\":0,\"快线\":true,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"分发\",\"发运\":7,\"排队\":2,\"快线\":true,\"复查\":true}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 20257,
+      "micro_cny": 44074,
+      "output": 445,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 18.636,
+      "trace_sha": "62193255c5e334b38051ac1e2aef308a7cdd22d8bc45c971b0d06014f42da69e"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"发运\",\"发运\":9,\"排队\":0,\"快线\":true,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13054,
+      "micro_cny": 27556,
+      "output": 181,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 15.769,
+      "trace_sha": "71e7ee8ce0683906f0a8c590a973447c180ee5a30390d0de2eee6061367d1f6f"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"修好灯具\": 24}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12552,
+      "micro_cny": 26296,
+      "output": 149,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.604,
+      "trace_sha": "34f4569546902fe59fdab239e49e29efcb25a99c6551452df1099a2e3793bea7"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"修好灯具\": 24}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 12552,
+      "micro_cny": 26296,
+      "output": 149,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.515,
+      "trace_sha": "962598aa9dfd61ff72a57e7f5b783d7b405147bff52e90fce2bc9012c237b967"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"分发\",\"发运\":6,\"排队\":0,\"快线\":true,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15166,
+      "micro_cny": 32004,
+      "output": 209,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 15.985,
+      "trace_sha": "19bd222337c3ea7638345b8d77397d521f6bb10d5417e244bd07822f85119560"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"分发\",\"发运\":6,\"排队\":0,\"快线\":true,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15166,
+      "micro_cny": 32004,
+      "output": 209,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 17.65,
+      "trace_sha": "f3d2c4dcb52bd0ed77d895528945cbe9b79768b5d6b301912d2b855ea08f3b2d"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"不同批号数\": 5}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13563,
+      "micro_cny": 28334,
+      "output": 151,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 16.361,
+      "trace_sha": "09dc25069c59cba046fd5243c5f39125594c805e6762535bae5bdf44f5c90009"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"不同批号数\": 4}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 13563,
+      "micro_cny": 28334,
+      "output": 151,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 17.329,
+      "trace_sha": "fcb9e490044147b30c2bfce4954c37f71f634f5af4f8bf09ea4ee270c80223f3"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"候补\",\"发运\":0,\"排队\":5,\"快线\":false,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15163,
+      "micro_cny": 32014,
+      "output": 211,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 13.745,
+      "trace_sha": "53eea30156796d1c667f06ab127232b8c39068e1dfaf98dc4108c5005eeaaf96"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/r23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"候补\",\"发运\":0,\"排队\":5,\"快线\":false,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15163,
+      "micro_cny": 32014,
+      "output": 211,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 14.427,
+      "trace_sha": "3d733a33af7c451becae3108a61312a15d41df9d4d738068dc27d8d2a863cd86"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"运单号\":\"00736\",\"库位\":\"D08\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 14720,
+      "micro_cny": 30968,
+      "output": 191,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.357,
+      "trace_sha": "fefcf2a28210e6d395a057142b24c7e58510db3eed7a4a5ee294049ebf237489"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"运单号\":\"00736\",\"库位\":\"D08\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 14720,
+      "micro_cny": 30968,
+      "output": 191,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.551,
+      "trace_sha": "568ff857381b4ca1466c486cd6a2bc9443ac9ff1576010d80c68ae3f97212eaf"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"候补\",\"发运\":0,\"排队\":9,\"快线\":false,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15169,
+      "micro_cny": 32026,
+      "output": 211,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.182,
+      "trace_sha": "63b7c1ec57a1f401a742745dc2a8c2dbef471f20a7121f20a631a137e698eb78"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"处理\":\"候补\",\"发运\":0,\"排队\":9,\"快线\":false,\"复查\":false}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 15169,
+      "micro_cny": 32026,
+      "output": 211,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.186,
+      "trace_sha": "b2333c4647a6011a29210ab1ed4ae741ecc9cb8587f48839406ed0150e39e659"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"修好灯具\": 24}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 14667,
+      "micro_cny": 30766,
+      "output": 179,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.149,
+      "trace_sha": "c228dd7bcfd981e98694de6ac93fd7a6ee25cf09efc03970f3e8ddcc8ce56cff"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "rental",
+      "calls": 4,
+      "case": "r26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/r26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"修好灯具\": 24}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 14667,
+      "micro_cny": 30766,
+      "output": 179,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.786,
+      "trace_sha": "4daaa44d810a4c9aa0925df925fdf73596564c7c466daf6cc0aaa5e823064073"
+    }
+  ],
+  "usage": [
+    {
+      "cost": 7050,
+      "elapsed_ms": 633,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r21-attempt001",
+      "label": "rental-B",
+      "n": 1,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 6790,
+      "elapsed_ms": 603,
+      "input": 3227,
+      "job": "rental-dispatch-opencode-with-r22-attempt001",
+      "label": "rental-B",
+      "n": 2,
+      "output": 42,
+      "reserved": 37872
+    },
+    {
+      "cost": 6790,
+      "elapsed_ms": 586,
+      "input": 3227,
+      "job": "rental-dispatch-opencode-with-r22-attempt002",
+      "label": "rental-B",
+      "n": 3,
+      "output": 42,
+      "reserved": 37872
+    },
+    {
+      "cost": 7222,
+      "elapsed_ms": 587,
+      "input": 3363,
+      "job": "rental-dispatch-opencode-with-r22-attempt001",
+      "label": "rental-B",
+      "n": 4,
+      "output": 62,
+      "reserved": 38940
+    },
+    {
+      "cost": 8368,
+      "elapsed_ms": 831,
+      "input": 3880,
+      "job": "rental-dispatch-opencode-with-r21-attempt001",
+      "label": "rental-B",
+      "n": 5,
+      "output": 76,
+      "reserved": 43288
+    },
+    {
+      "cost": 7186,
+      "elapsed_ms": 563,
+      "input": 3441,
+      "job": "rental-dispatch-opencode-with-r22-attempt001",
+      "label": "rental-B",
+      "n": 6,
+      "output": 38,
+      "reserved": 39696
+    },
+    {
+      "cost": 7222,
+      "elapsed_ms": 905,
+      "input": 3363,
+      "job": "rental-dispatch-opencode-with-r22-attempt002",
+      "label": "rental-B",
+      "n": 7,
+      "output": 62,
+      "reserved": 38940
+    },
+    {
+      "cost": 8248,
+      "elapsed_ms": 793,
+      "input": 3972,
+      "job": "rental-dispatch-opencode-with-r21-attempt001",
+      "label": "rental-B",
+      "n": 8,
+      "output": 38,
+      "reserved": 44200
+    },
+    {
+      "cost": 7136,
+      "elapsed_ms": 1428,
+      "input": 3532,
+      "job": "rental-dispatch-opencode-with-r22-attempt001",
+      "label": "rental-B",
+      "n": 9,
+      "output": 9,
+      "reserved": 40566
+    },
+    {
+      "cost": 7050,
+      "elapsed_ms": 1088,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r21-attempt002",
+      "label": "rental-B",
+      "n": 10,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 8338,
+      "elapsed_ms": 558,
+      "input": 4077,
+      "job": "rental-dispatch-opencode-with-r21-attempt001",
+      "label": "rental-B",
+      "n": 11,
+      "output": 23,
+      "reserved": 45186
+    },
+    {
+      "cost": 7186,
+      "elapsed_ms": 688,
+      "input": 3441,
+      "job": "rental-dispatch-opencode-with-r22-attempt002",
+      "label": "rental-B",
+      "n": 12,
+      "output": 38,
+      "reserved": 39696
+    },
+    {
+      "cost": 7136,
+      "elapsed_ms": 1065,
+      "input": 3532,
+      "job": "rental-dispatch-opencode-with-r22-attempt002",
+      "label": "rental-B",
+      "n": 13,
+      "output": 9,
+      "reserved": 40566
+    },
+    {
+      "cost": 8368,
+      "elapsed_ms": 1021,
+      "input": 3880,
+      "job": "rental-dispatch-opencode-with-r21-attempt002",
+      "label": "rental-B",
+      "n": 14,
+      "output": 76,
+      "reserved": 43288
+    },
+    {
+      "cost": 8248,
+      "elapsed_ms": 862,
+      "input": 3972,
+      "job": "rental-dispatch-opencode-with-r21-attempt002",
+      "label": "rental-B",
+      "n": 15,
+      "output": 38,
+      "reserved": 44200
+    },
+    {
+      "cost": 8338,
+      "elapsed_ms": 909,
+      "input": 4077,
+      "job": "rental-dispatch-opencode-with-r21-attempt002",
+      "label": "rental-B",
+      "n": 16,
+      "output": 23,
+      "reserved": 45186
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 593,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r21-attempt001",
+      "label": "rental-B",
+      "n": 17,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 7180,
+      "elapsed_ms": 527,
+      "input": 3258,
+      "job": "rental-dispatch-opencode-without-r21-attempt001",
+      "label": "rental-B",
+      "n": 18,
+      "output": 83,
+      "reserved": 37970
+    },
+    {
+      "cost": 7018,
+      "elapsed_ms": 503,
+      "input": 3357,
+      "job": "rental-dispatch-opencode-without-r21-attempt001",
+      "label": "rental-B",
+      "n": 19,
+      "output": 38,
+      "reserved": 38874
+    },
+    {
+      "cost": 7178,
+      "elapsed_ms": 635,
+      "input": 3469,
+      "job": "rental-dispatch-opencode-without-r21-attempt001",
+      "label": "rental-B",
+      "n": 20,
+      "output": 30,
+      "reserved": 39860
+    },
+    {
+      "cost": 6292,
+      "elapsed_ms": 582,
+      "input": 2978,
+      "job": "rental-dispatch-opencode-without-r22-attempt001",
+      "label": "rental-B",
+      "n": 21,
+      "output": 42,
+      "reserved": 35752
+    },
+    {
+      "cost": 6292,
+      "elapsed_ms": 699,
+      "input": 2978,
+      "job": "rental-dispatch-opencode-without-r22-attempt002",
+      "label": "rental-B",
+      "n": 22,
+      "output": 42,
+      "reserved": 35752
+    },
+    {
+      "cost": 6724,
+      "elapsed_ms": 744,
+      "input": 3114,
+      "job": "rental-dispatch-opencode-without-r22-attempt001",
+      "label": "rental-B",
+      "n": 23,
+      "output": 62,
+      "reserved": 36820
+    },
+    {
+      "cost": 6724,
+      "elapsed_ms": 748,
+      "input": 3114,
+      "job": "rental-dispatch-opencode-without-r22-attempt002",
+      "label": "rental-B",
+      "n": 24,
+      "output": 62,
+      "reserved": 36820
+    },
+    {
+      "cost": 6688,
+      "elapsed_ms": 783,
+      "input": 3192,
+      "job": "rental-dispatch-opencode-without-r22-attempt001",
+      "label": "rental-B",
+      "n": 25,
+      "output": 38,
+      "reserved": 37576
+    },
+    {
+      "cost": 6688,
+      "elapsed_ms": 483,
+      "input": 3192,
+      "job": "rental-dispatch-opencode-without-r22-attempt002",
+      "label": "rental-B",
+      "n": 26,
+      "output": 38,
+      "reserved": 37576
+    },
+    {
+      "cost": 6638,
+      "elapsed_ms": 658,
+      "input": 3283,
+      "job": "rental-dispatch-opencode-without-r22-attempt001",
+      "label": "rental-B",
+      "n": 27,
+      "output": 9,
+      "reserved": 38446
+    },
+    {
+      "cost": 6638,
+      "elapsed_ms": 585,
+      "input": 3283,
+      "job": "rental-dispatch-opencode-without-r22-attempt002",
+      "label": "rental-B",
+      "n": 28,
+      "output": 9,
+      "reserved": 38446
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 534,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r21-attempt002",
+      "label": "rental-B",
+      "n": 29,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 7180,
+      "elapsed_ms": 550,
+      "input": 3258,
+      "job": "rental-dispatch-opencode-without-r21-attempt002",
+      "label": "rental-B",
+      "n": 30,
+      "output": 83,
+      "reserved": 37970
+    },
+    {
+      "cost": 7018,
+      "elapsed_ms": 542,
+      "input": 3357,
+      "job": "rental-dispatch-opencode-without-r21-attempt002",
+      "label": "rental-B",
+      "n": 31,
+      "output": 38,
+      "reserved": 38874
+    },
+    {
+      "cost": 7178,
+      "elapsed_ms": 609,
+      "input": 3469,
+      "job": "rental-dispatch-opencode-without-r21-attempt002",
+      "label": "rental-B",
+      "n": 32,
+      "output": 30,
+      "reserved": 39860
+    },
+    {
+      "cost": 7050,
+      "elapsed_ms": 626,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r23-attempt001",
+      "label": "rental-B",
+      "n": 33,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 8372,
+      "elapsed_ms": 645,
+      "input": 3878,
+      "job": "rental-dispatch-opencode-with-r23-attempt001",
+      "label": "rental-B",
+      "n": 34,
+      "output": 77,
+      "reserved": 43284
+    },
+    {
+      "cost": 7050,
+      "elapsed_ms": 705,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r23-attempt002",
+      "label": "rental-B",
+      "n": 35,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 8246,
+      "elapsed_ms": 660,
+      "input": 3971,
+      "job": "rental-dispatch-opencode-with-r23-attempt001",
+      "label": "rental-B",
+      "n": 36,
+      "output": 38,
+      "reserved": 44198
+    },
+    {
+      "cost": 7032,
+      "elapsed_ms": 557,
+      "input": 3228,
+      "job": "rental-dispatch-opencode-with-r24-attempt001",
+      "label": "rental-B",
+      "n": 37,
+      "output": 72,
+      "reserved": 37884
+    },
+    {
+      "cost": 8346,
+      "elapsed_ms": 474,
+      "input": 4077,
+      "job": "rental-dispatch-opencode-with-r23-attempt001",
+      "label": "rental-B",
+      "n": 38,
+      "output": 24,
+      "reserved": 45186
+    },
+    {
+      "cost": 8372,
+      "elapsed_ms": 1165,
+      "input": 3878,
+      "job": "rental-dispatch-opencode-with-r23-attempt002",
+      "label": "rental-B",
+      "n": 39,
+      "output": 77,
+      "reserved": 43284
+    },
+    {
+      "cost": 8022,
+      "elapsed_ms": 483,
+      "input": 3743,
+      "job": "rental-dispatch-opencode-with-r24-attempt001",
+      "label": "rental-B",
+      "n": 40,
+      "output": 67,
+      "reserved": 42212
+    },
+    {
+      "cost": 8246,
+      "elapsed_ms": 585,
+      "input": 3971,
+      "job": "rental-dispatch-opencode-with-r23-attempt002",
+      "label": "rental-B",
+      "n": 41,
+      "output": 38,
+      "reserved": 44198
+    },
+    {
+      "cost": 7956,
+      "elapsed_ms": 475,
+      "input": 3826,
+      "job": "rental-dispatch-opencode-with-r24-attempt001",
+      "label": "rental-B",
+      "n": 42,
+      "output": 38,
+      "reserved": 43032
+    },
+    {
+      "cost": 7958,
+      "elapsed_ms": 729,
+      "input": 3923,
+      "job": "rental-dispatch-opencode-with-r24-attempt001",
+      "label": "rental-B",
+      "n": 43,
+      "output": 14,
+      "reserved": 43942
+    },
+    {
+      "cost": 8346,
+      "elapsed_ms": 644,
+      "input": 4077,
+      "job": "rental-dispatch-opencode-with-r23-attempt002",
+      "label": "rental-B",
+      "n": 44,
+      "output": 24,
+      "reserved": 45186
+    },
+    {
+      "cost": 7032,
+      "elapsed_ms": 587,
+      "input": 3228,
+      "job": "rental-dispatch-opencode-with-r24-attempt002",
+      "label": "rental-B",
+      "n": 45,
+      "output": 72,
+      "reserved": 37884
+    },
+    {
+      "cost": 8022,
+      "elapsed_ms": 589,
+      "input": 3743,
+      "job": "rental-dispatch-opencode-with-r24-attempt002",
+      "label": "rental-B",
+      "n": 46,
+      "output": 67,
+      "reserved": 42212
+    },
+    {
+      "cost": 7956,
+      "elapsed_ms": 591,
+      "input": 3826,
+      "job": "rental-dispatch-opencode-with-r24-attempt002",
+      "label": "rental-B",
+      "n": 47,
+      "output": 38,
+      "reserved": 43032
+    },
+    {
+      "cost": 7958,
+      "elapsed_ms": 466,
+      "input": 3923,
+      "job": "rental-dispatch-opencode-with-r24-attempt002",
+      "label": "rental-B",
+      "n": 48,
+      "output": 14,
+      "reserved": 43942
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 455,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r23-attempt001",
+      "label": "rental-B",
+      "n": 49,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 7176,
+      "elapsed_ms": 626,
+      "input": 3256,
+      "job": "rental-dispatch-opencode-without-r23-attempt001",
+      "label": "rental-B",
+      "n": 50,
+      "output": 83,
+      "reserved": 37966
+    },
+    {
+      "cost": 7014,
+      "elapsed_ms": 470,
+      "input": 3355,
+      "job": "rental-dispatch-opencode-without-r23-attempt001",
+      "label": "rental-B",
+      "n": 51,
+      "output": 38,
+      "reserved": 38870
+    },
+    {
+      "cost": 7918,
+      "elapsed_ms": 876,
+      "input": 3467,
+      "job": "rental-dispatch-opencode-without-r23-attempt001",
+      "label": "rental-B",
+      "n": 52,
+      "output": 123,
+      "reserved": 39856
+    },
+    {
+      "cost": 6294,
+      "elapsed_ms": 474,
+      "input": 2979,
+      "job": "rental-dispatch-opencode-without-r24-attempt001",
+      "label": "rental-B",
+      "n": 53,
+      "output": 42,
+      "reserved": 35764
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 520,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r23-attempt002",
+      "label": "rental-B",
+      "n": 54,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 6802,
+      "elapsed_ms": 745,
+      "input": 3121,
+      "job": "rental-dispatch-opencode-without-r24-attempt001",
+      "label": "rental-B",
+      "n": 55,
+      "output": 70,
+      "reserved": 36894
+    },
+    {
+      "cost": 7176,
+      "elapsed_ms": 536,
+      "input": 3256,
+      "job": "rental-dispatch-opencode-without-r23-attempt002",
+      "label": "rental-B",
+      "n": 56,
+      "output": 83,
+      "reserved": 37966
+    },
+    {
+      "cost": 7014,
+      "elapsed_ms": 575,
+      "input": 3355,
+      "job": "rental-dispatch-opencode-without-r23-attempt002",
+      "label": "rental-B",
+      "n": 57,
+      "output": 38,
+      "reserved": 38870
+    },
+    {
+      "cost": 6718,
+      "elapsed_ms": 769,
+      "input": 3207,
+      "job": "rental-dispatch-opencode-without-r24-attempt001",
+      "label": "rental-B",
+      "n": 58,
+      "output": 38,
+      "reserved": 37720
+    },
+    {
+      "cost": 7174,
+      "elapsed_ms": 508,
+      "input": 3467,
+      "job": "rental-dispatch-opencode-without-r23-attempt002",
+      "label": "rental-B",
+      "n": 59,
+      "output": 30,
+      "reserved": 39856
+    },
+    {
+      "cost": 6750,
+      "elapsed_ms": 540,
+      "input": 3307,
+      "job": "rental-dispatch-opencode-without-r24-attempt001",
+      "label": "rental-B",
+      "n": 60,
+      "output": 17,
+      "reserved": 38636
+    },
+    {
+      "cost": 6294,
+      "elapsed_ms": 482,
+      "input": 2979,
+      "job": "rental-dispatch-opencode-without-r24-attempt002",
+      "label": "rental-B",
+      "n": 61,
+      "output": 42,
+      "reserved": 35764
+    },
+    {
+      "cost": 6802,
+      "elapsed_ms": 738,
+      "input": 3121,
+      "job": "rental-dispatch-opencode-without-r24-attempt002",
+      "label": "rental-B",
+      "n": 62,
+      "output": 70,
+      "reserved": 36894
+    },
+    {
+      "cost": 6718,
+      "elapsed_ms": 576,
+      "input": 3207,
+      "job": "rental-dispatch-opencode-without-r24-attempt002",
+      "label": "rental-B",
+      "n": 63,
+      "output": 38,
+      "reserved": 37720
+    },
+    {
+      "cost": 6750,
+      "elapsed_ms": 867,
+      "input": 3307,
+      "job": "rental-dispatch-opencode-without-r24-attempt002",
+      "label": "rental-B",
+      "n": 64,
+      "output": 17,
+      "reserved": 38636
+    },
+    {
+      "cost": 7050,
+      "elapsed_ms": 676,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r25-attempt001",
+      "label": "rental-B",
+      "n": 65,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 8376,
+      "elapsed_ms": 613,
+      "input": 3880,
+      "job": "rental-dispatch-opencode-with-r25-attempt001",
+      "label": "rental-B",
+      "n": 66,
+      "output": 77,
+      "reserved": 43296
+    },
+    {
+      "cost": 8250,
+      "elapsed_ms": 485,
+      "input": 3973,
+      "job": "rental-dispatch-opencode-with-r25-attempt001",
+      "label": "rental-B",
+      "n": 67,
+      "output": 38,
+      "reserved": 44210
+    },
+    {
+      "cost": 8350,
+      "elapsed_ms": 667,
+      "input": 4079,
+      "job": "rental-dispatch-opencode-with-r25-attempt001",
+      "label": "rental-B",
+      "n": 68,
+      "output": 24,
+      "reserved": 45198
+    },
+    {
+      "cost": 7050,
+      "elapsed_ms": 573,
+      "input": 3237,
+      "job": "rental-dispatch-opencode-with-r25-attempt002",
+      "label": "rental-B",
+      "n": 69,
+      "output": 72,
+      "reserved": 37956
+    },
+    {
+      "cost": 8376,
+      "elapsed_ms": 615,
+      "input": 3880,
+      "job": "rental-dispatch-opencode-with-r25-attempt002",
+      "label": "rental-B",
+      "n": 70,
+      "output": 77,
+      "reserved": 43296
+    },
+    {
+      "cost": 7024,
+      "elapsed_ms": 476,
+      "input": 3224,
+      "job": "rental-dispatch-opencode-with-r26-attempt001",
+      "label": "rental-B",
+      "n": 71,
+      "output": 72,
+      "reserved": 37866
+    },
+    {
+      "cost": 8250,
+      "elapsed_ms": 444,
+      "input": 3973,
+      "job": "rental-dispatch-opencode-with-r25-attempt002",
+      "label": "rental-B",
+      "n": 72,
+      "output": 38,
+      "reserved": 44210
+    },
+    {
+      "cost": 7954,
+      "elapsed_ms": 672,
+      "input": 3733,
+      "job": "rental-dispatch-opencode-with-r26-attempt001",
+      "label": "rental-B",
+      "n": 73,
+      "output": 61,
+      "reserved": 42226
+    },
+    {
+      "cost": 8350,
+      "elapsed_ms": 485,
+      "input": 4079,
+      "job": "rental-dispatch-opencode-with-r25-attempt002",
+      "label": "rental-B",
+      "n": 74,
+      "output": 24,
+      "reserved": 45198
+    },
+    {
+      "cost": 7924,
+      "elapsed_ms": 649,
+      "input": 3810,
+      "job": "rental-dispatch-opencode-with-r26-attempt001",
+      "label": "rental-B",
+      "n": 75,
+      "output": 38,
+      "reserved": 42978
+    },
+    {
+      "cost": 7864,
+      "elapsed_ms": 539,
+      "input": 3900,
+      "job": "rental-dispatch-opencode-with-r26-attempt001",
+      "label": "rental-B",
+      "n": 76,
+      "output": 8,
+      "reserved": 43844
+    },
+    {
+      "cost": 7024,
+      "elapsed_ms": 623,
+      "input": 3224,
+      "job": "rental-dispatch-opencode-with-r26-attempt002",
+      "label": "rental-B",
+      "n": 77,
+      "output": 72,
+      "reserved": 37866
+    },
+    {
+      "cost": 7954,
+      "elapsed_ms": 467,
+      "input": 3733,
+      "job": "rental-dispatch-opencode-with-r26-attempt002",
+      "label": "rental-B",
+      "n": 78,
+      "output": 61,
+      "reserved": 42226
+    },
+    {
+      "cost": 7924,
+      "elapsed_ms": 722,
+      "input": 3810,
+      "job": "rental-dispatch-opencode-with-r26-attempt002",
+      "label": "rental-B",
+      "n": 79,
+      "output": 38,
+      "reserved": 42978
+    },
+    {
+      "cost": 7864,
+      "elapsed_ms": 561,
+      "input": 3900,
+      "job": "rental-dispatch-opencode-with-r26-attempt002",
+      "label": "rental-B",
+      "n": 80,
+      "output": 8,
+      "reserved": 43844
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 844,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 81,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 7132,
+      "elapsed_ms": 1042,
+      "input": 3258,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 82,
+      "output": 77,
+      "reserved": 37978
+    },
+    {
+      "cost": 6312,
+      "elapsed_ms": 715,
+      "input": 2988,
+      "job": "rental-dispatch-opencode-without-r25-attempt002",
+      "label": "rental-B",
+      "n": 83,
+      "output": 42,
+      "reserved": 35836
+    },
+    {
+      "cost": 7006,
+      "elapsed_ms": 969,
+      "input": 3351,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 84,
+      "output": 38,
+      "reserved": 38890
+    },
+    {
+      "cost": 7132,
+      "elapsed_ms": 563,
+      "input": 3258,
+      "job": "rental-dispatch-opencode-without-r25-attempt002",
+      "label": "rental-B",
+      "n": 85,
+      "output": 77,
+      "reserved": 37978
+    },
+    {
+      "cost": 8098,
+      "elapsed_ms": 931,
+      "input": 3457,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 86,
+      "output": 148,
+      "reserved": 39876
+    },
+    {
+      "cost": 7006,
+      "elapsed_ms": 850,
+      "input": 3351,
+      "job": "rental-dispatch-opencode-without-r25-attempt002",
+      "label": "rental-B",
+      "n": 87,
+      "output": 38,
+      "reserved": 38890
+    },
+    {
+      "cost": 7106,
+      "elapsed_ms": 521,
+      "input": 3457,
+      "job": "rental-dispatch-opencode-without-r25-attempt002",
+      "label": "rental-B",
+      "n": 88,
+      "output": 24,
+      "reserved": 39876
+    },
+    {
+      "cost": 6286,
+      "elapsed_ms": 1072,
+      "input": 2975,
+      "job": "rental-dispatch-opencode-without-r26-attempt001",
+      "label": "rental-B",
+      "n": 89,
+      "output": 42,
+      "reserved": 35746
+    },
+    {
+      "cost": 7402,
+      "elapsed_ms": 733,
+      "input": 3549,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 90,
+      "output": 38,
+      "reserved": 40786
+    },
+    {
+      "cost": 8124,
+      "elapsed_ms": 1154,
+      "input": 3654,
+      "job": "rental-dispatch-opencode-without-r25-attempt001",
+      "label": "rental-B",
+      "n": 91,
+      "output": 102,
+      "reserved": 41770
+    },
+    {
+      "cost": 6710,
+      "elapsed_ms": 538,
+      "input": 3111,
+      "job": "rental-dispatch-opencode-without-r26-attempt001",
+      "label": "rental-B",
+      "n": 92,
+      "output": 61,
+      "reserved": 36908
+    },
+    {
+      "cost": 6680,
+      "elapsed_ms": 624,
+      "input": 3188,
+      "job": "rental-dispatch-opencode-without-r26-attempt001",
+      "label": "rental-B",
+      "n": 93,
+      "output": 38,
+      "reserved": 37660
+    },
+    {
+      "cost": 6620,
+      "elapsed_ms": 537,
+      "input": 3278,
+      "job": "rental-dispatch-opencode-without-r26-attempt001",
+      "label": "rental-B",
+      "n": 94,
+      "output": 8,
+      "reserved": 38526
+    },
+    {
+      "cost": 6286,
+      "elapsed_ms": 469,
+      "input": 2975,
+      "job": "rental-dispatch-opencode-without-r26-attempt002",
+      "label": "rental-B",
+      "n": 95,
+      "output": 42,
+      "reserved": 35746
+    },
+    {
+      "cost": 6710,
+      "elapsed_ms": 573,
+      "input": 3111,
+      "job": "rental-dispatch-opencode-without-r26-attempt002",
+      "label": "rental-B",
+      "n": 96,
+      "output": 61,
+      "reserved": 36908
+    },
+    {
+      "cost": 6680,
+      "elapsed_ms": 497,
+      "input": 3188,
+      "job": "rental-dispatch-opencode-without-r26-attempt002",
+      "label": "rental-B",
+      "n": 97,
+      "output": 38,
+      "reserved": 37660
+    },
+    {
+      "cost": 6620,
+      "elapsed_ms": 447,
+      "input": 3278,
+      "job": "rental-dispatch-opencode-without-r26-attempt002",
+      "label": "rental-B",
+      "n": 98,
+      "output": 8,
+      "reserved": 38526
+    }
+  ],
+  "versions": {
+    "rental-B": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3"
+  }
+}

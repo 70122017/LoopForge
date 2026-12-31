@@ -1,0 +1,25 @@
+﻿业务	路径	轮次	起始稿编号	建议池大小	模型申请条数	框架采用条数	截断	回退	本轮自研决策输入次数	开发对照数	相对父稿修复	相对父稿误伤	损失字段	末稿恢复其中字段	候选验证正确/12	官方决定	入选	保留稿编号
+租赁	直接改稿	1	0						0	16	6	1	6	0	4	accept_new_best	True	1
+租赁	直接改稿	2	1						0	32	0	3	10	0	5	accept_new_best	True	2
+租赁	直接改稿	3	2						0	48	0	0	0	0	5	reject	False	2
+租赁	直接改稿	4	2						0	64	2	1	5	5	4	reject	False	2
+租赁	官方 SkillOpt	1	0	4	2	2	False	False	0	16	4	1	6	6	3	accept_new_best	True	1
+租赁	官方 SkillOpt	2	1	4	4	4	False	False	0	32	7	2	9	7	8	accept_new_best	True	2
+租赁	官方 SkillOpt	3	2	5	4	4	False	False	0	48	9	2	15	0	10	accept_new_best	True	3
+租赁	官方 SkillOpt	4	3	6	4	4	False	False	0	64						skip_no_rewrite	False	3
+租赁	增强 SkillOpt	1	0	5	3	3	False	False	8	16	7	1	7	0	8	accept_new_best	True	1
+租赁	增强 SkillOpt	2	1	5	2	2	False	False	8	32	1	4	16	16	7	reject	False	1
+租赁	增强 SkillOpt	3	1	4	2	2	False	False	6	48	0	2	7	7	7	reject	False	1
+租赁	增强 SkillOpt	4	1	4	2	2	False	False	7	64	0	4	12	12	7	reject	False	1
+排播	直接改稿	1	0						0	16	2	3	10	9	5	reject	False	0
+排播	直接改稿	2	0						0	32	12	3	11	8	8	reject	False	0
+排播	直接改稿	3	0						0	48	5	3	15	5	8	reject	False	0
+排播	直接改稿	4	0						0	64	18	5	17	0	9	accept_new_best	True	4
+排播	官方 SkillOpt	1	0	5	2	2	False	False	0	16	3	2	5	5	8	reject	False	0
+排播	官方 SkillOpt	2	0	6	4	4	False	False	0	32	8	3	13	13	6	reject	False	0
+排播	官方 SkillOpt	3	0	5	2	2	False	False	0	48	8	3	23	23	8	reject	False	0
+排播	官方 SkillOpt	4	0	6	2	2	False	False	0	64	8	5	21	21	8	reject	False	0
+排播	增强 SkillOpt	1	0	6	1	1	False	False	8	16	4	0	1	1	7	reject	False	0
+排播	增强 SkillOpt	2	0	6	3	3	False	False	6	32	8	1	7	0	9	accept_new_best	True	2
+排播	增强 SkillOpt	3	2	4	1	1	False	False	8	48	8	3	14	14	7	reject	False	2
+排播	增强 SkillOpt	4	2	1	0	0	False	False	6	64	2	6	17	17	9	reject	False	2

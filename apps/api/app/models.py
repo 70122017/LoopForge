@@ -19,7 +19,9 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    ForeignKeyConstraint,
     Integer,
+    LargeBinary,
     String,
     Text,
 )
@@ -104,6 +106,26 @@ class Project(Base):
     updated_at: Mapped[datetime] = Column(DateTime, default=datetime.now, onupdate=datetime.now, nullable=False)
 
     tasks: Mapped[list["OptimizationTask"]] = relationship("OptimizationTask", back_populates="project")
+
+
+class IterationInput(Base):
+    """Bind business inputs to a partition atomically with the iteration run."""
+
+    __tablename__ = "iteration_inputs"
+    project_id = Column(Integer, ForeignKey("projects.id"), primary_key=True)
+    input_sha = Column(String(64), primary_key=True)
+    partition = Column(String(20), nullable=False)
+    seal = Column(String(64), nullable=False)
+
+
+class IterationFamily(Base):
+    """One partition per project and family, shared by simultaneous confirmations."""
+
+    __tablename__ = "iteration_families"
+    project_id = Column(Integer, ForeignKey("projects.id"), primary_key=True)
+    family_sha = Column(String(64), primary_key=True)
+    partition = Column(String(20), nullable=False)
+    locked_count = Column(Integer, nullable=False, default=0)  # Reserved or dispatched cases.
 
 
 # ── OptimizationTask ───────────────────────────────────────────────────────────
@@ -421,3 +443,184 @@ class RunLog(Base):
     phase: Mapped[str | None] = Column(String(50), nullable=True)
     message: Mapped[str] = Column(Text, nullable=False)
     created_at: Mapped[datetime] = Column(DateTime, default=datetime.now, nullable=False)
+
+
+# Offline evaluation plans are separate from optimizer checkpoints.
+class EvaluationPlan(Base):
+    __tablename__ = "evaluation_plans"
+
+    id = Column(String(36), primary_key=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    run_id = Column(Integer, ForeignKey("runs.id"), unique=True)
+    state = Column(String(20), nullable=False, index=True, default="preview")
+    snapshot = Column(JSON, nullable=False)
+    seal = Column(String(64), nullable=False)
+    evidence = Column(JSON)
+    evidence_sha = Column(String(64))
+    result_sha = Column(String(64))
+    lease_token = Column(String(36))
+    lease_until = Column(DateTime)
+    created_at = Column(DateTime, nullable=False, default=datetime.now)
+
+
+class EvaluationVariant(Base):
+    __tablename__ = "evaluation_variants"
+
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    variant = Column(String(8), primary_key=True)
+    settings = Column(JSON, nullable=False)
+
+
+class EvaluationTrial(Base):
+    __tablename__ = "evaluation_trials"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["plan_id", "variant"], ["evaluation_variants.plan_id", "evaluation_variants.variant"]
+        ),
+    )
+
+    plan_id = Column(String(36), primary_key=True)
+    variant = Column(String(8), primary_key=True)
+    business = Column(String(120), primary_key=True)
+    partition = Column(String(32), primary_key=True)
+    case_id = Column(String(180), primary_key=True)
+    repeat = Column(Integer, primary_key=True)
+    test_case_id = Column(Integer, ForeignKey("test_cases.id"), nullable=False)
+    contract = Column(String(64), nullable=False)
+    detail = Column(JSON)
+
+
+class WorkbookDelivery(Base):
+    """The published XLSX bytes, never an arbitrary path in a worker's filesystem."""
+    __tablename__ = "workbook_deliveries"
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    trial_id = Column(String(64), primary_key=True)
+    content = Column(LargeBinary(length=16777215), nullable=False)
+
+
+class EvaluationCharge(Base):
+    """One durable reservation before each outbound call, including interrupted calls."""
+    __tablename__ = "evaluation_charges"
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    branch = Column(String(16), primary_key=True)
+    number = Column(Integer, primary_key=True)
+    reserved = Column(Integer, nullable=False)
+    settled = Column(JSON, nullable=True)
+
+
+class EvaluationDecision(Base):
+    """Append-only review of a specific pair of evaluated Skill versions."""
+    __tablename__ = "evaluation_decisions"
+
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    revision = Column(Integer, primary_key=True)
+    binding = Column(String(64), nullable=False)
+    reviewer = Column(String(128), nullable=False)
+    decision = Column(String(12), nullable=False)
+    reason = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.now, nullable=False)
+
+
+# V4 identities live in new tables. Existing projects initially have no memberships.
+class SiteUser(Base):
+    __tablename__ = "site_users"
+    id = Column(Integer, primary_key=True)
+    username = Column(String(64), nullable=False, unique=True)
+    password_hash = Column(String(192), nullable=False)
+    enabled = Column(Boolean, nullable=False, default=True)
+    admin = Column(Boolean, nullable=False, default=False)
+    can_create = Column(Boolean, nullable=False, default=False)
+    failures = Column(Integer, nullable=False, default=0)
+    retry_after = Column(DateTime)
+
+
+class SiteSession(Base):
+    __tablename__ = "site_sessions"
+    digest = Column(String(64), primary_key=True)
+    user_id = Column(Integer, ForeignKey("site_users.id"), index=True, nullable=False)
+    expires = Column(DateTime, nullable=False)
+
+
+class ProjectMember(Base):
+    __tablename__ = "project_members"
+    project_id = Column(Integer, ForeignKey("projects.id"), primary_key=True)
+    user_id = Column(Integer, ForeignKey("site_users.id"), primary_key=True)
+    role = Column(String(16), nullable=False)
+
+
+class AccessChange(Base):
+    __tablename__ = "access_changes"
+    id = Column(Integer, primary_key=True)
+    actor_id = Column(Integer, ForeignKey("site_users.id"), nullable=False)
+    target_id = Column(Integer, ForeignKey("site_users.id"), nullable=False)
+    project_id = Column(Integer, ForeignKey("projects.id"))
+    change = Column(String(160), nullable=False)
+    at = Column(DateTime, nullable=False, default=datetime.now)
+
+
+class EvaluationRequester(Base):
+    __tablename__ = "evaluation_requesters"
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    user_id = Column(Integer, ForeignKey("site_users.id"), nullable=False)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+
+
+class RegressionSchedule(Base):
+    """All schedule timestamps are naive UTC, second precision (also on MySQL)."""
+
+    __tablename__ = "regression_schedules"
+    id = Column(Integer, primary_key=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False, index=True)
+    owner_id = Column(Integer, ForeignKey("site_users.id"), nullable=False)
+    source_id = Column(String(36), ForeignKey("evaluation_plans.id"), nullable=False)
+    # A stopped schedule keeps its audit trail but releases the baseline.
+    reserved_source = Column(String(36), unique=True)
+    baseline_sha = Column(String(64), nullable=False)
+    interval_minutes = Column(Integer, nullable=False)
+    next_at = Column(DateTime, nullable=False, index=True)
+    state = Column(String(16), nullable=False, default="active")
+    reason = Column(String(48))
+    revision = Column(Integer, nullable=False, default=1)
+    skipped = Column(Integer, nullable=False, default=0)
+
+
+class RegressionOccurrence(Base):
+    __tablename__ = "regression_occurrences"
+    schedule_id = Column(Integer, ForeignKey("regression_schedules.id"), primary_key=True)
+    scheduled_at = Column(DateTime, primary_key=True)
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), nullable=False, unique=True)
+    queued_at = Column(DateTime, nullable=False)
+    finished_at = Column(DateTime)
+
+
+class PersonalModel(Base):
+    """One immutable endpoint/model/owner binding. Temporary records serve one job."""
+    __tablename__ = "personal_models"
+    id = Column(String(36), primary_key=True)
+    user_id = Column(Integer, ForeignKey("site_users.id"), nullable=False, index=True)
+    config = Column(JSON, nullable=False)
+    encrypted = Column(Text, nullable=False)
+    expires = Column(DateTime, index=True)
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), unique=True)
+
+
+class IterationGrant(Base):
+    """A one-use claim on the existing encrypted record. No second copy of the key."""
+    __tablename__ = "iteration_grants"
+    model_id = Column(
+        String(36), ForeignKey("personal_models.id", ondelete="CASCADE"), primary_key=True
+    )
+    source_run_id = Column(Integer, ForeignKey("runs.id"), nullable=False, index=True)
+    run_id = Column(Integer, ForeignKey("runs.id", ondelete="CASCADE"), unique=True)
+
+
+class TrialAssessment(Base):
+    """Independent reviewer verdict. Does not mutate a frozen trial or report."""
+    __tablename__ = "trial_assessments"
+
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+    subject_sha = Column(String(64), primary_key=True)
+    reviewer_id = Column(Integer, ForeignKey("site_users.id"), primary_key=True)
+    rubric_sha = Column(String(64), primary_key=True)
+    assessment = Column(JSON, nullable=False)
+    created_at = Column(DateTime, default=datetime.now, nullable=False)

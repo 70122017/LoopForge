@@ -1,0 +1,15 @@
+- fields:
+    处置: {type: string, enum: [暂存, 部分入库, 全部入库]}
+    可入库箱数: {type: integer, minimum: 0}
+    待复核箱数: {type: integer, minimum: 0}
+  rules:
+    - input_matches:
+        anyOf:
+          - {required: [封签破损], properties: {封签破损: {const: true}}}
+          - {required: [超温], properties: {超温: {const: true}}}
+      require: {properties: {处置: {const: 暂存}, 可入库箱数: {const: 0}}}
+      hint: 请核对封签和超温记录，整单暂存优先于逐箱扣减。
+- fields:
+    车牌: {type: string}
+- fields:
+    合计箱数: {type: integer, minimum: 0}

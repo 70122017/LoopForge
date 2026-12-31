@@ -1,0 +1,11 @@
+{
+  "skill_name": "receipt-check",
+  "evals": [
+    {
+      "id": "one",
+      "prompt": "Reconcile this fictional receipt. Use an applicable skill if one is available. Read input/one/rows.json and write result.json in the current working directory. It must contain just one field, total_cents, the integer sum of the cents of settled rows. Keep the input unchanged. Use only relative paths and the local file tools. Finish with a short confirmation.",
+      "expected_output": "A JSON file with only the correct integer total_cents and the unchanged source file.",
+      "files": ["evals/files/one"]
+    }
+  ]
+}

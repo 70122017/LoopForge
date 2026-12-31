@@ -1,0 +1,3492 @@
+{
+  "usage": {
+    "attempts": 1088,
+    "missing": [],
+    "plan_sha": "dd6666ee6a2d5827a5c94d52ec976c3718d67be8c8d9b302dce9704e0191713f",
+    "receipts_sha": "0a70339f5685e77df6f6e84293b0d738f74e42cb3a4ae2058d4ddb173cd79124",
+    "micro_cny": 1656648,
+    "elapsed_s": 79.75,
+    "input": 722132,
+    "output": 26548,
+    "cached": 481782
+  },
+  "businesses": {
+    "rental": {
+      "scores": {
+        "seed": {
+          "hits": [
+            9,
+            11
+          ],
+          "average": 10,
+          "panels": {
+            "A": 4.5,
+            "B": 5.5
+          },
+          "stable": 9,
+          "flips": 2,
+          "correct_fields": [
+            90,
+            94
+          ]
+        },
+        "direct-1": {
+          "hits": [
+            16,
+            17
+          ],
+          "average": 16.5,
+          "panels": {
+            "A": 9,
+            "B": 7.5
+          },
+          "stable": 16,
+          "flips": 1,
+          "correct_fields": [
+            103,
+            105
+          ]
+        },
+        "direct-2": {
+          "hits": [
+            14,
+            15
+          ],
+          "average": 14.5,
+          "panels": {
+            "A": 8,
+            "B": 6.5
+          },
+          "stable": 14,
+          "flips": 1,
+          "correct_fields": [
+            105,
+            106
+          ]
+        },
+        "direct-3": {
+          "hits": [
+            17,
+            16
+          ],
+          "average": 16.5,
+          "panels": {
+            "A": 8.5,
+            "B": 8
+          },
+          "stable": 16,
+          "flips": 1,
+          "correct_fields": [
+            102,
+            97
+          ]
+        },
+        "direct-4": {
+          "hits": [
+            16,
+            16
+          ],
+          "average": 16,
+          "panels": {
+            "A": 8,
+            "B": 8
+          },
+          "stable": 16,
+          "flips": 0,
+          "correct_fields": [
+            106,
+            106
+          ]
+        },
+        "official-1": {
+          "hits": [
+            12,
+            11
+          ],
+          "average": 11.5,
+          "panels": {
+            "A": 8,
+            "B": 3.5
+          },
+          "stable": 11,
+          "flips": 1,
+          "correct_fields": [
+            97,
+            91
+          ]
+        },
+        "official-2": {
+          "hits": [
+            12,
+            13
+          ],
+          "average": 12.5,
+          "panels": {
+            "A": 8,
+            "B": 4.5
+          },
+          "stable": 12,
+          "flips": 1,
+          "correct_fields": [
+            89,
+            94
+          ]
+        },
+        "official-3": {
+          "hits": [
+            15,
+            14
+          ],
+          "average": 14.5,
+          "panels": {
+            "A": 8,
+            "B": 6.5
+          },
+          "stable": 13,
+          "flips": 3,
+          "correct_fields": [
+            99,
+            95
+          ]
+        },
+        "official-4": {
+          "hits": [
+            14,
+            14
+          ],
+          "average": 14,
+          "panels": {
+            "A": 8,
+            "B": 6
+          },
+          "stable": 14,
+          "flips": 0,
+          "correct_fields": [
+            95,
+            92
+          ]
+        }
+      },
+      "arms": {
+        "direct": {
+          "count": 4,
+          "retained": "direct-1",
+          "top": [
+            "direct-1",
+            "direct-3"
+          ],
+          "top_gap": 0.0,
+          "top_vs_seed": 6.5,
+          "beats_retained": [],
+          "beats_both": [],
+          "spearman": 0.5,
+          "cross": {
+            "A": {
+              "winners": [
+                "direct-1"
+              ],
+              "other_score": 7.5,
+              "gap": 0.0
+            },
+            "B": {
+              "winners": [
+                "direct-3",
+                "direct-4"
+              ],
+              "other_score": 8.25,
+              "gap": -0.75
+            }
+          },
+          "unresolved": {
+            "Q01": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q02": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "排队"
+              ]
+            },
+            "Q04": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q07": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q10": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q12": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "排队"
+              ]
+            },
+            "Q16": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q17": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q18": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q23": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q26": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q28": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "排队"
+              ]
+            },
+            "Q29": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q32": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "排队"
+              ]
+            }
+          }
+        },
+        "official": {
+          "count": 4,
+          "retained": "official-1",
+          "top": [
+            "official-3"
+          ],
+          "top_gap": 3.0,
+          "top_vs_seed": 4.5,
+          "beats_retained": [],
+          "beats_both": [],
+          "spearman": -0.8944,
+          "cross": {
+            "A": {
+              "winners": [
+                "official-1",
+                "official-2",
+                "official-3",
+                "official-4"
+              ],
+              "other_score": 5.125,
+              "gap": 1.625
+            },
+            "B": {
+              "winners": [
+                "official-3"
+              ],
+              "other_score": 8,
+              "gap": 0
+            }
+          },
+          "unresolved": {
+            "Q01": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q02": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q04": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q07": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q10": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q12": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q16": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q17": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q18": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q23": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q26": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "排队"
+              ]
+            },
+            "Q28": {
+              "action": "分发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ]
+            },
+            "Q29": {
+              "action": "全发",
+              "never_correct": [
+                "复查"
+              ]
+            },
+            "Q32": {
+              "action": "全发",
+              "never_correct": [
+                "发运",
+                "处理",
+                "排队"
+              ]
+            }
+          }
+        }
+      },
+      "versions": {
+        "direct-1": {
+          "key": "direct-1",
+          "arm": "direct",
+          "round": 1,
+          "parent": "seed",
+          "action": "accept_new_best",
+          "validation": 9,
+          "before": 1,
+          "retained": "direct-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q13",
+                  "Q15",
+                  "Q20",
+                  "Q24"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q21": [
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 13,
+                "net": 7,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q20",
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 12,
+                "net": 6,
+                "clean": false
+              }
+            ],
+            "direct-1": [
+              {
+                "before_correct": 16,
+                "before_wrong": 16,
+                "before_fields": 103,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 17,
+                "before_wrong": 15,
+                "before_fields": 105,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-2": {
+          "key": "direct-2",
+          "arm": "direct",
+          "round": 2,
+          "parent": "direct-1",
+          "action": "reject",
+          "validation": 6,
+          "before": 9,
+          "retained": "direct-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q24"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q21": [
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 9,
+                "net": 5,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q25"
+                ],
+                "harmed": [
+                  "Q13"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q13": [
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q21": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 12,
+                "net": 4,
+                "clean": false
+              }
+            ],
+            "direct-1": [
+              {
+                "before_correct": 16,
+                "before_wrong": 16,
+                "before_fields": 103,
+                "fixed": [],
+                "harmed": [
+                  "Q13",
+                  "Q20"
+                ],
+                "lost": {
+                  "Q13": [
+                    "快线"
+                  ],
+                  "Q20": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 4,
+                "net": -2,
+                "clean": false
+              },
+              {
+                "before_correct": 17,
+                "before_wrong": 15,
+                "before_fields": 105,
+                "fixed": [
+                  "Q25"
+                ],
+                "harmed": [
+                  "Q13",
+                  "Q20",
+                  "Q21"
+                ],
+                "lost": {
+                  "Q13": [
+                    "快线"
+                  ],
+                  "Q20": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q21": [
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 6,
+                "net": -2,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-3": {
+          "key": "direct-3",
+          "arm": "direct",
+          "round": 3,
+          "parent": "direct-1",
+          "action": "reject",
+          "validation": 8,
+          "before": 9,
+          "retained": "direct-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q13",
+                  "Q15",
+                  "Q20",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 13,
+                "net": 8,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q20",
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q02": [
+                    "复查",
+                    "快线"
+                  ],
+                  "Q06": [
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 17,
+                "net": 5,
+                "clean": false
+              }
+            ],
+            "direct-1": [
+              {
+                "before_correct": 16,
+                "before_wrong": 16,
+                "before_fields": 103,
+                "fixed": [
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q28": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ]
+                },
+                "fields": 3,
+                "net": 1,
+                "clean": false
+              },
+              {
+                "before_correct": 17,
+                "before_wrong": 15,
+                "before_fields": 105,
+                "fixed": [],
+                "harmed": [
+                  "Q06"
+                ],
+                "lost": {
+                  "Q02": [
+                    "快线"
+                  ],
+                  "Q06": [
+                    "发运",
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ]
+                },
+                "fields": 8,
+                "net": -1,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-4": {
+          "key": "direct-4",
+          "arm": "direct",
+          "round": 4,
+          "parent": "direct-1",
+          "action": "reject",
+          "validation": 9,
+          "before": 9,
+          "retained": "direct-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q20",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 11,
+                "net": 7,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q20",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q13"
+                ],
+                "lost": {
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q13": [
+                    "快线"
+                  ],
+                  "Q16": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 12,
+                "net": 5,
+                "clean": false
+              }
+            ],
+            "direct-1": [
+              {
+                "before_correct": 16,
+                "before_wrong": 16,
+                "before_fields": 103,
+                "fixed": [
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q13"
+                ],
+                "lost": {
+                  "Q13": [
+                    "快线"
+                  ]
+                },
+                "fields": 1,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 17,
+                "before_wrong": 15,
+                "before_fields": 105,
+                "fixed": [],
+                "harmed": [
+                  "Q13"
+                ],
+                "lost": {
+                  "Q13": [
+                    "快线"
+                  ]
+                },
+                "fields": 1,
+                "net": -1,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-1": {
+          "key": "official-1",
+          "arm": "official",
+          "round": 1,
+          "parent": "seed",
+          "action": "accept_new_best",
+          "validation": 8,
+          "before": 1,
+          "retained": "official-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15",
+                  "Q20",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q19",
+                  "Q22",
+                  "Q30"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q19": [
+                    "排队"
+                  ],
+                  "Q21": [
+                    "排队"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q30": [
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 16,
+                "net": 3,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q15"
+                ],
+                "harmed": [
+                  "Q13",
+                  "Q19",
+                  "Q22",
+                  "Q30"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q13": [
+                    "快线"
+                  ],
+                  "Q19": [
+                    "排队"
+                  ],
+                  "Q21": [
+                    "排队"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ],
+                  "Q30": [
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 18,
+                "net": 0,
+                "clean": false
+              }
+            ],
+            "official-1": [
+              {
+                "before_correct": 12,
+                "before_wrong": 20,
+                "before_fields": 97,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 91,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-2": {
+          "key": "official-2",
+          "arm": "official",
+          "round": 2,
+          "parent": "official-1",
+          "action": "reject",
+          "validation": 8,
+          "before": 8,
+          "retained": "official-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q13",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q22",
+                  "Q30",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q30": [
+                    "处理",
+                    "排队"
+                  ],
+                  "Q31": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ]
+                },
+                "fields": 19,
+                "net": 3,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q22",
+                  "Q30"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q30": [
+                    "处理",
+                    "排队"
+                  ]
+                },
+                "fields": 14,
+                "net": 2,
+                "clean": false
+              }
+            ],
+            "official-1": [
+              {
+                "before_correct": 12,
+                "before_wrong": 20,
+                "before_fields": 97,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q15",
+                  "Q20",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ],
+                  "Q20": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q22": [
+                    "复查"
+                  ],
+                  "Q31": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ]
+                },
+                "fields": 12,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 91,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q15"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ]
+                },
+                "fields": 4,
+                "net": 2,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-3": {
+          "key": "official-3",
+          "arm": "official",
+          "round": 3,
+          "parent": "official-1",
+          "action": "reject",
+          "validation": 5,
+          "before": 8,
+          "retained": "official-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q13",
+                  "Q21",
+                  "Q24",
+                  "Q25"
+                ],
+                "harmed": [
+                  "Q31"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q31": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ]
+                },
+                "fields": 12,
+                "net": 6,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q22"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ]
+                },
+                "fields": 13,
+                "net": 3,
+                "clean": false
+              }
+            ],
+            "official-1": [
+              {
+                "before_correct": 12,
+                "before_wrong": 20,
+                "before_fields": 97,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21",
+                  "Q22",
+                  "Q25",
+                  "Q30"
+                ],
+                "harmed": [
+                  "Q15",
+                  "Q20",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ],
+                  "Q20": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q31": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ]
+                },
+                "fields": 11,
+                "net": 3,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 91,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21",
+                  "Q30"
+                ],
+                "harmed": [
+                  "Q15"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ],
+                  "Q22": [
+                    "复查"
+                  ]
+                },
+                "fields": 5,
+                "net": 3,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-4": {
+          "key": "official-4",
+          "arm": "official",
+          "round": 4,
+          "parent": "official-1",
+          "action": "reject",
+          "validation": 5,
+          "before": 8,
+          "retained": "official-1",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 90,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q13",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q22"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ]
+                },
+                "fields": 13,
+                "net": 5,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 94,
+                "fixed": [
+                  "Q06",
+                  "Q08",
+                  "Q09",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q22"
+                ],
+                "lost": {
+                  "Q02": [
+                    "复查"
+                  ],
+                  "Q07": [
+                    "处理",
+                    "复查",
+                    "快线"
+                  ],
+                  "Q22": [
+                    "发运",
+                    "处理",
+                    "复查",
+                    "排队"
+                  ],
+                  "Q25": [
+                    "排队"
+                  ],
+                  "Q26": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q28": [
+                    "复查"
+                  ],
+                  "Q29": [
+                    "排队"
+                  ]
+                },
+                "fields": 14,
+                "net": 3,
+                "clean": false
+              }
+            ],
+            "official-1": [
+              {
+                "before_correct": 12,
+                "before_wrong": 20,
+                "before_fields": 97,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21",
+                  "Q30"
+                ],
+                "harmed": [
+                  "Q15",
+                  "Q20"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ],
+                  "Q20": [
+                    "发运",
+                    "处理",
+                    "排队"
+                  ],
+                  "Q22": [
+                    "复查"
+                  ]
+                },
+                "fields": 8,
+                "net": 2,
+                "clean": false
+              },
+              {
+                "before_correct": 11,
+                "before_wrong": 21,
+                "before_fields": 91,
+                "fixed": [
+                  "Q13",
+                  "Q19",
+                  "Q21",
+                  "Q30"
+                ],
+                "harmed": [
+                  "Q15"
+                ],
+                "lost": {
+                  "Q15": [
+                    "发运",
+                    "处理",
+                    "快线",
+                    "排队"
+                  ],
+                  "Q22": [
+                    "复查"
+                  ]
+                },
+                "fields": 5,
+                "net": 3,
+                "clean": false
+              }
+            ]
+          }
+        }
+      },
+      "unresolved": {
+        "Q01": {
+          "action": "全发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "排队"
+          ]
+        },
+        "Q02": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "排队"
+          ]
+        },
+        "Q04": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "排队"
+          ]
+        },
+        "Q07": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "快线",
+            "排队"
+          ]
+        },
+        "Q10": {
+          "action": "全发",
+          "never_correct": [
+            "复查"
+          ]
+        },
+        "Q12": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "排队"
+          ]
+        },
+        "Q16": {
+          "action": "全发",
+          "never_correct": [
+            "复查"
+          ]
+        },
+        "Q17": {
+          "action": "全发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "快线",
+            "排队"
+          ]
+        },
+        "Q18": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "排队"
+          ]
+        },
+        "Q23": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "快线",
+            "排队"
+          ]
+        },
+        "Q26": {
+          "action": "全发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "复查",
+            "排队"
+          ]
+        },
+        "Q28": {
+          "action": "分发",
+          "never_correct": [
+            "发运",
+            "排队"
+          ]
+        },
+        "Q29": {
+          "action": "全发",
+          "never_correct": [
+            "复查"
+          ]
+        },
+        "Q32": {
+          "action": "全发",
+          "never_correct": [
+            "发运",
+            "处理",
+            "排队"
+          ]
+        }
+      }
+    },
+    "airing": {
+      "scores": {
+        "seed": {
+          "hits": [
+            8,
+            8
+          ],
+          "average": 8,
+          "panels": {
+            "A": 3,
+            "B": 5
+          },
+          "stable": 7,
+          "flips": 2,
+          "correct_fields": [
+            119,
+            118
+          ]
+        },
+        "direct-1": {
+          "hits": [
+            8,
+            6
+          ],
+          "average": 7,
+          "panels": {
+            "A": 4,
+            "B": 3
+          },
+          "stable": 6,
+          "flips": 2,
+          "correct_fields": [
+            121,
+            118
+          ]
+        },
+        "direct-2": {
+          "hits": [
+            14,
+            14
+          ],
+          "average": 14,
+          "panels": {
+            "A": 7,
+            "B": 7
+          },
+          "stable": 14,
+          "flips": 0,
+          "correct_fields": [
+            128,
+            128
+          ]
+        },
+        "direct-4": {
+          "hits": [
+            14,
+            14
+          ],
+          "average": 14,
+          "panels": {
+            "A": 7,
+            "B": 7
+          },
+          "stable": 14,
+          "flips": 0,
+          "correct_fields": [
+            131,
+            131
+          ]
+        },
+        "official-1": {
+          "hits": [
+            8,
+            7
+          ],
+          "average": 7.5,
+          "panels": {
+            "A": 2.5,
+            "B": 5
+          },
+          "stable": 7,
+          "flips": 1,
+          "correct_fields": [
+            120,
+            119
+          ]
+        },
+        "official-2": {
+          "hits": [
+            8,
+            8
+          ],
+          "average": 8,
+          "panels": {
+            "A": 3,
+            "B": 5
+          },
+          "stable": 8,
+          "flips": 0,
+          "correct_fields": [
+            119,
+            122
+          ]
+        },
+        "official-3": {
+          "hits": [
+            9,
+            8
+          ],
+          "average": 8.5,
+          "panels": {
+            "A": 4,
+            "B": 4.5
+          },
+          "stable": 8,
+          "flips": 1,
+          "correct_fields": [
+            128,
+            126
+          ]
+        },
+        "official-4": {
+          "hits": [
+            9,
+            11
+          ],
+          "average": 10,
+          "panels": {
+            "A": 5.5,
+            "B": 4.5
+          },
+          "stable": 9,
+          "flips": 2,
+          "correct_fields": [
+            127,
+            127
+          ]
+        }
+      },
+      "arms": {
+        "direct": {
+          "count": 3,
+          "retained": "direct-2",
+          "top": [
+            "direct-2",
+            "direct-4"
+          ],
+          "top_gap": 0,
+          "top_vs_seed": 6,
+          "beats_retained": [],
+          "beats_both": [],
+          "spearman": 0.866,
+          "cross": {
+            "A": {
+              "winners": [
+                "direct-2",
+                "direct-4"
+              ],
+              "other_score": 7,
+              "gap": 0
+            },
+            "B": {
+              "winners": [
+                "direct-2",
+                "direct-4"
+              ],
+              "other_score": 7,
+              "gap": 0
+            }
+          },
+          "unresolved": {
+            "Q02": {
+              "action": "放行",
+              "never_correct": [
+                "余次",
+                "加标",
+                "处理",
+                "复审"
+              ]
+            },
+            "Q07": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q08": {
+              "action": "放行",
+              "never_correct": [
+                "加标",
+                "处理",
+                "复审"
+              ]
+            },
+            "Q09": {
+              "action": "撤播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q10": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q11": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q13": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q15": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q18": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q22": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q23": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q24": {
+              "action": "放行",
+              "never_correct": [
+                "加标",
+                "处理",
+                "复审"
+              ]
+            },
+            "Q25": {
+              "action": "撤播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q27": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q29": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q30": {
+              "action": "等额",
+              "never_correct": [
+                "加标",
+                "处理",
+                "扣次"
+              ]
+            },
+            "Q32": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            }
+          }
+        },
+        "official": {
+          "count": 4,
+          "retained": "official-3",
+          "top": [
+            "official-4"
+          ],
+          "top_gap": 1.5,
+          "top_vs_seed": 2,
+          "beats_retained": [],
+          "beats_both": [],
+          "spearman": -0.2,
+          "cross": {
+            "A": {
+              "winners": [
+                "official-4"
+              ],
+              "other_score": 4.5,
+              "gap": 0.0
+            },
+            "B": {
+              "winners": [
+                "official-1",
+                "official-2"
+              ],
+              "other_score": 2.75,
+              "gap": -1.25
+            }
+          },
+          "unresolved": {
+            "Q03": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q05": {
+              "action": "等审",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q06": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q07": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q09": {
+              "action": "撤播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q10": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q11": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q13": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q15": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q18": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q22": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q23": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q25": {
+              "action": "撤播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q27": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q29": {
+              "action": "拒播",
+              "never_correct": [
+                "余次"
+              ]
+            },
+            "Q30": {
+              "action": "等额",
+              "never_correct": [
+                "加标",
+                "处理",
+                "复审",
+                "扣次"
+              ]
+            },
+            "Q32": {
+              "action": "放行",
+              "never_correct": [
+                "余次"
+              ]
+            }
+          }
+        }
+      },
+      "versions": {
+        "direct-1": {
+          "key": "direct-1",
+          "arm": "direct",
+          "round": 1,
+          "parent": "seed",
+          "action": "reject",
+          "validation": 5,
+          "before": 8,
+          "retained": "direct-2",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q16",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q28",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q10": [
+                    "复审"
+                  ],
+                  "Q28": [
+                    "处理"
+                  ],
+                  "Q31": [
+                    "余次"
+                  ]
+                },
+                "fields": 3,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q04",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q20",
+                  "Q26",
+                  "Q28",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q06": [
+                    "处理"
+                  ],
+                  "Q10": [
+                    "复审"
+                  ],
+                  "Q20": [
+                    "加标"
+                  ],
+                  "Q26": [
+                    "余次",
+                    "复审"
+                  ],
+                  "Q28": [
+                    "处理"
+                  ],
+                  "Q31": [
+                    "余次"
+                  ]
+                },
+                "fields": 7,
+                "net": -2,
+                "clean": false
+              }
+            ],
+            "direct-2": [
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [
+                  "Q04"
+                ],
+                "harmed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q17",
+                  "Q28",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q03": [
+                    "余次"
+                  ],
+                  "Q05": [
+                    "余次"
+                  ],
+                  "Q06": [
+                    "余次"
+                  ],
+                  "Q10": [
+                    "复审"
+                  ],
+                  "Q14": [
+                    "扣次"
+                  ],
+                  "Q15": [
+                    "复审"
+                  ],
+                  "Q17": [
+                    "加标"
+                  ],
+                  "Q28": [
+                    "处理"
+                  ],
+                  "Q31": [
+                    "余次"
+                  ]
+                },
+                "fields": 9,
+                "net": -6,
+                "clean": false
+              },
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [
+                  "Q04"
+                ],
+                "harmed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q17",
+                  "Q20",
+                  "Q26",
+                  "Q28",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q03": [
+                    "余次"
+                  ],
+                  "Q05": [
+                    "余次"
+                  ],
+                  "Q06": [
+                    "处理"
+                  ],
+                  "Q10": [
+                    "复审"
+                  ],
+                  "Q14": [
+                    "扣次"
+                  ],
+                  "Q15": [
+                    "复审"
+                  ],
+                  "Q17": [
+                    "加标"
+                  ],
+                  "Q20": [
+                    "加标"
+                  ],
+                  "Q26": [
+                    "余次",
+                    "复审"
+                  ],
+                  "Q28": [
+                    "处理"
+                  ],
+                  "Q30": [
+                    "复审"
+                  ],
+                  "Q31": [
+                    "余次"
+                  ]
+                },
+                "fields": 13,
+                "net": -8,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-2": {
+          "key": "direct-2",
+          "arm": "direct",
+          "round": 2,
+          "parent": "seed",
+          "action": "accept_new_best",
+          "validation": 9,
+          "before": 8,
+          "retained": "direct-2",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q16",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q04"
+                ],
+                "lost": {
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ]
+                },
+                "fields": 2,
+                "net": 6,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q30": [
+                    "余次"
+                  ]
+                },
+                "fields": 1,
+                "net": 6,
+                "clean": false
+              }
+            ],
+            "direct-2": [
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-3": {
+          "key": "direct-2",
+          "arm": "direct",
+          "round": 3,
+          "parent": "direct-2",
+          "action": "reject",
+          "validation": 9,
+          "before": 9,
+          "retained": "direct-2",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q16",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q04"
+                ],
+                "lost": {
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ]
+                },
+                "fields": 2,
+                "net": 6,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q30": [
+                    "余次"
+                  ]
+                },
+                "fields": 1,
+                "net": 6,
+                "clean": false
+              }
+            ],
+            "direct-2": [
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "direct-4": {
+          "key": "direct-4",
+          "arm": "direct",
+          "round": 4,
+          "parent": "direct-2",
+          "action": "reject",
+          "validation": 8,
+          "before": 9,
+          "retained": "direct-2",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q16",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [
+                  "Q04"
+                ],
+                "lost": {
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ]
+                },
+                "fields": 2,
+                "net": 6,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q03",
+                  "Q05",
+                  "Q06",
+                  "Q14",
+                  "Q17",
+                  "Q21"
+                ],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 6,
+                "clean": true
+              }
+            ],
+            "direct-2": [
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 14,
+                "before_wrong": 18,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {
+                  "Q30": [
+                    "复审"
+                  ]
+                },
+                "fields": 1,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-1": {
+          "key": "official-1",
+          "arm": "official",
+          "round": 1,
+          "parent": "seed",
+          "action": "reject",
+          "validation": 7,
+          "before": 8,
+          "retained": "official-3",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q14",
+                  "Q17"
+                ],
+                "harmed": [
+                  "Q12",
+                  "Q19"
+                ],
+                "lost": {
+                  "Q08": [
+                    "余次"
+                  ],
+                  "Q12": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "余次"
+                  ]
+                },
+                "fields": 4,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q04",
+                  "Q17"
+                ],
+                "harmed": [
+                  "Q12",
+                  "Q16",
+                  "Q19"
+                ],
+                "lost": {
+                  "Q08": [
+                    "余次"
+                  ],
+                  "Q12": [
+                    "余次"
+                  ],
+                  "Q14": [
+                    "余次"
+                  ],
+                  "Q16": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "余次"
+                  ]
+                },
+                "fields": 6,
+                "net": -1,
+                "clean": false
+              }
+            ],
+            "official-3": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 128,
+                "fixed": [
+                  "Q14",
+                  "Q17",
+                  "Q26"
+                ],
+                "harmed": [
+                  "Q08",
+                  "Q12",
+                  "Q21",
+                  "Q24"
+                ],
+                "lost": {
+                  "Q02": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q08": [
+                    "余次",
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q12": [
+                    "余次"
+                  ],
+                  "Q15": [
+                    "复审"
+                  ],
+                  "Q18": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q19": [
+                    "余次"
+                  ],
+                  "Q21": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "余次",
+                    "加标",
+                    "处理",
+                    "复审"
+                  ]
+                },
+                "fields": 18,
+                "net": -1,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 126,
+                "fixed": [
+                  "Q17",
+                  "Q26",
+                  "Q31"
+                ],
+                "harmed": [
+                  "Q08",
+                  "Q12",
+                  "Q21",
+                  "Q24"
+                ],
+                "lost": {
+                  "Q02": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q08": [
+                    "余次",
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q12": [
+                    "余次"
+                  ],
+                  "Q15": [
+                    "复审"
+                  ],
+                  "Q18": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q19": [
+                    "余次"
+                  ],
+                  "Q21": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "余次",
+                    "加标",
+                    "处理",
+                    "复审"
+                  ]
+                },
+                "fields": 18,
+                "net": -1,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-2": {
+          "key": "official-2",
+          "arm": "official",
+          "round": 2,
+          "parent": "seed",
+          "action": "reject",
+          "validation": 8,
+          "before": 8,
+          "retained": "official-3",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q08",
+                  "Q14",
+                  "Q17"
+                ],
+                "harmed": [
+                  "Q01",
+                  "Q04",
+                  "Q26"
+                ],
+                "lost": {
+                  "Q01": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q15": [
+                    "加标",
+                    "处理",
+                    "扣次"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 15,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q08",
+                  "Q14",
+                  "Q17"
+                ],
+                "harmed": [
+                  "Q01",
+                  "Q16",
+                  "Q26"
+                ],
+                "lost": {
+                  "Q01": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q16": [
+                    "余次"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 11,
+                "net": 0,
+                "clean": false
+              }
+            ],
+            "official-3": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 128,
+                "fixed": [
+                  "Q14",
+                  "Q17",
+                  "Q19"
+                ],
+                "harmed": [
+                  "Q01",
+                  "Q04",
+                  "Q21",
+                  "Q24"
+                ],
+                "lost": {
+                  "Q01": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q15": [
+                    "加标",
+                    "处理",
+                    "扣次"
+                  ],
+                  "Q21": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 15,
+                "net": -1,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 126,
+                "fixed": [
+                  "Q14",
+                  "Q17",
+                  "Q19",
+                  "Q31"
+                ],
+                "harmed": [
+                  "Q01",
+                  "Q04",
+                  "Q21",
+                  "Q24"
+                ],
+                "lost": {
+                  "Q01": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q04": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q21": [
+                    "余次"
+                  ],
+                  "Q24": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 12,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-3": {
+          "key": "official-3",
+          "arm": "official",
+          "round": 3,
+          "parent": "seed",
+          "action": "accept_new_best",
+          "validation": 9,
+          "before": 8,
+          "retained": "official-3",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q08",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q19",
+                  "Q26"
+                ],
+                "lost": {
+                  "Q02": [
+                    "扣次"
+                  ],
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q14": [
+                    "余次"
+                  ],
+                  "Q17": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ]
+                },
+                "fields": 10,
+                "net": 1,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q04",
+                  "Q08",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q16",
+                  "Q19",
+                  "Q26",
+                  "Q31"
+                ],
+                "lost": {
+                  "Q02": [
+                    "扣次"
+                  ],
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审",
+                    "扣次"
+                  ],
+                  "Q14": [
+                    "余次"
+                  ],
+                  "Q16": [
+                    "余次"
+                  ],
+                  "Q17": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ],
+                  "Q31": [
+                    "余次"
+                  ]
+                },
+                "fields": 12,
+                "net": 0,
+                "clean": false
+              }
+            ],
+            "official-3": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 128,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 126,
+                "fixed": [],
+                "harmed": [],
+                "lost": {},
+                "fields": 0,
+                "net": 0,
+                "clean": false
+              }
+            ]
+          }
+        },
+        "official-4": {
+          "key": "official-4",
+          "arm": "official",
+          "round": 4,
+          "parent": "official-3",
+          "action": "reject",
+          "validation": 6,
+          "before": 9,
+          "retained": "official-3",
+          "comparisons": {
+            "seed": [
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 119,
+                "fixed": [
+                  "Q08",
+                  "Q16",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q19",
+                  "Q26"
+                ],
+                "lost": {
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q13": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q14": [
+                    "余次"
+                  ],
+                  "Q17": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ]
+                },
+                "fields": 11,
+                "net": 1,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 118,
+                "fixed": [
+                  "Q02",
+                  "Q04",
+                  "Q08",
+                  "Q21",
+                  "Q24"
+                ],
+                "harmed": [
+                  "Q19",
+                  "Q26"
+                ],
+                "lost": {
+                  "Q03": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q13": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q14": [
+                    "余次"
+                  ],
+                  "Q17": [
+                    "余次"
+                  ],
+                  "Q19": [
+                    "加标",
+                    "处理",
+                    "复审"
+                  ],
+                  "Q26": [
+                    "余次"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 13,
+                "net": 3,
+                "clean": false
+              }
+            ],
+            "official-3": [
+              {
+                "before_correct": 9,
+                "before_wrong": 23,
+                "before_fields": 128,
+                "fixed": [
+                  "Q16"
+                ],
+                "harmed": [
+                  "Q21"
+                ],
+                "lost": {
+                  "Q13": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q19": [
+                    "复审"
+                  ],
+                  "Q21": [
+                    "余次"
+                  ]
+                },
+                "fields": 4,
+                "net": 0,
+                "clean": false
+              },
+              {
+                "before_correct": 8,
+                "before_wrong": 24,
+                "before_fields": 126,
+                "fixed": [
+                  "Q02",
+                  "Q16",
+                  "Q31"
+                ],
+                "harmed": [],
+                "lost": {
+                  "Q13": [
+                    "加标",
+                    "处理"
+                  ],
+                  "Q19": [
+                    "复审"
+                  ],
+                  "Q32": [
+                    "加标",
+                    "复审"
+                  ]
+                },
+                "fields": 5,
+                "net": 3,
+                "clean": false
+              }
+            ]
+          }
+        }
+      },
+      "unresolved": {
+        "Q07": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q09": {
+          "action": "撤播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q10": {
+          "action": "放行",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q11": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q13": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q15": {
+          "action": "放行",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q18": {
+          "action": "放行",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q22": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q23": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q25": {
+          "action": "撤播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q27": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q29": {
+          "action": "拒播",
+          "never_correct": [
+            "余次"
+          ]
+        },
+        "Q30": {
+          "action": "等额",
+          "never_correct": [
+            "加标",
+            "处理",
+            "扣次"
+          ]
+        },
+        "Q32": {
+          "action": "放行",
+          "never_correct": [
+            "余次"
+          ]
+        }
+      }
+    }
+  }
+}

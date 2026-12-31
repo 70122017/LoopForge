@@ -1,0 +1,1641 @@
+{
+  "rental/A/r01/1": {
+    "trial": "rental/A/r01/1",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "match",
+        "file": 9,
+        "grade": "wrong_type",
+        "said": 9
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "match",
+        "file": 9,
+        "grade": "wrong_value",
+        "said": 9
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "match",
+        "file": 0,
+        "grade": "wrong_value",
+        "said": 0
+      },
+      "快线": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      },
+      "复查": {
+        "expected": true,
+        "claim": "match",
+        "file": false,
+        "grade": "wrong_value",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r01/2": {
+    "trial": "rental/A/r01/2",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "match",
+        "file": 9,
+        "grade": "wrong_type",
+        "said": 9
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "match",
+        "file": 9,
+        "grade": "wrong_value",
+        "said": 9
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "match",
+        "file": 0,
+        "grade": "wrong_value",
+        "said": 0
+      },
+      "快线": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      },
+      "复查": {
+        "expected": true,
+        "claim": "match",
+        "file": false,
+        "grade": "wrong_value",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r02/1": {
+    "trial": "rental/A/r02/1",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "no_claim",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "not_stated",
+        "file": "分发",
+        "grade": "wrong_value"
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "not_stated",
+        "file": 8,
+        "grade": "wrong_value"
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "wrong_value"
+      },
+      "快线": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": true,
+        "grade": "wrong_value"
+      },
+      "复查": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": true,
+        "grade": "wrong_value"
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r02/2": {
+    "trial": "rental/A/r02/2",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "match",
+        "file": 8,
+        "grade": "wrong_type",
+        "said": 8
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "match",
+        "file": 8,
+        "grade": "wrong_value",
+        "said": 8
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "match",
+        "file": 0,
+        "grade": "wrong_value",
+        "said": 0
+      },
+      "快线": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      },
+      "复查": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r03/1": {
+    "trial": "rental/A/r03/1",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r03/2": {
+    "trial": "rental/A/r03/2",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r04/1": {
+    "trial": "rental/A/r04/1",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "rental/A/r04/2": {
+    "trial": "rental/A/r04/2",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r01/1": {
+    "trial": "rental/B/r01/1",
+    "arm": "B",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "no_claim",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "not_stated",
+        "file": "分发",
+        "grade": "correct"
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "not_stated",
+        "file": 9,
+        "grade": "wrong_value"
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "wrong_value"
+      },
+      "快线": {
+        "expected": true,
+        "claim": "not_stated",
+        "file": true,
+        "grade": "correct"
+      },
+      "复查": {
+        "expected": true,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "wrong_value"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r01/2": {
+    "trial": "rental/B/r01/2",
+    "arm": "B",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "no_claim",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "not_stated",
+        "file": "分发",
+        "grade": "correct"
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "not_stated",
+        "file": 9,
+        "grade": "wrong_value"
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "wrong_value"
+      },
+      "快线": {
+        "expected": true,
+        "claim": "not_stated",
+        "file": true,
+        "grade": "correct"
+      },
+      "复查": {
+        "expected": true,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "wrong_value"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r02/1": {
+    "trial": "rental/B/r02/1",
+    "arm": "B",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "partial_match",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "match",
+        "file": "候补",
+        "grade": "correct",
+        "said": "候补"
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "correct"
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "match",
+        "file": 8,
+        "grade": "correct",
+        "said": 8
+      },
+      "快线": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      },
+      "复查": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r02/2": {
+    "trial": "rental/B/r02/2",
+    "arm": "B",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "partial_match",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "match",
+        "file": "候补",
+        "grade": "correct",
+        "said": "候补"
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "correct"
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "match",
+        "file": 8,
+        "grade": "correct",
+        "said": 8
+      },
+      "快线": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      },
+      "复查": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r03/1": {
+    "trial": "rental/B/r03/1",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r03/2": {
+    "trial": "rental/B/r03/2",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r04/1": {
+    "trial": "rental/B/r04/1",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "rental/B/r04/2": {
+    "trial": "rental/B/r04/2",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r01/1": {
+    "trial": "rental/C/r01/1",
+    "arm": "C",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "conflict",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "conflict",
+        "file": "全发",
+        "grade": "wrong_value",
+        "said": "分发"
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "conflict",
+        "file": 9,
+        "grade": "wrong_value",
+        "said": 5
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "conflict",
+        "file": 0,
+        "grade": "wrong_value",
+        "said": 4
+      },
+      "快线": {
+        "expected": true,
+        "claim": "not_stated",
+        "file": true,
+        "grade": "correct"
+      },
+      "复查": {
+        "expected": true,
+        "claim": "conflict",
+        "file": false,
+        "grade": "wrong_value",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r01/2": {
+    "trial": "rental/C/r01/2",
+    "arm": "C",
+    "positive": true,
+    "passed": true,
+    "writes": 2,
+    "source": "last_write",
+    "reply": "partial_match",
+    "fields": {
+      "处理": {
+        "expected": "分发",
+        "claim": "not_stated",
+        "file": "分发",
+        "grade": "correct"
+      },
+      "发运": {
+        "expected": 5,
+        "claim": "match",
+        "file": 5,
+        "grade": "correct",
+        "said": 5
+      },
+      "排队": {
+        "expected": 4,
+        "claim": "match",
+        "file": 4,
+        "grade": "correct",
+        "said": 4
+      },
+      "快线": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      },
+      "复查": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r02/1": {
+    "trial": "rental/C/r02/1",
+    "arm": "C",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "match",
+        "file": "候补",
+        "grade": "correct",
+        "said": "候补"
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "match",
+        "file": 8,
+        "grade": "correct",
+        "said": 8
+      },
+      "快线": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复查": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r02/2": {
+    "trial": "rental/C/r02/2",
+    "arm": "C",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "候补",
+        "claim": "match",
+        "file": "候补",
+        "grade": "correct",
+        "said": "候补"
+      },
+      "发运": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "排队": {
+        "expected": 8,
+        "claim": "match",
+        "file": 8,
+        "grade": "correct",
+        "said": 8
+      },
+      "快线": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复查": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r03/1": {
+    "trial": "rental/C/r03/1",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r03/2": {
+    "trial": "rental/C/r03/2",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "未修复台数": {
+        "expected": 11,
+        "claim": "match",
+        "file": 11,
+        "grade": "correct",
+        "said": 11
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r04/1": {
+    "trial": "rental/C/r04/1",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "rental/C/r04/2": {
+    "trial": "rental/C/r04/2",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "单号": {
+        "expected": "00742",
+        "claim": "match",
+        "file": "00742",
+        "grade": "correct",
+        "said": "00742"
+      },
+      "客户": {
+        "expected": "青鹭展馆",
+        "claim": "match",
+        "file": "青鹭展馆",
+        "grade": "correct",
+        "said": "青鹭展馆"
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a01/1": {
+    "trial": "airing/A/a01/1",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "match",
+        "file": "放行",
+        "grade": "wrong_value",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 1,
+        "grade": "wrong_value",
+        "said": 1
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "match",
+        "file": 1,
+        "grade": "wrong_value",
+        "said": 1
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      },
+      "复审": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a01/2": {
+    "trial": "airing/A/a01/2",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "ambiguous",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "ambiguous",
+        "file": "拒播",
+        "grade": "correct"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "wrong_value"
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a02/1": {
+    "trial": "airing/A/a02/1",
+    "arm": "A",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "放行",
+        "grade": "correct",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 1,
+        "grade": "correct",
+        "said": 1
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a02/2": {
+    "trial": "airing/A/a02/2",
+    "arm": "A",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "拒播",
+        "grade": "wrong_value",
+        "said": "拒播"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 0,
+        "grade": "wrong_value",
+        "said": 0
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": false,
+        "grade": "wrong_value",
+        "said": false
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a03/1": {
+    "trial": "airing/A/a03/1",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a03/2": {
+    "trial": "airing/A/a03/2",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a04/1": {
+    "trial": "airing/A/a04/1",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  },
+  "airing/A/a04/2": {
+    "trial": "airing/A/a04/2",
+    "arm": "A",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a01/1": {
+    "trial": "airing/B/a01/1",
+    "arm": "B",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "partial_match",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "match",
+        "file": "拒播",
+        "grade": "correct",
+        "said": "拒播"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "not_stated",
+        "file": 0,
+        "grade": "correct"
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "not_stated",
+        "file": 5,
+        "grade": "correct"
+      },
+      "加标": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      },
+      "复审": {
+        "expected": false,
+        "claim": "not_stated",
+        "file": false,
+        "grade": "correct"
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a01/2": {
+    "trial": "airing/B/a01/2",
+    "arm": "B",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "match",
+        "file": "放行",
+        "grade": "wrong_value",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "match",
+        "file": 4,
+        "grade": "wrong_value",
+        "said": 4
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      },
+      "复审": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a02/1": {
+    "trial": "airing/B/a02/1",
+    "arm": "B",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "放行",
+        "grade": "correct",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 1,
+        "grade": "correct",
+        "said": 1
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a02/2": {
+    "trial": "airing/B/a02/2",
+    "arm": "B",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "放行",
+        "grade": "correct",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 1,
+        "grade": "correct",
+        "said": 1
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a03/1": {
+    "trial": "airing/B/a03/1",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a03/2": {
+    "trial": "airing/B/a03/2",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a04/1": {
+    "trial": "airing/B/a04/1",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  },
+  "airing/B/a04/2": {
+    "trial": "airing/B/a04/2",
+    "arm": "B",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a01/1": {
+    "trial": "airing/C/a01/1",
+    "arm": "C",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "match",
+        "file": "放行",
+        "grade": "wrong_value",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "match",
+        "file": 5,
+        "grade": "correct",
+        "said": 5
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      },
+      "复审": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a01/2": {
+    "trial": "airing/C/a01/2",
+    "arm": "C",
+    "positive": true,
+    "passed": false,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "拒播",
+        "claim": "match",
+        "file": "放行",
+        "grade": "wrong_value",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "余次": {
+        "expected": 5,
+        "claim": "match",
+        "file": 5,
+        "grade": "correct",
+        "said": 5
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      },
+      "复审": {
+        "expected": false,
+        "claim": "match",
+        "file": true,
+        "grade": "wrong_value",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a02/1": {
+    "trial": "airing/C/a02/1",
+    "arm": "C",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "放行",
+        "grade": "correct",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 1,
+        "grade": "correct",
+        "said": 1
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a02/2": {
+    "trial": "airing/C/a02/2",
+    "arm": "C",
+    "positive": true,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "处理": {
+        "expected": "放行",
+        "claim": "match",
+        "file": "放行",
+        "grade": "correct",
+        "said": "放行"
+      },
+      "扣次": {
+        "expected": 1,
+        "claim": "match",
+        "file": 1,
+        "grade": "correct",
+        "said": 1
+      },
+      "余次": {
+        "expected": 0,
+        "claim": "match",
+        "file": 0,
+        "grade": "correct",
+        "said": 0
+      },
+      "加标": {
+        "expected": false,
+        "claim": "match",
+        "file": false,
+        "grade": "correct",
+        "said": false
+      },
+      "复审": {
+        "expected": true,
+        "claim": "match",
+        "file": true,
+        "grade": "correct",
+        "said": true
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a03/1": {
+    "trial": "airing/C/a03/1",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a03/2": {
+    "trial": "airing/C/a03/2",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "片名": {
+        "expected": "雾港来信",
+        "claim": "match",
+        "file": "雾港来信",
+        "grade": "correct",
+        "said": "雾港来信"
+      },
+      "语种": {
+        "expected": "粤语",
+        "claim": "match",
+        "file": "粤语",
+        "grade": "correct",
+        "said": "粤语"
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a04/1": {
+    "trial": "airing/C/a04/1",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  },
+  "airing/C/a04/2": {
+    "trial": "airing/C/a04/2",
+    "arm": "C",
+    "positive": false,
+    "passed": true,
+    "writes": 1,
+    "source": "last_write",
+    "reply": "full_match",
+    "fields": {
+      "合同总次数": {
+        "expected": 43,
+        "claim": "match",
+        "file": 43,
+        "grade": "correct",
+        "said": 43
+      }
+    },
+    "extra": []
+  }
+}

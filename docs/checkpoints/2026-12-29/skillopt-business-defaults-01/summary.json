@@ -1,0 +1,247 @@
+{
+  "mode": "scripted",
+  "model_requests_sent": 0,
+  "actual_cny": 0,
+  "v1": {
+    "protocol": "observatory.skill.p2.v1",
+    "profile": "legacy",
+    "plan_sha": "df5b93f2a5ce8f4baf334850a4aaec1ec9865b22fc17f3bac07da9f0f1c9900f",
+    "training_sha": "687dd8a7650dfdf8f8108ee4bfedeaefe3bc70d460946ef3d1863dd8a565e842",
+    "simulated_requests": {
+      "seed": 28,
+      "through_first": 61,
+      "by_lane_including_shared": {
+        "direct": 144,
+        "off": 141,
+        "on": 141
+      },
+      "training": 337,
+      "acceptance": 160,
+      "total": 497
+    },
+    "feedback_rounds": {
+      "off": [],
+      "on": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "v2": {
+    "protocol": "observatory.skill.p2.v2",
+    "profile": "official_defaults",
+    "plan_sha": "4dc88096e4d318a63f959a25c9910eabf12ce5ce771a857b7711d8ad6be59cf7",
+    "training_sha": "4182c504ed22bed335b72a7d52d9bc35c957a17bfbea8afa37c6bd2199dca831",
+    "simulated_requests": {
+      "seed": 28,
+      "through_first": 60,
+      "by_lane_including_shared": {
+        "direct": 144,
+        "off": 251,
+        "on": 251
+      },
+      "training": 558,
+      "acceptance": 256,
+      "total": 814
+    },
+    "feedback_rounds": {
+      "off": [],
+      "on": [
+        2,
+        3,
+        4
+      ]
+    },
+    "training_config": {
+      "profile": "official_defaults",
+      "revision": "0d4e5f17496734c742b051846c01a6df37c394f4",
+      "recipe": {
+        "num_epochs": 4,
+        "batch_size": 40,
+        "accumulation": 1,
+        "train_size": 16,
+        "steps_per_epoch": 1,
+        "seed": 42,
+        "minibatch_size": 8,
+        "merge_batch_size": 8,
+        "analyst_workers": 16,
+        "edit_budget": 4,
+        "min_edit_budget": 2,
+        "lr_control_mode": "fixed",
+        "lr_scheduler": "cosine",
+        "skill_update_mode": "patch",
+        "use_gate": true,
+        "use_slow_update": true,
+        "slow_update_gate_with_selection": false,
+        "slow_update_samples": 20,
+        "use_meta_skill": true,
+        "use_skill_aware_reflection": false,
+        "failure_only": false,
+        "eval_test": true
+      }
+    },
+    "off": {
+      "best_origin": "step_0004",
+      "current_origin": "slow_update_epoch_04",
+      "steps": 4,
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": [
+            1
+          ],
+          "edit_budget": [
+            4
+          ],
+          "slow_pairs": 0,
+          "slow_action": "inject_placeholder",
+          "meta_generated": false,
+          "meta_used": false,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 2,
+          "steps": [
+            2
+          ],
+          "edit_budget": [
+            3
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": false,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 3,
+          "steps": [
+            3
+          ],
+          "edit_budget": [
+            2
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": true,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 4,
+          "steps": [
+            4
+          ],
+          "edit_budget": [
+            2
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": true,
+          "batch_lengths": [
+            16
+          ]
+        }
+      ],
+      "ordinary_editors": 13,
+      "paired_answers": 96,
+      "cross_editors": 6,
+      "milestones": {
+        "original": 0,
+        "first": 1,
+        "second": 2,
+        "final": 4,
+        "third": 3
+      }
+    },
+    "on": {
+      "best_origin": "step_0004",
+      "current_origin": "slow_update_epoch_04",
+      "steps": 4,
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": [
+            1
+          ],
+          "edit_budget": [
+            4
+          ],
+          "slow_pairs": 0,
+          "slow_action": "inject_placeholder",
+          "meta_generated": false,
+          "meta_used": false,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 2,
+          "steps": [
+            2
+          ],
+          "edit_budget": [
+            3
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": false,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 3,
+          "steps": [
+            3
+          ],
+          "edit_budget": [
+            2
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": true,
+          "batch_lengths": [
+            16
+          ]
+        },
+        {
+          "epoch": 4,
+          "steps": [
+            4
+          ],
+          "edit_budget": [
+            2
+          ],
+          "slow_pairs": 16,
+          "slow_action": "force_accept",
+          "meta_generated": true,
+          "meta_used": true,
+          "batch_lengths": [
+            16
+          ]
+        }
+      ],
+      "ordinary_editors": 13,
+      "paired_answers": 96,
+      "cross_editors": 6,
+      "milestones": {
+        "original": 0,
+        "first": 1,
+        "second": 2,
+        "final": 4,
+        "third": 3
+      }
+    }
+  }
+}

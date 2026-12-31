@@ -7,6 +7,8 @@ import math
 from dataclasses import dataclass, field
 from enum import Enum
 
+from .comparison import EvaluationResult
+
 
 class MetricDirection(Enum):
     HIGHER_BETTER = "higher_better"
@@ -178,6 +180,10 @@ class ScoredExecution:
     utility_scores: dict[str, float] = field(default_factory=dict)
     passed_constraints: bool = True
     constraint_violations: list[str] = field(default_factory=list)
+    # The local grader's observation, independent of a model's diagnosis.
+    accuracy_reason: str | None = None
+    accuracy_observation: EvaluationResult | None = None
+    partition: str = "execution"
 
 
 class MetricCalculator:

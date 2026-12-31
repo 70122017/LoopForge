@@ -1,0 +1,5057 @@
+{
+  "summary": {
+    "course": {
+      "events": 38,
+      "fields": 67,
+      "sent": 38,
+      "unrecovered_after_feedback": 17,
+      "unrecovered_total": 17,
+      "overlapping": {
+        "A": {
+          "events": 7,
+          "fields": 16,
+          "sent": 7,
+          "unrecovered_after_feedback": 6,
+          "unrecovered_total": 6
+        },
+        "B": {
+          "events": 10,
+          "fields": 22,
+          "sent": 10,
+          "unrecovered_after_feedback": 2,
+          "unrecovered_total": 2
+        },
+        "C": {
+          "events": 26,
+          "fields": 43,
+          "sent": 26,
+          "unrecovered_after_feedback": 15,
+          "unrecovered_total": 15
+        },
+        "D": {
+          "events": 6,
+          "fields": 6,
+          "sent": 6,
+          "unrecovered_after_feedback": 3,
+          "unrecovered_total": 3
+        },
+        "E": {
+          "events": 7,
+          "fields": 12,
+          "sent": 7,
+          "unrecovered_after_feedback": 5,
+          "unrecovered_total": 5
+        },
+        "F": {
+          "events": 2,
+          "fields": 2,
+          "sent": 2,
+          "unrecovered_after_feedback": 0,
+          "unrecovered_total": 0
+        }
+      },
+      "lost_fields": {
+        "通知": 2,
+        "占席": 22,
+        "处理": 18,
+        "复核": 13,
+        "催缴": 12
+      },
+      "unique_cases": 15
+    },
+    "print": {
+      "events": 73,
+      "fields": 74,
+      "sent": 71,
+      "unrecovered_after_feedback": 40,
+      "unrecovered_total": 40,
+      "overlapping": {
+        "A": {
+          "events": 17,
+          "fields": 17,
+          "sent": 15,
+          "unrecovered_after_feedback": 12,
+          "unrecovered_total": 12
+        },
+        "B": {
+          "events": 9,
+          "fields": 9,
+          "sent": 7,
+          "unrecovered_after_feedback": 5,
+          "unrecovered_total": 5
+        },
+        "C": {
+          "events": 62,
+          "fields": 63,
+          "sent": 62,
+          "unrecovered_after_feedback": 34,
+          "unrecovered_total": 34
+        },
+        "D": {
+          "events": 3,
+          "fields": 3,
+          "sent": 3,
+          "unrecovered_after_feedback": 0,
+          "unrecovered_total": 0
+        },
+        "E": {
+          "events": 10,
+          "fields": 10,
+          "sent": 10,
+          "unrecovered_after_feedback": 8,
+          "unrecovered_total": 8
+        },
+        "F": {
+          "events": 1,
+          "fields": 1,
+          "sent": 1,
+          "unrecovered_after_feedback": 1,
+          "unrecovered_total": 1
+        }
+      },
+      "lost_fields": {
+        "复核": 64,
+        "合格": 7,
+        "补印": 3
+      },
+      "unique_cases": 10
+    },
+    "all": {
+      "events": 111,
+      "fields": 141,
+      "sent": 109,
+      "unrecovered_after_feedback": 57,
+      "unrecovered_total": 57,
+      "overlapping": {
+        "A": {
+          "events": 24,
+          "fields": 33,
+          "sent": 22,
+          "unrecovered_after_feedback": 18,
+          "unrecovered_total": 18
+        },
+        "B": {
+          "events": 19,
+          "fields": 31,
+          "sent": 17,
+          "unrecovered_after_feedback": 7,
+          "unrecovered_total": 7
+        },
+        "C": {
+          "events": 88,
+          "fields": 106,
+          "sent": 88,
+          "unrecovered_after_feedback": 49,
+          "unrecovered_total": 49
+        },
+        "D": {
+          "events": 9,
+          "fields": 9,
+          "sent": 9,
+          "unrecovered_after_feedback": 3,
+          "unrecovered_total": 3
+        },
+        "E": {
+          "events": 17,
+          "fields": 22,
+          "sent": 17,
+          "unrecovered_after_feedback": 13,
+          "unrecovered_total": 13
+        },
+        "F": {
+          "events": 3,
+          "fields": 3,
+          "sent": 3,
+          "unrecovered_after_feedback": 1,
+          "unrecovered_total": 1
+        }
+      },
+      "lost_fields": {
+        "通知": 2,
+        "占席": 22,
+        "处理": 18,
+        "复核": 77,
+        "催缴": 12,
+        "合格": 7,
+        "补印": 3
+      },
+      "unique_cases": 25
+    }
+  },
+  "events": {
+    "epoch-repeat/course-17-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 5,
+      "validation_correct": [
+        4,
+        7
+      ],
+      "validation_lost": {
+        "21": [
+          "通知"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "2": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D07",
+          "family": "course-1",
+          "receipts_parent_child_final": [
+            19,
+            46,
+            204
+          ],
+          "values_parent_child_final": {
+            "通知": [
+              true,
+              false,
+              true
+            ]
+          },
+          "lost": [
+            "通知"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "F"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            22,
+            49,
+            207
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              false
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "候补"
+            ]
+          },
+          "lost": [
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/course-17-B-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 5,
+      "validation_correct": [
+        7,
+        10
+      ],
+      "validation_lost": {
+        "23": [
+          "占席",
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "3": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ]
+      },
+      "rows": [
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            49,
+            87,
+            207
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "免修候补无需复核"
+          ]
+        },
+        {
+          "case": "D18",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            57,
+            95,
+            215
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/course-41-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 5,
+      "validation_correct": [
+        4,
+        6
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D02",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            14,
+            40,
+            196
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              false,
+              true,
+              true
+            ],
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            22,
+            48,
+            204
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/course-41-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 4,
+      "validation_correct": [
+        4,
+        7
+      ],
+      "validation_lost": {
+        "30": [
+          "占席",
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "2": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            15,
+            40,
+            154
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D09",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            21,
+            46,
+            160
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/course-41-B-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 4,
+      "validation_correct": [
+        7,
+        8
+      ],
+      "validation_lost": {
+        "28": [
+          "复核"
+        ],
+        "32": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "3": [
+          108,
+          109,
+          110,
+          111,
+          112,
+          113
+        ]
+      },
+      "rows": [
+        {
+          "case": "D06",
+          "family": "course-1",
+          "receipts_parent_child_final": [
+            43,
+            81,
+            157
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D08",
+          "family": "course-1",
+          "receipts_parent_child_final": [
+            45,
+            83,
+            159
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            48,
+            86,
+            162
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "D",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "免修就复核，含补件和撤销"
+          ]
+        }
+      ]
+    },
+    "epoch-repeat/course-41-B-4-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 4,
+      "retained": 4,
+      "validation_correct": [
+        8,
+        10
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "4": [
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        "5": [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      },
+      "rows": [
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            85,
+            161,
+            161
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 5,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/course-41-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 2,
+      "validation_correct": [
+        4,
+        7
+      ],
+      "validation_lost": {
+        "30": [
+          "占席",
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            80
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D17",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            29,
+            55,
+            94
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-17-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 3,
+      "validation_correct": [
+        0,
+        5
+      ],
+      "validation_lost": {
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            121
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            122
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            129
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            131
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            132
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-17-A-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 3,
+      "validation_correct": [
+        5,
+        8
+      ],
+      "validation_lost": {
+        "27": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "3": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            47,
+            86,
+            127
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            50,
+            89,
+            130
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-17-A-3-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 3,
+      "retained": 3,
+      "validation_correct": [
+        8,
+        9
+      ],
+      "validation_lost": {
+        "28": [
+          "动作"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "3": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ],
+        "4": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            86,
+            127,
+            127
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              8,
+              9,
+              9
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [
+            "合格"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 4,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            89,
+            130,
+            130
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              35,
+              33,
+              33
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [
+            "合格"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 4,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-17-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 1,
+      "validation_correct": [
+        0,
+        6
+      ],
+      "validation_lost": {
+        "26": [
+          "动作",
+          "合格",
+          "补印"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ]
+      },
+      "rows": [
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            42
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "F"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            21,
+            47,
+            47
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            24,
+            50,
+            50
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-17-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 1,
+      "validation_correct": [
+        0,
+        7
+      ],
+      "validation_lost": {
+        "23": [
+          "动作",
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            41
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            42
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            21,
+            47,
+            47
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            24,
+            50,
+            50
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 4,
+      "validation_correct": [
+        0,
+        6
+      ],
+      "validation_lost": {
+        "24": [
+          "合格"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            163
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            164
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            21,
+            47,
+            169
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            24,
+            50,
+            172
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-A-4-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 4,
+      "retained": 4,
+      "validation_correct": [
+        6,
+        7
+      ],
+      "validation_lost": {
+        "31": [
+          "合格"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "4": [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
+        ],
+        "5": [
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201
+        ]
+      },
+      "rows": [
+        {
+          "case": "D16",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            54,
+            176,
+            176
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              24,
+              23,
+              23
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [
+            "合格"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 5,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 3,
+      "validation_correct": [
+        0,
+        4
+      ],
+      "validation_lost": {
+        "23": [
+          "动作",
+          "复核"
+        ],
+        "24": [
+          "复核"
+        ],
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            121
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            122
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            129
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            131
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            132
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 5,
+      "validation_correct": [
+        0,
+        6
+      ],
+      "validation_lost": {
+        "24": [
+          "复核"
+        ],
+        "26": [
+          "合格"
+        ],
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            252
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            253
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            260
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            262
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            263
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-C-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 5,
+      "validation_correct": [
+        6,
+        7
+      ],
+      "validation_lost": {
+        "24": [
+          "合格"
+        ],
+        "25": [
+          "动作",
+          "合格",
+          "补印"
+        ],
+        "27": [
+          "复核"
+        ],
+        "29": [
+          "补印"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "3": [
+          132,
+          133,
+          134,
+          135,
+          136,
+          137
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            47,
+            88,
+            258
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            50,
+            91,
+            261
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            52,
+            93,
+            263
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              15,
+              0,
+              15
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": null,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-C-4-ordinary": {
+      "parent": 2,
+      "parent_version": 4,
+      "candidate": 4,
+      "retained": 5,
+      "validation_correct": [
+        7,
+        8
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "4": [
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          249
+        ]
+      },
+      "rows": [
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            125,
+            190,
+            263
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              15,
+              0,
+              15
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": null,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-repeat/print-41-C-4-slow": {
+      "parent": 4,
+      "parent_version": 6,
+      "candidate": 5,
+      "retained": 5,
+      "validation_correct": [
+        8,
+        9
+      ],
+      "validation_lost": {
+        "24": [
+          "复核"
+        ],
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "4": [
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          249
+        ],
+        "5": [
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288
+        ]
+      },
+      "rows": [
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            189,
+            262,
+            262
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "slow",
+          "next_failure_step": 5,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            190,
+            263,
+            263
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "slow",
+          "next_failure_step": 5,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/course-17-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 1,
+      "validation_correct": [
+        4,
+        7
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D02",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            14,
+            40,
+            40
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              false,
+              true,
+              true
+            ],
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            22,
+            48,
+            48
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/course-41-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 3,
+      "validation_correct": [
+        5,
+        8
+      ],
+      "validation_lost": {
+        "30": [
+          "占席",
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            116
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ],
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "有资格但未免修就不复核，限有席位",
+            "只复核已进入录取或候补的免修生"
+          ]
+        },
+        {
+          "case": "D17",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            29,
+            55,
+            130
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D06",
+          "family": "course-1",
+          "receipts_parent_child_final": [
+            18,
+            44,
+            119
+          ],
+          "values_parent_child_final": {
+            "处理": [
+              "补件",
+              "候补",
+              "补件"
+            ]
+          },
+          "lost": [
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D19",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            31,
+            57,
+            132
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "E",
+            "F"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "有资格但未免修就不复核，限有席位",
+            "只复核已进入录取或候补的免修生"
+          ]
+        }
+      ]
+    },
+    "epoch-pairs/course-41-A-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 3,
+      "validation_correct": [
+        8,
+        9
+      ],
+      "validation_lost": {
+        "25": [
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ],
+        "3": [
+          109,
+          110,
+          111,
+          112,
+          113
+        ]
+      },
+      "rows": [
+        {
+          "case": "D11",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            49,
+            87,
+            124
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "免修就复核，含补件和撤销"
+          ]
+        }
+      ]
+    },
+    "epoch-pairs/course-41-A-3-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 3,
+      "retained": 3,
+      "validation_correct": [
+        9,
+        12
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "3": [
+          109,
+          110,
+          111,
+          112,
+          113
+        ],
+        "4": [
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ]
+      },
+      "rows": [
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            86,
+            123,
+            123
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              true
+            ],
+            "处理": [
+              "候补",
+              "录取",
+              "录取"
+            ]
+          },
+          "lost": [
+            "占席",
+            "处理"
+          ],
+          "still_lost": [
+            "占席",
+            "处理"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 4,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "资格满足且有余位就录取，含保留席"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D17",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            93,
+            130,
+            130
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 4,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D18",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            94,
+            131,
+            131
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 4,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D20",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            96,
+            133,
+            133
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 4,
+          "labels": [
+            "C",
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/course-41-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 4,
+      "validation_correct": [
+        4,
+        6
+      ],
+      "validation_lost": {
+        "30": [
+          "处理"
+        ],
+        "31": [
+          "占席"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            160
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              false
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "候补"
+            ],
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "催缴",
+            "处理",
+            "复核"
+          ],
+          "still_lost": [
+            "催缴",
+            "处理",
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "有资格但未免修就不复核，限有席位",
+            "只复核已进入录取或候补的免修生"
+          ]
+        },
+        {
+          "case": "D17",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            29,
+            55,
+            174
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D02",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            14,
+            40,
+            159
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D04",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            161
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D10",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            22,
+            48,
+            167
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D20",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            32,
+            58,
+            177
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/course-41-B-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 4,
+      "validation_correct": [
+        6,
+        7
+      ],
+      "validation_lost": {
+        "28": [
+          "通知"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "3": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      "rows": [
+        {
+          "case": "D05",
+          "family": "course-1",
+          "receipts_parent_child_final": [
+            43,
+            84,
+            162
+          ],
+          "values_parent_child_final": {
+            "通知": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "通知"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D19",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            57,
+            98,
+            176
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": [
+            "有资格但未免修就不复核，限有席位",
+            "只复核已进入录取或候补的免修生"
+          ]
+        }
+      ]
+    },
+    "epoch-pairs/course-41-B-4-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 4,
+      "retained": 4,
+      "validation_correct": [
+        7,
+        10
+      ],
+      "validation_lost": {
+        "27": [
+          "复核"
+        ],
+        "30": [
+          "占席"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "4": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "5": [
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            82,
+            160,
+            160
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [
+            "占席"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 5,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "course-2",
+          "receipts_parent_child_final": [
+            91,
+            169,
+            169
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [
+            "占席"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 5,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D19",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            98,
+            176,
+            176
+          ],
+          "values_parent_child_final": {
+            "占席": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "占席"
+          ],
+          "still_lost": [
+            "占席"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 5,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/course-41-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 3,
+      "validation_correct": [
+        4,
+        6
+      ],
+      "validation_lost": {
+        "29": [
+          "处理",
+          "通知"
+        ],
+        "30": [
+          "占席",
+          "处理"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "course-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            138
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D17",
+          "family": "course-4",
+          "receipts_parent_child_final": [
+            29,
+            55,
+            152
+          ],
+          "values_parent_child_final": {
+            "催缴": [
+              true,
+              false,
+              true
+            ],
+            "占席": [
+              true,
+              false,
+              true
+            ],
+            "处理": [
+              "录取",
+              "候补",
+              "录取"
+            ]
+          },
+          "lost": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 5,
+      "validation_correct": [
+        0,
+        7
+      ],
+      "validation_lost": {
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "2": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            40,
+            197
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            41,
+            198
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            48,
+            205
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-A-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 5,
+      "validation_correct": [
+        7,
+        8
+      ],
+      "validation_lost": {
+        "21": [
+          "复核"
+        ],
+        "24": [
+          "复核"
+        ],
+        "29": [
+          "复核",
+          "补印"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "3": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ]
+      },
+      "rows": [
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            50,
+            90,
+            207
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            51,
+            91,
+            208
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-A-5-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 5,
+      "retained": 5,
+      "validation_correct": [
+        8,
+        9
+      ],
+      "validation_lost": {
+        "26": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "5": [
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194
+        ],
+        "6": [
+          227,
+          228,
+          229,
+          230,
+          231,
+          232
+        ]
+      },
+      "rows": [
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            91,
+            208,
+            208
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              15,
+              19,
+              19
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [
+            "合格"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 6,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D18",
+          "family": "print-4",
+          "receipts_parent_child_final": [
+            95,
+            212,
+            212
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 6,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-B-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 4,
+      "validation_correct": [
+        0,
+        6
+      ],
+      "validation_lost": {
+        "24": [
+          "复核"
+        ],
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            156
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            157
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            164
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            166
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            167
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D16",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            28,
+            54,
+            169
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-B-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 4,
+      "validation_correct": [
+        6,
+        7
+      ],
+      "validation_lost": {
+        "29": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "3": [
+          112,
+          113,
+          114,
+          115
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            47,
+            88,
+            162
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ],
+            "补印": [
+              0,
+              6,
+              0
+            ]
+          },
+          "lost": [
+            "复核",
+            "补印"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            50,
+            91,
+            165
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-B-3-ordinary": {
+      "parent": 2,
+      "parent_version": 3,
+      "candidate": 3,
+      "retained": 4,
+      "validation_correct": [
+        7,
+        8
+      ],
+      "validation_lost": {
+        "29": [
+          "补印"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "3": [
+          112,
+          113,
+          114,
+          115
+        ],
+        "4": [
+          148,
+          149,
+          150,
+          151,
+          152,
+          153
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            88,
+            124,
+            162
+          ],
+          "values_parent_child_final": {
+            "合格": [
+              8,
+              9,
+              8
+            ]
+          },
+          "lost": [
+            "合格"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 4,
+          "labels": [
+            "A",
+            "B"
+          ],
+          "literal_conflicts": [
+            "直接扣缺页数加污点数，再加回已修复"
+          ],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D05",
+          "family": "print-1",
+          "receipts_parent_child_final": [
+            84,
+            120,
+            158
+          ],
+          "values_parent_child_final": {
+            "补印": [
+              8,
+              5,
+              8
+            ]
+          },
+          "lost": [
+            "补印"
+          ],
+          "still_lost": [],
+          "prior_analysis": "success",
+          "next_failure_step": 4,
+          "labels": [
+            "B"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-17-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 4,
+      "validation_correct": [
+        0,
+        6
+      ],
+      "validation_lost": {
+        "28": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            175
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            176
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            183
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            185
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            186
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D16",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            28,
+            54,
+            188
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D05",
+          "family": "print-1",
+          "receipts_parent_child_final": [
+            17,
+            43,
+            177
+          ],
+          "values_parent_child_final": {
+            "补印": [
+              8,
+              5,
+              8
+            ]
+          },
+          "lost": [
+            "补印"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "D"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-41-A-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 1,
+      "validation_correct": [
+        0,
+        7
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "rows": [
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            42
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            21,
+            47,
+            47
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            24,
+            50,
+            50
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-41-C-1-ordinary": {
+      "parent": null,
+      "parent_version": 1,
+      "candidate": 1,
+      "retained": 7,
+      "validation_correct": [
+        0,
+        2
+      ],
+      "validation_lost": {
+        "23": [
+          "复核"
+        ],
+        "28": [
+          "动作",
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "1": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            15,
+            41,
+            326
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "success",
+          "next_failure_step": 2,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        },
+        {
+          "case": "D04",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            16,
+            42,
+            327
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D11",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            23,
+            49,
+            334
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D13",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            25,
+            51,
+            336
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D14",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            26,
+            52,
+            337
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D16",
+          "family": "print-3",
+          "receipts_parent_child_final": [
+            28,
+            54,
+            339
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [],
+          "prior_analysis": "failure",
+          "next_failure_step": 2,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-41-C-2-ordinary": {
+      "parent": 1,
+      "parent_version": 2,
+      "candidate": 2,
+      "retained": 7,
+      "validation_correct": [
+        2,
+        7
+      ],
+      "validation_lost": {
+        "29": [
+          "复核"
+        ]
+      },
+      "optimizer_receipts_by_step": {
+        "2": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ],
+        "3": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134
+        ]
+      },
+      "rows": [
+        {
+          "case": "D09",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            47,
+            85,
+            332
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        },
+        {
+          "case": "D12",
+          "family": "print-2",
+          "receipts_parent_child_final": [
+            50,
+            88,
+            335
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              true,
+              false,
+              false
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "failure",
+          "next_failure_step": 3,
+          "labels": [
+            "C"
+          ],
+          "literal_conflicts": [],
+          "validation_blind_probes": []
+        }
+      ]
+    },
+    "epoch-pairs/print-41-C-4-slow": {
+      "parent": 2,
+      "parent_version": 4,
+      "candidate": 5,
+      "retained": 7,
+      "validation_correct": [
+        7,
+        10
+      ],
+      "validation_lost": {},
+      "optimizer_receipts_by_step": {
+        "4": [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          245
+        ],
+        "5": [
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284
+        ]
+      },
+      "rows": [
+        {
+          "case": "D03",
+          "family": "print-0",
+          "receipts_parent_child_final": [
+            111,
+            248,
+            326
+          ],
+          "values_parent_child_final": {
+            "复核": [
+              false,
+              true,
+              true
+            ]
+          },
+          "lost": [
+            "复核"
+          ],
+          "still_lost": [
+            "复核"
+          ],
+          "prior_analysis": "slow",
+          "next_failure_step": 5,
+          "labels": [
+            "A",
+            "C",
+            "E"
+          ],
+          "literal_conflicts": [
+            "发生补印就复核"
+          ],
+          "validation_blind_probes": [
+            "发生补印就复核",
+            "补印且净缺陷为零也都复核",
+            "未撤单时，有净缺陷或补印就复核"
+          ]
+        }
+      ]
+    }
+  }
+}

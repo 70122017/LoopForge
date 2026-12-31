@@ -1,0 +1,32 @@
+macOS arm64 / Python 3.13.9 / Node.js 22.23.2
+3edde32, independent checkout, local sandbox and mock provider
+LOOPFORGE_LOCAL_SANDBOX_TEST=1 .venv/bin/python -B -m pytest -v tests/integration/test_evaluation_*.py tests/unit/test_evaluation_comparison.py tests/integration/test_skill_dimensions.py tests/integration/test_harness_evaluation.py --tb=short
+tests/integration/test_evaluation_access.py: 11 passed
+tests/integration/test_evaluation_agents.py: 12 passed
+tests/integration/test_evaluation_archives.py: 30 passed
+tests/integration/test_evaluation_dispatch.py: 8 passed
+tests/integration/test_evaluation_job_receipts.py: 1 passed
+tests/integration/test_evaluation_jobs.py: 28 passed
+tests/integration/test_evaluation_pi_gateway.py: 20 passed
+tests/integration/test_evaluation_schedules.py: 13 passed
+tests/unit/test_evaluation_comparison.py: 14 passed
+tests/integration/test_skill_dimensions.py: 13 passed
+tests/integration/test_harness_evaluation.py: 17 passed
+======================= 167 passed in 418.09s (0:06:58) ========================
+
+db0ae8d, second independent checkout, pinned site and sandbox dependencies
+.venv/bin/python -m pip check
+No broken requirements found.
+benchmark_runs/nvcheck/nv/bin/python -m pip check
+No broken requirements found.
+.venv/bin/ruff check packages apps tests scripts
+All checks passed!
+.venv/bin/python -B -m pytest -q tests/integration/test_evaluation_delivery.py
+1 passed in 10.88s
+npm --prefix apps/web ci --offline --no-audit --no-fund
+npm --prefix apps/web run build
+✓ 63 modules transformed.
+dist/index.html                   0.60 kB │ gzip:  0.43 kB
+dist/assets/index-COCT84r0.css   21.66 kB │ gzip:  5.46 kB
+dist/assets/index-Dx3t_VbB.js   280.61 kB │ gzip: 97.25 kB
+✓ built in 1.02s

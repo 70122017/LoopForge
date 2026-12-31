@@ -1,0 +1,31 @@
+{
+  "goal": "逐单核对合同变更，特别关注审批权限、补正重提与抢修例外。保留棠河制造的完整规则、优先次序和七项输出口径。",
+  "critical": ["审核结论", "是否重新签批", "审批层级", "退回补充材料"],
+  "seed": 0,
+  "rounds": 4,
+  "target_limit": 160,
+  "edit_limit": 48,
+  "acceptance_limit": 120,
+  "acceptance_repeats": 1,
+  "session_limit": 744,
+  "arms": [
+    {"id":"direct", "target":"skill", "engine":"direct", "progress_feedback":true},
+    {"id":"skillopt_off", "target":"skill", "engine":"skillopt", "progress_feedback":false},
+    {"id":"skillopt_on", "target":"skill", "engine":"skillopt", "progress_feedback":true}
+  ],
+  "families": {
+    "装配车间冷却液采购批次":"train",
+    "质检科温控仪采购批次":"train",
+    "热处理炉阀组采购批次":"train",
+    "铸造线耐火砖采购批次":"train",
+    "涂装线喷头采购批次":"validation",
+    "试制间风机采购批次":"validation",
+    "工装库刀具采购批次":"validation",
+    "厂务部配电柜采购批次":"locked_test",
+    "焊接线防护罩采购批次":"locked_test",
+    "洁净区风阀采购批次":"locked_test",
+    "试验站变频器采购批次":"locked_test",
+    "车队轮胎采购批次":"locked_test",
+    "轧机组轴承采购批次":"locked_test"
+  }
+}

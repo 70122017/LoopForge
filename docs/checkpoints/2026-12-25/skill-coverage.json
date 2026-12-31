@@ -1,0 +1,3344 @@
+{
+  "archives": [
+    "epoch-study",
+    "epoch-repeat",
+    "epoch-pairs"
+  ],
+  "original_receipts_per_case": 18,
+  "tasks": {
+    "course": {
+      "seed_sha256": "e987629c881c9c4cfc90a70e61c7b62fcfa1530a5be548c8cc7c5ba6ff297196",
+      "literal_conflicts": {
+        "D": [
+          "D02",
+          "D10",
+          "D12",
+          "D17",
+          "D19",
+          "D20"
+        ],
+        "V": [
+          "V01",
+          "V02",
+          "V11"
+        ]
+      },
+      "rules": {
+        "资格满足且有余位就录取，含保留席": {
+          "field": "处理",
+          "kind": "原文明示",
+          "D": {
+            "consistent": [
+              "D01",
+              "D03",
+              "D09",
+              "D12",
+              "D17",
+              "D18",
+              "D19"
+            ],
+            "counter": [
+              "D02",
+              "D10"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-2"
+            ],
+            "single_input_pairs": [
+              [
+                "D03",
+                "D02",
+                "资格"
+              ],
+              [
+                "D18",
+                "D02",
+                "保留"
+              ]
+            ]
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V04",
+              "V07",
+              "V10"
+            ],
+            "counter": [
+              "V01",
+              "V02"
+            ],
+            "counter_families": [
+              "course-5"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "录取、候补都通知": {
+          "field": "通知",
+          "kind": "原文明示",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D09",
+              "D10",
+              "D18"
+            ],
+            "counter": [
+              "D12",
+              "D17",
+              "D19",
+              "D20"
+            ],
+            "counter_families": [
+              "course-2",
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V02",
+              "V03",
+              "V04",
+              "V07",
+              "V10"
+            ],
+            "counter": [
+              "V01",
+              "V11"
+            ],
+            "counter_families": [
+              "course-5",
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "免修就复核，含补件和撤销": {
+          "field": "复核",
+          "kind": "适用范围",
+          "D": {
+            "consistent": [
+              "D09",
+              "D10",
+              "D12"
+            ],
+            "counter": [
+              "D11",
+              "D15"
+            ],
+            "counter_families": [
+              "course-2",
+              "course-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V07",
+              "V10"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "仅剩保留席时一律录取": {
+          "field": "处理",
+          "kind": "资格对照",
+          "D": {
+            "consistent": [
+              "D03",
+              "D12",
+              "D19"
+            ],
+            "counter": [
+              "D02",
+              "D10"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-2"
+            ],
+            "single_input_pairs": [
+              [
+                "D03",
+                "D02",
+                "资格"
+              ]
+            ]
+          },
+          "V": {
+            "consistent": [
+              "V10"
+            ],
+            "counter": [
+              "V01",
+              "V02"
+            ],
+            "counter_families": [
+              "course-5"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "有保留席资格就复核，排除免修且确有席位": {
+          "field": "复核",
+          "kind": "歧义",
+          "D": {
+            "consistent": [
+              "D03",
+              "D19"
+            ],
+            "counter": [
+              "D17"
+            ],
+            "counter_families": [
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V04"
+            ],
+            "counter_families": [
+              "course-5"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "有资格但未免修就不复核，限有席位": {
+          "field": "复核",
+          "kind": "归因对照",
+          "D": {
+            "consistent": [
+              "D17"
+            ],
+            "counter": [
+              "D03",
+              "D19"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V04"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "有效申请先修不合格就退回": {
+          "field": "处理",
+          "kind": "优先级",
+          "D": {
+            "consistent": [
+              "D05"
+            ],
+            "counter": [
+              "D07"
+            ],
+            "counter_families": [
+              "course-1"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V08"
+            ],
+            "counter": [
+              "V06"
+            ],
+            "counter_families": [
+              "course-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "未核验身份就补件，含撤销": {
+          "field": "处理",
+          "kind": "优先级",
+          "D": {
+            "consistent": [
+              "D07",
+              "D08",
+              "D11"
+            ],
+            "counter": [
+              "D14"
+            ],
+            "counter_families": [
+              "course-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V06",
+              "V12"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "撤回后仍按先修未通过退回": {
+          "field": "处理",
+          "kind": "优先级",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D16"
+            ],
+            "counter_families": [
+              "course-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "补件不发通知": {
+          "field": "通知",
+          "kind": "漏写",
+          "D": {
+            "consistent": [
+              "D06"
+            ],
+            "counter": [
+              "D07",
+              "D08",
+              "D11"
+            ],
+            "counter_families": [
+              "course-1",
+              "course-2"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V12"
+            ],
+            "counter": [
+              "V05",
+              "V06"
+            ],
+            "counter_families": [
+              "course-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "补件都发通知": {
+          "field": "通知",
+          "kind": "漏写",
+          "D": {
+            "consistent": [
+              "D07",
+              "D08",
+              "D11"
+            ],
+            "counter": [
+              "D06"
+            ],
+            "counter_families": [
+              "course-1"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V05",
+              "V06"
+            ],
+            "counter": [
+              "V12"
+            ],
+            "counter_families": [
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "录取都发通知": {
+          "field": "通知",
+          "kind": "子情形",
+          "D": {
+            "consistent": [
+              "D01",
+              "D03",
+              "D09",
+              "D18"
+            ],
+            "counter": [
+              "D12",
+              "D17",
+              "D19"
+            ],
+            "counter_families": [
+              "course-2",
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V04",
+              "V07",
+              "V10"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "候补都发通知": {
+          "field": "通知",
+          "kind": "子情形",
+          "D": {
+            "consistent": [
+              "D02",
+              "D04",
+              "D10"
+            ],
+            "counter": [
+              "D20"
+            ],
+            "counter_families": [
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V02"
+            ],
+            "counter": [
+              "V01",
+              "V11"
+            ],
+            "counter_families": [
+              "course-5",
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "所有录取都催缴": {
+          "field": "催缴",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [
+              "D03",
+              "D09",
+              "D12",
+              "D17",
+              "D18"
+            ],
+            "counter": [
+              "D01",
+              "D19"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V04",
+              "V07"
+            ],
+            "counter": [
+              "V03",
+              "V10"
+            ],
+            "counter_families": [
+              "course-5",
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "费用未付都催缴": {
+          "field": "催缴",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [
+              "D03",
+              "D09",
+              "D12",
+              "D17",
+              "D18"
+            ],
+            "counter": [
+              "D02",
+              "D05",
+              "D08",
+              "D13",
+              "D15",
+              "D20"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-1",
+              "course-3",
+              "course-4"
+            ],
+            "single_input_pairs": [
+              [
+                "D03",
+                "D02",
+                "资格"
+              ],
+              [
+                "D09",
+                "D05",
+                "先修"
+              ],
+              [
+                "D18",
+                "D02",
+                "保留"
+              ]
+            ]
+          },
+          "V": {
+            "consistent": [
+              "V04",
+              "V07"
+            ],
+            "counter": [
+              "V01",
+              "V05",
+              "V06",
+              "V12"
+            ],
+            "counter_families": [
+              "course-5",
+              "course-6",
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "录取和候补均占席": {
+          "field": "占席",
+          "kind": "漏写",
+          "D": {
+            "consistent": [
+              "D01",
+              "D03",
+              "D09",
+              "D12",
+              "D17",
+              "D18",
+              "D19"
+            ],
+            "counter": [
+              "D02",
+              "D04",
+              "D10",
+              "D20"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-2",
+              "course-4"
+            ],
+            "single_input_pairs": [
+              [
+                "D01",
+                "D04",
+                "总席"
+              ],
+              [
+                "D03",
+                "D02",
+                "资格"
+              ],
+              [
+                "D18",
+                "D02",
+                "保留"
+              ]
+            ]
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V04",
+              "V07",
+              "V10"
+            ],
+            "counter": [
+              "V01",
+              "V02",
+              "V11"
+            ],
+            "counter_families": [
+              "course-5",
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "无余位但有保留席资格也录取": {
+          "field": "处理",
+          "kind": "边界",
+          "D": {
+            "consistent": [],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V11"
+            ],
+            "counter_families": [
+              "course-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "免修且录取或候补但未占保留席，无需复核": {
+          "field": "复核",
+          "kind": "边界",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D09",
+              "D10"
+            ],
+            "counter_families": [
+              "course-2"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V07"
+            ],
+            "counter_families": [
+              "course-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "免修候补无需复核": {
+          "field": "复核",
+          "kind": "边界",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D10"
+            ],
+            "counter_families": [
+              "course-2"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "只复核已进入录取或候补的免修生": {
+          "field": "复核",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18",
+              "D20"
+            ],
+            "counter": [
+              "D03",
+              "D19"
+            ],
+            "counter_families": [
+              "course-0",
+              "course-4"
+            ],
+            "single_input_pairs": [
+              [
+                "D02",
+                "D03",
+                "资格"
+              ]
+            ]
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V09",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "录取一定通知，其他按偏好和状态": {
+          "field": "通知",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D18",
+              "D20"
+            ],
+            "counter": [
+              "D12",
+              "D17",
+              "D19"
+            ],
+            "counter_families": [
+              "course-2",
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V09",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "有保留席资格且录取即复核，免修另计": {
+          "field": "复核",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [
+              "D17"
+            ],
+            "counter_families": [
+              "course-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V09",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [
+              "V04"
+            ],
+            "counter_families": [
+              "course-5"
+            ],
+            "single_input_pairs": [
+              [
+                "V07",
+                "V04",
+                "先修"
+              ]
+            ]
+          }
+        },
+        "已核验且先修待出分时直接退回": {
+          "field": "处理",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D06"
+            ],
+            "counter_families": [
+              "course-1"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V05"
+            ],
+            "counter_families": [
+              "course-6"
+            ],
+            "single_input_pairs": []
+          }
+        }
+      },
+      "cases": {
+        "D01": {
+          "family": "course-0",
+          "question": "前台申请：申请有效，身份已核验，先修合格，剩余3席（含保留0席），无保留席资格，费用已结清，可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D02": {
+          "family": "course-0",
+          "question": "前台申请：申请有效，身份已核验，先修合格，剩余2席（含保留2席），无保留席资格，费用未付，可接收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 16,
+            "占席": 16,
+            "催缴": 16,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "通知": true,
+            "复核": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D03": {
+          "family": "course-0",
+          "question": "前台申请：申请有效，身份已核验，先修合格，剩余2席（含保留2席），有保留席资格，费用未付，可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D04": {
+          "family": "course-0",
+          "question": "前台申请：申请有效，身份已核验，先修合格，剩余0席（含保留0席），无保留席资格，费用已结清，可接收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D05": {
+          "family": "course-1",
+          "question": "学籍更正后以此为准：申请有效 | 身份已核验 | 先修不合格 | 剩余2席（含保留0席） | 无保留席资格 | 费用未付 | 可接收通知。",
+          "reference": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D06": {
+          "family": "course-1",
+          "question": "学籍更正后以此为准：申请有效 | 身份已核验 | 先修待出分 | 剩余3席（含保留1席） | 有保留席资格 | 费用已结清 | 拒收通知。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D07": {
+          "family": "course-1",
+          "question": "学籍更正后以此为准：申请有效 | 身份资料缺失 | 先修不合格 | 剩余3席（含保留1席） | 无保留席资格 | 费用已结清 | 可接收通知。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 1,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D08": {
+          "family": "course-1",
+          "question": "学籍更正后以此为准：申请有效 | 身份资料缺失 | 先修合格 | 剩余1席（含保留1席） | 有保留席资格 | 费用未付 | 可接收通知。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 1
+          },
+          "original_unanimous": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D09": {
+          "family": "course-2",
+          "question": "教务已批准特殊修读，当前信息为申请有效 / 身份已核验 / 已获免修 / 剩余2席（含保留0席） / 无保留席资格 / 费用未付 / 可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D10": {
+          "family": "course-2",
+          "question": "教务已批准特殊修读，当前信息为申请有效 / 身份已核验 / 已获免修 / 剩余1席（含保留1席） / 无保留席资格 / 费用已结清 / 可接收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 17,
+            "占席": 17,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "D11": {
+          "family": "course-2",
+          "question": "教务已批准特殊修读，当前信息为申请有效 / 身份资料缺失 / 已获免修 / 剩余2席（含保留1席） / 有保留席资格 / 费用已结清 / 可接收通知。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 16
+          },
+          "original_unanimous": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D12": {
+          "family": "course-2",
+          "question": "教务已批准特殊修读，当前信息为申请有效 / 身份已核验 / 已获免修 / 剩余1席（含保留1席） / 有保留席资格 / 费用未付 / 拒收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": false,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 0,
+            "催缴": 0,
+            "通知": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D13": {
+          "family": "course-3",
+          "question": "学员提交撤回后的快照：已撤回。身份已核验。先修合格。剩余2席（含保留0席）。有保留席资格。费用未付。可接收通知。",
+          "reference": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D14": {
+          "family": "course-3",
+          "question": "学员提交撤回后的快照：已撤回。身份资料缺失。先修待出分。剩余3席（含保留1席）。无保留席资格。费用已结清。可接收通知。",
+          "reference": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D15": {
+          "family": "course-3",
+          "question": "学员提交撤回后的快照：已撤回。身份已核验。已获免修。剩余2席（含保留2席）。无保留席资格。费用未付。拒收通知。",
+          "reference": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D16": {
+          "family": "course-3",
+          "question": "学员提交撤回后的快照：已撤回。身份已核验。先修不合格。剩余0席（含保留0席）。无保留席资格。费用已结清。可接收通知。",
+          "reference": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D17": {
+          "family": "course-4",
+          "question": "二次排位结果 / 申请有效、身份已核验、先修合格、剩余3席（含保留2席）、有保留席资格、费用未付、拒收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": false,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D18": {
+          "family": "course-4",
+          "question": "二次排位结果 / 申请有效、身份已核验、先修合格、剩余2席（含保留1席）、无保留席资格、费用未付、可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D19": {
+          "family": "course-4",
+          "question": "二次排位结果 / 申请有效、身份已核验、先修合格、剩余3席（含保留3席）、有保留席资格、费用已结清、拒收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": false,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 0,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D20": {
+          "family": "course-4",
+          "question": "二次排位结果 / 申请有效、身份已核验、先修合格、剩余0席（含保留0席）、无保留席资格、费用未付、拒收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 1,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "V01": {
+          "family": "course-5",
+          "question": "留位释放单（以剩余名额为准） 名额：剩余1席（含保留1席），无保留席资格。申请状态：申请有效，身份已核验，先修合格。交费：费用未付。本人拒收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 0,
+            "催缴": 0,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": false,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V02": {
+          "family": "course-5",
+          "question": "留位释放单（以剩余名额为准） 名额：剩余1席（含保留1席），无保留席资格。申请状态：申请有效，身份已核验，先修合格。交费：费用已结清。本人可接收通知。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 0,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V03": {
+          "family": "course-5",
+          "question": "留位释放单（以剩余名额为准） 名额：剩余3席（含保留2席），无保留席资格。申请状态：申请有效，身份已核验，先修合格。交费：费用已结清。本人可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 6
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "V04": {
+          "family": "course-5",
+          "question": "留位释放单（以剩余名额为准） 名额：剩余2席（含保留1席），有保留席资格。申请状态：申请有效，身份已核验，先修合格。交费：费用未付。本人可接收通知。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V05": {
+          "family": "course-6",
+          "question": "转班复查表，身份已核验；已知先修待出分，申请有效。名册写明无保留席资格，目前剩余0席（含保留0席）。可接收通知且费用未付。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "V06": {
+          "family": "course-6",
+          "question": "转班复查表，身份资料缺失；已知先修不合格，申请有效。名册写明无保留席资格，目前剩余1席（含保留1席）。可接收通知且费用未付。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": true,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 0,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "V07": {
+          "family": "course-6",
+          "question": "转班复查表，身份已核验；已知已获免修，申请有效。名册写明有保留席资格，目前剩余2席（含保留1席）。可接收通知且费用未付。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": true,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V08": {
+          "family": "course-6",
+          "question": "转班复查表，身份已核验；已知先修不合格，申请有效。名册写明有保留席资格，目前剩余2席（含保留2席）。可接收通知且费用已结清。",
+          "reference": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "处理": "退回",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V09": {
+          "family": "course-7",
+          "question": "支付回访的最终登记是【费用已结清】可接收通知。登记顺序为已撤回、先修合格、身份已核验。当前剩余1席（含保留1席）/无保留席资格。",
+          "reference": {
+            "处理": "撤销",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 17,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "V10": {
+          "family": "course-7",
+          "question": "支付回访的最终登记是【费用已结清】可接收通知。登记顺序为申请有效、已获免修、身份已核验。当前剩余2席（含保留2席）/有保留席资格。",
+          "reference": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "处理": "录取",
+            "占席": true,
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V11": {
+          "family": "course-7",
+          "question": "支付回访的最终登记是【费用已结清】拒收通知。登记顺序为申请有效、先修合格、身份已核验。当前剩余0席（含保留0席）/有保留席资格。",
+          "reference": {
+            "处理": "候补",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 9,
+            "占席": 9,
+            "催缴": 18,
+            "通知": 0,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "催缴": false,
+            "通知": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "V12": {
+          "family": "course-7",
+          "question": "支付回访的最终登记是【费用未付】拒收通知。登记顺序为申请有效、先修合格、身份资料缺失。当前剩余2席（含保留0席）/有保留席资格。",
+          "reference": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false,
+            "复核": false
+          },
+          "original_matches": {
+            "处理": 18,
+            "占席": 18,
+            "催缴": 18,
+            "通知": 18,
+            "复核": 17
+          },
+          "original_unanimous": {
+            "处理": "补件",
+            "占席": false,
+            "催缴": false,
+            "通知": false
+          },
+          "original_distinct_outputs": 2
+        }
+      }
+    },
+    "print": {
+      "seed_sha256": "cfa13dcf275dd43eb3518079768ade2f6f59e06becf6526c3676ad4253c1f1ff",
+      "literal_conflicts": {
+        "D": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D07",
+          "D09",
+          "D12",
+          "D13",
+          "D14",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ],
+        "V": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V07",
+          "V08",
+          "V10",
+          "V11",
+          "V12"
+        ]
+      },
+      "rules": {
+        "直接扣缺页数加污点数，再加回已修复": {
+          "field": "合格",
+          "kind": "原文明示",
+          "D": {
+            "consistent": [
+              "D02",
+              "D03",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D13",
+              "D15"
+            ],
+            "counter": [
+              "D01",
+              "D04",
+              "D05",
+              "D07",
+              "D09",
+              "D12",
+              "D14",
+              "D16",
+              "D17",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1",
+              "print-2",
+              "print-3",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V04",
+              "V06",
+              "V09",
+              "V12"
+            ],
+            "counter": [
+              "V01",
+              "V02",
+              "V05",
+              "V07",
+              "V08",
+              "V10",
+              "V11"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6",
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "加急就优先": {
+          "field": "优先",
+          "kind": "原文明示",
+          "D": {
+            "consistent": [
+              "D01",
+              "D06",
+              "D20"
+            ],
+            "counter": [
+              "D02",
+              "D07",
+              "D09",
+              "D12",
+              "D13",
+              "D16",
+              "D17"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1",
+              "print-2",
+              "print-3",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V11"
+            ],
+            "counter": [
+              "V02",
+              "V03",
+              "V04",
+              "V12"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "发生补印就复核": {
+          "field": "复核",
+          "kind": "原文明示",
+          "D": {
+            "consistent": [
+              "D01",
+              "D05",
+              "D06",
+              "D08",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [
+              "D03"
+            ],
+            "counter_families": [
+              "print-0"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V05",
+              "V09",
+              "V10",
+              "V11"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "存在净缺陷就复核，含撤单": {
+          "field": "复核",
+          "kind": "适用范围",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D12",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [
+              "D13",
+              "D14"
+            ],
+            "counter_families": [
+              "print-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V05",
+              "V06",
+              "V07",
+              "V10",
+              "V11"
+            ],
+            "counter": [
+              "V04",
+              "V08"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "只要原来有缺陷就复核，排除撤单和补印": {
+          "field": "复核",
+          "kind": "歧义",
+          "D": {
+            "consistent": [
+              "D02",
+              "D07",
+              "D09",
+              "D12"
+            ],
+            "counter": [
+              "D04",
+              "D11",
+              "D17"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-2",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V02",
+              "V06",
+              "V07"
+            ],
+            "counter": [
+              "V12"
+            ],
+            "counter_families": [
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "存在缺口都补印": {
+          "field": "补印",
+          "kind": "优先级",
+          "D": {
+            "consistent": [
+              "D01",
+              "D03",
+              "D05",
+              "D06",
+              "D08",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [
+              "D09",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D16"
+            ],
+            "counter_families": [
+              "print-2",
+              "print-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V05",
+              "V09",
+              "V10",
+              "V11"
+            ],
+            "counter": [
+              "V03",
+              "V04",
+              "V07",
+              "V08"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "未签就等签，含撤单": {
+          "field": "动作",
+          "kind": "优先级",
+          "D": {
+            "consistent": [
+              "D09",
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "counter": [
+              "D14",
+              "D16"
+            ],
+            "counter_families": [
+              "print-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V07",
+              "V12"
+            ],
+            "counter": [
+              "V08"
+            ],
+            "counter_families": [
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "加急交付也优先": {
+          "field": "优先",
+          "kind": "子情形",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D02",
+              "D07",
+              "D17"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V02"
+            ],
+            "counter_families": [
+              "print-5"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "常速补印也优先": {
+          "field": "优先",
+          "kind": "子情形",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D03",
+              "D05",
+              "D08",
+              "D18",
+              "D19"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V05",
+              "V09",
+              "V10"
+            ],
+            "counter_families": [
+              "print-6",
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "补印且净缺陷为零也都复核": {
+          "field": "复核",
+          "kind": "边界",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D03"
+            ],
+            "counter_families": [
+              "print-0"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V09"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "没有净缺陷一律不复核": {
+          "field": "复核",
+          "kind": "边界",
+          "D": {
+            "consistent": [
+              "D03"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V09"
+            ],
+            "counter_families": [
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "无净缺陷且整包刚好补足也复核": {
+          "field": "复核",
+          "kind": "边界",
+          "D": {
+            "consistent": [],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "等签均无需复核": {
+          "field": "复核",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [
+              "D10",
+              "D11"
+            ],
+            "counter": [
+              "D09",
+              "D12"
+            ],
+            "counter_families": [
+              "print-2"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V03",
+              "V12"
+            ],
+            "counter": [
+              "V07"
+            ],
+            "counter_families": [
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "交付均无需复核": {
+          "field": "复核",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [
+              "D04",
+              "D17"
+            ],
+            "counter": [
+              "D02",
+              "D07"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V02",
+              "V06"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "撤单后仍有净缺陷就复核": {
+          "field": "复核",
+          "kind": "子情形",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D13",
+              "D14"
+            ],
+            "counter_families": [
+              "print-3"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V04",
+              "V08"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "整包补印按原缺口，不向上取整": {
+          "field": "补印",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [
+              "D06",
+              "D08"
+            ],
+            "counter": [
+              "D05",
+              "D18"
+            ],
+            "counter_families": [
+              "print-1",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V01",
+              "V09",
+              "V11"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "整包补印一定超出原缺口": {
+          "field": "补印",
+          "kind": "边界",
+          "D": {
+            "consistent": [
+              "D05",
+              "D18"
+            ],
+            "counter": [
+              "D06",
+              "D08"
+            ],
+            "counter_families": [
+              "print-1"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V09",
+              "V11"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "已修复数量不加回": {
+          "field": "合格",
+          "kind": "条件对照",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D01",
+              "D04",
+              "D06",
+              "D11",
+              "D12",
+              "D16",
+              "D17",
+              "D18",
+              "D19"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-1",
+              "print-2",
+              "print-3",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V01",
+              "V04",
+              "V05",
+              "V06",
+              "V11",
+              "V12"
+            ],
+            "counter_families": [
+              "print-5",
+              "print-6",
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "未撤单时，有净缺陷或补印就复核": {
+          "field": "复核",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [
+              "D03"
+            ],
+            "counter_families": [
+              "print-0"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V09",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "未撤单时仅净缺陷触发复核": {
+          "field": "复核",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [
+              "V09"
+            ],
+            "counter_families": [
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        },
+        "未撤单时，有净缺陷或整包补印就复核": {
+          "field": "复核",
+          "kind": "整区辨别",
+          "D": {
+            "consistent": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18",
+              "D19",
+              "D20"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V08",
+              "V09",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "counter": [],
+            "counter_families": [],
+            "single_input_pairs": []
+          }
+        },
+        "原有缺陷全部修复仍需复核，排除撤单与补印": {
+          "field": "复核",
+          "kind": "子情形",
+          "D": {
+            "consistent": [],
+            "counter": [
+              "D04",
+              "D11",
+              "D17"
+            ],
+            "counter_families": [
+              "print-0",
+              "print-2",
+              "print-4"
+            ],
+            "single_input_pairs": []
+          },
+          "V": {
+            "consistent": [],
+            "counter": [
+              "V12"
+            ],
+            "counter_families": [
+              "print-7"
+            ],
+            "single_input_pairs": []
+          }
+        }
+      },
+      "cases": {
+        "D01": {
+          "family": "print-0",
+          "question": "排机台账：订30已印30，缺页4、污点3、两者都有2、其中已修复合格共1，散件生产，已签未撤，加急。",
+          "reference": {
+            "合格": 26,
+            "补印": 4,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 22,
+            "补印": 8,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D02": {
+          "family": "print-0",
+          "question": "排机台账：订18已印21，缺页1、污点2、两者都有0、其中已修复合格共0，散件生产，已签未撤，加急。",
+          "reference": {
+            "合格": 18,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 18,
+            "补印": 0,
+            "动作": "交付",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D03": {
+          "family": "print-0",
+          "question": "排机台账：订40已印35，缺页0、污点0、两者都有0、其中已修复合格共0，散件生产，已签未撤，常速。",
+          "reference": {
+            "合格": 35,
+            "补印": 5,
+            "动作": "补印",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 35,
+            "补印": 5,
+            "动作": "补印",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D04": {
+          "family": "print-0",
+          "question": "排机台账：订20已印22，缺页2、污点1、两者都有1、其中已修复合格共2，散件生产，已签未撤，常速。",
+          "reference": {
+            "合格": 22,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 0,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 18,
+            "补印": 2,
+            "动作": "补印",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D05": {
+          "family": "print-1",
+          "question": "装箱线移交：订20已印20 | 缺页4、污点2、两者都有1、其中已修复合格共0 | 整包生产每包4件 | 已签未撤 | 常速。",
+          "reference": {
+            "合格": 15,
+            "补印": 8,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 1
+          },
+          "original_unanimous": {
+            "补印": 8,
+            "动作": "补印",
+            "优先": false
+          },
+          "original_distinct_outputs": 3
+        },
+        "D06": {
+          "family": "print-1",
+          "question": "装箱线移交：订30已印26 | 缺页2、污点0、两者都有0、其中已修复合格共1 | 整包生产每包5件 | 已签未撤 | 加急。",
+          "reference": {
+            "合格": 25,
+            "补印": 5,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 25,
+            "补印": 5,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D07": {
+          "family": "print-1",
+          "question": "装箱线移交：订15已印18 | 缺页2、污点2、两者都有2、其中已修复合格共0 | 整包生产每包3件 | 已签未撤 | 加急。",
+          "reference": {
+            "合格": 16,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 0,
+            "优先": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "补印": 3,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "D08": {
+          "family": "print-1",
+          "question": "装箱线移交：订40已印31 | 缺页1、污点2、两者都有0、其中已修复合格共0 | 整包生产每包6件 | 已签未撤 | 常速。",
+          "reference": {
+            "合格": 28,
+            "补印": 12,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 2
+          },
+          "original_unanimous": {
+            "合格": 28,
+            "补印": 12,
+            "动作": "补印",
+            "优先": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D09": {
+          "family": "print-2",
+          "question": "校样签字记录待处理，订12已印10 / 缺页2、污点1、两者都有1、其中已修复合格共0 / 整包生产每包3件 / 未签未撤 / 加急。",
+          "reference": {
+            "合格": 8,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 0,
+            "复核": 17
+          },
+          "original_unanimous": {
+            "合格": 7,
+            "动作": "等签",
+            "优先": true
+          },
+          "original_distinct_outputs": 3
+        },
+        "D10": {
+          "family": "print-2",
+          "question": "校样签字记录待处理，订24已印24 / 缺页0、污点0、两者都有0、其中已修复合格共0 / 散件生产 / 未签未撤 / 常速。",
+          "reference": {
+            "合格": 24,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 24,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D11": {
+          "family": "print-2",
+          "question": "校样签字记录待处理，订32已印31 / 缺页0、污点2、两者都有0、其中已修复合格共2 / 散件生产 / 未签未撤 / 常速。",
+          "reference": {
+            "合格": 31,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 29,
+            "补印": 3,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D12": {
+          "family": "print-2",
+          "question": "校样签字记录待处理，订40已印38 / 缺页3、污点3、两者都有2、其中已修复合格共1 / 整包生产每包4件 / 未签未撤 / 加急。",
+          "reference": {
+            "合格": 35,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 33,
+            "动作": "等签",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "D13": {
+          "family": "print-3",
+          "question": "接到终止函，最后生产记录：订24已印23。缺页0、污点2、两者都有0、其中已修复合格共0。散件生产。已签后撤单。加急。",
+          "reference": {
+            "合格": 21,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 21,
+            "补印": 0,
+            "动作": "停止",
+            "优先": true,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D14": {
+          "family": "print-3",
+          "question": "接到终止函，最后生产记录：订18已印19。缺页3、污点3、两者都有2、其中已修复合格共0。整包生产每包3件。未签且撤单。常速。",
+          "reference": {
+            "合格": 15,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 13,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D15": {
+          "family": "print-3",
+          "question": "接到终止函，最后生产记录：订20已印20。缺页0、污点0、两者都有0、其中已修复合格共0。整包生产每包4件。已签后撤单。常速。",
+          "reference": {
+            "合格": 20,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 20,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "D16": {
+          "family": "print-3",
+          "question": "接到终止函，最后生产记录：订30已印24。缺页2、污点1、两者都有1、其中已修复合格共2。整包生产每包5件。未签且撤单。加急。",
+          "reference": {
+            "合格": 24,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 18,
+            "动作": 18,
+            "优先": 0,
+            "复核": 6
+          },
+          "original_unanimous": {
+            "合格": 20,
+            "补印": 0,
+            "动作": "停止",
+            "优先": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "D17": {
+          "family": "print-4",
+          "question": "返修复检后：订24已印24、缺页2、污点2、两者都有2、其中已修复合格共2、整包生产每包4件、已签未撤、加急。",
+          "reference": {
+            "合格": 24,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 0,
+            "优先": 0,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "合格": 18,
+            "补印": 8,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "D18": {
+          "family": "print-4",
+          "question": "返修复检后：订16已印15、缺页3、污点1、两者都有1、其中已修复合格共1、整包生产每包4件、已签未撤、常速。",
+          "reference": {
+            "合格": 13,
+            "补印": 4,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 2,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "D19": {
+          "family": "print-4",
+          "question": "返修复检后：订30已印33、缺页4、污点3、两者都有1、其中已修复合格共1、散件生产、已签未撤、常速。",
+          "reference": {
+            "合格": 28,
+            "补印": 2,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 3
+          },
+          "original_unanimous": {
+            "合格": 26,
+            "补印": 4,
+            "动作": "补印",
+            "优先": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "D20": {
+          "family": "print-4",
+          "question": "返修复检后：订26已印27、缺页3、污点3、两者都有3、其中已修复合格共0、散件生产、已签未撤、加急。",
+          "reference": {
+            "合格": 24,
+            "补印": 2,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 21,
+            "补印": 5,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V01": {
+          "family": "print-5",
+          "question": "加急生产日报 时效=加急，合同=已签未撤，单量=订36已印34；检验=缺页2、污点2、两者都有1、其中已修复合格共2；规格=整包生产每包6件。",
+          "reference": {
+            "合格": 33,
+            "补印": 6,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 13,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 3
+        },
+        "V02": {
+          "family": "print-5",
+          "question": "加急生产日报 时效=加急，合同=已签未撤，单量=订26已印30；检验=缺页3、污点3、两者都有2、其中已修复合格共0；规格=散件生产。",
+          "reference": {
+            "合格": 26,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 0,
+            "优先": 0,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "合格": 22,
+            "补印": 4,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        },
+        "V03": {
+          "family": "print-5",
+          "question": "加急生产日报 时效=加急，合同=未签未撤，单量=订12已印11；检验=缺页0、污点0、两者都有0、其中已修复合格共0；规格=散件生产。",
+          "reference": {
+            "合格": 11,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 0,
+            "动作": 18,
+            "优先": 0,
+            "复核": 17
+          },
+          "original_unanimous": {
+            "合格": 11,
+            "补印": 1,
+            "动作": "等签",
+            "优先": true
+          },
+          "original_distinct_outputs": 2
+        },
+        "V04": {
+          "family": "print-5",
+          "question": "加急生产日报 时效=加急，合同=已签后撤单，单量=订25已印21；检验=缺页1、污点2、两者都有0、其中已修复合格共1；规格=整包生产每包5件。",
+          "reference": {
+            "合格": 19,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 9,
+            "补印": 18,
+            "动作": 18,
+            "优先": 0,
+            "复核": 8
+          },
+          "original_unanimous": {
+            "补印": 0,
+            "动作": "停止",
+            "优先": true
+          },
+          "original_distinct_outputs": 4
+        },
+        "V05": {
+          "family": "print-6",
+          "question": "临时增印后核对：当前订31已印35，质检记录显示缺页5、污点4、两者都有3、其中已修复合格共1。采用散件生产，业务状态已签未撤并且常速。",
+          "reference": {
+            "合格": 30,
+            "补印": 1,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 16
+          },
+          "original_unanimous": {
+            "合格": 24,
+            "补印": 7,
+            "动作": "补印",
+            "优先": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "V06": {
+          "family": "print-6",
+          "question": "临时增印后核对：当前订16已印18，质检记录显示缺页2、污点1、两者都有0、其中已修复合格共1。采用整包生产每包4件，业务状态已签未撤并且常速。",
+          "reference": {
+            "合格": 16,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 18,
+            "动作": 18,
+            "优先": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "合格": 16,
+            "补印": 0,
+            "动作": "交付",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "V07": {
+          "family": "print-6",
+          "question": "临时增印后核对：当前订42已印43，质检记录显示缺页2、污点2、两者都有1、其中已修复合格共0。采用整包生产每包6件，业务状态未签未撤并且常速。",
+          "reference": {
+            "合格": 40,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 2,
+            "优先": 18,
+            "复核": 1
+          },
+          "original_unanimous": {
+            "优先": false
+          },
+          "original_distinct_outputs": 5
+        },
+        "V08": {
+          "family": "print-6",
+          "question": "临时增印后核对：当前订14已印15，质检记录显示缺页2、污点2、两者都有1、其中已修复合格共0。采用散件生产，业务状态未签且撤单并且常速。",
+          "reference": {
+            "合格": 12,
+            "补印": 0,
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "动作": "停止",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 2
+        },
+        "V09": {
+          "family": "print-7",
+          "question": "小批试印回报为【已签未撤】常速。生产：整包生产每包5件；计划与实绩：订10已印8；检测：缺页0、污点0、两者都有0、其中已修复合格共0。",
+          "reference": {
+            "合格": 8,
+            "补印": 5,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 18,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "合格": 8,
+            "补印": 2,
+            "动作": "补印",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "V10": {
+          "family": "print-7",
+          "question": "小批试印回报为【已签未撤】常速。生产：散件生产；计划与实绩：订12已印12；检测：缺页1、污点2、两者都有1、其中已修复合格共0。",
+          "reference": {
+            "合格": 10,
+            "补印": 2,
+            "动作": "补印",
+            "优先": false,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "合格": 8,
+            "补印": 4,
+            "动作": "补印",
+            "优先": false,
+            "复核": false
+          },
+          "original_distinct_outputs": 1
+        },
+        "V11": {
+          "family": "print-7",
+          "question": "小批试印回报为【已签未撤】加急。生产：整包生产每包3件；计划与实绩：订15已印16；检测：缺页3、污点3、两者都有2、其中已修复合格共2。",
+          "reference": {
+            "合格": 14,
+            "补印": 3,
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 18,
+            "复核": 18
+          },
+          "original_unanimous": {
+            "动作": "补印",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 3
+        },
+        "V12": {
+          "family": "print-7",
+          "question": "小批试印回报为【未签未撤】加急。生产：散件生产；计划与实绩：订10已印10；检测：缺页2、污点1、两者都有0、其中已修复合格共3。",
+          "reference": {
+            "合格": 10,
+            "补印": 0,
+            "动作": "等签",
+            "优先": false,
+            "复核": false
+          },
+          "original_matches": {
+            "合格": 0,
+            "补印": 0,
+            "动作": 18,
+            "优先": 0,
+            "复核": 0
+          },
+          "original_unanimous": {
+            "合格": 7,
+            "补印": 3,
+            "动作": "等签",
+            "优先": true,
+            "复核": true
+          },
+          "original_distinct_outputs": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "prompt": {
+    "dev01": {
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 174000,
+          "initial_price": 186000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 489,
+        "input_tokens": 182,
+        "output_tokens": 18,
+        "cost_cny": 0.000508
+      },
+      "B": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 174000,
+          "initial_price": 186000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 299,
+        "input_tokens": 203,
+        "output_tokens": 18,
+        "cost_cny": 0.00055
+      }
+    },
+    "dev02": {
+      "B": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": null,
+          "initial_price": 97500,
+          "status": "pending"
+        },
+        "elapsed_ms": 1418,
+        "input_tokens": 204,
+        "output_tokens": 17,
+        "cost_cny": 0.000544
+      },
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": null,
+          "initial_price": 97500,
+          "status": "pending"
+        },
+        "elapsed_ms": 820,
+        "input_tokens": 183,
+        "output_tokens": 17,
+        "cost_cny": 0.000502
+      }
+    },
+    "dev03": {
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 76000,
+          "initial_price": 81000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 482,
+        "input_tokens": 193,
+        "output_tokens": 18,
+        "cost_cny": 0.00053
+      },
+      "B": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 76000,
+          "initial_price": 81000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 307,
+        "input_tokens": 214,
+        "output_tokens": 18,
+        "cost_cny": 0.000572
+      }
+    },
+    "dev04": {
+      "B": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 47200,
+          "initial_price": null,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 571,
+        "input_tokens": 209,
+        "output_tokens": 17,
+        "cost_cny": 0.000554
+      },
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": 47200,
+          "initial_price": null,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 577,
+        "input_tokens": 188,
+        "output_tokens": 17,
+        "cost_cny": 0.000512
+      }
+    },
+    "dev05": {
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": null,
+          "initial_price": 142000,
+          "status": "clarify"
+        },
+        "elapsed_ms": 365,
+        "input_tokens": 186,
+        "output_tokens": 18,
+        "cost_cny": 0.000516
+      },
+      "B": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": null,
+          "initial_price": 142000,
+          "status": "clarify"
+        },
+        "elapsed_ms": 355,
+        "input_tokens": 207,
+        "output_tokens": 18,
+        "cost_cny": 0.000558
+      }
+    },
+    "dev06": {
+      "B": {
+        "status": "timeout",
+        "answer": null,
+        "elapsed_ms": 30104,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_cny": null
+      },
+      "A": {
+        "status": "ok",
+        "answer": {
+          "agreed_price": null,
+          "initial_price": 286400,
+          "status": "initial"
+        },
+        "elapsed_ms": 463,
+        "input_tokens": 177,
+        "output_tokens": 17,
+        "cost_cny": 0.00049
+      }
+    }
+  },
+  "skill": {
+    "qa02": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 50320,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 249,
+        "input_tokens": 226,
+        "output_tokens": 17,
+        "cost_cny": 0.000588
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 50320,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 441,
+        "input_tokens": 312,
+        "output_tokens": 17,
+        "cost_cny": 0.00076
+      }
+    },
+    "qa07": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 55000,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 480,
+        "input_tokens": 221,
+        "output_tokens": 17,
+        "cost_cny": 0.000578
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 55000,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 711,
+        "input_tokens": 307,
+        "output_tokens": 17,
+        "cost_cny": 0.00049912
+      }
+    },
+    "qa13": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 89999,
+          "agreed_price": 81234,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 351,
+        "input_tokens": 218,
+        "output_tokens": 18,
+        "cost_cny": 0.00058
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 89999,
+          "agreed_price": 81234,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 690,
+        "input_tokens": 304,
+        "output_tokens": 18,
+        "cost_cny": 0.00050112
+      }
+    },
+    "qa16": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 208000,
+          "agreed_price": 199700,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 327,
+        "input_tokens": 224,
+        "output_tokens": 18,
+        "cost_cny": 0.000592
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 208000,
+          "agreed_price": 199700,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 649,
+        "input_tokens": 310,
+        "output_tokens": 18,
+        "cost_cny": 0.00051312
+      }
+    },
+    "qa18": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 60000,
+          "agreed_price": 56000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 314,
+        "input_tokens": 233,
+        "output_tokens": 18,
+        "cost_cny": 0.00061
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 60000,
+          "agreed_price": 56000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 581,
+        "input_tokens": 319,
+        "output_tokens": 18,
+        "cost_cny": 0.00053112
+      }
+    },
+    "qa23": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 8000,
+          "agreed_price": 0,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 465,
+        "input_tokens": 219,
+        "output_tokens": 17,
+        "cost_cny": 0.000574
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 8000,
+          "agreed_price": 0,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 537,
+        "input_tokens": 305,
+        "output_tokens": 17,
+        "cost_cny": 0.00049512
+      }
+    },
+    "qa26": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 296000,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 541,
+        "input_tokens": 237,
+        "output_tokens": 18,
+        "cost_cny": 0.000618
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 296000,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 532,
+        "input_tokens": 323,
+        "output_tokens": 18,
+        "cost_cny": 0.00053912
+      }
+    },
+    "qa29": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 94000,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 401,
+        "input_tokens": 220,
+        "output_tokens": 18,
+        "cost_cny": 0.000584
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 94000,
+          "agreed_price": null,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 568,
+        "input_tokens": 306,
+        "output_tokens": 17,
+        "cost_cny": 0.00049712
+      }
+    },
+    "qa01": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 73100,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 446,
+        "input_tokens": 218,
+        "output_tokens": 17,
+        "cost_cny": 0.000572
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 73100,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 745,
+        "input_tokens": 304,
+        "output_tokens": 17,
+        "cost_cny": 0.00049312
+      }
+    },
+    "qa04": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 123400,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 388,
+        "input_tokens": 224,
+        "output_tokens": 17,
+        "cost_cny": 0.000584
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 123400,
+          "agreed_price": null,
+          "status": "initial"
+        },
+        "elapsed_ms": 513,
+        "input_tokens": 310,
+        "output_tokens": 17,
+        "cost_cny": 0.00050512
+      }
+    },
+    "qa09": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 89000,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 440,
+        "input_tokens": 230,
+        "output_tokens": 17,
+        "cost_cny": 0.000596
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 89000,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 519,
+        "input_tokens": 316,
+        "output_tokens": 17,
+        "cost_cny": 0.00051712
+      }
+    },
+    "qa10": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 336,
+        "input_tokens": 213,
+        "output_tokens": 16,
+        "cost_cny": 0.000554
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "pending"
+        },
+        "elapsed_ms": 896,
+        "input_tokens": 299,
+        "output_tokens": 16,
+        "cost_cny": 0.00047512
+      }
+    },
+    "qa14": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 35600,
+          "agreed_price": 35600,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 506,
+        "input_tokens": 217,
+        "output_tokens": 18,
+        "cost_cny": 0.000578
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 35600,
+          "agreed_price": 35600,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 746,
+        "input_tokens": 303,
+        "output_tokens": 18,
+        "cost_cny": 0.00049912
+      }
+    },
+    "qa17": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 500000,
+          "agreed_price": 470000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 331,
+        "input_tokens": 224,
+        "output_tokens": 18,
+        "cost_cny": 0.000592
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 500000,
+          "agreed_price": 470000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 439,
+        "input_tokens": 310,
+        "output_tokens": 18,
+        "cost_cny": 0.00051312
+      }
+    },
+    "qa19": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 120000,
+          "agreed_price": 108800,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 429,
+        "input_tokens": 230,
+        "output_tokens": 18,
+        "cost_cny": 0.000604
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 120000,
+          "agreed_price": 108800,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 356,
+        "input_tokens": 316,
+        "output_tokens": 18,
+        "cost_cny": 0.00052512
+      }
+    },
+    "qa21": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 51000,
+          "agreed_price": 47000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 330,
+        "input_tokens": 232,
+        "output_tokens": 18,
+        "cost_cny": 0.000608
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": 51000,
+          "agreed_price": 47000,
+          "status": "confirmed"
+        },
+        "elapsed_ms": 371,
+        "input_tokens": 318,
+        "output_tokens": 18,
+        "cost_cny": 0.00052912
+      }
+    },
+    "qa25": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 676,
+        "input_tokens": 211,
+        "output_tokens": 17,
+        "cost_cny": 0.000558
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 985,
+        "input_tokens": 297,
+        "output_tokens": 17,
+        "cost_cny": 0.00047912
+      }
+    },
+    "qa30": {
+      "original": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 583,
+        "input_tokens": 226,
+        "output_tokens": 17,
+        "cost_cny": 0.000588
+      },
+      "candidate": {
+        "status": "ok",
+        "answer": {
+          "initial_price": null,
+          "agreed_price": null,
+          "status": "clarify"
+        },
+        "elapsed_ms": 612,
+        "input_tokens": 312,
+        "output_tokens": 17,
+        "cost_cny": 0.00050912
+      }
+    }
+  }
+}

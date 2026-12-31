@@ -1,0 +1,748 @@
+{
+  "test_answers_total": 4908,
+  "rescored_test_answers": {
+    "epoch-study": 440,
+    "epoch-repeat": 460,
+    "epoch-pairs": 480,
+    "sar-01": 320,
+    "failure-only-01": 200,
+    "rewrite-01": 0,
+    "rewrite-02": 0,
+    "rewrite-03": 0,
+    "rewrite-04": 400,
+    "basis-01": 400,
+    "minibatch-01": 360,
+    "evidence-01": 400,
+    "paired-skill-01": 224,
+    "rotating-skill-01": 160,
+    "retention-skill-01": 224,
+    "appendix-skill-01": 224,
+    "banking77-01": 616
+  },
+  "all": {
+    "study_task_pairs_tested": 25,
+    "clean_validation_failed_on_test": 23,
+    "clean_validation_hurt_on_test": 17,
+    "improved_but_lost_after_first": 30,
+    "clean_first_and_final": 0,
+    "hidden_field_losses": 12,
+    "r2_explicit": 8,
+    "r2_still_same": 20,
+    "r2_changed_final_pass": 1,
+    "validation_answers": 7156,
+    "r2_unmeasured": 19,
+    "r2_changed_early": 33,
+    "r2_measured_early": 34,
+    "r2_first_later": 2,
+    "paths": 89,
+    "status": {
+      "paired": 55,
+      "incomplete": 22,
+      "not_tested": 8,
+      "no_selection": 4
+    },
+    "accepted_steps_all": 179,
+    "accepted_steps_hurt": 65,
+    "accepted_steps_lost": 123,
+    "changed_after_first": 42,
+    "first_repairs_with_followup": 275,
+    "missing_at_end": 43,
+    "first": {
+      "n": 55,
+      "positive": 44,
+      "negative": 5,
+      "tie": 6,
+      "any_hurt": 40,
+      "any_field_loss": 52,
+      "clean": 3
+    },
+    "final": {
+      "n": 55,
+      "positive": 52,
+      "negative": 0,
+      "tie": 3,
+      "any_hurt": 39,
+      "any_field_loss": 51,
+      "clean": 4
+    },
+    "later": {
+      "n": 42,
+      "positive": 38,
+      "negative": 3,
+      "tie": 1,
+      "any_hurt": 29,
+      "any_field_loss": 34,
+      "clean": 8
+    },
+    "v_final": {
+      "n": 55,
+      "positive": 55,
+      "negative": 0,
+      "tie": 0,
+      "any_hurt": 6,
+      "any_field_loss": 28,
+      "clean": 27
+    },
+    "after2": {
+      "n": 14,
+      "positive": 12,
+      "negative": 1,
+      "tie": 1,
+      "any_hurt": 7,
+      "any_field_loss": 10,
+      "clean": 4
+    }
+  },
+  "tasks": {
+    "airing": {
+      "study_task_pairs_tested": 3,
+      "clean_validation_failed_on_test": 2,
+      "clean_validation_hurt_on_test": 0,
+      "improved_but_lost_after_first": 0,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 3,
+      "r2_explicit": 3,
+      "r2_still_same": 2,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 480,
+      "r2_unmeasured": 0,
+      "r2_changed_early": 0,
+      "r2_measured_early": 2,
+      "r2_first_later": 2,
+      "paths": 8,
+      "status": {
+        "no_selection": 4,
+        "paired": 4
+      },
+      "accepted_steps_all": 4,
+      "accepted_steps_hurt": 1,
+      "accepted_steps_lost": 2,
+      "changed_after_first": 0,
+      "first_repairs_with_followup": 0,
+      "missing_at_end": 0,
+      "first": {
+        "n": 4,
+        "positive": 3,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 1,
+        "any_field_loss": 4,
+        "clean": 0
+      },
+      "final": {
+        "n": 4,
+        "positive": 3,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 1,
+        "any_field_loss": 4,
+        "clean": 0
+      },
+      "later": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      },
+      "v_final": {
+        "n": 4,
+        "positive": 4,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 2,
+        "clean": 2
+      },
+      "after2": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      }
+    },
+    "banking": {
+      "study_task_pairs_tested": 1,
+      "clean_validation_failed_on_test": 1,
+      "clean_validation_hurt_on_test": 1,
+      "improved_but_lost_after_first": 0,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 0,
+      "r2_explicit": 1,
+      "r2_still_same": 1,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 120,
+      "r2_unmeasured": 0,
+      "r2_changed_early": 0,
+      "r2_measured_early": 1,
+      "r2_first_later": 0,
+      "paths": 1,
+      "status": {
+        "paired": 1
+      },
+      "accepted_steps_all": 1,
+      "accepted_steps_hurt": 0,
+      "accepted_steps_lost": 0,
+      "changed_after_first": 0,
+      "first_repairs_with_followup": 0,
+      "missing_at_end": 0,
+      "first": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 1,
+        "clean": 0
+      },
+      "final": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 1,
+        "clean": 0
+      },
+      "later": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      },
+      "v_final": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 1
+      },
+      "after2": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      }
+    },
+    "course": {
+      "study_task_pairs_tested": 8,
+      "clean_validation_failed_on_test": 10,
+      "clean_validation_hurt_on_test": 9,
+      "improved_but_lost_after_first": 12,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 2,
+      "r2_explicit": 0,
+      "r2_still_same": 5,
+      "r2_changed_final_pass": 1,
+      "validation_answers": 3104,
+      "r2_unmeasured": 10,
+      "r2_changed_early": 17,
+      "r2_measured_early": 12,
+      "r2_first_later": 0,
+      "paths": 36,
+      "status": {
+        "paired": 22,
+        "incomplete": 9,
+        "not_tested": 5
+      },
+      "accepted_steps_all": 81,
+      "accepted_steps_hurt": 37,
+      "accepted_steps_lost": 50,
+      "changed_after_first": 20,
+      "first_repairs_with_followup": 118,
+      "missing_at_end": 12,
+      "first": {
+        "n": 22,
+        "positive": 15,
+        "negative": 5,
+        "tie": 2,
+        "any_hurt": 17,
+        "any_field_loss": 19,
+        "clean": 3
+      },
+      "final": {
+        "n": 22,
+        "positive": 21,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 16,
+        "any_field_loss": 18,
+        "clean": 4
+      },
+      "later": {
+        "n": 20,
+        "positive": 18,
+        "negative": 1,
+        "tie": 1,
+        "any_hurt": 12,
+        "any_field_loss": 14,
+        "clean": 6
+      },
+      "v_final": {
+        "n": 22,
+        "positive": 22,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 2,
+        "any_field_loss": 8,
+        "clean": 14
+      },
+      "after2": {
+        "n": 7,
+        "positive": 5,
+        "negative": 1,
+        "tie": 1,
+        "any_hurt": 3,
+        "any_field_loss": 4,
+        "clean": 3
+      }
+    },
+    "print": {
+      "study_task_pairs_tested": 9,
+      "clean_validation_failed_on_test": 10,
+      "clean_validation_hurt_on_test": 7,
+      "improved_but_lost_after_first": 13,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 5,
+      "r2_explicit": 0,
+      "r2_still_same": 6,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 2972,
+      "r2_unmeasured": 9,
+      "r2_changed_early": 14,
+      "r2_measured_early": 11,
+      "r2_first_later": 0,
+      "paths": 36,
+      "status": {
+        "incomplete": 13,
+        "paired": 20,
+        "not_tested": 3
+      },
+      "accepted_steps_all": 79,
+      "accepted_steps_hurt": 27,
+      "accepted_steps_lost": 58,
+      "changed_after_first": 17,
+      "first_repairs_with_followup": 133,
+      "missing_at_end": 25,
+      "first": {
+        "n": 20,
+        "positive": 20,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 14,
+        "any_field_loss": 20,
+        "clean": 0
+      },
+      "final": {
+        "n": 20,
+        "positive": 20,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 15,
+        "any_field_loss": 20,
+        "clean": 0
+      },
+      "later": {
+        "n": 17,
+        "positive": 15,
+        "negative": 2,
+        "tie": 0,
+        "any_hurt": 13,
+        "any_field_loss": 15,
+        "clean": 2
+      },
+      "v_final": {
+        "n": 20,
+        "positive": 20,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 3,
+        "any_field_loss": 10,
+        "clean": 10
+      },
+      "after2": {
+        "n": 5,
+        "positive": 5,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 3,
+        "any_field_loss": 4,
+        "clean": 1
+      }
+    },
+    "rental": {
+      "study_task_pairs_tested": 4,
+      "clean_validation_failed_on_test": 0,
+      "clean_validation_hurt_on_test": 0,
+      "improved_but_lost_after_first": 5,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 2,
+      "r2_explicit": 4,
+      "r2_still_same": 6,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 480,
+      "r2_unmeasured": 0,
+      "r2_changed_early": 2,
+      "r2_measured_early": 8,
+      "r2_first_later": 0,
+      "paths": 8,
+      "status": {
+        "paired": 8
+      },
+      "accepted_steps_all": 14,
+      "accepted_steps_hurt": 0,
+      "accepted_steps_lost": 13,
+      "changed_after_first": 5,
+      "first_repairs_with_followup": 24,
+      "missing_at_end": 6,
+      "first": {
+        "n": 8,
+        "positive": 5,
+        "negative": 0,
+        "tie": 3,
+        "any_hurt": 7,
+        "any_field_loss": 8,
+        "clean": 0
+      },
+      "final": {
+        "n": 8,
+        "positive": 7,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 6,
+        "any_field_loss": 8,
+        "clean": 0
+      },
+      "later": {
+        "n": 5,
+        "positive": 5,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 4,
+        "any_field_loss": 5,
+        "clean": 0
+      },
+      "v_final": {
+        "n": 8,
+        "positive": 8,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 8,
+        "clean": 0
+      },
+      "after2": {
+        "n": 2,
+        "positive": 2,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 2,
+        "clean": 0
+      }
+    }
+  },
+  "series": {
+    "cycles": {
+      "study_task_pairs_tested": 6,
+      "clean_validation_failed_on_test": 13,
+      "clean_validation_hurt_on_test": 9,
+      "improved_but_lost_after_first": 9,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 6,
+      "r2_explicit": 0,
+      "r2_still_same": 6,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 2412,
+      "r2_unmeasured": 10,
+      "r2_changed_early": 15,
+      "r2_measured_early": 11,
+      "r2_first_later": 0,
+      "paths": 36,
+      "status": {
+        "paired": 21,
+        "incomplete": 15
+      },
+      "accepted_steps_all": 73,
+      "accepted_steps_hurt": 23,
+      "accepted_steps_lost": 44,
+      "changed_after_first": 17,
+      "first_repairs_with_followup": 61,
+      "missing_at_end": 12,
+      "first": {
+        "n": 21,
+        "positive": 15,
+        "negative": 4,
+        "tie": 2,
+        "any_hurt": 14,
+        "any_field_loss": 21,
+        "clean": 0
+      },
+      "final": {
+        "n": 21,
+        "positive": 20,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 12,
+        "any_field_loss": 18,
+        "clean": 3
+      },
+      "later": {
+        "n": 17,
+        "positive": 15,
+        "negative": 1,
+        "tie": 1,
+        "any_hurt": 10,
+        "any_field_loss": 11,
+        "clean": 6
+      },
+      "v_final": {
+        "n": 21,
+        "positive": 21,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 5,
+        "clean": 16
+      },
+      "after2": {
+        "n": 5,
+        "positive": 4,
+        "negative": 0,
+        "tie": 1,
+        "any_hurt": 3,
+        "any_field_loss": 3,
+        "clean": 2
+      }
+    },
+    "reflection": {
+      "study_task_pairs_tested": 11,
+      "clean_validation_failed_on_test": 7,
+      "clean_validation_hurt_on_test": 7,
+      "improved_but_lost_after_first": 16,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 1,
+      "r2_explicit": 0,
+      "r2_still_same": 5,
+      "r2_changed_final_pass": 1,
+      "validation_answers": 3664,
+      "r2_unmeasured": 9,
+      "r2_changed_early": 16,
+      "r2_measured_early": 12,
+      "r2_first_later": 0,
+      "paths": 36,
+      "status": {
+        "paired": 21,
+        "incomplete": 7,
+        "not_tested": 8
+      },
+      "accepted_steps_all": 87,
+      "accepted_steps_hurt": 41,
+      "accepted_steps_lost": 64,
+      "changed_after_first": 20,
+      "first_repairs_with_followup": 190,
+      "missing_at_end": 25,
+      "first": {
+        "n": 21,
+        "positive": 20,
+        "negative": 1,
+        "tie": 0,
+        "any_hurt": 17,
+        "any_field_loss": 18,
+        "clean": 3
+      },
+      "final": {
+        "n": 21,
+        "positive": 21,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 19,
+        "any_field_loss": 20,
+        "clean": 1
+      },
+      "later": {
+        "n": 20,
+        "positive": 18,
+        "negative": 2,
+        "tie": 0,
+        "any_hurt": 15,
+        "any_field_loss": 18,
+        "clean": 2
+      },
+      "v_final": {
+        "n": 21,
+        "positive": 21,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 4,
+        "any_field_loss": 13,
+        "clean": 8
+      },
+      "after2": {
+        "n": 7,
+        "positive": 6,
+        "negative": 1,
+        "tie": 0,
+        "any_hurt": 3,
+        "any_field_loss": 5,
+        "clean": 2
+      }
+    },
+    "transfer": {
+      "study_task_pairs_tested": 7,
+      "clean_validation_failed_on_test": 2,
+      "clean_validation_hurt_on_test": 0,
+      "improved_but_lost_after_first": 5,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 5,
+      "r2_explicit": 7,
+      "r2_still_same": 8,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 960,
+      "r2_unmeasured": 0,
+      "r2_changed_early": 2,
+      "r2_measured_early": 10,
+      "r2_first_later": 2,
+      "paths": 16,
+      "status": {
+        "paired": 12,
+        "no_selection": 4
+      },
+      "accepted_steps_all": 18,
+      "accepted_steps_hurt": 1,
+      "accepted_steps_lost": 15,
+      "changed_after_first": 5,
+      "first_repairs_with_followup": 24,
+      "missing_at_end": 6,
+      "first": {
+        "n": 12,
+        "positive": 8,
+        "negative": 0,
+        "tie": 4,
+        "any_hurt": 8,
+        "any_field_loss": 12,
+        "clean": 0
+      },
+      "final": {
+        "n": 12,
+        "positive": 10,
+        "negative": 0,
+        "tie": 2,
+        "any_hurt": 7,
+        "any_field_loss": 12,
+        "clean": 0
+      },
+      "later": {
+        "n": 5,
+        "positive": 5,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 4,
+        "any_field_loss": 5,
+        "clean": 0
+      },
+      "v_final": {
+        "n": 12,
+        "positive": 12,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 10,
+        "clean": 2
+      },
+      "after2": {
+        "n": 2,
+        "positive": 2,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 2,
+        "clean": 0
+      }
+    },
+    "public": {
+      "study_task_pairs_tested": 1,
+      "clean_validation_failed_on_test": 1,
+      "clean_validation_hurt_on_test": 1,
+      "improved_but_lost_after_first": 0,
+      "clean_first_and_final": 0,
+      "hidden_field_losses": 0,
+      "r2_explicit": 1,
+      "r2_still_same": 1,
+      "r2_changed_final_pass": 0,
+      "validation_answers": 120,
+      "r2_unmeasured": 0,
+      "r2_changed_early": 0,
+      "r2_measured_early": 1,
+      "r2_first_later": 0,
+      "paths": 1,
+      "status": {
+        "paired": 1
+      },
+      "accepted_steps_all": 1,
+      "accepted_steps_hurt": 0,
+      "accepted_steps_lost": 0,
+      "changed_after_first": 0,
+      "first_repairs_with_followup": 0,
+      "missing_at_end": 0,
+      "first": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 1,
+        "clean": 0
+      },
+      "final": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 1,
+        "any_field_loss": 1,
+        "clean": 0
+      },
+      "later": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      },
+      "v_final": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 1
+      },
+      "after2": {
+        "n": 0,
+        "positive": 0,
+        "negative": 0,
+        "tie": 0,
+        "any_hurt": 0,
+        "any_field_loss": 0,
+        "clean": 0
+      }
+    }
+  }
+}

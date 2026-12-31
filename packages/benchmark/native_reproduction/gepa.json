@@ -1,0 +1,773 @@
+{
+  "config": {
+    "fixture_shapes": {
+      "AIMEBench": [
+        45,
+        45,
+        1
+      ],
+      "HotpotQABench": [
+        150,
+        300,
+        4
+      ],
+      "IFBench": [
+        150,
+        300,
+        2
+      ],
+      "LiveBenchMathBench": [
+        121,
+        121,
+        1
+      ],
+      "Papillon": [
+        111,
+        111,
+        2
+      ],
+      "hoverBench": [
+        150,
+        300,
+        4
+      ]
+    },
+    "models": {
+      "gpt-41-mini": {
+        "max_tokens": 16384,
+        "model": "openai/gpt-4.1-mini-2025-04-14",
+        "num_retries": 0,
+        "provider": null,
+        "temperature": 1.0
+      },
+      "qwen3-8b": {
+        "api_base": "http://localhost:{portnum}/v1/",
+        "launch_kwargs": {
+          "max_context_length": 8192
+        },
+        "max_tokens": 16384,
+        "model": "openai/arbor:qwen/qwen3-8b",
+        "num_retries": 0,
+        "provider": "ArborProvider",
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "train_kwargs": {
+          "beta": 0.01,
+          "bf16": true,
+          "generation_batch_size": 12,
+          "gradient_accumulation_steps": 20,
+          "gradient_checkpointing": true,
+          "gradient_checkpointing_kwargs": {
+            "use_reentrant": false
+          },
+          "learning_rate": 1e-05,
+          "log_completions": true,
+          "logging_steps": 100,
+          "lora": true,
+          "lr_scheduler_type": "constant_with_warmup",
+          "max_completion_length": null,
+          "max_grad_norm": 0.1,
+          "max_prompt_length": null,
+          "per_device_train_batch_size": 1,
+          "report_to": "wandb",
+          "scale_rewards": true,
+          "temperature": 0.6,
+          "update_interval": 1
+        }
+      }
+    },
+    "optimizers": {
+      "GEPA": {
+        "compile": {},
+        "init": {
+          "add_format_failure_as_feedback": false,
+          "failure_score": 0,
+          "max_evals_per_trainval_instance": null,
+          "max_merge_invocations": 5,
+          "max_metric_calls": null,
+          "num_dspy_examples_per_gepa_step": 3,
+          "num_iters": null,
+          "num_threads": null,
+          "perfect_score": 1,
+          "run_linearized_gepa": false,
+          "seed": 0,
+          "set_for_merge_minibatch": "val",
+          "skip_perfect_score": true,
+          "teacher_lm": null,
+          "track_scores_on": "val",
+          "use_merge": false,
+          "use_wandb": true
+        },
+        "launcher": {
+          "add_max_metric_calls": true,
+          "launch_arbor": true,
+          "max_metric_calls_source_opt_name": "MIPROv2-Heavy",
+          "use_cache_from_opt": "MIPROv2-Heavy",
+          "use_valset": true
+        }
+      },
+      "GEPA-MERGE": {
+        "compile": {},
+        "init": {
+          "add_format_failure_as_feedback": false,
+          "failure_score": 0,
+          "max_evals_per_trainval_instance": null,
+          "max_merge_invocations": 5,
+          "max_metric_calls": null,
+          "num_dspy_examples_per_gepa_step": 3,
+          "num_iters": null,
+          "num_threads": null,
+          "perfect_score": 1,
+          "run_linearized_gepa": false,
+          "seed": 0,
+          "set_for_merge_minibatch": "val",
+          "skip_perfect_score": true,
+          "teacher_lm": null,
+          "track_scores_on": "val",
+          "use_merge": true,
+          "use_wandb": true
+        },
+        "launcher": {
+          "add_max_metric_calls": true,
+          "launch_arbor": true,
+          "max_metric_calls_source_opt_name": "MIPROv2-Heavy",
+          "use_cache_from_opt": "MIPROv2-Heavy",
+          "use_valset": true
+        }
+      }
+    },
+    "runs": {
+      "AIMEBench/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "AIMEBench",
+          "bm_idx": 5,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "AIMEBench/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "AIMEBench",
+          "bm_idx": 5,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "AIMEBench/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "AIMEBench",
+          "bm_idx": 5,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "AIMEBench/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "AIMEBench",
+          "bm_idx": 5,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "HotpotQABench/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "HotpotQABench",
+          "bm_idx": 1,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "HotpotMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 6871
+      },
+      "HotpotQABench/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "HotpotQABench",
+          "bm_idx": 1,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "HotpotMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 6871
+      },
+      "HotpotQABench/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "HotpotQABench",
+          "bm_idx": 1,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "HotpotMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 6871
+      },
+      "HotpotQABench/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "HotpotQABench",
+          "bm_idx": 1,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "HotpotMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 6871
+      },
+      "IFBench/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "IFBench",
+          "bm_idx": 3,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "IFBenchCoT2StageProgram",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 3593
+      },
+      "IFBench/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "IFBench",
+          "bm_idx": 3,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "IFBenchCoT2StageProgram",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 3593
+      },
+      "IFBench/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "IFBench",
+          "bm_idx": 3,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "IFBenchCoT2StageProgram",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 3593
+      },
+      "IFBench/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "IFBench",
+          "bm_idx": 3,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "IFBenchCoT2StageProgram",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 3593
+      },
+      "LiveBenchMathBench/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "LiveBenchMathBench",
+          "bm_idx": 4,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "LiveBenchMathBench/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "LiveBenchMathBench",
+          "bm_idx": 4,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "LiveBenchMathBench/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "LiveBenchMathBench",
+          "bm_idx": 4,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "LiveBenchMathBench/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "LiveBenchMathBench",
+          "bm_idx": 4,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "CoT",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 1839
+      },
+      "Papillon/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "Papillon",
+          "bm_idx": 2,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "PAPILLON",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 2426
+      },
+      "Papillon/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "Papillon",
+          "bm_idx": 2,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "PAPILLON",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 2426
+      },
+      "Papillon/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "Papillon",
+          "bm_idx": 2,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "PAPILLON",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 2426
+      },
+      "Papillon/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "Papillon",
+          "bm_idx": 2,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "PAPILLON",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 2426
+      },
+      "hoverBench/gpt-41-mini/GEPA": {
+        "arguments": {
+          "benchmark_name": "hoverBench",
+          "bm_idx": 0,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "HoverMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 7051
+      },
+      "hoverBench/gpt-41-mini/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "hoverBench",
+          "bm_idx": 0,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "HoverMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 7051
+      },
+      "hoverBench/qwen3-8b/GEPA": {
+        "arguments": {
+          "benchmark_name": "hoverBench",
+          "bm_idx": 0,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 3,
+          "optim_name": "GEPA",
+          "prog_name": "HoverMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 7051
+      },
+      "hoverBench/qwen3-8b/GEPA-MERGE": {
+        "arguments": {
+          "benchmark_name": "hoverBench",
+          "bm_idx": 0,
+          "dry_run": false,
+          "num_threads": 32,
+          "opt_idx": 2,
+          "optim_name": "GEPA-MERGE",
+          "prog_name": "HoverMultiHop",
+          "program_idx": 0,
+          "seed": 0,
+          "use_cache_from_opt": "MIPROv2-Heavy"
+        },
+        "max_metric_calls": 7051
+      }
+    }
+  },
+  "source": {
+    "revision": "cbefbc1aa0f43dd39874ec4bf42211365dbda42e",
+    "sha256": "46c2964e0ab8d36b8b80e9b68a4c2ddc44b1892364282a48fe1438963781fc0c"
+  },
+  "trace": {
+    "AIMEBench/gpt-41-mini/GEPA": {
+      "evals": 1875,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 36,
+      "programs": 35,
+      "reflections": 50,
+      "route_hash": "f92b50ac54e0ba482fc9ce738340cea0118d6dc9b65bea266f9556231aea24fc",
+      "winner": 1
+    },
+    "AIMEBench/gpt-41-mini/GEPA-MERGE": {
+      "evals": 1875,
+      "launch_arbor": false,
+      "merge_attempts": 33,
+      "merged": 0,
+      "over_threshold": 36,
+      "programs": 35,
+      "reflections": 50,
+      "route_hash": "1c32612bbc6f4384aaa878dd6a935a337a5efb3a2f6b5e4b12e83fafd7b2624c",
+      "winner": 1
+    },
+    "AIMEBench/qwen3-8b/GEPA": {
+      "evals": 1875,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 36,
+      "programs": 35,
+      "reflections": 50,
+      "route_hash": "f92b50ac54e0ba482fc9ce738340cea0118d6dc9b65bea266f9556231aea24fc",
+      "winner": 1
+    },
+    "AIMEBench/qwen3-8b/GEPA-MERGE": {
+      "evals": 1875,
+      "launch_arbor": false,
+      "merge_attempts": 33,
+      "merged": 0,
+      "over_threshold": 36,
+      "programs": 35,
+      "reflections": 50,
+      "route_hash": "1c32612bbc6f4384aaa878dd6a935a337a5efb3a2f6b5e4b12e83fafd7b2624c",
+      "winner": 1
+    },
+    "HotpotQABench/gpt-41-mini/GEPA": {
+      "evals": 7092,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 221,
+      "programs": 23,
+      "reflections": 32,
+      "route_hash": "2c3c73e0446f1dbee44e5a9f3c6fc1ca997b5f7afc418bea94d17b362503bbfe",
+      "winner": 5
+    },
+    "HotpotQABench/gpt-41-mini/GEPA-MERGE": {
+      "evals": 7065,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 9,
+      "over_threshold": 194,
+      "programs": 23,
+      "reflections": 20,
+      "route_hash": "42b977af1e3fa47771d915413a17b9cc8a48b8f1fa2921e057ee6e487902ae78",
+      "winner": 7
+    },
+    "HotpotQABench/qwen3-8b/GEPA": {
+      "evals": 7092,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 221,
+      "programs": 23,
+      "reflections": 32,
+      "route_hash": "2c3c73e0446f1dbee44e5a9f3c6fc1ca997b5f7afc418bea94d17b362503bbfe",
+      "winner": 5
+    },
+    "HotpotQABench/qwen3-8b/GEPA-MERGE": {
+      "evals": 7065,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 9,
+      "over_threshold": 194,
+      "programs": 23,
+      "reflections": 20,
+      "route_hash": "42b977af1e3fa47771d915413a17b9cc8a48b8f1fa2921e057ee6e487902ae78",
+      "winner": 7
+    },
+    "IFBench/gpt-41-mini/GEPA": {
+      "evals": 3696,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 103,
+      "programs": 12,
+      "reflections": 16,
+      "route_hash": "4d91a029ea7f5dc4c841958a5ea135f21e2a4a9940215ff423ed63ef3f18e916",
+      "winner": 2
+    },
+    "IFBench/gpt-41-mini/GEPA-MERGE": {
+      "evals": 3680,
+      "launch_arbor": false,
+      "merge_attempts": 7,
+      "merged": 4,
+      "over_threshold": 87,
+      "programs": 12,
+      "reflections": 10,
+      "route_hash": "2403a0134a3abb66820026da0f8ca905282569d0eabf3917d4dd1a7184f0a4a3",
+      "winner": 2
+    },
+    "IFBench/qwen3-8b/GEPA": {
+      "evals": 3696,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 103,
+      "programs": 12,
+      "reflections": 16,
+      "route_hash": "4d91a029ea7f5dc4c841958a5ea135f21e2a4a9940215ff423ed63ef3f18e916",
+      "winner": 2
+    },
+    "IFBench/qwen3-8b/GEPA-MERGE": {
+      "evals": 3680,
+      "launch_arbor": false,
+      "merge_attempts": 7,
+      "merged": 4,
+      "over_threshold": 87,
+      "programs": 12,
+      "reflections": 10,
+      "route_hash": "2403a0134a3abb66820026da0f8ca905282569d0eabf3917d4dd1a7184f0a4a3",
+      "winner": 2
+    },
+    "LiveBenchMathBench/gpt-41-mini/GEPA": {
+      "evals": 1935,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 96,
+      "programs": 15,
+      "reflections": 20,
+      "route_hash": "96d848f18682282491c51a967eac51b09bd39426a6fcc949df47075b6d03be72",
+      "winner": 1
+    },
+    "LiveBenchMathBench/gpt-41-mini/GEPA-MERGE": {
+      "evals": 1935,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 0,
+      "over_threshold": 96,
+      "programs": 15,
+      "reflections": 20,
+      "route_hash": "613b598328bf140b16d434b1ad8002f983fc7b326c5cc0814bfd9000548b4fd2",
+      "winner": 1
+    },
+    "LiveBenchMathBench/qwen3-8b/GEPA": {
+      "evals": 1935,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 96,
+      "programs": 15,
+      "reflections": 20,
+      "route_hash": "96d848f18682282491c51a967eac51b09bd39426a6fcc949df47075b6d03be72",
+      "winner": 1
+    },
+    "LiveBenchMathBench/qwen3-8b/GEPA-MERGE": {
+      "evals": 1935,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 0,
+      "over_threshold": 96,
+      "programs": 15,
+      "reflections": 20,
+      "route_hash": "613b598328bf140b16d434b1ad8002f983fc7b326c5cc0814bfd9000548b4fd2",
+      "winner": 1
+    },
+    "Papillon/gpt-41-mini/GEPA": {
+      "evals": 2505,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 79,
+      "programs": 21,
+      "reflections": 29,
+      "route_hash": "acca9905fce6a0bac1a2f466350ff856cf71d0bf58d87e93346a740e8bda5f93",
+      "winner": 2
+    },
+    "Papillon/gpt-41-mini/GEPA-MERGE": {
+      "evals": 2473,
+      "launch_arbor": false,
+      "merge_attempts": 11,
+      "merged": 8,
+      "over_threshold": 47,
+      "programs": 21,
+      "reflections": 17,
+      "route_hash": "22605043a7f0b211505e1c44ae75e66762a816c71dbbc216b41dd8a4aba099cb",
+      "winner": 2
+    },
+    "Papillon/qwen3-8b/GEPA": {
+      "evals": 2505,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 79,
+      "programs": 21,
+      "reflections": 29,
+      "route_hash": "acca9905fce6a0bac1a2f466350ff856cf71d0bf58d87e93346a740e8bda5f93",
+      "winner": 2
+    },
+    "Papillon/qwen3-8b/GEPA-MERGE": {
+      "evals": 2473,
+      "launch_arbor": false,
+      "merge_attempts": 11,
+      "merged": 8,
+      "over_threshold": 47,
+      "programs": 21,
+      "reflections": 17,
+      "route_hash": "22605043a7f0b211505e1c44ae75e66762a816c71dbbc216b41dd8a4aba099cb",
+      "winner": 2
+    },
+    "hoverBench/gpt-41-mini/GEPA": {
+      "evals": 7092,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 41,
+      "programs": 23,
+      "reflections": 32,
+      "route_hash": "2c3c73e0446f1dbee44e5a9f3c6fc1ca997b5f7afc418bea94d17b362503bbfe",
+      "winner": 5
+    },
+    "hoverBench/gpt-41-mini/GEPA-MERGE": {
+      "evals": 7065,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 9,
+      "over_threshold": 14,
+      "programs": 23,
+      "reflections": 20,
+      "route_hash": "42b977af1e3fa47771d915413a17b9cc8a48b8f1fa2921e057ee6e487902ae78",
+      "winner": 7
+    },
+    "hoverBench/qwen3-8b/GEPA": {
+      "evals": 7092,
+      "launch_arbor": false,
+      "merge_attempts": 0,
+      "merged": 0,
+      "over_threshold": 41,
+      "programs": 23,
+      "reflections": 32,
+      "route_hash": "2c3c73e0446f1dbee44e5a9f3c6fc1ca997b5f7afc418bea94d17b362503bbfe",
+      "winner": 5
+    },
+    "hoverBench/qwen3-8b/GEPA-MERGE": {
+      "evals": 7065,
+      "launch_arbor": false,
+      "merge_attempts": 13,
+      "merged": 9,
+      "over_threshold": 14,
+      "programs": 23,
+      "reflections": 20,
+      "route_hash": "42b977af1e3fa47771d915413a17b9cc8a48b8f1fa2921e057ee6e487902ae78",
+      "winner": 7
+    }
+  }
+}

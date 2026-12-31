@@ -1,0 +1,1622 @@
+{
+  "failures": [],
+  "mode": "deepseek",
+  "official": {
+    "fund-election-B": {
+      "dataset_digest": "sha256:986d870db2010b84b350d3f5a4e519300976921c4889bbea246bcfff14dd347e",
+      "execution_status": "succeeded",
+      "expected_attempts": 24,
+      "report_sha256": "bf3dd0bebc482db6380ed6eb3d7d326fb0bfbcfc5e17325b018807d7eec5f7e0",
+      "scored_attempts": 24
+    }
+  },
+  "records": [
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9224,
+      "micro_cny": 19400,
+      "output": 119,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 16.228,
+      "trace_sha": "ddcd3f60aa19f5b945f3b3f63e93a0b7e94571695c7735c555eecd1c5f70524d"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9224,
+      "micro_cny": 19400,
+      "output": 119,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 16.446,
+      "trace_sha": "d201daf6cdff3e850208a80888ec3fc7dc8e71ddcec2cbb70ff65b4912272018"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\": \"000583\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9125,
+      "micro_cny": 19210,
+      "output": 120,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 13.188,
+      "trace_sha": "a32b3c674242ba3dc10ffbbfe41ea5b4a307a870918c6230c689829ad806be86"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\": \"000583\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9125,
+      "micro_cny": 19138,
+      "output": 111,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 12.663,
+      "trace_sha": "c410483c726baf08c07a32c79f6628b17cae6235eb0f9aecb5fd8c66834a87f8"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"退回补签\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9224,
+      "micro_cny": 19400,
+      "output": 119,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.65,
+      "trace_sha": "b8485ce10e2bd160813e81b064db8c901c5ffaa97609d73fcb549957260a9143"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"退回补签\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9224,
+      "micro_cny": 19400,
+      "output": 119,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.786,
+      "trace_sha": "24edf0710d0b52c022e99680fcd9c9d31a2e377e9a2996e70f173e92a0440e54"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\": 4}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9132,
+      "micro_cny": 19272,
+      "output": 126,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 13.724,
+      "trace_sha": "53d49139a76bb6753372e5a83e778eb2a8b5295fe1cb0629269657cda3cf0258"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\": 5}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9132,
+      "micro_cny": 19360,
+      "output": 137,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 13.335,
+      "trace_sha": "b3041037334fd31eac96470668fb9cf4bc27078c621c84a17b879e1a2124f788"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"本期生效\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9223,
+      "micro_cny": 19382,
+      "output": 117,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 16.208,
+      "trace_sha": "d279a45770c4e9f998c99f7b0cac51178569972b9f4d879b66d65fe04623a267"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"登记成功\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9223,
+      "micro_cny": 19358,
+      "output": 114,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 14.904,
+      "trace_sha": "60e1a1a64d42014b7d785518631917f6440adbd2ea7543330287e286e98e387a"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000927\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9139,
+      "micro_cny": 19150,
+      "output": 109,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 12.421,
+      "trace_sha": "7294327742769171f72e8f84cdfb284e4bbe2c4eb7dae14d6222e219e2825c50"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000927\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9139,
+      "micro_cny": 19150,
+      "output": 109,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 10.29,
+      "trace_sha": "b6924c01bc7fcb57053c3015698a7b8e3442542bfc541746f7a612b509c0db69"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/f21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10319,
+      "micro_cny": 21830,
+      "output": 149,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.969,
+      "trace_sha": "762561f8074411ec91de712d4e56e6f61e7c2d8b1984b394a41c064ea3c8f58a"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f21",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f21/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10319,
+      "micro_cny": 21830,
+      "output": 149,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.584,
+      "trace_sha": "1184049fe5d94d905b2d92b67b0fd123b5f4e63f65049faf2046527ed754599c"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000583\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9847,
+      "micro_cny": 20638,
+      "output": 118,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.998,
+      "trace_sha": "022fb9fefd49bf666819a6879da6d1090a9395b77baee6dfb77586890a630b25"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f22",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f22/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000583\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9847,
+      "micro_cny": 20638,
+      "output": 118,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.924,
+      "trace_sha": "5b38009dc5f56fd891753c7ed267513281dc7ec3925765aae7eac4053a117f85"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/f23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"退回补签\",\"本期方式\":\"现金\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10319,
+      "micro_cny": 21830,
+      "output": 149,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.447,
+      "trace_sha": "4d23fdf1491fa58707cdf590b52d1a7efae76bee247445de34fb8d1c5510bd5d"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f23",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f23/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"退回补签\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10319,
+      "micro_cny": 21830,
+      "output": 149,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 15.095,
+      "trace_sha": "e2922492fe961654728fa21d45d1145d8c974f055d5089d87c6be469ac0667e0"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\": 4}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9855,
+      "micro_cny": 20694,
+      "output": 123,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.889,
+      "trace_sha": "b0cd1ff8a13586f0dc487a4990e1f86498d30f11d0b0943d803bf3170ef99776"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f24",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f24/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\": 4}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9855,
+      "micro_cny": 20718,
+      "output": 126,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.998,
+      "trace_sha": "115c1f684ad2323fcaebc6d9d0c63e000e018c5d1988a27d0217e1e866a831c1"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"登记成功\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10318,
+      "micro_cny": 21812,
+      "output": 147,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 15.205,
+      "trace_sha": "cfa696ad3bb7ee4cf1f01731d9f4115e486201f0c3842bb36a7ed7db848247bd"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f25",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "file": "input/f25/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"登记成功\",\"本期方式\":\"现金\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 10318,
+      "micro_cny": 21772,
+      "output": 142,
+      "positive": true,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 14.457,
+      "trace_sha": "2d96a094ec8d99bd6fc0fb8f3004001aaa96b9ac8c1bad54f648e35f6b0cf755"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000927\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9862,
+      "micro_cny": 20596,
+      "output": 109,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 14.189,
+      "trace_sha": "a1b5210eb7f3fbdaaccfa3ecacf5906c49054d3f531dadd920a3f64d37b09373"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 3,
+      "case": "f26",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/f26/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":\"000927\"}\n",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        }
+      ],
+      "input": 9862,
+      "micro_cny": 20596,
+      "output": 109,
+      "positive": false,
+      "repeat": 2,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 13.526,
+      "trace_sha": "81e072ed5bf72581d14430a1de36ba5ded3eb0b65aa8dec4ea1c763971333bdd"
+    }
+  ],
+  "usage": [
+    {
+      "cost": 6902,
+      "elapsed_ms": 629,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 1,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 6902,
+      "elapsed_ms": 668,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 2,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 7594,
+      "elapsed_ms": 701,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 3,
+      "output": 66,
+      "reserved": 40766
+    },
+    {
+      "cost": 7594,
+      "elapsed_ms": 582,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 4,
+      "output": 66,
+      "reserved": 40766
+    },
+    {
+      "cost": 7334,
+      "elapsed_ms": 720,
+      "input": 3615,
+      "job": "fund-election-opencode-with-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 5,
+      "output": 13,
+      "reserved": 41624
+    },
+    {
+      "cost": 7334,
+      "elapsed_ms": 549,
+      "input": 3615,
+      "job": "fund-election-opencode-with-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 6,
+      "output": 13,
+      "reserved": 41624
+    },
+    {
+      "cost": 6682,
+      "elapsed_ms": 551,
+      "input": 3173,
+      "job": "fund-election-opencode-with-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 7,
+      "output": 42,
+      "reserved": 37454
+    },
+    {
+      "cost": 7078,
+      "elapsed_ms": 1636,
+      "input": 3299,
+      "job": "fund-election-opencode-with-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 8,
+      "output": 60,
+      "reserved": 38590
+    },
+    {
+      "cost": 6682,
+      "elapsed_ms": 977,
+      "input": 3173,
+      "job": "fund-election-opencode-with-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 9,
+      "output": 42,
+      "reserved": 37454
+    },
+    {
+      "cost": 7078,
+      "elapsed_ms": 889,
+      "input": 3299,
+      "job": "fund-election-opencode-with-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 10,
+      "output": 60,
+      "reserved": 38590
+    },
+    {
+      "cost": 6878,
+      "elapsed_ms": 727,
+      "input": 3375,
+      "job": "fund-election-opencode-with-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 11,
+      "output": 16,
+      "reserved": 39364
+    },
+    {
+      "cost": 6878,
+      "elapsed_ms": 697,
+      "input": 3375,
+      "job": "fund-election-opencode-with-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 12,
+      "output": 16,
+      "reserved": 39364
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 758,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 13,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 656,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 14,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6740,
+      "elapsed_ms": 852,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 15,
+      "output": 66,
+      "reserved": 36790
+    },
+    {
+      "cost": 6740,
+      "elapsed_ms": 614,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 16,
+      "output": 66,
+      "reserved": 36790
+    },
+    {
+      "cost": 6464,
+      "elapsed_ms": 880,
+      "input": 3188,
+      "job": "fund-election-opencode-without-f21-attempt001",
+      "label": "fund-election-B",
+      "n": 17,
+      "output": 11,
+      "reserved": 37642
+    },
+    {
+      "cost": 6464,
+      "elapsed_ms": 609,
+      "input": 3188,
+      "job": "fund-election-opencode-without-f21-attempt002",
+      "label": "fund-election-B",
+      "n": 18,
+      "output": 11,
+      "reserved": 37642
+    },
+    {
+      "cost": 6200,
+      "elapsed_ms": 605,
+      "input": 2932,
+      "job": "fund-election-opencode-without-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 19,
+      "output": 42,
+      "reserved": 35352
+    },
+    {
+      "cost": 6604,
+      "elapsed_ms": 671,
+      "input": 3058,
+      "job": "fund-election-opencode-without-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 20,
+      "output": 61,
+      "reserved": 36488
+    },
+    {
+      "cost": 6334,
+      "elapsed_ms": 458,
+      "input": 3135,
+      "job": "fund-election-opencode-without-f22-attempt002",
+      "label": "fund-election-B",
+      "n": 21,
+      "output": 8,
+      "reserved": 37264
+    },
+    {
+      "cost": 6200,
+      "elapsed_ms": 608,
+      "input": 2932,
+      "job": "fund-election-opencode-without-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 22,
+      "output": 42,
+      "reserved": 35352
+    },
+    {
+      "cost": 6604,
+      "elapsed_ms": 671,
+      "input": 3058,
+      "job": "fund-election-opencode-without-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 23,
+      "output": 61,
+      "reserved": 36488
+    },
+    {
+      "cost": 6406,
+      "elapsed_ms": 443,
+      "input": 3135,
+      "job": "fund-election-opencode-without-f22-attempt001",
+      "label": "fund-election-B",
+      "n": 24,
+      "output": 17,
+      "reserved": 37264
+    },
+    {
+      "cost": 6902,
+      "elapsed_ms": 698,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 25,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 7594,
+      "elapsed_ms": 711,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 26,
+      "output": 66,
+      "reserved": 40768
+    },
+    {
+      "cost": 7334,
+      "elapsed_ms": 513,
+      "input": 3615,
+      "job": "fund-election-opencode-with-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 27,
+      "output": 13,
+      "reserved": 41620
+    },
+    {
+      "cost": 6902,
+      "elapsed_ms": 521,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 28,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 7594,
+      "elapsed_ms": 875,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 29,
+      "output": 66,
+      "reserved": 40768
+    },
+    {
+      "cost": 7334,
+      "elapsed_ms": 762,
+      "input": 3615,
+      "job": "fund-election-opencode-with-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 30,
+      "output": 13,
+      "reserved": 41626
+    },
+    {
+      "cost": 6686,
+      "elapsed_ms": 512,
+      "input": 3175,
+      "job": "fund-election-opencode-with-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 31,
+      "output": 42,
+      "reserved": 37472
+    },
+    {
+      "cost": 7084,
+      "elapsed_ms": 897,
+      "input": 3302,
+      "job": "fund-election-opencode-with-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 32,
+      "output": 60,
+      "reserved": 38566
+    },
+    {
+      "cost": 6924,
+      "elapsed_ms": 1299,
+      "input": 3378,
+      "job": "fund-election-opencode-with-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 33,
+      "output": 21,
+      "reserved": 39310
+    },
+    {
+      "cost": 6686,
+      "elapsed_ms": 703,
+      "input": 3175,
+      "job": "fund-election-opencode-with-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 34,
+      "output": 42,
+      "reserved": 37472
+    },
+    {
+      "cost": 7084,
+      "elapsed_ms": 549,
+      "input": 3302,
+      "job": "fund-election-opencode-with-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 35,
+      "output": 60,
+      "reserved": 38566
+    },
+    {
+      "cost": 6948,
+      "elapsed_ms": 614,
+      "input": 3378,
+      "job": "fund-election-opencode-with-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 36,
+      "output": 24,
+      "reserved": 39310
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 586,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 37,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6740,
+      "elapsed_ms": 570,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 38,
+      "output": 66,
+      "reserved": 36792
+    },
+    {
+      "cost": 6464,
+      "elapsed_ms": 561,
+      "input": 3188,
+      "job": "fund-election-opencode-without-f23-attempt002",
+      "label": "fund-election-B",
+      "n": 39,
+      "output": 11,
+      "reserved": 37650
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 540,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 40,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6740,
+      "elapsed_ms": 701,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 41,
+      "output": 66,
+      "reserved": 36792
+    },
+    {
+      "cost": 6464,
+      "elapsed_ms": 451,
+      "input": 3188,
+      "job": "fund-election-opencode-without-f23-attempt001",
+      "label": "fund-election-B",
+      "n": 42,
+      "output": 11,
+      "reserved": 37644
+    },
+    {
+      "cost": 6204,
+      "elapsed_ms": 749,
+      "input": 2934,
+      "job": "fund-election-opencode-without-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 43,
+      "output": 42,
+      "reserved": 35370
+    },
+    {
+      "cost": 6602,
+      "elapsed_ms": 602,
+      "input": 3061,
+      "job": "fund-election-opencode-without-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 44,
+      "output": 60,
+      "reserved": 36464
+    },
+    {
+      "cost": 6466,
+      "elapsed_ms": 522,
+      "input": 3137,
+      "job": "fund-election-opencode-without-f24-attempt001",
+      "label": "fund-election-B",
+      "n": 45,
+      "output": 24,
+      "reserved": 37208
+    },
+    {
+      "cost": 6204,
+      "elapsed_ms": 506,
+      "input": 2934,
+      "job": "fund-election-opencode-without-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 46,
+      "output": 42,
+      "reserved": 35370
+    },
+    {
+      "cost": 6602,
+      "elapsed_ms": 686,
+      "input": 3061,
+      "job": "fund-election-opencode-without-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 47,
+      "output": 60,
+      "reserved": 36464
+    },
+    {
+      "cost": 6554,
+      "elapsed_ms": 1020,
+      "input": 3137,
+      "job": "fund-election-opencode-without-f24-attempt002",
+      "label": "fund-election-B",
+      "n": 48,
+      "output": 35,
+      "reserved": 37208
+    },
+    {
+      "cost": 6902,
+      "elapsed_ms": 570,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 49,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 7586,
+      "elapsed_ms": 759,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 50,
+      "output": 65,
+      "reserved": 40766
+    },
+    {
+      "cost": 7324,
+      "elapsed_ms": 525,
+      "input": 3614,
+      "job": "fund-election-opencode-with-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 51,
+      "output": 12,
+      "reserved": 41618
+    },
+    {
+      "cost": 6902,
+      "elapsed_ms": 459,
+      "input": 3171,
+      "job": "fund-election-opencode-with-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 52,
+      "output": 70,
+      "reserved": 37448
+    },
+    {
+      "cost": 7586,
+      "elapsed_ms": 470,
+      "input": 3533,
+      "job": "fund-election-opencode-with-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 53,
+      "output": 65,
+      "reserved": 40766
+    },
+    {
+      "cost": 7284,
+      "elapsed_ms": 709,
+      "input": 3614,
+      "job": "fund-election-opencode-with-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 54,
+      "output": 7,
+      "reserved": 41618
+    },
+    {
+      "cost": 6692,
+      "elapsed_ms": 660,
+      "input": 3178,
+      "job": "fund-election-opencode-with-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 55,
+      "output": 42,
+      "reserved": 37466
+    },
+    {
+      "cost": 7088,
+      "elapsed_ms": 708,
+      "input": 3304,
+      "job": "fund-election-opencode-with-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 56,
+      "output": 60,
+      "reserved": 38590
+    },
+    {
+      "cost": 6816,
+      "elapsed_ms": 489,
+      "input": 3380,
+      "job": "fund-election-opencode-with-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 57,
+      "output": 7,
+      "reserved": 39364
+    },
+    {
+      "cost": 6692,
+      "elapsed_ms": 581,
+      "input": 3178,
+      "job": "fund-election-opencode-with-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 58,
+      "output": 42,
+      "reserved": 37466
+    },
+    {
+      "cost": 7088,
+      "elapsed_ms": 422,
+      "input": 3304,
+      "job": "fund-election-opencode-with-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 59,
+      "output": 60,
+      "reserved": 38590
+    },
+    {
+      "cost": 6816,
+      "elapsed_ms": 765,
+      "input": 3380,
+      "job": "fund-election-opencode-with-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 60,
+      "output": 7,
+      "reserved": 39364
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 1082,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 61,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6732,
+      "elapsed_ms": 650,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 62,
+      "output": 65,
+      "reserved": 36790
+    },
+    {
+      "cost": 6454,
+      "elapsed_ms": 574,
+      "input": 3187,
+      "job": "fund-election-opencode-without-f25-attempt001",
+      "label": "fund-election-B",
+      "n": 63,
+      "output": 10,
+      "reserved": 37648
+    },
+    {
+      "cost": 6196,
+      "elapsed_ms": 881,
+      "input": 2930,
+      "job": "fund-election-opencode-without-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 64,
+      "output": 42,
+      "reserved": 35346
+    },
+    {
+      "cost": 6732,
+      "elapsed_ms": 535,
+      "input": 3106,
+      "job": "fund-election-opencode-without-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 65,
+      "output": 65,
+      "reserved": 36790
+    },
+    {
+      "cost": 6430,
+      "elapsed_ms": 428,
+      "input": 3187,
+      "job": "fund-election-opencode-without-f25-attempt002",
+      "label": "fund-election-B",
+      "n": 66,
+      "output": 7,
+      "reserved": 37648
+    },
+    {
+      "cost": 6210,
+      "elapsed_ms": 712,
+      "input": 2937,
+      "job": "fund-election-opencode-without-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 67,
+      "output": 42,
+      "reserved": 35364
+    },
+    {
+      "cost": 6606,
+      "elapsed_ms": 697,
+      "input": 3063,
+      "job": "fund-election-opencode-without-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 68,
+      "output": 60,
+      "reserved": 36488
+    },
+    {
+      "cost": 6334,
+      "elapsed_ms": 729,
+      "input": 3139,
+      "job": "fund-election-opencode-without-f26-attempt001",
+      "label": "fund-election-B",
+      "n": 69,
+      "output": 7,
+      "reserved": 37262
+    },
+    {
+      "cost": 6210,
+      "elapsed_ms": 406,
+      "input": 2937,
+      "job": "fund-election-opencode-without-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 70,
+      "output": 42,
+      "reserved": 35364
+    },
+    {
+      "cost": 6606,
+      "elapsed_ms": 702,
+      "input": 3063,
+      "job": "fund-election-opencode-without-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 71,
+      "output": 60,
+      "reserved": 36488
+    },
+    {
+      "cost": 6334,
+      "elapsed_ms": 531,
+      "input": 3139,
+      "job": "fund-election-opencode-without-f26-attempt002",
+      "label": "fund-election-B",
+      "n": 72,
+      "output": 7,
+      "reserved": 37262
+    }
+  ],
+  "versions": {
+    "fund-election-B": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e"
+  }
+}

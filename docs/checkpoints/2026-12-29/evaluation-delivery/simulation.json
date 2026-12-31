@@ -1,0 +1,63 @@
+{
+  "business": "cold-receipt",
+  "mode": "simulation",
+  "trials": 32,
+  "agents": 16,
+  "passed": {
+    "A": 4,
+    "B": 4,
+    "C": 4,
+    "D": 4
+  },
+  "check": {
+    "files": 16,
+    "correct": 8,
+    "flagged_wrong": 4,
+    "false_alert": 0,
+    "missed_wrong": 4,
+    "quiet_correct": 8,
+    "verified_readback": 16,
+    "changed_after_read": 0,
+    "conflicts": 0,
+    "consistent_but_incorrect": 8,
+    "flags_among_conflicts": 0,
+    "flags_among_consistent_but_incorrect": 4,
+    "format_only": 0
+  },
+  "routing": {
+    "observed": 8,
+    "loaded": 2,
+    "missed": 2,
+    "false_trigger": 2,
+    "not_triggered": 2,
+    "attempted_trials": 4,
+    "attempts": 4,
+    "verified_loads": 4,
+    "precision": 0.5,
+    "recall": 0.5,
+    "miss_rate": 0.5,
+    "false_trigger_rate": 0.5,
+    "first_attempt": {
+      "after_input": 4,
+      "not_attempted": 4
+    },
+    "false_trigger_timing": {
+      "after_input": 2
+    },
+    "positive_loaded_before_write": 2,
+    "positive_pass_after_load": 0,
+    "passed_despite_false_trigger": 2
+  },
+  "offline": {
+    "external_calls": 0,
+    "micro_cny": 0
+  },
+  "manifest": {
+    "dataset.jsonl": "a6edf83c02a373b1c6d5a77604a0de499eb77cfe920c3a3452abf794b8a21333",
+    "config.yaml": "eb630573a157c1277cb14ca2a76b23ea565a1d62e20913d5c20ae519c0f405e1",
+    "SKILL.md": "5b2f3404b00e2071aaa2f4a7627aac452eca84d86c5e3f99e388c3bb609970ae",
+    "checks.yaml": "7f36b593558b094a2cac55452f01f95c1c02f04fd6d32f887fa20f9be4ccf8a8"
+  },
+  "runtime_sha": "ea8f5d749f12f841f268cc33870903f6f366be0f59ab4a1a5a56a4adb2cd76d6",
+  "export_sha": "0969df6c36e0de33d4a712be02962744a4115e1402c8d71aa8fb8b54181bac25"
+}

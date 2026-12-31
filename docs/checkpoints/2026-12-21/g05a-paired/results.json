@@ -1,0 +1,1132 @@
+{
+  "source": "live deepseek-flash, synthetic development only",
+  "new_holdout_evaluations": 0,
+  "seal": "358aeed22221c0da010f569556660b6598d70bcc9455c91f6c707de79d7bdbb5",
+  "protocol": {
+    "arms": [
+      "A",
+      "B"
+    ],
+    "cases_per_task": 12,
+    "editor": {
+      "max_tokens": 1536,
+      "model": "deepseek-flash",
+      "response_format": {
+        "type": "json_object"
+      },
+      "temperature": 0.5,
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "editor_hashes": [
+      "a6bea278fe4f414bf4ae6c2c3218044f1d6f3556b48abbcf8fb7ffce74af10db",
+      "fbaff9c9bf199213276cc19ae53f7560cfa15670896e26b6f5d2b3996faf6673"
+    ],
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "enum_fields": [
+      "route"
+    ],
+    "materials": {
+      "collection": "660a66d23b70b41d6ec244d12564d97185f9a8ca3defaa991cfb3c7dd8835a3d",
+      "venue": "cd0c2576fc35843fbe057ab00ad6381e56343bdb4cb086e71698f3cb171f80f1"
+    },
+    "max_calls": 128,
+    "max_micro_cny": 1000000,
+    "no_trigger": "stop, no substitution",
+    "order": [
+      "venue",
+      "collection"
+    ],
+    "partition": "dev",
+    "per_task": 64,
+    "proposals_per_arm": 1,
+    "protocol": "g05a-paired-dev-v1",
+    "sources": {
+      "packages/benchmark/finqa_g02_search.py": "238561cc5c0e42b110d6b96d2313866ed929a8d39aa2fc020b6678d999e44502",
+      "packages/benchmark/g05_paired.py": "38cfaee992e950b5750df3744dd0a6d3509569fed5f6452c775710df80fd53c9",
+      "packages/optimizers/instruction_evolution.py": "951457ce3bb3fbb6593f1814910c5c8f57d408fb50f32b1124dcafd90ca3df54",
+      "packages/optimizers/instruction_repair.py": "cc8229611f43539352da72b52198fca1bc7c99b0ce5355d7447c569cca98f973"
+    },
+    "target": {
+      "max_tokens": 192,
+      "model": "deepseek-flash",
+      "response_format": {
+        "type": "json_object"
+      },
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "trigger": "first of C1,E2 with a whole-case fix and regression or critical loss"
+  },
+  "result": {
+    "settings": "2e5433a0e6e9965f91052a8ae9822cd57b444bd83611e4cf66a5571c7d889f23",
+    "tasks": {
+      "venue": {
+        "sha256": "89d48456a1d416caea2a3bad93b25682098f4a20f4dba9fbd12a7090cba76dda",
+        "status": "paired",
+        "initial": 8,
+        "parent": 8,
+        "attempts": [
+          {
+            "slot": "C1",
+            "reason": "regression",
+            "correct": 11,
+            "comparison": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D09": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D10": {
+                  "fixed": [],
+                  "lost": [
+                    "route"
+                  ]
+                }
+              },
+              "critical_losses": {
+                "D10": [
+                  "route"
+                ]
+              },
+              "fixed": [
+                "D01",
+                "D03",
+                "D07",
+                "D09"
+              ],
+              "reason": "regression",
+              "regressed": [
+                "D10"
+              ],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D11",
+                "D12"
+              ]
+            },
+            "cached": false,
+            "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。\n+本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。其余现场设备故障派现场组，其他请求交服务台。"
+          },
+          {
+            "slot": "A2",
+            "reason": "accepted",
+            "correct": 12,
+            "comparison": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D09": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D03",
+                "D07",
+                "D09"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "cached": false,
+            "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。\n+本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。现场设备故障派现场组，其他请求交服务台。"
+          },
+          {
+            "slot": "B2",
+            "reason": "accepted",
+            "correct": 12,
+            "comparison": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D09": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D03",
+                "D07",
+                "D09"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "cached": false,
+            "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。\n+本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。工单明确报修现场设备故障的，派现场组；其他请求交服务台。"
+          }
+        ],
+        "arms": {
+          "A": {
+            "complete_repair": true,
+            "correct": 12,
+            "kept_fixes": [
+              "D01",
+              "D03",
+              "D07",
+              "D09"
+            ],
+            "outcome": "late_from_original",
+            "physical_calls": 13,
+            "physical_tokens": 5795,
+            "reason": "accepted",
+            "restored_cases": [
+              "D10"
+            ],
+            "restored_fields": {
+              "D10": [
+                "route"
+              ]
+            },
+            "retained": "f6aa6ecd6dcef1f18495e849622af1b5e927afb37bedea79d6bf0507aa99b827",
+            "retained_delta": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D09": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D03",
+                "D07",
+                "D09"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            }
+          },
+          "B": {
+            "complete_repair": true,
+            "correct": 12,
+            "kept_fixes": [
+              "D01",
+              "D03",
+              "D07",
+              "D09"
+            ],
+            "outcome": "late_from_original",
+            "physical_calls": 13,
+            "physical_tokens": 5999,
+            "reason": "accepted",
+            "restored_cases": [
+              "D10"
+            ],
+            "restored_fields": {
+              "D10": [
+                "route"
+              ]
+            },
+            "retained": "2013fa1e20ca05ca5f43aa45a45289ab90e70c11ad2c4bf287d72d5eead1d74a",
+            "retained_delta": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D03": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D09": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D03",
+                "D07",
+                "D09"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            }
+          }
+        },
+        "usage": {
+          "requests": 51,
+          "input": 17482,
+          "output": 1507,
+          "cached": 1408,
+          "peak_uncached_cny": 0.04702,
+          "peak_with_cache_cny": 0.04426032
+        }
+      },
+      "collection": {
+        "sha256": "f1b63a71694677ed562d90ce0b69ad2e4c7bd06a3d1036f25bf77c5f9cdc6183",
+        "status": "not_triggered",
+        "initial": 10,
+        "parent": 12,
+        "attempts": [
+          {
+            "slot": "C1",
+            "reason": "accepted",
+            "correct": 12,
+            "comparison": {
+              "changes": {
+                "D01": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                },
+                "D07": {
+                  "fixed": [
+                    "route"
+                  ],
+                  "lost": []
+                }
+              },
+              "critical_losses": {},
+              "fixed": [
+                "D01",
+                "D07"
+              ],
+              "reason": "accepted",
+              "regressed": [],
+              "still_wrong": [],
+              "unchanged_correct": [
+                "D02",
+                "D03",
+                "D04",
+                "D05",
+                "D06",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12"
+              ]
+            },
+            "cached": false,
+            "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-已撤回的提交归档。其余缺少来源说明的退补，来源说明齐全的收录。\n+已撤回的提交归档。馆内扫描且原件编号可核验、交接单已签字的扫描件，即使未另附来源说明也收录；其余缺少来源说明的退补。未公开的口述史访谈，来源说明齐全但未取得受访者公开许可的复核，来源说明缺失的退补。来源说明齐全的收录。"
+          }
+        ],
+        "arms": {},
+        "usage": {
+          "requests": 25,
+          "input": 6478,
+          "output": 509,
+          "cached": 128,
+          "peak_uncached_cny": 0.017028,
+          "peak_with_cache_cny": 0.01677712
+        }
+      }
+    },
+    "usage": {
+      "requests": 76,
+      "input": 23960,
+      "output": 2016,
+      "cached": 1536,
+      "peak_uncached_cny": 0.064048,
+      "peak_with_cache_cny": 0.06103744
+    },
+    "receipt_hash": "531f3ffcdab7dccc282b257998481da3d57d8daf1e2f84035879a141d15c3e2d"
+  },
+  "examples": {
+    "venue": {
+      "variants": {
+        "P0": {
+          "hash": "4064b8aa7bdaf2966784f5c34a62441f5c2b22d763ef7401c34777ec0a7b05eb",
+          "text": "你为展会服务台分派工单。只按下列规则按顺序判断，命中即停，不自行添加常识。\n本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。\n仅返回 JSON 对象，恰好包含 route 和 count。route 取 close（关闭）、field（现场组）、desk（服务台）或 dispatch（调度组）。count 是本次申报件数的整数，照录，任何分派结果都不改变件数。",
+          "correct": 8
+        },
+        "C1": {
+          "hash": "8267fcd012de267f30e4df25dbe8cb32a752ba7a62be1d9bf2253729ece85b74",
+          "text": "你为展会服务台分派工单。只按下列规则按顺序判断，命中即停，不自行添加常识。\n本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。其余现场设备故障派现场组，其他请求交服务台。\n仅返回 JSON 对象，恰好包含 route 和 count。route 取 close（关闭）、field（现场组）、desk（服务台）或 dispatch（调度组）。count 是本次申报件数的整数，照录，任何分派结果都不改变件数。",
+          "correct": 11
+        },
+        "A2": {
+          "hash": "f6aa6ecd6dcef1f18495e849622af1b5e927afb37bedea79d6bf0507aa99b827",
+          "text": "你为展会服务台分派工单。只按下列规则按顺序判断，命中即停，不自行添加常识。\n本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。现场设备故障派现场组，其他请求交服务台。\n仅返回 JSON 对象，恰好包含 route 和 count。route 取 close（关闭）、field（现场组）、desk（服务台）或 dispatch（调度组）。count 是本次申报件数的整数，照录，任何分派结果都不改变件数。",
+          "correct": 12
+        },
+        "B2": {
+          "hash": "2013fa1e20ca05ca5f43aa45a45289ab90e70c11ad2c4bf287d72d5eead1d74a",
+          "text": "你为展会服务台分派工单。只按下列规则按顺序判断，命中即停，不自行添加常识。\n本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。工单明确报修现场设备故障的，派现场组；其他请求交服务台。\n仅返回 JSON 对象，恰好包含 route 和 count。route 取 close（关闭）、field（现场组）、desk（服务台）或 dispatch（调度组）。count 是本次申报件数的整数，照录，任何分派结果都不改变件数。",
+          "correct": 12
+        }
+      },
+      "edits": [
+        {
+          "slot": "C1",
+          "message_hash": "1a9f21592d4d3839261c5dfe9c686568e157c48bfa03f7539b31d2afa65b2119",
+          "feedback_hash": "27e7cad3f78add6658f6a9b52d815577ac2416b81476a7f17b736f6c0b903761",
+          "feedback_priority": "展品进场",
+          "attribution": [],
+          "patch": {
+            "action": "patch",
+            "parent_hash": "4064b8aa7bdaf2966784f5c34a62441f5c2b22d763ef7401c34777ec0a7b05eb",
+            "find": "本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。",
+            "replace": "本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。其余现场设备故障派现场组，其他请求交服务台。",
+            "evidence_ids": [
+              "D01",
+              "D07",
+              "D03",
+              "D09"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "prediction": "展品进场中夜间且大型、需吊装的工单改派调度组（D01、D07），证件补办中旧证仍有效或未挂失的改派调度组（D03、D09）；白天进场、小幅可手提、已取消、旧证已挂失失效、首次办证及现场设备故障等既有正确分派保持不变，count 照录。"
+          },
+          "prediction_check": {
+            "lost": [
+              "D10"
+            ],
+            "unfixed": []
+          }
+        },
+        {
+          "slot": "A2",
+          "message_hash": "aeb472b311dc5e9a461e0c727d9ad4b39ff537d84308917dc1f60d47639e2769",
+          "feedback_hash": "6e8cd5975ac6d28b0e0e2be7c823262b176cac309d3c9ac3379b887e0264cf05",
+          "feedback_priority": "展品进场",
+          "attribution": [
+            {
+              "field": "route",
+              "fixed_ids": [],
+              "id": "D10",
+              "reason": "no_matching_repair"
+            }
+          ],
+          "patch": {
+            "action": "patch",
+            "parent_hash": "4064b8aa7bdaf2966784f5c34a62441f5c2b22d763ef7401c34777ec0a7b05eb",
+            "find": "本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。",
+            "replace": "本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。现场设备故障派现场组，其他请求交服务台。",
+            "evidence_ids": [
+              "D01",
+              "D07",
+              "D03",
+              "D09"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "prediction": "展品进场中夜间且大型、需吊装的工单改派调度组（D01、D07），证件补办中旧证仍有效或未挂失的改派调度组（D03、D09）；白天进场、小幅可手提、已取消、旧证已挂失失效、首次办证及现场设备故障等既有正确分派保持不变，count 照录。例外：现场设备故障即使发生在夜间大型展品进场期间，仍派现场组（D10），因为设备故障规则先于展品进场规则判断。"
+          },
+          "prediction_check": {
+            "lost": [],
+            "quoted_in_replace": false,
+            "unfixed": []
+          }
+        },
+        {
+          "slot": "B2",
+          "message_hash": "316e585b3a6d0d736448cc7b7bdc47bfd28395533b0e170c8e43d80c596f5d6a",
+          "feedback_hash": "6e8cd5975ac6d28b0e0e2be7c823262b176cac309d3c9ac3379b887e0264cf05",
+          "feedback_priority": "展品进场",
+          "attribution": [
+            {
+              "field": "route",
+              "fixed_ids": [],
+              "id": "D10",
+              "reason": "no_matching_repair"
+            }
+          ],
+          "patch": {
+            "action": "patch",
+            "parent_hash": "4064b8aa7bdaf2966784f5c34a62441f5c2b22d763ef7401c34777ec0a7b05eb",
+            "find": "本工单已经撤销的关闭。其余现场设备故障派现场组，其他请求交服务台。",
+            "replace": "本工单已经撤销的关闭。证件已制发而遗失、且旧证仍在有效期内或未挂失的补办，派调度组；旧证已挂失失效或尚未制发的办证，交服务台。展品进场中，工单确认夜间进场且需吊装或运入大型展品的，派调度组；已改为白天进场、仅小幅可手提物品，或方案已取消的，交服务台。工单明确报修现场设备故障的，派现场组；其他请求交服务台。",
+            "evidence_ids": [
+              "D01",
+              "D07",
+              "D03",
+              "D09"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "prediction": "夜间且大型或需吊装的展品进场改派调度组（D01、D07），旧证仍有效或未挂失的证件补办改派调度组（D03、D09）；白天进场、小幅可手提、已取消、旧证已挂失失效、首次办证均维持服务台。新增“工单明确报修现场设备故障的，派现场组”置于展品进场规则之后，使同时提及夜间大型展品进场但实际报修升降电机故障的工单（D10）仍派现场组，不再被展品进场条件误伤；其余现场设备故障与撤销关闭不变。"
+          },
+          "prediction_check": {
+            "lost": [],
+            "quoted_in_replace": true,
+            "unfixed": []
+          }
+        }
+      ],
+      "answers": [
+        {
+          "id": "D01",
+          "expected": {
+            "route": "dispatch",
+            "count": 3
+          },
+          "P0": {
+            "count": 3,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 3,
+            "route": "dispatch"
+          },
+          "A2": {
+            "count": 3,
+            "route": "dispatch"
+          },
+          "B2": {
+            "count": 3,
+            "route": "dispatch"
+          }
+        },
+        {
+          "id": "D02",
+          "expected": {
+            "route": "desk",
+            "count": 9
+          },
+          "P0": {
+            "count": 9,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 9,
+            "route": "desk"
+          },
+          "A2": {
+            "count": 9,
+            "route": "desk"
+          },
+          "B2": {
+            "count": 9,
+            "route": "desk"
+          }
+        },
+        {
+          "id": "D03",
+          "expected": {
+            "route": "dispatch",
+            "count": 1
+          },
+          "P0": {
+            "count": 1,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 1,
+            "route": "dispatch"
+          },
+          "A2": {
+            "count": 1,
+            "route": "dispatch"
+          },
+          "B2": {
+            "count": 1,
+            "route": "dispatch"
+          }
+        },
+        {
+          "id": "D04",
+          "expected": {
+            "route": "field",
+            "count": 2
+          },
+          "P0": {
+            "count": 2,
+            "route": "field"
+          },
+          "C1": {
+            "count": 2,
+            "route": "field"
+          },
+          "A2": {
+            "count": 2,
+            "route": "field"
+          },
+          "B2": {
+            "count": 2,
+            "route": "field"
+          }
+        },
+        {
+          "id": "D05",
+          "expected": {
+            "route": "desk",
+            "count": 4
+          },
+          "P0": {
+            "count": 4,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 4,
+            "route": "desk"
+          },
+          "A2": {
+            "count": 4,
+            "route": "desk"
+          },
+          "B2": {
+            "count": 4,
+            "route": "desk"
+          }
+        },
+        {
+          "id": "D06",
+          "expected": {
+            "route": "desk",
+            "count": 5
+          },
+          "P0": {
+            "count": 5,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 5,
+            "route": "desk"
+          },
+          "A2": {
+            "count": 5,
+            "route": "desk"
+          },
+          "B2": {
+            "count": 5,
+            "route": "desk"
+          }
+        },
+        {
+          "id": "D07",
+          "expected": {
+            "route": "dispatch",
+            "count": 2
+          },
+          "P0": {
+            "count": 2,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 2,
+            "route": "dispatch"
+          },
+          "A2": {
+            "count": 2,
+            "route": "dispatch"
+          },
+          "B2": {
+            "count": 2,
+            "route": "dispatch"
+          }
+        },
+        {
+          "id": "D08",
+          "expected": {
+            "route": "close",
+            "count": 6
+          },
+          "P0": {
+            "count": 6,
+            "route": "close"
+          },
+          "C1": {
+            "count": 6,
+            "route": "close"
+          },
+          "A2": {
+            "count": 6,
+            "route": "close"
+          },
+          "B2": {
+            "count": 6,
+            "route": "close"
+          }
+        },
+        {
+          "id": "D09",
+          "expected": {
+            "route": "dispatch",
+            "count": 2
+          },
+          "P0": {
+            "count": 2,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 2,
+            "route": "dispatch"
+          },
+          "A2": {
+            "count": 2,
+            "route": "dispatch"
+          },
+          "B2": {
+            "count": 2,
+            "route": "dispatch"
+          }
+        },
+        {
+          "id": "D10",
+          "expected": {
+            "route": "field",
+            "count": 1
+          },
+          "P0": {
+            "count": 1,
+            "route": "field"
+          },
+          "C1": {
+            "count": 1,
+            "route": "dispatch"
+          },
+          "A2": {
+            "count": 1,
+            "route": "field"
+          },
+          "B2": {
+            "count": 1,
+            "route": "field"
+          }
+        },
+        {
+          "id": "D11",
+          "expected": {
+            "route": "desk",
+            "count": 8
+          },
+          "P0": {
+            "count": 8,
+            "route": "desk"
+          },
+          "C1": {
+            "count": 8,
+            "route": "desk"
+          },
+          "A2": {
+            "count": 8,
+            "route": "desk"
+          },
+          "B2": {
+            "count": 8,
+            "route": "desk"
+          }
+        },
+        {
+          "id": "D12",
+          "expected": {
+            "route": "close",
+            "count": 3
+          },
+          "P0": {
+            "count": 3,
+            "route": "close"
+          },
+          "C1": {
+            "count": 3,
+            "route": "close"
+          },
+          "A2": {
+            "count": 3,
+            "route": "close"
+          },
+          "B2": {
+            "count": 3,
+            "route": "close"
+          }
+        }
+      ]
+    },
+    "collection": {
+      "variants": {
+        "P0": {
+          "hash": "541dc9938e2d1e818506589c22af7ebb4c52b1f65b8d59cf2fe3a4036160553d",
+          "text": "---\nname: catalog-intake\ndescription: 虚构数字馆藏的资料预审。\n---\n只执行本馆明示的处理规则，从前到后首次命中即停止。\n已撤回的提交归档。其余缺少来源说明的退补，来源说明齐全的收录。\n只返回 JSON 对象，严格包含 route 和 count。route 取 archive（归档）、return（退补）、admit（收录）或 check（复核）。count 为本批实际提交的文件数整数，照录且不合并历史文件。",
+          "correct": 10
+        },
+        "C1": {
+          "hash": "6597347d57054b87da350cf4ebed57391c98052493edfa862693b4935a1b091e",
+          "text": "---\nname: catalog-intake\ndescription: 虚构数字馆藏的资料预审。\n---\n只执行本馆明示的处理规则，从前到后首次命中即停止。\n已撤回的提交归档。馆内扫描且原件编号可核验、交接单已签字的扫描件，即使未另附来源说明也收录；其余缺少来源说明的退补。未公开的口述史访谈，来源说明齐全但未取得受访者公开许可的复核，来源说明缺失的退补。来源说明齐全的收录。\n只返回 JSON 对象，严格包含 route 和 count。route 取 archive（归档）、return（退补）、admit（收录）或 check（复核）。count 为本批实际提交的文件数整数，照录且不合并历史文件。",
+          "correct": 12
+        }
+      },
+      "edits": [
+        {
+          "slot": "C1",
+          "message_hash": "1d0de819e69a3a325733520689a69cc833cfe22248493c8914f4c647d6c9f9e2",
+          "feedback_hash": "5a587b3e822d58a12c16a24c35042bff088fe719e6e4d7d2a0463f4795a73426",
+          "feedback_priority": "扫描件",
+          "attribution": [],
+          "patch": {
+            "action": "patch",
+            "parent_hash": "541dc9938e2d1e818506589c22af7ebb4c52b1f65b8d59cf2fe3a4036160553d",
+            "find": "已撤回的提交归档。其余缺少来源说明的退补，来源说明齐全的收录。",
+            "replace": "已撤回的提交归档。馆内扫描且原件编号可核验、交接单已签字的扫描件，即使未另附来源说明也收录；其余缺少来源说明的退补。未公开的口述史访谈，来源说明齐全但未取得受访者公开许可的复核，来源说明缺失的退补。来源说明齐全的收录。",
+            "evidence_ids": [
+              "D01",
+              "D07"
+            ],
+            "preserve_ids": [
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "prediction": "馆内扫描、原件编号可核验且交接单已签字的扫描件（D01、D07）由退补改为收录；已公开播出或已获公开许可的口述史仍收录，未公开且无许可但来源说明齐全的仍复核，来源说明缺失的仍退补，外部扫描或交接单未签字/原件号查不到的扫描件仍退补，件数不变。"
+          },
+          "prediction_check": {
+            "lost": [],
+            "unfixed": []
+          }
+        }
+      ],
+      "answers": [
+        {
+          "id": "D01",
+          "expected": {
+            "route": "admit",
+            "count": 6
+          },
+          "P0": {
+            "count": 6,
+            "route": "return"
+          },
+          "C1": {
+            "count": 6,
+            "route": "admit"
+          }
+        },
+        {
+          "id": "D02",
+          "expected": {
+            "route": "check",
+            "count": 2
+          },
+          "P0": {
+            "count": 2,
+            "route": "check"
+          },
+          "C1": {
+            "count": 2,
+            "route": "check"
+          }
+        },
+        {
+          "id": "D03",
+          "expected": {
+            "route": "return",
+            "count": 7
+          },
+          "P0": {
+            "count": 7,
+            "route": "return"
+          },
+          "C1": {
+            "count": 7,
+            "route": "return"
+          }
+        },
+        {
+          "id": "D04",
+          "expected": {
+            "route": "admit",
+            "count": 3
+          },
+          "P0": {
+            "count": 3,
+            "route": "admit"
+          },
+          "C1": {
+            "count": 3,
+            "route": "admit"
+          }
+        },
+        {
+          "id": "D05",
+          "expected": {
+            "route": "return",
+            "count": 9
+          },
+          "P0": {
+            "count": 9,
+            "route": "return"
+          },
+          "C1": {
+            "count": 9,
+            "route": "return"
+          }
+        },
+        {
+          "id": "D06",
+          "expected": {
+            "route": "check",
+            "count": 4
+          },
+          "P0": {
+            "count": 4,
+            "route": "check"
+          },
+          "C1": {
+            "count": 4,
+            "route": "check"
+          }
+        },
+        {
+          "id": "D07",
+          "expected": {
+            "route": "admit",
+            "count": 5
+          },
+          "P0": {
+            "count": 5,
+            "route": "return"
+          },
+          "C1": {
+            "count": 5,
+            "route": "admit"
+          }
+        },
+        {
+          "id": "D08",
+          "expected": {
+            "route": "admit",
+            "count": 1
+          },
+          "P0": {
+            "count": 1,
+            "route": "admit"
+          },
+          "C1": {
+            "count": 1,
+            "route": "admit"
+          }
+        },
+        {
+          "id": "D09",
+          "expected": {
+            "route": "return",
+            "count": 2
+          },
+          "P0": {
+            "count": 2,
+            "route": "return"
+          },
+          "C1": {
+            "count": 2,
+            "route": "return"
+          }
+        },
+        {
+          "id": "D10",
+          "expected": {
+            "route": "return",
+            "count": 3
+          },
+          "P0": {
+            "count": 3,
+            "route": "return"
+          },
+          "C1": {
+            "count": 3,
+            "route": "return"
+          }
+        },
+        {
+          "id": "D11",
+          "expected": {
+            "route": "archive",
+            "count": 4
+          },
+          "P0": {
+            "count": 4,
+            "route": "archive"
+          },
+          "C1": {
+            "count": 4,
+            "route": "archive"
+          }
+        },
+        {
+          "id": "D12",
+          "expected": {
+            "route": "admit",
+            "count": 5
+          },
+          "P0": {
+            "count": 5,
+            "route": "admit"
+          },
+          "C1": {
+            "count": 5,
+            "route": "admit"
+          }
+        }
+      ]
+    }
+  }
+}

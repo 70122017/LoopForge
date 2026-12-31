@@ -1,0 +1,117 @@
+{
+  "source": "offline_simulation",
+  "gepa": "0.1.4",
+  "selection": "pareto",
+  "external_requests": 0,
+  "token_unit": "local_regex_v1",
+  "scripted_rewrites": [
+    "所有变动都输出负的小数。",
+    "按小数输出变动率，上升为正，下降为负。"
+  ],
+  "example": {
+    "failure": "样本7：本期销售收入同比下降17%，请给出变动率。",
+    "success": "样本8：本期销售收入同比上升18%，请给出变动率。"
+  },
+  "standard": {
+    "mode": "standard",
+    "rounds": [
+      {
+        "parent": 0,
+        "positions": [
+          4,
+          1,
+          5
+        ],
+        "pairs": [],
+        "pool_index": 1,
+        "regression_passed": false,
+        "validation_fixed": 1,
+        "validation_regressed": 1,
+        "input_chars": 1649,
+        "input_units": 480
+      },
+      {
+        "parent": 0,
+        "positions": [
+          2,
+          6,
+          3
+        ],
+        "pairs": [],
+        "pool_index": 2,
+        "regression_passed": true,
+        "validation_fixed": 1,
+        "validation_regressed": 0,
+        "input_chars": 1647,
+        "input_units": 478
+      }
+    ],
+    "target_calls": 22,
+    "reflection_calls": 2,
+    "reflection_input_units": 958,
+    "reflection_input_chars": 3296,
+    "simulated_gate_passed": true
+  },
+  "contrastive": {
+    "mode": "contrastive",
+    "rounds": [
+      {
+        "parent": 0,
+        "positions": [
+          4,
+          1,
+          5
+        ],
+        "pairs": [
+          {
+            "failure_position": 4,
+            "success_position": 5,
+            "similarity": 0.7647
+          },
+          {
+            "failure_position": 1,
+            "success_position": 5,
+            "similarity": 0.7647
+          }
+        ],
+        "pool_index": 1,
+        "regression_passed": false,
+        "validation_fixed": 1,
+        "validation_regressed": 1,
+        "input_chars": 1919,
+        "input_units": 532
+      },
+      {
+        "parent": 0,
+        "positions": [
+          2,
+          6,
+          3
+        ],
+        "pairs": [
+          {
+            "failure_position": 6,
+            "success_position": 2,
+            "similarity": 0.7647
+          },
+          {
+            "failure_position": 3,
+            "success_position": null,
+            "similarity": null
+          }
+        ],
+        "pool_index": 2,
+        "regression_passed": true,
+        "validation_fixed": 1,
+        "validation_regressed": 0,
+        "input_chars": 1782,
+        "input_units": 504
+      }
+    ],
+    "target_calls": 22,
+    "reflection_calls": 2,
+    "reflection_input_units": 1036,
+    "reflection_input_chars": 3701,
+    "simulated_gate_passed": true
+  }
+}

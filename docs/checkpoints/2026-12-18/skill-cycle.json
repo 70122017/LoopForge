@@ -1,0 +1,208 @@
+{
+  "summary": {
+    "source": "live",
+    "dev": {
+      "pairs": 8,
+      "original": 7,
+      "candidate": 8,
+      "fixed": [
+        "qa29"
+      ],
+      "regressed": []
+    },
+    "holdout": {
+      "pairs": 10,
+      "original": 10,
+      "candidate": 10,
+      "fixed": [],
+      "regressed": []
+    },
+    "policy": "开发集和验收集均无逐题退化，且验收集全字段通过数严格上升才推荐复核。其余保留原版。",
+    "recommend_candidate": false,
+    "external_requests": 37,
+    "upper_calls": 1,
+    "models": [
+      "deepseek-flash"
+    ],
+    "usage": {
+      "prompt_tokens": 10529,
+      "completion_tokens": 831,
+      "prompt_cache_hit_tokens": 2176
+    },
+    "peak_cny_no_cache": 0.027706
+  },
+  "versions": {
+    "candidate": "515bd4baa455542aa41ec802758ab323614ed88bfa68e3259d57aaf83cc964fc",
+    "parent": "9573ae3fce4c087300e7f7b9344025fcb0f67286f40bb4d52b3bd0214ba04597",
+    "feedback": [
+      "qa29"
+    ],
+    "diagnosis": "开发反馈显示，纪要以“双方已书面确认成交”明确成交状态，但成交金额仅见于遗失报价表，属于无依据金额；草稿却把首次报价误填为成交价并将状态判为 clarify。现有正文只笼统要求“先核实成交状态”，未说明状态与金额应分别取证，导致有成交依据但金额缺失时被整体判为无法判断。"
+  },
+  "body": "逐项复核入选条件。先核实左右邻居和成交状态，再填金额或价格。\n\n成交状态与金额分别取证：状态依据纪要中关于报价、审批或双方确认成交的明确表述判断；金额只采用纪要或可核验记录中明确列示的数值。\n\n若状态有明确依据而金额无依据，保留可确认的状态，金额填 null，不要因金额缺失把状态降为 clarify。仅当状态本身无法判断或有效记录相互矛盾时，才用 clarify。",
+  "input_sha256": "55fdd91fd51b3e7a65ad4de0a8ba4dd26fa697fd1ed34411627112558d6e2f77",
+  "upstream_sha256": "850f8437e4c46edce3d05b81d3cc299d429919ec6b878b0b5b06903572462146",
+  "by_phase": {
+    "dev-original": {
+      "calls": 8,
+      "prompt_tokens": 1798,
+      "completion_tokens": 141,
+      "prompt_cache_hit_tokens": 0,
+      "peak_estimate_cny": 0.004724
+    },
+    "dev-candidate": {
+      "calls": 8,
+      "prompt_tokens": 2486,
+      "completion_tokens": 140,
+      "prompt_cache_hit_tokens": 896,
+      "peak_estimate_cny": 0.00433584
+    },
+    "holdout-original": {
+      "calls": 10,
+      "prompt_tokens": 2225,
+      "completion_tokens": 173,
+      "prompt_cache_hit_tokens": 0,
+      "peak_estimate_cny": 0.005834
+    },
+    "holdout-candidate": {
+      "calls": 10,
+      "prompt_tokens": 3085,
+      "completion_tokens": 173,
+      "prompt_cache_hit_tokens": 1280,
+      "peak_estimate_cny": 0.0050452
+    },
+    "rewrite": {
+      "calls": 1,
+      "prompt_tokens": 935,
+      "completion_tokens": 204,
+      "prompt_cache_hit_tokens": 0,
+      "peak_estimate_cny": 0.003502
+    }
+  },
+  "checked": [
+    {
+      "id": "qa02",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa07",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa13",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa16",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa18",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa23",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa26",
+      "split": "dev",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa29",
+      "split": "dev",
+      "original": false,
+      "candidate": true,
+      "before": {
+        "initial_price": 94000,
+        "agreed_price": null,
+        "status": "clarify"
+      },
+      "after": {
+        "initial_price": 94000,
+        "agreed_price": null,
+        "status": "confirmed"
+      },
+      "expected": {
+        "initial_price": 94000,
+        "agreed_price": null,
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "qa01",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa04",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa09",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa10",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa14",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa17",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa19",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa21",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa25",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    },
+    {
+      "id": "qa30",
+      "split": "holdout",
+      "original": true,
+      "candidate": true
+    }
+  ],
+  "peak_estimate_with_cache_cny": 0.02344104
+}

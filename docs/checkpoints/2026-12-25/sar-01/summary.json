@@ -1,0 +1,961 @@
+{
+  "plan_sha256": "ce8acc84afba10defec47011071182122ce0d864539a5c1a3e7b4a904d5c32b9",
+  "businesses": {
+    "course": {
+      "original": 18,
+      "arms": {
+        "ordinary": {
+          "first": {
+            "correct": 29,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T09",
+              "T14",
+              "T16",
+              "T26",
+              "T30",
+              "T33",
+              "T35",
+              "T38"
+            ],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "gain": 11,
+            "repair_rate": 0.5,
+            "harm_rate": 0.0
+          },
+          "final": {
+            "correct": 30,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T19",
+              "T25",
+              "T26",
+              "T28",
+              "T33",
+              "T38"
+            ],
+            "regressed": [
+              "T34"
+            ],
+            "lost": {
+              "T32": [
+                "复核"
+              ],
+              "T34": [
+                "复核"
+              ],
+              "T35": [
+                "占席",
+                "处理"
+              ]
+            },
+            "fields": 4,
+            "gain": 12,
+            "repair_rate": 0.5909090909090909,
+            "harm_rate": 0.05555555555555555
+          },
+          "after_first": {
+            "correct": 30,
+            "fixed": [
+              "T13",
+              "T15",
+              "T19",
+              "T25",
+              "T28"
+            ],
+            "regressed": [
+              "T09",
+              "T30",
+              "T34",
+              "T35"
+            ],
+            "lost": {
+              "T09": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T30": [
+                "复核"
+              ],
+              "T32": [
+                "复核"
+              ],
+              "T34": [
+                "复核"
+              ],
+              "T35": [
+                "占席",
+                "处理"
+              ]
+            },
+            "fields": 8,
+            "gain": 1,
+            "repair_rate": 0.45454545454545453,
+            "harm_rate": 0.13793103448275862
+          },
+          "passed": false,
+          "stop": "max_rounds_reached",
+          "eligible": true,
+          "uses_original": false,
+          "retained": 6,
+          "decisions": [
+            "accepted",
+            "accepted",
+            "insufficient_gain",
+            "insufficient_gain",
+            "insufficient_gain",
+            "accepted"
+          ],
+          "counts": {
+            "validation": 112,
+            "train": 168,
+            "optimizer": 46
+          },
+          "usage": {
+            "requests": 326,
+            "retries": 0,
+            "input": 312710,
+            "output": 38814,
+            "cached": 146663,
+            "micro": 935932
+          },
+          "seconds": 172.49,
+          "appendix_refresh_targets": 0,
+          "consolidation_calls": 0,
+          "development_losses": [
+            {
+              "round": 1,
+              "case": "D08",
+              "lost": [
+                "/催缴",
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 2,
+              "case": "D23",
+              "lost": [
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 6,
+              "case": "D10",
+              "lost": [
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": [
+                "/占席",
+                "/处理"
+              ]
+            }
+          ],
+          "validation_by_step": [
+            {
+              "candidate": null,
+              "correct": 3.0
+            },
+            {
+              "candidate": 1,
+              "correct": 10.0
+            },
+            {
+              "candidate": 2,
+              "correct": 13.0
+            },
+            {
+              "candidate": 3,
+              "correct": 10.0
+            },
+            {
+              "candidate": 4,
+              "correct": 11.0
+            },
+            {
+              "candidate": 5,
+              "correct": 10.0
+            },
+            {
+              "candidate": 6,
+              "correct": 14.0
+            }
+          ],
+          "initial_development_has_appendix": false
+        },
+        "sar": {
+          "first": {
+            "correct": 23,
+            "fixed": [
+              "T03",
+              "T14",
+              "T16",
+              "T26",
+              "T33",
+              "T38"
+            ],
+            "regressed": [
+              "T31"
+            ],
+            "lost": {
+              "T31": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T35": [
+                "占席",
+                "处理"
+              ]
+            },
+            "fields": 5,
+            "gain": 5,
+            "repair_rate": 0.2727272727272727,
+            "harm_rate": 0.05555555555555555
+          },
+          "final": {
+            "correct": 31,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T09",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T25",
+              "T26",
+              "T28",
+              "T33",
+              "T38"
+            ],
+            "regressed": [],
+            "lost": {
+              "T19": [
+                "通知"
+              ],
+              "T35": [
+                "占席",
+                "处理"
+              ]
+            },
+            "fields": 3,
+            "gain": 13,
+            "repair_rate": 0.5909090909090909,
+            "harm_rate": 0.0
+          },
+          "after_first": {
+            "correct": 31,
+            "fixed": [
+              "T01",
+              "T05",
+              "T09",
+              "T13",
+              "T15",
+              "T25",
+              "T28",
+              "T31"
+            ],
+            "regressed": [],
+            "lost": {
+              "T19": [
+                "通知"
+              ]
+            },
+            "fields": 1,
+            "gain": 8,
+            "repair_rate": 0.47058823529411764,
+            "harm_rate": 0.0
+          },
+          "passed": false,
+          "stop": "max_rounds_reached",
+          "eligible": true,
+          "uses_original": false,
+          "retained": 3,
+          "decisions": [
+            "accepted",
+            "insufficient_gain",
+            "accepted",
+            "insufficient_gain",
+            "insufficient_gain",
+            "insufficient_gain"
+          ],
+          "counts": {
+            "validation": 112,
+            "train": 216,
+            "optimizer": 43
+          },
+          "usage": {
+            "requests": 371,
+            "retries": 0,
+            "input": 465782,
+            "output": 35452,
+            "cached": 274805,
+            "micro": 1215180
+          },
+          "seconds": 167.45,
+          "appendix_refresh_targets": 48,
+          "consolidation_calls": 0,
+          "development_losses": [
+            {
+              "round": 1,
+              "case": "D02",
+              "lost": [
+                "/催缴",
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 1,
+              "case": "D10",
+              "lost": [
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 1,
+              "case": "D23",
+              "lost": [
+                "/占席",
+                "/处理"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 3,
+              "case": "D05",
+              "lost": [
+                "/通知"
+              ],
+              "still_missing": [
+                "/通知"
+              ]
+            }
+          ],
+          "validation_by_step": [
+            {
+              "candidate": null,
+              "correct": 4.0
+            },
+            {
+              "candidate": 1,
+              "correct": 8.0
+            },
+            {
+              "candidate": 2,
+              "correct": 8.0
+            },
+            {
+              "candidate": 3,
+              "correct": 11.0
+            },
+            {
+              "candidate": 4,
+              "correct": 10.0
+            },
+            {
+              "candidate": 5,
+              "correct": 10.0
+            },
+            {
+              "candidate": 6,
+              "correct": 11.0
+            }
+          ],
+          "initial_development_has_appendix": true
+        }
+      },
+      "acceptance": {
+        "requests": 200,
+        "retries": 0,
+        "input": 116730,
+        "output": 4669,
+        "cached": 76160,
+        "micro": 270812
+      },
+      "paired": true,
+      "sar_vs_ordinary": {
+        "correct": 31,
+        "fixed": [
+          "T09",
+          "T34"
+        ],
+        "regressed": [
+          "T19"
+        ],
+        "lost": {
+          "T19": [
+            "处理",
+            "通知"
+          ],
+          "T32": [
+            "占席",
+            "处理"
+          ]
+        },
+        "fields": 4,
+        "gain": 1,
+        "repair_rate": 0.2,
+        "harm_rate": 0.03333333333333333
+      },
+      "contrasts": {
+        "reserved_non_exempt": {
+          "field": "复核",
+          "cases": [
+            "T02",
+            "T03",
+            "T06",
+            "T07",
+            "T33",
+            "T34"
+          ],
+          "versions": {
+            "original": {
+              "correct": 4,
+              "field_correct": 6
+            },
+            "ordinary-first": {
+              "correct": 6,
+              "field_correct": 6
+            },
+            "ordinary-final": {
+              "correct": 5,
+              "field_correct": 5
+            },
+            "sar-first": {
+              "correct": 6,
+              "field_correct": 6
+            },
+            "sar-final": {
+              "correct": 6,
+              "field_correct": 6
+            }
+          }
+        },
+        "admitted_opt_out": {
+          "field": "通知",
+          "cases": [
+            "T03",
+            "T04",
+            "T07",
+            "T08",
+            "T10",
+            "T12",
+            "T22",
+            "T23",
+            "T33",
+            "T36",
+            "T37"
+          ],
+          "versions": {
+            "original": {
+              "correct": 5,
+              "field_correct": 7
+            },
+            "ordinary-first": {
+              "correct": 7,
+              "field_correct": 11
+            },
+            "ordinary-final": {
+              "correct": 7,
+              "field_correct": 11
+            },
+            "sar-first": {
+              "correct": 7,
+              "field_correct": 11
+            },
+            "sar-final": {
+              "correct": 7,
+              "field_correct": 11
+            }
+          }
+        },
+        "ordinary_with_access": {
+          "field": "复核",
+          "cases": [
+            "T04",
+            "T08",
+            "T23",
+            "T24",
+            "T36"
+          ],
+          "versions": {
+            "original": {
+              "correct": 0,
+              "field_correct": 0
+            },
+            "ordinary-first": {
+              "correct": 0,
+              "field_correct": 0
+            },
+            "ordinary-final": {
+              "correct": 0,
+              "field_correct": 0
+            },
+            "sar-first": {
+              "correct": 0,
+              "field_correct": 0
+            },
+            "sar-final": {
+              "correct": 0,
+              "field_correct": 0
+            }
+          }
+        }
+      }
+    },
+    "print": {
+      "original": 6,
+      "arms": {
+        "ordinary": {
+          "first": null,
+          "final": {
+            "correct": 6,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "gain": 0,
+            "repair_rate": 0.0,
+            "harm_rate": 0.0
+          },
+          "after_first": null,
+          "passed": false,
+          "stop": "no_supported_prompt_change",
+          "eligible": false,
+          "uses_original": true,
+          "retained": null,
+          "decisions": [
+            "unsafe_edit"
+          ],
+          "counts": {
+            "validation": 16,
+            "train": 24,
+            "optimizer": 7
+          },
+          "usage": {
+            "requests": 47,
+            "retries": 0,
+            "input": 29321,
+            "output": 5290,
+            "cached": 7552,
+            "micro": 100962
+          },
+          "seconds": 24.02,
+          "appendix_refresh_targets": 0,
+          "consolidation_calls": 0,
+          "development_losses": [],
+          "validation_by_step": [
+            {
+              "candidate": null,
+              "correct": 1.0
+            }
+          ],
+          "initial_development_has_appendix": false
+        },
+        "sar": {
+          "first": {
+            "correct": 12,
+            "fixed": [
+              "T04",
+              "T17",
+              "T18",
+              "T22",
+              "T23",
+              "T25",
+              "T35",
+              "T36",
+              "T37"
+            ],
+            "regressed": [
+              "T11",
+              "T21",
+              "T33"
+            ],
+            "lost": {
+              "T05": [
+                "复核"
+              ],
+              "T08": [
+                "复核"
+              ],
+              "T11": [
+                "动作"
+              ],
+              "T12": [
+                "动作"
+              ],
+              "T13": [
+                "复核"
+              ],
+              "T14": [
+                "复核"
+              ],
+              "T15": [
+                "复核"
+              ],
+              "T21": [
+                "复核"
+              ],
+              "T24": [
+                "动作",
+                "复核"
+              ],
+              "T30": [
+                "动作"
+              ],
+              "T31": [
+                "复核"
+              ],
+              "T33": [
+                "复核"
+              ],
+              "T40": [
+                "动作"
+              ]
+            },
+            "fields": 14,
+            "gain": 6,
+            "repair_rate": 0.2647058823529412,
+            "harm_rate": 0.5
+          },
+          "final": {
+            "correct": 15,
+            "fixed": [
+              "T04",
+              "T17",
+              "T18",
+              "T25",
+              "T26",
+              "T27",
+              "T29",
+              "T30",
+              "T35",
+              "T36"
+            ],
+            "regressed": [
+              "T33"
+            ],
+            "lost": {
+              "T05": [
+                "复核"
+              ],
+              "T08": [
+                "复核"
+              ],
+              "T12": [
+                "动作"
+              ],
+              "T13": [
+                "复核"
+              ],
+              "T14": [
+                "复核"
+              ],
+              "T15": [
+                "复核"
+              ],
+              "T24": [
+                "动作"
+              ],
+              "T31": [
+                "复核"
+              ],
+              "T33": [
+                "复核"
+              ]
+            },
+            "fields": 9,
+            "gain": 9,
+            "repair_rate": 0.29411764705882354,
+            "harm_rate": 0.16666666666666666
+          },
+          "after_first": {
+            "correct": 15,
+            "fixed": [
+              "T11",
+              "T21",
+              "T26",
+              "T27",
+              "T29",
+              "T30"
+            ],
+            "regressed": [
+              "T22",
+              "T23",
+              "T37"
+            ],
+            "lost": {
+              "T22": [
+                "复核"
+              ],
+              "T23": [
+                "复核"
+              ],
+              "T37": [
+                "优先",
+                "动作",
+                "合格",
+                "补印"
+              ],
+              "T40": [
+                "合格"
+              ]
+            },
+            "fields": 7,
+            "gain": 3,
+            "repair_rate": 0.21428571428571427,
+            "harm_rate": 0.25
+          },
+          "passed": false,
+          "stop": "max_rounds_reached",
+          "eligible": true,
+          "uses_original": false,
+          "retained": 3,
+          "decisions": [
+            "accepted",
+            "insufficient_gain",
+            "accepted",
+            "insufficient_gain",
+            "insufficient_gain",
+            "insufficient_gain"
+          ],
+          "counts": {
+            "validation": 112,
+            "train": 288,
+            "optimizer": 50
+          },
+          "usage": {
+            "requests": 450,
+            "retries": 0,
+            "input": 544380,
+            "output": 39311,
+            "cached": 296320,
+            "micro": 1403248
+          },
+          "seconds": 194.99,
+          "appendix_refresh_targets": 120,
+          "consolidation_calls": 0,
+          "development_losses": [
+            {
+              "round": 1,
+              "case": "D03",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 1,
+              "case": "D04",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D11",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D13",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D14",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D16",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D21",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D23",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            },
+            {
+              "round": 1,
+              "case": "D24",
+              "lost": [
+                "/补印"
+              ],
+              "still_missing": []
+            },
+            {
+              "round": 3,
+              "case": "D22",
+              "lost": [
+                "/复核"
+              ],
+              "still_missing": [
+                "/复核"
+              ]
+            }
+          ],
+          "validation_by_step": [
+            {
+              "candidate": null,
+              "correct": 1.0
+            },
+            {
+              "candidate": 1,
+              "correct": 7.0
+            },
+            {
+              "candidate": 2,
+              "correct": 6.0
+            },
+            {
+              "candidate": 3,
+              "correct": 8.0
+            },
+            {
+              "candidate": 4,
+              "correct": 7.0
+            },
+            {
+              "candidate": 5,
+              "correct": 8.0
+            },
+            {
+              "candidate": 6,
+              "correct": 6.0
+            }
+          ],
+          "initial_development_has_appendix": true
+        }
+      },
+      "acceptance": {
+        "requests": 120,
+        "retries": 0,
+        "input": 60521,
+        "output": 2730,
+        "cached": 32384,
+        "micro": 142882
+      },
+      "paired": false,
+      "sar_vs_ordinary": null,
+      "contrasts": {
+        "exact_pack": {
+          "field": "复核",
+          "cases": [
+            "T01",
+            "T05",
+            "T21",
+            "T28",
+            "T33",
+            "T34"
+          ],
+          "versions": {
+            "original": {
+              "correct": 2,
+              "field_correct": 3
+            },
+            "sar-first": {
+              "correct": 0,
+              "field_correct": 0
+            },
+            "sar-final": {
+              "correct": 1,
+              "field_correct": 1
+            }
+          }
+        },
+        "extra_pack": {
+          "field": "复核",
+          "cases": [
+            "T02",
+            "T06",
+            "T22",
+            "T23",
+            "T27"
+          ],
+          "versions": {
+            "original": {
+              "correct": 1,
+              "field_correct": 2
+            },
+            "sar-first": {
+              "correct": 3,
+              "field_correct": 5
+            },
+            "sar-final": {
+              "correct": 2,
+              "field_correct": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "total": {
+    "requests": 1514,
+    "retries": 0,
+    "input": 1529444,
+    "output": 126266,
+    "cached": 833884,
+    "micro": 4069016
+  }
+}

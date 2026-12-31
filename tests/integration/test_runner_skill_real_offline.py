@@ -11,6 +11,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from apps.api.app.api.routes.run_review import compare_run
 from apps.api.app.core.database import Base
 from apps.api.app.models import (
     Artifact,
@@ -357,6 +358,10 @@ def test_skill_run_uses_production_runner_for_two_rounds_and_complete_traces():
         assert round2.regression_passed is True
         assert round2.parent_candidate_id == round1.id
         assert report.recommended_candidate_id == round2.id
+        review = compare_run(verify_db, run_id, round2.id)
+        assert review["splits"]["holdout"]["paired"] == 3
+        assert "LOCKED-" not in json.dumps(review)
+        assert any("tool_selection_accuracy" in row["candidate"].get("scores", {}) for row in review["rows"])
         assert round2.is_pareto_optimal is True
 
         bad_candidates = [

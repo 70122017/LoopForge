@@ -1,0 +1,512 @@
+{
+  "mode": "offline, simulated model HTTP responses and token usage",
+  "external_model_requests": 0,
+  "trainer": "skillopt==0.2.0",
+  "source": "tests/integration/test_web_skillopt.py::test_training_and_acceptance",
+  "runs": [
+    {
+      "type": "prompt",
+      "seed": "Return the ID.",
+      "goal": "Preserve width",
+      "development": [
+        {
+          "partition": "train",
+          "family_id": "1",
+          "question": "train-A-1",
+          "expected_answer": "001"
+        },
+        {
+          "partition": "train",
+          "family_id": "2",
+          "question": "train-B-2",
+          "expected_answer": "002"
+        },
+        {
+          "partition": "train",
+          "family_id": "3",
+          "question": "train-B-3",
+          "expected_answer": "003"
+        },
+        {
+          "partition": "train",
+          "family_id": "4",
+          "question": "train-B-4",
+          "expected_answer": "004"
+        }
+      ],
+      "candidate": {
+        "version_id": 2,
+        "content": "Return the ID padded to three digits."
+      },
+      "search": {
+        "trainer": "skillopt.engine.trainer.ReflACTTrainer",
+        "attempts": [
+          {
+            "round": 1,
+            "parent_candidate_id": null,
+            "parent_version_id": 1,
+            "decision": "accepted",
+            "calls": [
+              {
+                "stage": "analyst",
+                "tokens": 7
+              },
+              {
+                "stage": "analyst",
+                "tokens": 7
+              }
+            ],
+            "edit_statuses": [
+              "applied_replace"
+            ],
+            "upstream_action": "accept_new_best",
+            "candidate_id": 1,
+            "fixed": [
+              6,
+              7
+            ],
+            "regressed": []
+          }
+        ],
+        "batches": [
+          {
+            "round": 0,
+            "candidate_id": null,
+            "partition": "validation",
+            "case_ids": [
+              5,
+              6,
+              7
+            ],
+            "scores": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "execution_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "round": 1,
+            "candidate_id": null,
+            "partition": "train",
+            "case_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "scores": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "execution_ids": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "round": 1,
+            "candidate_id": 1,
+            "partition": "validation",
+            "case_ids": [
+              5,
+              6,
+              7
+            ],
+            "scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "execution_ids": [
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "upstream": {
+          "event": "done",
+          "steps": 1,
+          "best": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "skipped": 0
+        }
+      },
+      "comparison": [
+        {
+          "id": "5",
+          "split": "validation",
+          "baseline": {
+            "answer": "005",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "candidate": {
+            "answer": "005",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "kept"
+        },
+        {
+          "id": "6",
+          "split": "validation",
+          "baseline": {
+            "answer": "6",
+            "scores": {
+              "accuracy": 0.0
+            },
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "answer": "006",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        },
+        {
+          "id": "7",
+          "split": "validation",
+          "baseline": {
+            "answer": "7",
+            "scores": {
+              "accuracy": 0.0
+            },
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "answer": "007",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        },
+        {
+          "id": "8",
+          "split": "holdout",
+          "baseline": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "candidate": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "kept"
+        },
+        {
+          "id": "9",
+          "split": "holdout",
+          "baseline": {
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        }
+      ],
+      "summary": {
+        "optimizer_engine": "skillopt",
+        "optimizer_version": "0.2.0",
+        "grader": {
+          "kind": "exact",
+          "abs_tol": 0,
+          "rel_tol": 0,
+          "numeric_key": null,
+          "version": 1
+        },
+        "dataset_hash": "bf17b15ae7ef964c9752516f8e86584af1f5f9937d8ba9003739e0017c4f9e94",
+        "validation_winner_id": 1,
+        "locked_test_baseline_score": 0.5,
+        "locked_test_candidate_score": 1.0,
+        "locked_test_passed": true,
+        "recommendation": "use_candidate"
+      },
+      "stop": "max_rounds_reached",
+      "final": "Return the ID padded to three digits.",
+      "target_calls": 14,
+      "optimizer_calls": 2,
+      "tokens": 112
+    },
+    {
+      "type": "skill",
+      "seed": "# ID formatting\n\nReturn the ID.",
+      "goal": "Preserve width",
+      "development": [
+        {
+          "partition": "train",
+          "family_id": "1",
+          "question": "train-A-1",
+          "expected_answer": "001"
+        },
+        {
+          "partition": "train",
+          "family_id": "2",
+          "question": "train-B-2",
+          "expected_answer": "002"
+        },
+        {
+          "partition": "train",
+          "family_id": "3",
+          "question": "train-B-3",
+          "expected_answer": "003"
+        },
+        {
+          "partition": "train",
+          "family_id": "4",
+          "question": "train-B-4",
+          "expected_answer": "004"
+        }
+      ],
+      "candidate": {
+        "version_id": 2,
+        "content": "# ID formatting\n\nReturn the ID padded to three digits."
+      },
+      "search": {
+        "trainer": "skillopt.engine.trainer.ReflACTTrainer",
+        "attempts": [
+          {
+            "round": 1,
+            "parent_candidate_id": null,
+            "parent_version_id": 1,
+            "decision": "accepted",
+            "calls": [
+              {
+                "stage": "analyst",
+                "tokens": 7
+              },
+              {
+                "stage": "analyst",
+                "tokens": 7
+              }
+            ],
+            "edit_statuses": [
+              "applied_replace"
+            ],
+            "upstream_action": "accept_new_best",
+            "candidate_id": 1,
+            "fixed": [
+              6,
+              7
+            ],
+            "regressed": []
+          }
+        ],
+        "batches": [
+          {
+            "round": 0,
+            "candidate_id": null,
+            "partition": "validation",
+            "case_ids": [
+              5,
+              6,
+              7
+            ],
+            "scores": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "execution_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "round": 1,
+            "candidate_id": null,
+            "partition": "train",
+            "case_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "scores": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "execution_ids": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "round": 1,
+            "candidate_id": 1,
+            "partition": "validation",
+            "case_ids": [
+              5,
+              6,
+              7
+            ],
+            "scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "execution_ids": [
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "upstream": {
+          "event": "done",
+          "steps": 1,
+          "best": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "skipped": 0
+        }
+      },
+      "comparison": [
+        {
+          "id": "5",
+          "split": "validation",
+          "baseline": {
+            "answer": "005",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "candidate": {
+            "answer": "005",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "kept"
+        },
+        {
+          "id": "6",
+          "split": "validation",
+          "baseline": {
+            "answer": "6",
+            "scores": {
+              "accuracy": 0.0
+            },
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "answer": "006",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        },
+        {
+          "id": "7",
+          "split": "validation",
+          "baseline": {
+            "answer": "7",
+            "scores": {
+              "accuracy": 0.0
+            },
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "answer": "007",
+            "scores": {
+              "accuracy": 1.0
+            },
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        },
+        {
+          "id": "8",
+          "split": "holdout",
+          "baseline": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "candidate": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "kept"
+        },
+        {
+          "id": "9",
+          "split": "holdout",
+          "baseline": {
+            "passed": false,
+            "reason": "wrong_answer"
+          },
+          "candidate": {
+            "passed": true,
+            "reason": "ok"
+          },
+          "outcome": "fixed"
+        }
+      ],
+      "summary": {
+        "optimizer_engine": "skillopt",
+        "optimizer_version": "0.2.0",
+        "grader": {
+          "kind": "exact",
+          "abs_tol": 0,
+          "rel_tol": 0,
+          "numeric_key": null,
+          "version": 1
+        },
+        "dataset_hash": "bf17b15ae7ef964c9752516f8e86584af1f5f9937d8ba9003739e0017c4f9e94",
+        "validation_winner_id": 1,
+        "locked_test_baseline_score": 0.5,
+        "locked_test_candidate_score": 1.0,
+        "locked_test_passed": true,
+        "recommendation": "use_candidate"
+      },
+      "stop": "max_rounds_reached",
+      "final": "# ID formatting\n\nReturn the ID padded to three digits.",
+      "target_calls": 14,
+      "optimizer_calls": 2,
+      "tokens": 112
+    }
+  ]
+}

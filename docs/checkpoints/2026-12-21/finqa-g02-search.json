@@ -1,0 +1,296 @@
+{
+  "experiment": "G02-search-01",
+  "date": "2026-12-21",
+  "scope": "validation only; not an independent acceptance result",
+  "models": [
+    "deepseek-flash"
+  ],
+  "usage": {
+    "requests": 378,
+    "input": 499933,
+    "output": 18165,
+    "cached": 140532,
+    "peak_uncached_cny": 1.145186,
+    "peak_with_cache_cny": 0.86974328
+  },
+  "usage_sha256": "c43397faeb17439e40a98d0f5bd54ad52cbe7e7bf7c971d25bffe7ffd1a5235a",
+  "shared_comparison_sha256": "cf54bebe133c7ee0ace421f2e398878242cb17aa8e5d6c2c141522959572099b",
+  "locked_executions": 0,
+  "paired_gepa_rounds": 10,
+  "arms": {
+    "B": {
+      "run_id": 32,
+      "rounds": 4,
+      "stop_reason": "no_improvement",
+      "usage": {
+        "requests": 158,
+        "input": 188539,
+        "output": 6933,
+        "cached": 33016,
+        "peak_uncached_cny": 0.432542,
+        "peak_with_cache_cny": 0.36783064,
+        "target": 150,
+        "optimizer": 8
+      },
+      "original_passed": 6,
+      "selected_passed": 9,
+      "original_misses": [1,2,4,5,10,11],
+      "fixed": [1,2,10],
+      "regressed": [],
+      "selected_misses": [4,5,11],
+      "expression_diagnostic": {
+        "original": {
+          "passed": [2,3,6,7,8,9,10,12],
+          "not_computable": []
+        },
+        "selected": {
+          "passed": [1,2,3,6,7,8,9,10,12],
+          "not_computable": []
+        }
+      },
+      "winner": 94,
+      "candidates": [
+        {
+          "id": 94,
+          "round": 1,
+          "parent": null,
+          "validation_passed": 9,
+          "regression_passed": true,
+          "selected": true
+        },
+        {
+          "id": 95,
+          "round": 2,
+          "parent": 94,
+          "validation_passed": 8,
+          "regression_passed": true,
+          "selected": false
+        },
+        {
+          "id": 96,
+          "round": 3,
+          "parent": 94,
+          "validation_passed": 9,
+          "regression_passed": true,
+          "selected": false
+        },
+        {
+          "id": 97,
+          "round": 4,
+          "parent": 94,
+          "validation_passed": 8,
+          "regression_passed": true,
+          "selected": false
+        }
+      ],
+      "frozen_prompt": "Answer the question using the supplied financial report. Return only a JSON object with \"expression\" (a short arithmetic expression using numbers and + - * / parentheses) and \"answer\" (a JSON number). Use the requested units or the source units if unspecified. Express percentages and rates as decimals (12.5% = 0.125). Keep at least five decimal places when rounding non-integer answers. When a question asks for a percentage, percent, or rate, the \"answer\" must be a decimal between 0 and 1 and the expression must not multiply by 100; verify this range before outputting. When a question contains a hypothetical condition (e.g., \"if ... is resolved\"), first locate the specific report item or adjustment tied to that condition, determine whether it increases or decreases the target metric, and build the expression accordingly rather than defaulting to addition. When a question uses a quarter or period label (e.g., \"first quarter\") but table headers are dates, map the period to the matching date column (e.g., March 31 for the first quarter) before taking values. When a question asks for a difference in return and the table gives index values on a base of 100, convert each index to a return (index/base - 1) before subtracting; if returns are already given, subtract them directly.",
+      "validation_request_set_sha256": "f3231d7509f364149a8c4f97e02075225cb9fa9dfa9e26fc4925bbab9f57691d"
+    },
+    "C": {
+      "run_id": 33,
+      "rounds": 10,
+      "stop_reason": "budget_exhausted:max_rounds",
+      "usage": {
+        "requests": 122,
+        "input": 177680,
+        "output": 6141,
+        "cached": 62460,
+        "peak_uncached_cny": 0.404488,
+        "peak_with_cache_cny": 0.2820664,
+        "target": 117,
+        "optimizer": 5
+      },
+      "original_passed": 8,
+      "selected_passed": 9,
+      "original_misses": [1,4,5,11],
+      "fixed": [1],
+      "regressed": [],
+      "selected_misses": [4,5,11],
+      "expression_diagnostic": {
+        "original": {
+          "passed": [2,3,6,7,8,9,10,12],
+          "not_computable": []
+        },
+        "selected": {
+          "passed": [1,2,3,6,7,8,9,10,12],
+          "not_computable": []
+        }
+      },
+      "winner": 98,
+      "candidates": [
+        {
+          "id": 98,
+          "round": 1,
+          "parent": null,
+          "validation_passed": 9,
+          "regression_passed": true,
+          "selected": true
+        },
+        {
+          "id": 99,
+          "round": 2,
+          "parent": 98,
+          "validation_passed": 8,
+          "regression_passed": false,
+          "selected": false
+        },
+        {
+          "id": 100,
+          "round": 6,
+          "parent": 98,
+          "validation_passed": 9,
+          "regression_passed": true,
+          "selected": false
+        },
+        {
+          "id": 101,
+          "round": 7,
+          "parent": 98,
+          "validation_passed": 8,
+          "regression_passed": false,
+          "selected": false
+        },
+        {
+          "id": 102,
+          "round": 10,
+          "parent": 98,
+          "validation_passed": 7,
+          "regression_passed": false,
+          "selected": false
+        }
+      ],
+      "frozen_prompt": "Answer the question using the supplied financial report. Return only a JSON object with \"expression\" (a short arithmetic expression using numbers and + - * / parentheses) and \"answer\" (a JSON number). Use the requested units or the source units if unspecified. Express percentages and rates as decimals (12.5% = 0.125). Keep at least five decimal places when rounding non-integer answers.\n\nImportant conventions for this task:\n- When a question asks for a percentage, ratio, margin, or rate, the \"answer\" field must be a decimal fraction, not a number out of 100. Do not multiply by 100 in the expression; if you compute a ratio like 1.3 / 3.1, the answer is 0.41935..., not 41.935.\n- When a question asks for a \"percentage change\" or \"percentage return\" computed from index/stock values where the base is 100 (e.g., cumulative total shareholder return tables), the answer is the decimal return, e.g. (ending - 100) / 100.\n- Use values exactly as they appear in the tables and text, matching the correct year column and the correct row/line item. Watch for headers that list years in a different order than the columns.\n- For margin-type questions (e.g., net income margin, operating margin), divide the relevant income figure by revenue for the same year, using the figures given in the report (convert \"millions\" consistently so units cancel).\n- If the report already states a percentage directly (e.g., operating margin 20.3%), convert it to a decimal (0.203) if that is the requested quantity.\n- Do not round intermediate steps; only round the final answer, and keep at least five decimal places for non-integer results.\n- The \"expression\" should contain only the arithmetic needed to produce the answer, using numbers from the report.",
+      "validation_request_set_sha256": "f3231d7509f364149a8c4f97e02075225cb9fa9dfa9e26fc4925bbab9f57691d",
+      "training_schedule": [
+        [9,15,21],
+        [1,24,10],
+        [7,2,22],
+        [14,17,3],
+        [20,6,13],
+        [8,12,11],
+        [24,8,12],
+        [13,6,20],
+        [22,14,3],
+        [9,10,21]
+      ],
+      "non_greedy_parent_rounds": 0,
+      "parents": [0,1,1,1,1,1,1,1,1,1],
+      "greedy_alternatives": [0,1,1,1,1,1,1,1,1,1],
+      "decisions": [
+        "accepted_into_pool",
+        "accepted_into_pool",
+        "all_scores_perfect",
+        "all_scores_perfect",
+        "all_scores_perfect",
+        "accepted_into_pool",
+        "accepted_into_pool",
+        "all_scores_perfect",
+        "all_scores_perfect",
+        "accepted_into_pool"
+      ]
+    },
+    "D": {
+      "run_id": 34,
+      "rounds": 10,
+      "stop_reason": "budget_exhausted:max_rounds",
+      "usage": {
+        "requests": 98,
+        "input": 133714,
+        "output": 5091,
+        "cached": 45056,
+        "peak_uncached_cny": 0.308156,
+        "peak_with_cache_cny": 0.21984624,
+        "target": 93,
+        "optimizer": 5
+      },
+      "original_passed": 8,
+      "selected_passed": 9,
+      "original_misses": [1,4,5,11],
+      "fixed": [1],
+      "regressed": [],
+      "selected_misses": [4,5,11],
+      "expression_diagnostic": {
+        "original": {
+          "passed": [2,3,6,7,8,9,10,12],
+          "not_computable": []
+        },
+        "selected": {
+          "passed": [1,2,3,6,7,8,9,10,12],
+          "not_computable": []
+        }
+      },
+      "winner": 106,
+      "candidates": [
+        {
+          "id": 103,
+          "round": 1,
+          "parent": null,
+          "validation_passed": 8,
+          "regression_passed": false,
+          "selected": false
+        },
+        {
+          "id": 104,
+          "round": 2,
+          "parent": 103,
+          "validation_passed": null,
+          "regression_passed": null,
+          "selected": false
+        },
+        {
+          "id": 105,
+          "round": 4,
+          "parent": 103,
+          "validation_passed": null,
+          "regression_passed": null,
+          "selected": false
+        },
+        {
+          "id": 106,
+          "round": 7,
+          "parent": 103,
+          "validation_passed": 9,
+          "regression_passed": true,
+          "selected": true
+        },
+        {
+          "id": 107,
+          "round": 10,
+          "parent": 106,
+          "validation_passed": 8,
+          "regression_passed": false,
+          "selected": false
+        }
+      ],
+      "frozen_prompt": "Answer the question using the supplied financial report (pre_text, table, post_text). Return only a JSON object with \"expression\" (a short arithmetic expression using numbers and + - * / parentheses) and \"answer\" (a JSON number).\n\nRules:\n- Use the requested units; if unspecified, use the source units. If the question says \"in millions\" or similar, use the table's stated unit basis and report the number in that unit without rescaling.\n- Express percentages and rates as decimals (12.5% = 0.125). When a question asks for a percentage, divide the relevant values to produce a decimal—do not multiply by 100.\n- Keep at least five decimal places when rounding non-integer answers; round integers to whole numbers only when the source values are whole numbers and the question implies a whole-number result.\n- Compute margins and ratios by dividing the appropriate numerator by the denominator (e.g., net income margin = net income / revenue), not by summing or averaging unrelated line items.\n- For cumulative shareholder return questions, compute (ending value − starting value) / starting value when the base investment is $100. For \"difference in percentage performance/return\" questions, compute the difference between the two entities' percentage returns (each expressed as a decimal), preserving sign.\n- For \"percentage of X in relation to total Y\" questions, divide the X value by the sum of the Y components; report the result as a decimal, not multiplied by 100.\n- Select values from the correct year/column specified in the question; do not mix years. Match the question's period and row labels to the exact column headers and row labels in the table.\n- Use the table and surrounding text to locate the relevant figures; ignore unrelated narrative.\n- Critical for multi-item sum questions: identify the row labels that correspond to each item named in the question and use the values from the single column matching the period asked. Do not confuse a row labeled with a range or aggregate (e.g., \"2008 & prior\", \"2004 & prior\", \"total\") with the individual year rows. When a question asks for several specific years (e.g., 2005, 2006, 2007, 2008), sum the values from those exact year rows in the specified column, not from cumulative/aggregate rows and not from a different column. If the question references a quarter (e.g., \"first quarter of 2005\"), use the column for that quarter/period, not the year-end column.\n- When summing multiple items, write the expression as the sum of the individual values (e.g., a + b + c + d) so the arithmetic is transparent.\n- Before finalizing, re-read the question to confirm: (1) the exact period/column, (2) the exact row labels, (3) whether the answer is a sum, difference, ratio, or percentage, and (4) the requested units.",
+      "validation_request_set_sha256": "f3231d7509f364149a8c4f97e02075225cb9fa9dfa9e26fc4925bbab9f57691d",
+      "training_schedule": [
+        [9,15,21],
+        [1,24,10],
+        [7,2,22],
+        [14,17,3],
+        [20,6,13],
+        [8,12,11],
+        [24,8,12],
+        [13,6,20],
+        [22,14,3],
+        [9,10,21]
+      ],
+      "non_greedy_parent_rounds": 8,
+      "parents": [0,1,1,1,1,1,1,1,1,2],
+      "greedy_alternatives": [0,0,0,0,0,0,0,2,2,2],
+      "decisions": [
+        "accepted_into_pool",
+        "New subsample score 2.0 not better than old score 2.0",
+        "all_scores_perfect",
+        "New subsample score 2.0 not better than old score 2.0",
+        "all_scores_perfect",
+        "all_scores_perfect",
+        "accepted_into_pool",
+        "all_scores_perfect",
+        "all_scores_perfect",
+        "accepted_into_pool"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "key_env": "DEEPSEEK_API_KEY",
+    "input_cny": 2,
+    "output_cny": 8
+  },
+  {
+    "id": "compatible",
+    "label": "兼容接口示例",
+    "endpoint": "https://gateway.example.invalid/v1/chat/completions",
+    "model": "example-model",
+    "key_env": "TEAM_API_KEY",
+    "input_cny": 1,
+    "output_cny": 4,
+    "token_param": "max_completion_tokens"
+  }
+]

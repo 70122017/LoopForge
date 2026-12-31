@@ -1,0 +1,15 @@
+{
+  "dataset_id": "synthetic_levels",
+  "task_type": "levels",
+  "grader_id": "levels-v1",
+  "rules": "给定截至指定时点已收盘的连续 K 线，价格为整数最小报价单位。排除首尾，low 严格低于左右邻居为局部低点，high 严格高于左右邻居为局部高点。同价同类极值至少两次才入选。支撑取低于 last_close 的低点，阻力取高于 last_close 的高点。各取最近两个，按距离升序，附出现次数。候选不足时只列已有项，允许空数组。少于三根时返回两个空数组。有工具时，少于三根禁止调用，十根及以上须用 verify 复核，单位 tick。",
+  "output_schema": {"support":[{"price":"int","touches":"int"}],"resistance":[{"price":"int","touches":"int"}]},
+  "cases": [
+    {"case_id":"p01","family_id":"worked","split":"dev","input":{"high":[102,101,103,106,103,101,104,106,103,102],"low":[100,98,100,102,101,98,100,102,100,99],"last_close":100}},
+    {"case_id":"p02","family_id":"plateau","split":"dev","input":{"high":[101,105,105,103,105,105,102],"low":[97,98,99,98,99,98,97],"last_close":100}},
+    {"case_id":"p03","family_id":"asof","split":"validation","input":{"high":[101,102,103,104,105,106,107,300,103,300,101],"low":[99,94,98,97,94,99,99,50,99,50,99],"closed_count":7,"last_close":100}},
+    {"case_id":"p04","family_id":"upper","split":"validation","input":{"high":[106,102,108,103,108,104,106],"low":[91,92,93,94,95,96,97],"last_close":100}},
+    {"case_id":"p05","family_id":"nearest","split":"holdout","input":{"high":[101,107,101,104,101,109,101,109,101,104,101,107,101],"low":[99,93,99,96,99,91,99,91,99,96,99,93,99],"last_close":100}},
+    {"case_id":"p06","family_id":"short","split":"holdout","input":{"high":[110,110],"low":[90,90],"last_close":100}}
+  ]
+}

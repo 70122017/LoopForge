@@ -1,0 +1,132 @@
+{
+  "schema": "observatory.skill.p2.v3",
+  "offline": true,
+  "external_calls": 0,
+  "real_cost_cny": 0,
+  "plan_sha": "ca1ea42e136475918a3fe72aca340cee04f94a93a41ff9dbe73a4b5cddb4d12d",
+  "runtime": "53dba0f417b592aa923b2b7d5793d95bbe0dcb141d229760039faa8f9d35e82c",
+  "skillopt": "0d4e5f17496734c742b051846c01a6df37c394f4",
+  "runs": [
+    {
+      "id": 1,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    },
+    {
+      "id": 2,
+      "simulated_requests": 878,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "b54d0496e3776a80b3e1cbc3c60b9940eb9dc3c8b773bb6ff640f3f2485094f6"
+    },
+    {
+      "id": 3,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "b953f9a38ce17f192a93d32013b6d7ae87ea50892765099c636777c42b974bc1"
+    },
+    {
+      "id": 4,
+      "simulated_requests": 878,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "b54d0496e3776a80b3e1cbc3c60b9940eb9dc3c8b773bb6ff640f3f2485094f6"
+    },
+    {
+      "id": 5,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    },
+    {
+      "id": 6,
+      "simulated_requests": 878,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "e2eb630420a25ca1a0747cfa766c34b145f3f870bec29bca7e23b881d9049efb"
+    },
+    {
+      "id": 7,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    },
+    {
+      "id": 8,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    },
+    {
+      "id": 9,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    },
+    {
+      "id": 10,
+      "simulated_requests": 878,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "1774e578dc17e230ba8059d704c572ff6ac08b44b30e1bb02ba2afd908fa6029"
+    }
+  ],
+  "prefix_sha": "f03fabc9ccd0e279a3053b9dde2a651bf54e040279faa0e4b1cee56be8d9fcf8",
+  "snapshots_sha": "cc8da760ef167d126ddd0b5c23fdf8a23956d35132c3c5a413e3987c56374e7d",
+  "feedback_rounds": {
+    "off": [],
+    "on": [
+      2,
+      3,
+      4
+    ]
+  },
+  "reused_after_seed": 32,
+  "seed": 28,
+  "training": 558,
+  "acceptance": 320,
+  "first_repair_status": [
+    "no_first_admission",
+    "no_paired_ordinary_rollouts",
+    "no_paired_ordinary_rollouts",
+    "no_paired_ordinary_rollouts"
+  ],
+  "unique_bodies": 10,
+  "v2_matching_trials": 256,
+  "v2_missing_working_rounds": [
+    1,
+    2
+  ],
+  "acceptance_sha": "a113beeb373b24215dda05c57688c5c6e1c04add7e72c2287bd8cd03e663d261",
+  "versions_sha": "3002dc4cdb7267ab00cf621358d5f6c8aea145c0cd5d4b5bd5a092a22852340e",
+  "trajectory_sha": "f43e88d01c5f8693c3cfed116993bfa15e0206eb4880065e31f47d2151a129e1",
+  "v2_plan_sha": "8c86005757160b196d97529d62a5351a977d8ff62e5bfd06e4727e1276f4198a",
+  "v2_comparison": "Same training versions, steps, charges and best trajectory. Shared acceptance trials match request, answer and grade excluding the changed plan contract.",
+  "measurement": "Scripted replies only. No model quality or runtime cost inference.",
+  "injected_slow_update_failure": {
+    "fixture": "test_slow_update_regression_reaches_frozen_working_track",
+    "paired_trials": 32,
+    "best_correct": [
+      20,
+      20,
+      26,
+      32
+    ],
+    "working_correct": [
+      20,
+      0,
+      26,
+      32
+    ],
+    "round_two_newly_wrong": 20,
+    "recovered_initially_correct": 12,
+    "recovered_previous_repairs": 8
+  }
+}

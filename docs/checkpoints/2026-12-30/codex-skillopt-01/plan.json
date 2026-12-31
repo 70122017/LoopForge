@@ -1,0 +1,117 @@
+{
+  "offline": false,
+  "plan": {
+    "model": "codex-subscription",
+    "cli": [
+      "codex",
+      "exec",
+      "--ephemeral",
+      "--json",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "-c",
+      "forced_login_method=\"chatgpt\"",
+      "--sandbox",
+      "read-only",
+      "--no-read-memories",
+      "--no-subagents",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "shell_tool",
+      "--web-search",
+      "disabled",
+      "--effort",
+      "low",
+      "-"
+    ],
+    "limit": 320,
+    "engine": "skillopt",
+    "profile": {
+      "profile": "official_defaults",
+      "revision": "0d4e5f17496734c742b051846c01a6df37c394f4",
+      "recipe": {
+        "num_epochs": 4,
+        "batch_size": 40,
+        "accumulation": 1,
+        "train_size": 16,
+        "steps_per_epoch": 1,
+        "seed": 42,
+        "minibatch_size": 8,
+        "merge_batch_size": 8,
+        "analyst_workers": 16,
+        "edit_budget": 4,
+        "min_edit_budget": 2,
+        "lr_control_mode": "fixed",
+        "lr_scheduler": "cosine",
+        "skill_update_mode": "patch",
+        "use_gate": true,
+        "use_slow_update": true,
+        "slow_update_gate_with_selection": false,
+        "slow_update_samples": 20,
+        "use_meta_skill": true,
+        "use_skill_aware_reflection": false,
+        "failure_only": false,
+        "eval_test": true
+      }
+    },
+    "settings": {
+      "goal": "根据开发案例完善星台观测排程，准确处理条件、例外和整帧时间，保持四个字段及类型。",
+      "critical": [
+        "开顶",
+        "曝光帧"
+      ],
+      "rounds": 4,
+      "skillopt_profile": "official_defaults",
+      "seed": 42,
+      "target_limit": 320,
+      "edit_limit": 320
+    },
+    "manifest": {
+      "config.yaml": "17db74245746b27c80458a3bea29adcc0a968e8f0baa0f3e3e0827a49f910c68",
+      "SKILL.md": "c95775be5e71b9b72232e86cc62b143d59280faaadb98f7133eac0e7660a94f5",
+      "dataset.jsonl": "2693be11fc9f840163a6dcb3ab81c64d66670fa65d67a52ad00d64f9416f4ae4"
+    },
+    "partitions": {
+      "train": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d10",
+        "d11",
+        "d12",
+        "d13",
+        "d14",
+        "d15",
+        "d16"
+      ],
+      "validation": [
+        "v01",
+        "v02",
+        "v03",
+        "v04",
+        "v05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v10",
+        "v11",
+        "v12"
+      ]
+    },
+    "split": "0f023fe7971188a0f33c5660d3781dbaff936eeda9ad65446dad5c5230e22ba2",
+    "runtime": "8e32080ff2a833a82040d004c2f4111fe2c862869b6cf52503e651125f7365b5"
+  },
+  "seal": "b985bfc104e2da10a2030c896c1a1c40f4953d48e225fe0b6ca983ecde987fd4"
+}

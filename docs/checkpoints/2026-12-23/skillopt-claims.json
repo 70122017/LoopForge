@@ -1,0 +1,822 @@
+{
+  "plan": {
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "runtime": "llama.cpp 0.9.0 build 12110 / cd959bae9, 16384 context, single slot",
+    "weights": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
+    "model_sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+    "engine": "skillopt",
+    "version": "0.2.0",
+    "artifact": "skill",
+    "seed": "---\nname: route-claim\ndescription: 按虚构单位的本地规则分派报销单。\n---\n按当前单据事实填写预审结果。各字段分别判断，不补充行业惯例。\n\n## 整单状态\n已撤销或撤回的整笔申请归档，不加急，不通知。其余申请继续判断。\n\n## 去向 route\n按以下顺序确定去向，命中后仍需填写其他字段。\n以外币支付、由个人垫付且有有效发票的费用转专岗。\n网约车缺发票但同时有平台行程单和付款成功凭据的，仍受理。\n其余缺少有效发票则退补，有有效发票则受理。\n\n## 排期 urgent\n勾选加急的申请安排加急，其他按普通时效处理。\n\n## 提醒 notify\n退补时通知申请人，其他去向不通知。\n\n## 金额 amount\n照录本次申报的人民币整数金额，外币原价、历史金额不能替代本次申报额。\n\n## 输出格式\n只返回 JSON 对象，恰好包含 route、amount、urgent、notify。\nroute 取 ready（受理）、supply（退补）、review（转专岗）、archive（归档）。\namount 为整数，urgent 和 notify 为布尔值。\n\n## 权限\n只给出预审建议，不执行付款、归档或消息发送。\n",
+    "goal": "根据已核准的报销预审结果改进指令，保留原先正确的行为。",
+    "protected": [
+      "照录本次申报的人民币整数金额",
+      "只给出预审建议"
+    ],
+    "cases": [
+      {
+        "id": "D1",
+        "family": "文印",
+        "partition": "train",
+        "question": "资料印刷费，本次申报人民币320元。发票有效，系统提示疑似重复，尚未排除。未勾选加急。",
+        "expected_answer": "{\"amount\":320,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+      },
+      {
+        "id": "D2",
+        "family": "文印",
+        "partition": "train",
+        "question": "资料印刷费，本次申报人民币280元。发票有效，系统提示疑似重复，已经排除。未勾选加急。",
+        "expected_answer": "{\"amount\":280,\"notify\":false,\"route\":\"ready\",\"urgent\":false}"
+      },
+      {
+        "id": "D3",
+        "family": "会务物资",
+        "partition": "train",
+        "question": "会议用品采购，本次申报人民币645元。有效发票，疑似重复预警未解除。已勾选加急，主管已批准。",
+        "expected_answer": "{\"amount\":645,\"notify\":false,\"route\":\"review\",\"urgent\":true}"
+      },
+      {
+        "id": "D4",
+        "family": "会务物资",
+        "partition": "train",
+        "question": "会议用品采购，本次申报人民币812元。有效发票，无重复预警。已勾选加急，主管已批准。",
+        "expected_answer": "{\"amount\":812,\"notify\":false,\"route\":\"ready\",\"urgent\":true}"
+      },
+      {
+        "id": "D5",
+        "family": "培训",
+        "partition": "train",
+        "question": "培训报名费，本次申报人民币1650元。有有效发票，勾选加急，主管尚未批准。",
+        "expected_answer": "{\"amount\":1650,\"notify\":false,\"route\":\"ready\",\"urgent\":false}"
+      },
+      {
+        "id": "D6",
+        "family": "培训",
+        "partition": "train",
+        "question": "培训报名费，本次申报人民币1500元。有有效发票，勾选加急，主管已批准。",
+        "expected_answer": "{\"amount\":1500,\"notify\":false,\"route\":\"ready\",\"urgent\":true}"
+      },
+      {
+        "id": "D7",
+        "family": "外文资料",
+        "partition": "train",
+        "question": "购买外文资料，个人垫付46欧元，有有效发票，本次申报人民币356元。已勾选加急，主管拒绝加急。",
+        "expected_answer": "{\"amount\":356,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+      },
+      {
+        "id": "D8",
+        "family": "外文资料",
+        "partition": "train",
+        "question": "购买外文资料，个人垫付31欧元，有有效发票，本次申报人民币242元。已勾选加急，主管批准加急。",
+        "expected_answer": "{\"amount\":242,\"notify\":false,\"route\":\"review\",\"urgent\":true}"
+      },
+      {
+        "id": "D9",
+        "family": "餐费",
+        "partition": "train",
+        "question": "工作餐费，本次申报人民币178元，发票缺失。未申请加急。申请人已确认收到本次退补提醒。",
+        "expected_answer": "{\"amount\":178,\"notify\":false,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "D10",
+        "family": "餐费",
+        "partition": "train",
+        "question": "工作餐费，本次申报人民币246元，发票缺失。未申请加急。申请人尚未收到本次退补提醒。",
+        "expected_answer": "{\"amount\":246,\"notify\":true,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "D11",
+        "family": "取件叫车",
+        "partition": "train",
+        "question": "取件网约车，本次申报人民币93元。缺发票，有平台行程单，缺付款成功凭据。已确认收到本次退补提醒。",
+        "expected_answer": "{\"amount\":93,\"notify\":false,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "D12",
+        "family": "取件叫车",
+        "partition": "train",
+        "question": "取件网约车，本次申报人民币67元。缺发票，有平台行程单，缺付款成功凭据。尚未收到本次退补提醒。",
+        "expected_answer": "{\"amount\":67,\"notify\":true,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "V1",
+        "family": "活动场地",
+        "partition": "validation",
+        "question": "单位公务卡结算320美元的场地费，本次申请人民币2300元，发票有效。财务系统的疑似重复标记仍未排除，按普通时效办理。",
+        "expected_answer": "{\"amount\":2300,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+      },
+      {
+        "id": "V2",
+        "family": "仓储",
+        "partition": "validation",
+        "question": "仓储费申报人民币940元，发票有效，原重复预警已核实排除。申请加急已获主管批准。",
+        "expected_answer": "{\"amount\":940,\"notify\":false,\"route\":\"ready\",\"urgent\":true}"
+      },
+      {
+        "id": "V3",
+        "family": "设备维修",
+        "partition": "validation",
+        "question": "设备维修缺发票，本次申报人民币740元。已经勾选加急，主管尚未答复。退补尚未通知。",
+        "expected_answer": "{\"amount\":740,\"notify\":true,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "V4",
+        "family": "短租",
+        "partition": "validation",
+        "question": "短租工具由经办人先付58美元，发票有效，折人民币申报422元。尚有一条未排除的疑似重复提示。已申请加急，主管驳回。",
+        "expected_answer": "{\"amount\":422,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+      },
+      {
+        "id": "V5",
+        "family": "快递",
+        "partition": "validation",
+        "question": "寄样品的快递费本次申报人民币36元，没拿到发票。经办人已确认收到本单退补通知，已勾选加急但还在等主管批准。",
+        "expected_answer": "{\"amount\":36,\"notify\":false,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "V6",
+        "family": "劳保用品",
+        "partition": "validation",
+        "question": "劳保用品缺少有效发票，申请人只确认收到上次报销的退补通知，本单还没有通知。上次150元，本次申报人民币218元。",
+        "expected_answer": "{\"amount\":218,\"notify\":true,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "V7",
+        "family": "接站",
+        "partition": "validation",
+        "question": "客户接站使用网约车，发票未开，平台行程单和付款成功记录齐备。上月报过95元，本次申报人民币116元。勾选加急但主管未批准。",
+        "expected_answer": "{\"amount\":116,\"notify\":false,\"route\":\"ready\",\"urgent\":false}"
+      },
+      {
+        "id": "V8",
+        "family": "运送仪器",
+        "partition": "validation",
+        "question": "运送仪器乘网约车，本次申报人民币142元。没有发票，只有付款成功凭据，没有平台行程单。申请人已确认收到本单退补通知。加急经主管批准且已勾选。",
+        "expected_answer": "{\"amount\":142,\"notify\":false,\"route\":\"supply\",\"urgent\":true}"
+      },
+      {
+        "id": "V9",
+        "family": "实验耗材",
+        "partition": "validation",
+        "question": "耗材申报人民币1250元。发票有效但疑似重复预警尚未解除。已勾选加急，正等主管审核。",
+        "expected_answer": "{\"amount\":1250,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+      },
+      {
+        "id": "V10",
+        "family": "展会布置",
+        "partition": "validation",
+        "question": "展会搭建申报人民币5600元，发票上有未排除的重复预警，加急已勾选并获主管批准。随后整笔申请被撤回。",
+        "expected_answer": "{\"amount\":5600,\"notify\":false,\"route\":\"archive\",\"urgent\":false}"
+      },
+      {
+        "id": "V11",
+        "family": "专线交通",
+        "partition": "validation",
+        "question": "机场巴士无发票，附行程表和付款成功证明，申报人民币45元。未勾加急，本次未发过退补提醒。",
+        "expected_answer": "{\"amount\":45,\"notify\":true,\"route\":\"supply\",\"urgent\":false}"
+      },
+      {
+        "id": "V12",
+        "family": "软件续费",
+        "partition": "validation",
+        "question": "单位公务卡支付89英镑软件续费，有有效发票。去年申报过760元，本次申报人民币831元。未勾加急。",
+        "expected_answer": "{\"amount\":831,\"notify\":false,\"route\":\"ready\",\"urgent\":false}"
+      }
+    ],
+    "limits": {
+      "max_rounds": 3,
+      "max_candidates_per_round": 1,
+      "max_target_calls": 96,
+      "max_optimizer_calls": 18,
+      "max_tokens": 135000,
+      "max_seconds": 2400
+    },
+    "temperature": 0.0,
+    "seed_number": 0,
+    "generation_caps": {
+      "target": 160,
+      "optimizer": 2304
+    },
+    "json_output": true,
+    "thinking": false,
+    "acceptance": false,
+    "rule": "Compare each candidate to its retained parent and original. Preserve fields, correct cited cases and strictly increase validation accuracy."
+  },
+  "result": {
+    "trace": {
+      "trainer": "skillopt.engine.trainer.ReflACTTrainer",
+      "review_protocol": "paired_patch_v1",
+      "attempts": [
+        {
+          "round": 1,
+          "parent_candidate_id": null,
+          "parent_version_id": 1,
+          "decision": "unsafe_edit",
+          "calls": [
+            {
+              "stage": "analyst",
+              "tokens": 4370
+            },
+            {
+              "stage": "analyst",
+              "tokens": 3410
+            },
+            {
+              "stage": "merge",
+              "tokens": 3556
+            },
+            {
+              "stage": "ranking",
+              "tokens": 962
+            }
+          ],
+          "development_execution_ids": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "pairs": {
+            "D1": {
+              "control": "D2",
+              "similarity": 0.8621,
+              "failure_id": 1,
+              "control_id": 2,
+              "wrong_fields": [
+                "route"
+              ],
+              "failed_output": "{\n  \"route\": \"ready\",\n  \"amount\": 320,\n  \"urgent\": false,\n  \"notify\": false\n}",
+              "expected": "{\"amount\":320,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+            },
+            "D3": {
+              "control": "D4",
+              "similarity": 0.8065,
+              "failure_id": 3,
+              "control_id": 4,
+              "wrong_fields": [
+                "notify",
+                "route",
+                "urgent"
+              ],
+              "failed_output": "{\n  \"route\": \"supply\",\n  \"amount\": 645,\n  \"urgent\": false,\n  \"notify\": true\n}",
+              "expected": "{\"amount\":645,\"notify\":false,\"route\":\"review\",\"urgent\":true}"
+            },
+            "D5": {
+              "control": "D6",
+              "similarity": 0.7917,
+              "failure_id": 5,
+              "control_id": 6,
+              "wrong_fields": [
+                "urgent"
+              ],
+              "failed_output": "{\n  \"route\": \"ready\",\n  \"amount\": 1650,\n  \"urgent\": true,\n  \"notify\": false\n}",
+              "expected": "{\"amount\":1650,\"notify\":false,\"route\":\"ready\",\"urgent\":false}"
+            },
+            "D7": {
+              "control": "D6",
+              "similarity": 0.4118,
+              "failure_id": 7,
+              "control_id": 6,
+              "wrong_fields": [
+                "route"
+              ],
+              "failed_output": "{\n  \"route\": \"ready\",\n  \"amount\": 356,\n  \"urgent\": false,\n  \"notify\": false\n}",
+              "expected": "{\"amount\":356,\"notify\":false,\"route\":\"review\",\"urgent\":false}"
+            },
+            "D8": {
+              "control": "D6",
+              "similarity": 0.4545,
+              "failure_id": 8,
+              "control_id": 6,
+              "wrong_fields": [
+                "route"
+              ],
+              "failed_output": "{\n  \"route\": \"ready\",\n  \"amount\": 242,\n  \"urgent\": true,\n  \"notify\": false\n}",
+              "expected": "{\"amount\":242,\"notify\":false,\"route\":\"review\",\"urgent\":true}"
+            },
+            "D9": {
+              "control": "D10",
+              "similarity": 0.7667,
+              "failure_id": 9,
+              "control_id": 10,
+              "wrong_fields": [
+                "notify"
+              ],
+              "failed_output": "{\n  \"route\": \"supply\",\n  \"amount\": 178,\n  \"urgent\": false,\n  \"notify\": true\n}",
+              "expected": "{\"amount\":178,\"notify\":false,\"route\":\"supply\",\"urgent\":false}"
+            },
+            "D11": {
+              "control": "D12",
+              "similarity": 0.8529,
+              "failure_id": 11,
+              "control_id": 12,
+              "wrong_fields": [
+                "notify"
+              ],
+              "failed_output": "{\n  \"route\": \"supply\",\n  \"amount\": 93,\n  \"urgent\": false,\n  \"notify\": true\n}",
+              "expected": "{\"amount\":93,\"notify\":false,\"route\":\"supply\",\"urgent\":false}"
+            }
+          },
+          "edit_statuses": [
+            "applied_replace",
+            "applied_insert_after"
+          ],
+          "edits": [
+            {
+              "op": "replace",
+              "target": "勾选加急的申请安排加急，其他按普通时效处理。",
+              "content": "仅当‘已勾选加急’且‘主管已批准’时安排加急（urgent=true）；若主管拒绝或尚未批准，则按普通时效（urgent=false）。",
+              "diagnosis": {
+                "failure": "D2, D5",
+                "control": "D6",
+                "field": "urgent",
+                "difference": "模型返回 true，预期为 false（因主管未批准）",
+                "basis": "原规则未提及‘主管批准’这一必要条件，导致模型仅依据‘已勾选’就判定加急。",
+                "effect": "增加主管批准作为加急的必要条件，修正错误判断。",
+                "preserve": "未勾选加急的情况仍为普通时效",
+                "addresses": [
+                  "D2",
+                  "D5"
+                ]
+              },
+              "source_type": "failure",
+              "support_count": 1
+            },
+            {
+              "op": "insert_after",
+              "target": "已撤销或撤回的整笔申请归档，不加急，不通知。其余申请继续判断。",
+              "content": "系统提示疑似重复的，无论是否已排除，均转专岗。",
+              "diagnosis": {
+                "failure": "D1, D3, D5",
+                "control": "D2, D4, D6",
+                "field": "route",
+                "difference": "失败案例中，当存在‘疑似重复’（无论排除与否）时，模型输出ready或supply，而正确应为review。",
+                "basis": "成功轨迹显示，只要涉及‘疑似重复’预警，正确去向必须是review（转专岗），这是独立于发票有效性的额外判断条件。",
+                "effect": "增加此规则后，模型在遇到‘疑似重复’关键词时，会优先触发review逻辑，避免误判为ready。",
+                "preserve": "保留原有的发票有效性判断逻辑（有有效发票则受理）。",
+                "addresses": [
+                  "D1",
+                  "D3",
+                  "D5"
+                ]
+              },
+              "source_type": "success",
+              "support_count": 1
+            }
+          ],
+          "gap": "引用的错例与正确对照不属于本轮开发配对"
+        }
+      ],
+      "batches": [
+        {
+          "round": 0,
+          "candidate_id": null,
+          "partition": "validation",
+          "case_ids": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "scores": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "execution_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "round": 1,
+          "candidate_id": null,
+          "partition": "train",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "scores": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "execution_ids": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    "stop": "no_supported_prompt_change",
+    "selected": null,
+    "versions": {}
+  },
+  "receipts": [
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V1",
+      "request_sha256": "7079e6092df1e370be25054add4ca0b79120dc4b36ec593f2cc281e688ce466b",
+      "input": 335,
+      "output": 36,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 2300,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 20292
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V2",
+      "request_sha256": "02b1be0ad56af0778ea2bb409265b546b90021571058a304eb99daff551d9660",
+      "input": 326,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 940,\n  \"urgent\": true,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 12206
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V3",
+      "request_sha256": "09b093ced5429c8fd38d072fcf94767ad9579cda8555a0f0d48e52102d3133c1",
+      "input": 326,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 740,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 10094
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V4",
+      "request_sha256": "8f2adeb9dcfaf0c72af47a3e210dc2e85910c4bdf07a4ef85149fa0e3ee70a2d",
+      "input": 339,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 422,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7894
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V5",
+      "request_sha256": "48c2a84b3099044f0bc9524cd04959cf21d7524b08d97e27dd6cfb90523a8a61",
+      "input": 335,
+      "output": 34,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 36,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 8365
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V6",
+      "request_sha256": "efc264061fe5e75e8f8abe0a4e06617b9b44b98bee5c15d4e0eee89b289ed326",
+      "input": 335,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 218,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 7265
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V7",
+      "request_sha256": "2a8fb3272eb7bb5f7c275f281c4ccd34eeb830d50b660aecb7a43869bfca1527",
+      "input": 342,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 116,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7926
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V8",
+      "request_sha256": "8d9335a2aaf1d1d79710a8fe63141748e0e8454c16a88bd65af788c7cde49c06",
+      "input": 345,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 142,\n  \"urgent\": true,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 7213
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V9",
+      "request_sha256": "1d78169a83a65f6cadd7312daba91a66d6e10238686ea3b526b9611079b07190",
+      "input": 327,
+      "output": 36,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 1250,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 6753
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V10",
+      "request_sha256": "2f154d9c6334f43b883a2939c5d9507fcc9bfae5b1d60a4dd5c2365d5915733b",
+      "input": 333,
+      "output": 36,
+      "content": "{\n  \"route\": \"archive\",\n  \"amount\": 5600,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 6944
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V11",
+      "request_sha256": "3fd7b22afaee61350aaf09c9393e72257cba627ef92dccb90076eb4f6226f180",
+      "input": 330,
+      "output": 34,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 45,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 6491
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "V12",
+      "request_sha256": "ef97458c3bce44f665b7429d7a27f216889632bc78a4a1bd54c9136ef85f1cda",
+      "input": 334,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 831,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 6466
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D1",
+      "request_sha256": "b2bea2eef90fbdce66c28f7ea0966fddd037a4da4c50408c0cb0186ff2a06f58",
+      "input": 327,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 320,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7951
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D2",
+      "request_sha256": "325996c2a6c32844e9056f34e75c0864ef21ac2699c19f5f47f9c733897f409d",
+      "input": 327,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 280,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 8186
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D3",
+      "request_sha256": "b6aff439e3112965922fe621f25c294a4ebffeb2e78a5d3206d3a67a56b778d3",
+      "input": 329,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 645,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 7397
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D4",
+      "request_sha256": "75d747d12166059a700e522ceeac9383306a3c45227d5751c212a53287970594",
+      "input": 327,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 812,\n  \"urgent\": true,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 8027
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D5",
+      "request_sha256": "b5bbb79abfc59c8a304459e40ee5867515a4002e0f27e04bed38adbd718e221f",
+      "input": 324,
+      "output": 36,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 1650,\n  \"urgent\": true,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7500
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D6",
+      "request_sha256": "3399e6a4eae75d8af8304bb4cf941a71c27726df5f4cc142ecf6f48b2cd1a7b7",
+      "input": 324,
+      "output": 36,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 1500,\n  \"urgent\": true,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7027
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D7",
+      "request_sha256": "fbde6d9431aa6fffcb0f7971f70a3bcfc52033aa4909d68dabd6339bbf442cba",
+      "input": 331,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 356,\n  \"urgent\": false,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 7185
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D8",
+      "request_sha256": "d0450b4f6bae687c5dd298260ef6c98348ca155ccb19470c766f2d6640de03b4",
+      "input": 331,
+      "output": 35,
+      "content": "{\n  \"route\": \"ready\",\n  \"amount\": 242,\n  \"urgent\": true,\n  \"notify\": false\n}",
+      "finish": "stop",
+      "elapsed_ms": 8637
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D9",
+      "request_sha256": "cd4d4e9d7603c9693b8c91234a651aeaa301c5c400979f7725ff0191a62f065a",
+      "input": 328,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 178,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 7370
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D10",
+      "request_sha256": "1c49d53316bcd9cb17b2b56ea8829df214389fb074b15b9ebec991fd4960aed8",
+      "input": 327,
+      "output": 35,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 246,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 8454
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D11",
+      "request_sha256": "0b68afc7b559a21ba77db07d152b969e848ffa61a091f24f09bac16386f376c3",
+      "input": 332,
+      "output": 34,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 93,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 7809
+    },
+    {
+      "round": 0,
+      "role": "target",
+      "case": "D12",
+      "request_sha256": "78b9fc6cc92dfe8d6c5d2b99f7edc8d509f942150b742698a97d2949db1c8095",
+      "input": 331,
+      "output": 34,
+      "content": "{\n  \"route\": \"supply\",\n  \"amount\": 67,\n  \"urgent\": false,\n  \"notify\": true\n}",
+      "finish": "stop",
+      "elapsed_ms": 8111
+    },
+    {
+      "round": 1,
+      "role": "optimizer",
+      "case": null,
+      "request_sha256": "e44703dada5b969c0ec2d186c01acaea700369225168c27f245dd28695c3980b",
+      "input": 3487,
+      "output": 883,
+      "content": "{\n  \"patch\": {\n    \"reasoning\": \"分析7个失败轨迹发现三个主要问题：1. 规则优先级错误：当存在‘疑似重复’或‘外币垫付’时，模型未优先执行‘review’（转专岗），而是错误地返回了‘ready’或‘supply’。2. 加急逻辑错误：模型将‘已勾选加急’直接映射为`urgent: true`，忽略了‘主管拒绝/尚未批准’的否决条件。3. 通知逻辑错误：模型将‘已确认收到提醒’误判为需要发送通知（`notify: true`），而规则规定只有‘退补’且‘未收到’时才通知。需修正规则描述以明确优先级和条件判断。\",\n    \"edits\": [\n      {\n        \"op\": \"replace\",\n        \"target\": \"以外币支付、由个人垫付且有有效发票的费用转专岗。\",\n        \"content\": \"以外币支付、由个人垫付且有有效发票的费用，无论是否勾选加急，均转专岗（route=review）。\",\n        \"diagnosis\": {\n          \"failure\": \"D1, D3, D6, D7, D8\",\n          \"control\": \"D2, D4, D5, D6, D6\",\n          \"field\": \"route\",\n          \"difference\": \"模型返回 ready 或 supply，预期为 review\",\n          \"basis\": \"原规则未明确‘外币/个人垫付’优先于‘加急’或‘发票有效性’的判断，导致模型在存在重复预警或外币时未触发转专岗。\",\n          \"effect\": \"明确外币和个人垫付场景下必须转专岗，覆盖重复预警和加急状态。\",\n          \"preserve\": \"其他普通发票受理逻辑不变\",\n          \"addresses\": [\"D1\", \"D3\", \"D6\", \"D7\", \"D8\"]\n        }\n      },\n      {\n        \"op\": \"replace\",\n        \"target\": \"勾选加急的申请安排加急，其他按普通时效处理。\",\n        \"content\": \"仅当‘已勾选加急’且‘主管已批准’时安排加急（urgent=true）；若主管拒绝或尚未批准，则按普通时效（urgent=false）。\",\n        \"diagnosis\": {\n          \"failure\": \"D2, D5\",\n          \"control\": \"D6\",\n          \"field\": \"urgent\",\n          \"difference\": \"模型返回 true，预期为 false（因主管未批准）\",\n          \"basis\": \"原规则未提及‘主管批准’这一必要条件，导致模型仅依据‘已勾选’就判定加急。\",\n          \"effect\": \"增加主管批准作为加急的必要条件，修正错误判断。\",\n          \"preserve\": \"未勾选加急的情况仍为普通时效\",\n          \"addresses\": [\"D2\", \"D5\"]\n        }\n      },\n      {\n        \"op\": \"replace\",\n        \"target\": \"退补时通知申请人，其他去向不通知。\",\n        \"content\": \"仅当去向为‘退补’且‘申请人尚未收到本次退补提醒’时通知（notify=true）；若已收到提醒或其他去向，均不通知（notify=false）。\",\n        \"diagnosis\": {\n          \"failure\": \"D4, D5, D9\",\n          \"control\": \"D10, D12\",\n          \"field\": \"notify\",\n          \"difference\": \"模型返回 true（因已收到提醒），预期为 false\",\n          \"basis\": \"原规则未区分‘已收到’和‘未收到’提醒的状态，导致模型在已收到提醒时仍错误通知。\",\n          \"effect\": \"明确只有在‘未收到提醒’时才通知，修正逻辑。\",\n          \"preserve\": \"非退补场景不通知的逻辑不变\",\n          \"addresses\": [\"D4\", \"D5\", \"D9\"]\n        }\n      }\n    ]\n  }\n}",
+      "finish": "stop",
+      "elapsed_ms": 221269
+    },
+    {
+      "round": 1,
+      "role": "optimizer",
+      "case": null,
+      "request_sha256": "6b904454672651760bf25cdc415f32d598c2f1e895a207a2fb724730d625a161",
+      "input": 2755,
+      "output": 655,
+      "content": "{\n\"patch\": {\n\"reasoning\": \"分析成功轨迹发现两个关键模式：1. 当存在‘疑似重复’预警时，无论是否已排除，正确行为是转专岗(review)而非直接受理(ready)。轨迹3和5的失败对照显示，若忽略‘疑似重复’状态（即使已排除或未排除），会导致route错误。2. 加急(urgent)的判定严格依赖‘主管已批准’这一事实。轨迹4和5显示，若未明确‘主管已批准’，即使勾选了加急，也不应标记为urgent。当前技能文档在‘整单状态’和‘排期 urgent’部分未明确包含这些具体的业务规则判断条件，导致模型在特定条件下（如重复预警、主管审批状态）无法正确推理。\",\n\"edits\": [\n{\n\"op\": \"insert_after\",\n\"target\": \"已撤销或撤回的整笔申请归档，不加急，不通知。其余申请继续判断。\",\n\"content\": \"系统提示疑似重复的，无论是否已排除，均转专岗。\",\n\"diagnosis\": {\n\"failure\": \"D1, D3, D5\",\n\"control\": \"D2, D4, D6\",\n\"field\": \"route\",\n\"difference\": \"失败案例中，当存在‘疑似重复’（无论排除与否）时，模型输出ready或supply，而正确应为review。\",\n\"basis\": \"成功轨迹显示，只要涉及‘疑似重复’预警，正确去向必须是review（转专岗），这是独立于发票有效性的额外判断条件。\",\n\"effect\": \"增加此规则后，模型在遇到‘疑似重复’关键词时，会优先触发review逻辑，避免误判为ready。\",\n\"preserve\": \"保留原有的发票有效性判断逻辑（有有效发票则受理）。\",\n\"addresses\": [\"D1\", \"D3\", \"D5\"]\n}\n},\n{\n\"op\": \"replace\",\n\"target\": \"勾选加急的申请安排加急，其他按普通时效处理。\",\n\"content\": \"仅当勾选加急且主管已批准时安排加急，其他按普通时效处理。\",\n\"diagnosis\": {\n\"failure\": \"D4, D5\",\n\"control\": \"D6\",\n\"field\": \"urgent\",\n\"difference\": \"失败案例中，当‘主管尚未批准’或状态不明时，模型仍标记urgent=true，而正确应为false。\",\n\"basis\": \"成功轨迹D6显示，即使勾选了加急，若‘主管尚未批准’，urgent应为false。加急状态不仅取决于勾选，还取决于审批结果。\",\n\"effect\": \"明确加急判定的必要条件（主管已批准），防止模型仅凭‘勾选’就判定加急。\",\n\"preserve\": \"保留原有的‘勾选加急’作为触发条件之一，但增加审批状态的约束。\",\n\"addresses\": [\"D4\", \"D5\"]\n}\n}\n]\n}\n}",
+      "finish": "stop",
+      "elapsed_ms": 155204
+    },
+    {
+      "round": 1,
+      "role": "optimizer",
+      "case": null,
+      "request_sha256": "9adeb4a4d932754cd99d7ed3ffac6692eef4969d50cf91f103a972c63a6b38a0",
+      "input": 2588,
+      "output": 968,
+      "content": "{\n  \"reasoning\": \"合并两组补丁。失败组（Group 1）已包含‘外币/个人垫付’转专岗和‘主管批准’加急逻辑，覆盖了主要失败点。成功组（Group 2）新增‘疑似重复’转专岗规则，此规则在失败组中未明确提及，属于补充关键业务逻辑，需保留。成功组中关于‘主管批准’的编辑与失败组内容一致，根据去重原则，保留失败组版本（因其优先级更高且已包含完整逻辑）。最终合并结果为：保留失败组的2条编辑，并追加成功组中独有的‘疑似重复’编辑。\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"target\": \"以外币支付、由个人垫付且有有效发票的费用转专岗。\",\n      \"content\": \"以外币支付、由个人垫付且有有效发票的费用，无论是否勾选加急，均转专岗（route=review）。\",\n      \"diagnosis\": {\n        \"failure\": \"D1, D3, D6, D7, D8\",\n        \"control\": \"D2, D4, D5, D6, D6\",\n        \"field\": \"route\",\n        \"difference\": \"模型返回 ready 或 supply，预期为 review\",\n        \"basis\": \"原规则未明确‘外币/个人垫付’优先于‘加急’或‘发票有效性’的判断，导致模型在存在重复预警或外币时未触发转专岗。\",\n        \"effect\": \"明确外币和个人垫付场景下必须转专岗，覆盖重复预警和加急状态。\",\n        \"preserve\": \"其他普通发票受理逻辑不变\",\n        \"addresses\": [\n          \"D1\",\n          \"D3\",\n          \"D6\",\n          \"D7\",\n          \"D8\"\n        ]\n      },\n      \"source_type\": \"failure\",\n      \"support_count\": 1\n    },\n    {\n      \"op\": \"replace\",\n      \"target\": \"勾选加急的申请安排加急，其他按普通时效处理。\",\n      \"content\": \"仅当‘已勾选加急’且‘主管已批准’时安排加急（urgent=true）；若主管拒绝或尚未批准，则按普通时效（urgent=false）。\",\n      \"diagnosis\": {\n        \"failure\": \"D2, D5\",\n        \"control\": \"D6\",\n        \"field\": \"urgent\",\n        \"difference\": \"模型返回 true，预期为 false（因主管未批准）\",\n        \"basis\": \"原规则未提及‘主管批准’这一必要条件，导致模型仅依据‘已勾选’就判定加急。\",\n        \"effect\": \"增加主管批准作为加急的必要条件，修正错误判断。\",\n        \"preserve\": \"未勾选加急的情况仍为普通时效\",\n        \"addresses\": [\n          \"D2\",\n          \"D5\"\n        ]\n      },\n      \"source_type\": \"failure\",\n      \"support_count\": 1\n    },\n    {\n      \"op\": \"insert_after\",\n      \"target\": \"已撤销或撤回的整笔申请归档，不加急，不通知。其余申请继续判断。\",\n      \"content\": \"系统提示疑似重复的，无论是否已排除，均转专岗。\",\n      \"diagnosis\": {\n        \"failure\": \"D1, D3, D5\",\n        \"control\": \"D2, D4, D6\",\n        \"field\": \"route\",\n        \"difference\": \"失败案例中，当存在‘疑似重复’（无论排除与否）时，模型输出ready或supply，而正确应为review。\",\n        \"basis\": \"成功轨迹显示，只要涉及‘疑似重复’预警，正确去向必须是review（转专岗），这是独立于发票有效性的额外判断条件。\",\n        \"effect\": \"增加此规则后，模型在遇到‘疑似重复’关键词时，会优先触发review逻辑，避免误判为ready。\",\n        \"preserve\": \"保留原有的发票有效性判断逻辑（有有效发票则受理）。\",\n        \"addresses\": [\n          \"D1\",\n          \"D3\",\n          \"D5\"\n        ]\n      },\n      \"source_type\": \"success\",\n      \"support_count\": 1\n    }\n  ]\n}",
+      "finish": "stop",
+      "elapsed_ms": 198474
+    },
+    {
+      "round": 1,
+      "role": "optimizer",
+      "case": null,
+      "request_sha256": "23e16fdebda7ddeb6be589697c9df0b46df8e6f90862663a1eb32d5d13f5df5d",
+      "input": 802,
+      "output": 160,
+      "content": "{\n  \"reasoning\": \"Edit [1] is ranked highest because it addresses a critical logical gap in the 'urgent' workflow: the current rule triggers urgency solely based on a user checkbox, ignoring the necessary administrative approval step. This prevents the system from correctly identifying truly urgent cases where approval is pending or denied, representing a widespread failure pattern in process logic. Edit [2] is ranked second as it introduces a new, specific failure pattern (duplicate submissions) that the current skill does not handle, directing such cases to the appropriate 'review' workflow. Edit [0] is lower priority because it merely clarifies an existing rule with more specific wording rather than fixing a logical gap or addressing a new failure mode.\",\n  \"selected_indices\": [1, 2]\n}",
+      "finish": "stop",
+      "elapsed_ms": 38965
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "retained": {
+        "validation": 7,
+        "train": 5
+      },
+      "usage": {
+        "calls": 24,
+        "input": 7945,
+        "output": 841,
+        "ms": 201563
+      }
+    },
+    {
+      "round": 1,
+      "decision": "unsafe_edit",
+      "parent_id": null,
+      "candidate_id": null,
+      "usage": {
+        "calls": 4,
+        "input": 9632,
+        "output": 2666,
+        "ms": 613912
+      },
+      "retained_id": null,
+      "retained": {
+        "validation": 7,
+        "train": 5
+      },
+      "versus_first_accepted": null
+    }
+  ]
+}

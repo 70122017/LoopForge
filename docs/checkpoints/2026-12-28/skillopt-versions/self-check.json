@@ -1,0 +1,684 @@
+{
+  "mode": "offline_mock",
+  "api_requests": 0,
+  "billed_cny": 0,
+  "official_revision": "0d4e5f17496734c742b051846c01a6df37c394f4",
+  "logical_paths": 20,
+  "logical_steps": 80,
+  "comparisons": [
+    {
+      "stage": "v1",
+      "editors": {
+        "control": "rewrite_from_suggestions",
+        "change": "patch"
+      },
+      "rounds_per_path": 4,
+      "logical_simulated_calls": 2724,
+      "inspect_ai": "0.3.298",
+      "repeat_sides": 128,
+      "observations_per_side": 3,
+      "paths": {
+        "rental/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "rental/change": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "airing/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "airing/change": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "stage": "v2",
+      "editors": {
+        "control": "patch",
+        "change": "patch"
+      },
+      "rounds_per_path": 4,
+      "logical_simulated_calls": 2944,
+      "inspect_ai": "0.3.298",
+      "repeat_sides": 128,
+      "observations_per_side": 3,
+      "paths": {
+        "rental/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "rental/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "airing/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "airing/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "stage": "v2",
+      "editors": {
+        "control": "rewrite_from_suggestions",
+        "change": "rewrite_from_suggestions"
+      },
+      "rounds_per_path": 4,
+      "logical_simulated_calls": 2248,
+      "inspect_ai": "0.3.298",
+      "repeat_sides": 128,
+      "observations_per_side": 3,
+      "paths": {
+        "rental/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "rental/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "airing/control": {
+          "repeat_feedback_steps": [],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "airing/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "stage": "v3",
+      "editors": {
+        "control": "patch",
+        "change": "patch"
+      },
+      "rounds_per_path": 4,
+      "logical_simulated_calls": 3030,
+      "inspect_ai": "0.3.298",
+      "repeat_sides": 128,
+      "observations_per_side": 3,
+      "paths": {
+        "rental/control": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "rental/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_draws": {
+            "repaired": 4,
+            "stable": 6,
+            "recurred": 2
+          },
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32,
+            "history": 43
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "airing/control": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        },
+        "airing/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_draws": {
+            "repaired": 4,
+            "stable": 6,
+            "recurred": 2
+          },
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32,
+            "history": 43
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "patch_statuses": [
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ],
+            [
+              "applied_append_before_protected_region"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "stage": "v3",
+      "editors": {
+        "control": "rewrite_from_suggestions",
+        "change": "rewrite_from_suggestions"
+      },
+      "rounds_per_path": 4,
+      "logical_simulated_calls": 2272,
+      "inspect_ai": "0.3.298",
+      "repeat_sides": 128,
+      "observations_per_side": 3,
+      "paths": {
+        "rental/control": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "rental/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_draws": {
+            "repaired": 4,
+            "stable": 6,
+            "recurred": 2
+          },
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32,
+            "history": 12
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "airing/control": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [],
+          "history_draws": {},
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32
+          },
+          "shared_calls": 0,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "airing/change": {
+          "repeat_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_feedback_steps": [
+            2,
+            3,
+            4
+          ],
+          "history_draws": {
+            "repaired": 4,
+            "stable": 6,
+            "recurred": 2
+          },
+          "calls": {
+            "repeat_parent": 32,
+            "repeat_candidate": 32,
+            "history": 12
+          },
+          "shared_calls": 16,
+          "selected_per_round": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rewrite_returned": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    }
+  ]
+}

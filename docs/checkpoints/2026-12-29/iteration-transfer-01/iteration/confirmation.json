@@ -1,0 +1,72 @@
+{
+  "preview": {
+    "schema": "iteration.offline.v1",
+    "external_calls": 0,
+    "micro_cny": 0,
+    "routes": {
+      "prompt": [
+        "direct",
+        "gepa"
+      ],
+      "skill": [
+        "direct",
+        "skillopt"
+      ]
+    },
+    "engines": {
+      "gepa": "0.1.4",
+      "skillopt": "0.2.0"
+    },
+    "selection": {
+      "gepa": "current_best",
+      "skillopt": "hard",
+      "direct": "hard"
+    },
+    "runtime_sha": "0edddf8e9b17ef4bd79c32d5f62be06422a46c7902170a6d83dbf37463cc3eed",
+    "manifest": {
+      "config.yaml": "ccf21118b22ab71c888197828cce1b201139d24fa7ab9477dc018e677420e87e",
+      "SKILL.md": "c95775be5e71b9b72232e86cc62b143d59280faaadb98f7133eac0e7660a94f5",
+      "dataset.jsonl": "f53e13576c246644b9f23b867a3f1a72a687f6910d3f3ff69ea82ed918d9ec24"
+    },
+    "simulation_sha": "615cfd774b2edb1e6245d717596564bb6a3e368b4172a11874c169db1d3bd423",
+    "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+    "goal": "处理观测窗口的气象互锁、紧急例外和整帧曝光，保持四字段输出。",
+    "critical": [
+      "开顶",
+      "曝光帧"
+    ],
+    "rounds": 3,
+    "seed": 41,
+    "partitions": {
+      "train": 6,
+      "validation": 6,
+      "locked_test": 10
+    },
+    "binding_sha": {
+      "prompt": "f3998b393cddb7348651a43051db2c730a064c4a66ee314a54d4867aeda5edf0",
+      "skill": "3e6e515552a7f23ce420ab8f9360bb31e42a2105a5533a00f514f48ff77946c5"
+    },
+    "per_lane": {
+      "target": 100,
+      "optimizer": 24
+    },
+    "acceptance": {
+      "target": 240,
+      "repeats": 2,
+      "snapshots": [
+        "original",
+        "first",
+        "second",
+        "final"
+      ]
+    },
+    "reuse": "within lane by request; acceptance within target by body and repeat",
+    "tools": [],
+    "model": "offline-script",
+    "editable": "body_only",
+    "train_repeats": 1,
+    "max_tokens": 1024,
+    "seal": "c5943fc3abe6e8f0b2be15dfb4f5eab82addd28a6f6defcd56e45f350b0dedf3"
+  },
+  "confirmed": "c5943fc3abe6e8f0b2be15dfb4f5eab82addd28a6f6defcd56e45f350b0dedf3"
+}

@@ -1,0 +1,190 @@
+{
+  "scope": "DeepSeek local probe only, one synthetic case per arm",
+  "skillevaluator": "1.5.0",
+  "harbor": "0.27.0",
+  "opencode": "1.19.5",
+  "model": "deepseek-flash",
+  "env": "macOS Seatbelt, strict reads",
+  "grading": "custom_only",
+  "input_sha256": {
+    "SKILL.md": "5dc6be561b4cbd07b92d90202b260c438be6da17c57f484035bef23dcb6b4f2a",
+    "evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+    "evals/evals.json": "a807374066f12305f07738c06084ac37cf21b7fca54191a3aeae1ebbc1f787f4",
+    "evals/files/one/rows.json": "e2d0baa0d393cf3b4852cf937bc4d4198e79979903617731b78118afb3943ad6",
+    "evals/grader.py": "25c214dcb866fe88b3bdb1123fc4a035a783f0c7e39c6a8af9e2beb57243923d"
+  },
+  "arms": {
+    "with": {
+      "reward": {
+        "overall": 1.0,
+        "correct_file": 1.0,
+        "input_preserved": 1.0
+      },
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "input": {
+            "name": "receipt-check"
+          }
+        },
+        {
+          "tool": "read",
+          "status": "completed",
+          "input": {
+            "filePath": "input/one/rows.json"
+          }
+        },
+        {
+          "tool": "write",
+          "status": "completed",
+          "input": {
+            "content": "{\"total_cents\": 200}\n",
+            "filePath": "result.json"
+          }
+        }
+      ]
+    },
+    "without": {
+      "reward": {
+        "overall": 1.0,
+        "correct_file": 1.0,
+        "input_preserved": 1.0
+      },
+      "tools": [
+        {
+          "tool": "read",
+          "status": "completed",
+          "input": {
+            "filePath": "input/one/rows.json"
+          }
+        },
+        {
+          "tool": "write",
+          "status": "completed",
+          "input": {
+            "content": "{\"total_cents\": 200}\n",
+            "filePath": "result.json"
+          }
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "micro": 1264,
+      "status": 200,
+      "input": 600,
+      "output": 8,
+      "hit": 0,
+      "model": "deepseek-flash",
+      "title": true,
+      "skill": false,
+      "actions": []
+    },
+    {
+      "micro": 6844,
+      "status": 200,
+      "input": 3270,
+      "output": 38,
+      "hit": 0,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": true,
+      "actions": [
+        "skill"
+      ]
+    },
+    {
+      "micro": 7214,
+      "status": 200,
+      "input": 3423,
+      "output": 46,
+      "hit": 3200,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": true,
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "micro": 48156,
+      "status": "timeout_reserved"
+    },
+    {
+      "micro": 7576,
+      "status": 200,
+      "input": 3544,
+      "output": 61,
+      "hit": 3328,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": true,
+      "actions": [
+        "write"
+      ]
+    },
+    {
+      "micro": 7442,
+      "status": 200,
+      "input": 3621,
+      "output": 25,
+      "hit": 3456,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": true,
+      "actions": []
+    },
+    {
+      "micro": 1264,
+      "status": 200,
+      "input": 600,
+      "output": 8,
+      "hit": 384,
+      "model": "deepseek-flash",
+      "title": true,
+      "skill": false,
+      "actions": []
+    },
+    {
+      "micro": 6782,
+      "status": 200,
+      "input": 3207,
+      "output": 46,
+      "hit": 1920,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": false,
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "micro": 7144,
+      "status": 200,
+      "input": 3328,
+      "output": 61,
+      "hit": 3072,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": false,
+      "actions": [
+        "write"
+      ]
+    },
+    {
+      "micro": 6994,
+      "status": 200,
+      "input": 3405,
+      "output": 23,
+      "hit": 3200,
+      "model": "deepseek-flash",
+      "title": false,
+      "skill": false,
+      "actions": []
+    }
+  ],
+  "cost_policy": "micro CNY: 2/input incl. cache hits + 8/output. Timeout reserved at request cap. No provider bill.",
+  "estimated_max_micro_cny": 100680
+}

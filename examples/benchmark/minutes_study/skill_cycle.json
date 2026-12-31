@@ -1,0 +1,25 @@
+{
+  "instruction": "请使用 check-evidence 核对下列虚构采购纪要和草稿。以纪要为准，保留正确字段并纠正错误。输出核对后的 JSON 对象，仅含 initial_price（本次供应商首次报价，整数元）、agreed_price（本次双方确认的最终总成交价，整数元）和 status。没有依据的金额用 null。status 取 initial（仅报价）、pending（待审批）、confirmed（双方确认成交）或 clarify（无法判断或有效记录矛盾）。",
+  "dev": {
+    "qa02": [6290, 50320, "confirmed"],
+    "qa07": [49900, 49900, "confirmed"],
+    "qa13": [null, 81234, "confirmed"],
+    "qa16": [208000, 8300, "confirmed"],
+    "qa18": [60000, 40000, "confirmed"],
+    "qa23": [8000, null, "confirmed"],
+    "qa26": [296000, 260000, "confirmed"],
+    "qa29": [94000, 94000, "clarify"]
+  },
+  "holdout": {
+    "qa01": [null, 73100, "confirmed"],
+    "qa04": [12340, null, "initial"],
+    "qa09": [78000, 78000, "confirmed"],
+    "qa10": [420000, null, "pending"],
+    "qa14": [35600, null, "initial"],
+    "qa17": [500000, 94000, "confirmed"],
+    "qa19": [120000, 110000, "confirmed"],
+    "qa21": [780000, 47000, "confirmed"],
+    "qa25": [560000, null, "initial"],
+    "qa30": [30000, 38000, "confirmed"]
+  }
+}

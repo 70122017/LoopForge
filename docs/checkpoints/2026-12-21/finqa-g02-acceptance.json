@@ -1,0 +1,258 @@
+{
+  "experiment": "G02-acceptance-01",
+  "date": "2026-12-21",
+  "model": "deepseek-flash",
+  "scope": "Single optimizer seed, one answer per arm per case. No holdout reuse.",
+  "planned_per_arm": 60,
+  "company_count": 36,
+  "grader": {
+    "kind": "numeric",
+    "numeric_key": "answer",
+    "abs_tol": 0.00001,
+    "rel_tol": 0.001
+  },
+  "search_sha256": "951cae92c9dffebd66243780b05f1a075ce6db548ac568e51dd626e6251d1b0d",
+  "schedule_sha256": "cb11b0c8b74d7f04d06ab93f32e0eae694ba8e65aedbea4ba8052390a9eccba7",
+  "usage_sha256": "e1c6f5d2d55d0887edf149a64b40a9629d6b67e6ae9c501618533d6cd77bac80",
+  "shared_baseline_run_id": 32,
+  "arms": {
+    "A": {
+      "correct": 42,
+      "expression_correct": 43,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": 1
+    },
+    "B": {
+      "correct": 44,
+      "expression_correct": 45,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": 1,
+      "run_id": 32,
+      "winner": 94,
+      "recommendation": "keep_baseline"
+    },
+    "C": {
+      "correct": 43,
+      "expression_correct": 44,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": 1,
+      "run_id": 33,
+      "winner": 98,
+      "recommendation": "keep_baseline"
+    },
+    "D": {
+      "correct": 44,
+      "expression_correct": 47,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": 3,
+      "run_id": 34,
+      "winner": 106,
+      "recommendation": "keep_baseline"
+    }
+  },
+  "pairs": {
+    "B-A": {
+      "kept": 41,
+      "fixed": 3,
+      "regressed": 1,
+      "failed": 15,
+      "missing": 0,
+      "paired": 60,
+      "coverage": 1,
+      "net_pp": 3.3333333333333335,
+      "changes": [
+        {
+          "case_id": 14,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 25,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 36,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 41,
+          "repeat": 1,
+          "outcome": "fixed"
+        }
+      ],
+      "families": 36,
+      "family_interval_pp": [
+        -3.278688524590164,
+        9.523809523809524
+      ]
+    },
+    "C-A": {
+      "kept": 40,
+      "fixed": 3,
+      "regressed": 2,
+      "failed": 15,
+      "missing": 0,
+      "paired": 60,
+      "coverage": 1,
+      "net_pp": 1.6666666666666667,
+      "changes": [
+        {
+          "case_id": 14,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 19,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 25,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 41,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 53,
+          "repeat": 1,
+          "outcome": "fixed"
+        }
+      ],
+      "families": 36,
+      "family_interval_pp": [
+        -3.6363636363636362,
+        7.2727272727272725
+      ]
+    },
+    "D-A": {
+      "kept": 40,
+      "fixed": 4,
+      "regressed": 2,
+      "failed": 14,
+      "missing": 0,
+      "paired": 60,
+      "coverage": 1,
+      "net_pp": 3.3333333333333335,
+      "changes": [
+        {
+          "case_id": 13,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 14,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 25,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 33,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 41,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 53,
+          "repeat": 1,
+          "outcome": "fixed"
+        }
+      ],
+      "families": 36,
+      "family_interval_pp": [
+        -3.3333333333333335,
+        9.23076923076923
+      ]
+    },
+    "D-C": {
+      "kept": 42,
+      "fixed": 2,
+      "regressed": 1,
+      "failed": 15,
+      "missing": 0,
+      "paired": 60,
+      "coverage": 1,
+      "net_pp": 1.6666666666666667,
+      "changes": [
+        {
+          "case_id": 13,
+          "repeat": 1,
+          "outcome": "regressed"
+        },
+        {
+          "case_id": 19,
+          "repeat": 1,
+          "outcome": "fixed"
+        },
+        {
+          "case_id": 33,
+          "repeat": 1,
+          "outcome": "fixed"
+        }
+      ],
+      "families": 36,
+      "family_interval_pp": [
+        -3.7037037037037037,
+        7.8125
+      ]
+    }
+  },
+  "usage": {
+    "total": {
+      "requests": 240,
+      "input": 283356,
+      "output": 6018,
+      "cached": 46592,
+      "peak_uncached_cny": 0.614856,
+      "peak_with_cache_cny": 0.52353568
+    },
+    "arms": {
+      "A": {
+        "requests": 60,
+        "input": 55464,
+        "output": 1487,
+        "cached": 0,
+        "peak_uncached_cny": 0.122824,
+        "peak_with_cache_cny": 0.122824
+      },
+      "B": {
+        "requests": 60,
+        "input": 66924,
+        "output": 1453,
+        "cached": 7680,
+        "peak_uncached_cny": 0.145472,
+        "peak_with_cache_cny": 0.1304192
+      },
+      "C": {
+        "requests": 60,
+        "input": 74124,
+        "output": 1508,
+        "cached": 15360,
+        "peak_uncached_cny": 0.160312,
+        "peak_with_cache_cny": 0.1302064
+      },
+      "D": {
+        "requests": 60,
+        "input": 86844,
+        "output": 1570,
+        "cached": 23552,
+        "peak_uncached_cny": 0.186248,
+        "peak_with_cache_cny": 0.14008608
+      }
+    }
+  },
+  "retries": 0
+}

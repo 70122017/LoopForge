@@ -1,0 +1,13 @@
+LOOPFORGE_LOCAL_SANDBOX_TEST=1 .venv/bin/python -B -m pytest -q tests/integration/test_evaluation_*.py tests/unit/test_runtime_security.py tests/unit/test_review.py tests/unit/test_run_review.py tests/unit/test_web_modes.py tests/integration/test_web_*.py tests/integration/test_skill_{bundle,dimensions,delivery,reliability,execution,gateway}.py tests/integration/test_harness_evaluation.py --tb=short tests/integration/test_reliability_round.py
+
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 58%]
+........................................................................ [ 77%]
+........................................................................ [ 96%]
+............                                                             [100%]
+372 passed in 331.10s (0:05:31)
+
+Final stored receipt cross-check
+...........                                                              [100%]
+11 passed, 1 deselected in 5.54s

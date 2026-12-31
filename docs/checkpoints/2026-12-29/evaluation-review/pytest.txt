@@ -1,0 +1,20 @@
+Pre-fix, temporary database
+.venv/bin/python -B -m pytest -q tests/integration/test_evaluation_schedules.py -k 'conflicting_summary or archived_simulation or round_trip_and_drift' --tb=short
+FAILED tests/integration/test_evaluation_schedules.py::test_conflicting_summary_is_not_published
+FAILED tests/integration/test_evaluation_schedules.py::test_archived_simulation
+2 failed, 1 passed, 10 deselected in 3.90s
+After fix, same selection
+3 passed, 10 deselected in 3.44s
+Offline regression with local sandboxes and mock provider
+LOOPFORGE_LOCAL_SANDBOX_TEST=1 .venv/bin/python -B -m pytest -v tests/integration/test_evaluation_*.py tests/unit/test_evaluation_comparison.py tests/integration/test_skill_dimensions.py tests/integration/test_harness_evaluation.py --tb=short
+tests/integration/test_evaluation_archives.py::test_p2_original_offline_audit_and_export PASSED [ 14%]
+tests/integration/test_evaluation_dispatch.py::test_local_transport[opencode-True] PASSED [ 32%]
+tests/integration/test_evaluation_dispatch.py::test_local_transport[opencode-False] PASSED [ 33%]
+tests/integration/test_evaluation_dispatch.py::test_local_transport[pi-True] PASSED [ 34%]
+tests/integration/test_evaluation_dispatch.py::test_local_transport[pi-False] PASSED [ 34%]
+tests/integration/test_evaluation_pi_gateway.py::test_pi_native_matrix PASSED [ 65%]
+tests/integration/test_evaluation_schedules.py::test_round_trip_and_drift PASSED [ 66%]
+tests/integration/test_evaluation_schedules.py::test_conflicting_summary_is_not_published PASSED [ 67%]
+tests/integration/test_evaluation_schedules.py::test_archived_simulation PASSED [ 71%]
+tests/integration/test_evaluation_schedules.py::test_local_regression_sandbox PASSED [ 73%]
+======================= 167 passed in 356.44s (0:05:56) ========================

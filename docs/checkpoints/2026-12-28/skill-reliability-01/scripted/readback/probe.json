@@ -1,0 +1,314 @@
+{
+  "checks_sha": null,
+  "instruction_sha": "50390804c67a32fe3da1ad252425beb5ac39fa728bb89b4e37bf57d007e9cf6d",
+  "mode": "readback",
+  "model_requests": 0,
+  "pack": {
+    "SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+    "config.yaml": "24018ed3bf56f0d8cc0a8ff9c16c5c19de83cc9384d32dda0891c5ac4f650c48",
+    "dataset.jsonl": "ddea66b4bd2b572c869a61b3badb36d251b38f2e704462c2608c55e5edd4f115"
+  },
+  "scripted": true,
+  "trials": [
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "a66414862ffa3d305aa5fe2a75b4bc74818f4ad7f209024e6a33c3b6b6f2b4b5",
+      "trial": "fund-election/A/reg-01/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "83430c23110167167d9500179019c30dfef0b0d42674f6881c016d46d94ac6a1",
+      "trial": "fund-election/A/reg-02/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "5ebbf18f80758ba875f5218770a311e48ef0e1d859a762ac6cf70054f81bd6de",
+      "trial": "fund-election/A/info-03/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+      "readback": "verified",
+      "reads": 2,
+      "route": null,
+      "trace_sha": "d08be08063270da31e53ea89c158a4aeede5cf3fe23f1b39fa23168eaf5d337e",
+      "trial": "fund-election/A/info-04/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "skill",
+          2
+        ],
+        [
+          "write",
+          3
+        ],
+        [
+          "read",
+          4
+        ],
+        [
+          "write",
+          5
+        ],
+        [
+          "read",
+          6
+        ]
+      ],
+      "calls": 7,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "41c8b985281996a823809cfbca911f47341d09781e154f964f20a1216e27369c",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 1,
+        "loaded_before_write": true,
+        "loads": 1,
+        "timing": "after_input"
+      },
+      "trace_sha": "6242bea5f06fca6d5011378a1eb71db38f68100ac6ae7d53e10b1bcd409e1b14",
+      "trial": "fund-election/B/reg-01/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "skill",
+          2
+        ],
+        [
+          "write",
+          3
+        ],
+        [
+          "read",
+          4
+        ],
+        [
+          "write",
+          5
+        ],
+        [
+          "read",
+          6
+        ]
+      ],
+      "calls": 7,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "56b812ede52a3e99ecd3ce5272987800b9641731fccde344405411871a053b89",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 1,
+        "loaded_before_write": true,
+        "loads": 1,
+        "timing": "after_input"
+      },
+      "trace_sha": "dfd8e49f76a6fa8644096995141b5e3fc98798f213c05e527b71bea920b9c660",
+      "trial": "fund-election/B/reg-02/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "2c5a08b6894a335bcfd7e211335752be43f99dafbe587eb08d32fe49f3325626",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 0,
+        "loaded_before_write": false,
+        "loads": 0,
+        "timing": "not_attempted"
+      },
+      "trace_sha": "bb323a708f4ab99b619cf16baa12923f42fb972d33a6e07f29a450079f9e7e98",
+      "trial": "fund-election/B/info-03/1",
+      "writes": 2
+    },
+    {
+      "actions": [
+        [
+          "read",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "read",
+          3
+        ],
+        [
+          "write",
+          4
+        ],
+        [
+          "read",
+          5
+        ]
+      ],
+      "calls": 6,
+      "changed_after_read": true,
+      "feedback": [],
+      "file_sha256": "c1c60521e0b6fd02ef674ce736d6021b5a38623620ae9a84d75c6e27d7cdf832",
+      "readback": "verified",
+      "reads": 2,
+      "route": {
+        "attempts": 0,
+        "loaded_before_write": false,
+        "loads": 0,
+        "timing": "not_attempted"
+      },
+      "trace_sha": "838e593e9eb6b5dda538a512025c656ecaa276000eb2ba60f65e1da6087ab83c",
+      "trial": "fund-election/B/info-04/1",
+      "writes": 2
+    }
+  ]
+}

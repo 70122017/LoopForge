@@ -1,0 +1,1618 @@
+{
+  "cohorts": {
+    "all": {
+      "size": 154,
+      "original": 124,
+      "A": {
+        "final": {
+          "correct": 129,
+          "fixed": [
+            "T001",
+            "T002",
+            "T056",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 124,
+          "net": 5,
+          "field_correct": 129,
+          "pass": false
+        },
+        "step2": {
+          "correct": 126,
+          "fixed": [
+            "T002",
+            "T036",
+            "T056"
+          ],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 124,
+          "net": 2,
+          "field_correct": 126,
+          "pass": false
+        },
+        "after2": {
+          "correct": 129,
+          "fixed": [
+            "T001",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [
+            "T036"
+          ],
+          "lost": {
+            "T036": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 126,
+          "net": 3,
+          "field_correct": 129,
+          "pass": false
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 3,
+            "relapsed": [
+              "T036/intent"
+            ]
+          },
+          "whole": {
+            "observed_repairs": 3,
+            "relapsed": [
+              "T036"
+            ]
+          }
+        },
+        "first": {
+          "correct": 126,
+          "fixed": [
+            "T002",
+            "T036",
+            "T056"
+          ],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 124,
+          "net": 2,
+          "field_correct": 126,
+          "pass": false
+        },
+        "later": {
+          "correct": 129,
+          "fixed": [
+            "T001",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [
+            "T036"
+          ],
+          "lost": {
+            "T036": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 126,
+          "net": 3,
+          "field_correct": 129,
+          "pass": false
+        }
+      },
+      "B": {
+        "final": {
+          "correct": 127,
+          "fixed": [
+            "T021",
+            "T056",
+            "T118",
+            "T134",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 124,
+          "net": 3,
+          "field_correct": 127,
+          "pass": false
+        },
+        "step2": {
+          "correct": 127,
+          "fixed": [
+            "T021",
+            "T056",
+            "T118",
+            "T134",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 124,
+          "net": 3,
+          "field_correct": 127,
+          "pass": false
+        },
+        "after2": {
+          "correct": 127,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 127,
+          "net": 0,
+          "field_correct": 127,
+          "pass": false
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 0,
+            "relapsed": []
+          },
+          "whole": {
+            "observed_repairs": 0,
+            "relapsed": []
+          }
+        },
+        "first": {
+          "correct": 127,
+          "fixed": [
+            "T021",
+            "T056",
+            "T118",
+            "T134",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 124,
+          "net": 3,
+          "field_correct": 127,
+          "pass": false
+        },
+        "later": {
+          "correct": 127,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 127,
+          "net": 0,
+          "field_correct": 127,
+          "pass": false
+        }
+      },
+      "skillopt_vs_direct": {
+        "correct": 127,
+        "fixed": [
+          "T021",
+          "T045",
+          "T134",
+          "T137"
+        ],
+        "regressed": [
+          "T001",
+          "T002",
+          "T068",
+          "T105",
+          "T113",
+          "T122"
+        ],
+        "lost": {
+          "T001": [
+            "intent"
+          ],
+          "T002": [
+            "intent"
+          ],
+          "T068": [
+            "intent"
+          ],
+          "T105": [
+            "intent"
+          ],
+          "T113": [
+            "intent"
+          ],
+          "T122": [
+            "intent"
+          ]
+        },
+        "fields": 6,
+        "before": 129,
+        "net": -2,
+        "field_correct": 127,
+        "pass": false
+      }
+    },
+    "focus": {
+      "size": 48,
+      "original": 33,
+      "A": {
+        "final": {
+          "correct": 39,
+          "fixed": [
+            "T001",
+            "T002",
+            "T056",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 6,
+          "field_correct": 39,
+          "pass": true
+        },
+        "step2": {
+          "correct": 35,
+          "fixed": [
+            "T002",
+            "T056"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 2,
+          "field_correct": 35,
+          "pass": true
+        },
+        "after2": {
+          "correct": 39,
+          "fixed": [
+            "T001",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 35,
+          "net": 4,
+          "field_correct": 39,
+          "pass": true
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 2,
+            "relapsed": []
+          },
+          "whole": {
+            "observed_repairs": 2,
+            "relapsed": []
+          }
+        },
+        "first": {
+          "correct": 35,
+          "fixed": [
+            "T002",
+            "T056"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 2,
+          "field_correct": 35,
+          "pass": true
+        },
+        "later": {
+          "correct": 39,
+          "fixed": [
+            "T001",
+            "T105",
+            "T113",
+            "T118"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 35,
+          "net": 4,
+          "field_correct": 39,
+          "pass": true
+        }
+      },
+      "B": {
+        "final": {
+          "correct": 36,
+          "fixed": [
+            "T056",
+            "T118",
+            "T134"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 3,
+          "field_correct": 36,
+          "pass": true
+        },
+        "step2": {
+          "correct": 36,
+          "fixed": [
+            "T056",
+            "T118",
+            "T134"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 3,
+          "field_correct": 36,
+          "pass": true
+        },
+        "after2": {
+          "correct": 36,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 36,
+          "net": 0,
+          "field_correct": 36,
+          "pass": false
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 0,
+            "relapsed": []
+          },
+          "whole": {
+            "observed_repairs": 0,
+            "relapsed": []
+          }
+        },
+        "first": {
+          "correct": 36,
+          "fixed": [
+            "T056",
+            "T118",
+            "T134"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 33,
+          "net": 3,
+          "field_correct": 36,
+          "pass": true
+        },
+        "later": {
+          "correct": 36,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 36,
+          "net": 0,
+          "field_correct": 36,
+          "pass": false
+        }
+      },
+      "skillopt_vs_direct": {
+        "correct": 36,
+        "fixed": [
+          "T134"
+        ],
+        "regressed": [
+          "T001",
+          "T002",
+          "T105",
+          "T113"
+        ],
+        "lost": {
+          "T001": [
+            "intent"
+          ],
+          "T002": [
+            "intent"
+          ],
+          "T105": [
+            "intent"
+          ],
+          "T113": [
+            "intent"
+          ]
+        },
+        "fields": 4,
+        "before": 39,
+        "net": -3,
+        "field_correct": 36,
+        "pass": false
+      }
+    },
+    "other": {
+      "size": 106,
+      "original": 91,
+      "A": {
+        "final": {
+          "correct": 90,
+          "fixed": [],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 91,
+          "net": -1,
+          "field_correct": 90,
+          "pass": false
+        },
+        "step2": {
+          "correct": 91,
+          "fixed": [
+            "T036"
+          ],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "after2": {
+          "correct": 90,
+          "fixed": [],
+          "regressed": [
+            "T036"
+          ],
+          "lost": {
+            "T036": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 91,
+          "net": -1,
+          "field_correct": 90,
+          "pass": false
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 1,
+            "relapsed": [
+              "T036/intent"
+            ]
+          },
+          "whole": {
+            "observed_repairs": 1,
+            "relapsed": [
+              "T036"
+            ]
+          }
+        },
+        "first": {
+          "correct": 91,
+          "fixed": [
+            "T036"
+          ],
+          "regressed": [
+            "T045"
+          ],
+          "lost": {
+            "T045": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "later": {
+          "correct": 90,
+          "fixed": [],
+          "regressed": [
+            "T036"
+          ],
+          "lost": {
+            "T036": [
+              "intent"
+            ]
+          },
+          "fields": 1,
+          "before": 91,
+          "net": -1,
+          "field_correct": 90,
+          "pass": false
+        }
+      },
+      "B": {
+        "final": {
+          "correct": 91,
+          "fixed": [
+            "T021",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "step2": {
+          "correct": 91,
+          "fixed": [
+            "T021",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "after2": {
+          "correct": 91,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "recurrence": {
+          "fields": {
+            "observed_repairs": 0,
+            "relapsed": []
+          },
+          "whole": {
+            "observed_repairs": 0,
+            "relapsed": []
+          }
+        },
+        "first": {
+          "correct": 91,
+          "fixed": [
+            "T021",
+            "T137"
+          ],
+          "regressed": [
+            "T068",
+            "T122"
+          ],
+          "lost": {
+            "T068": [
+              "intent"
+            ],
+            "T122": [
+              "intent"
+            ]
+          },
+          "fields": 2,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        },
+        "later": {
+          "correct": 91,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0,
+          "before": 91,
+          "net": 0,
+          "field_correct": 91,
+          "pass": false
+        }
+      },
+      "skillopt_vs_direct": {
+        "correct": 91,
+        "fixed": [
+          "T021",
+          "T045",
+          "T137"
+        ],
+        "regressed": [
+          "T068",
+          "T122"
+        ],
+        "lost": {
+          "T068": [
+            "intent"
+          ],
+          "T122": [
+            "intent"
+          ]
+        },
+        "fields": 2,
+        "before": 90,
+        "net": 1,
+        "field_correct": 91,
+        "pass": false
+      }
+    }
+  },
+  "training": {
+    "A": {
+      "steps": [
+        {
+          "step": 1,
+          "decision": "accept_new_best",
+          "parent": null,
+          "candidate": {
+            "D": 18,
+            "V": 21
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 18,
+              "fixed": [
+                "D001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 1,
+              "field_correct": 18,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 18,
+              "fixed": [
+                "D001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 1,
+              "field_correct": 18,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 18,
+            "V": 21
+          }
+        },
+        {
+          "step": 2,
+          "decision": "reject",
+          "parent": 1,
+          "candidate": {
+            "D": 20,
+            "V": 21
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 1,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 1,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 20,
+              "fixed": [
+                "D003",
+                "D007",
+                "D020"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 18,
+              "net": 2,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V003"
+              ],
+              "regressed": [
+                "V019"
+              ],
+              "lost": {
+                "V019": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 21,
+              "net": 0,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": [
+                "V019/intent"
+              ]
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 20,
+              "fixed": [
+                "D001",
+                "D003",
+                "D007",
+                "D020"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 3,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001",
+                "V003"
+              ],
+              "regressed": [
+                "V019"
+              ],
+              "lost": {
+                "V019": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": [
+                "V019/intent"
+              ]
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 18,
+            "V": 21
+          }
+        },
+        {
+          "step": 3,
+          "decision": "accept_new_best",
+          "parent": 1,
+          "candidate": {
+            "D": 21,
+            "V": 22
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 1,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 1,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 21,
+              "fixed": [
+                "D003",
+                "D007",
+                "D020",
+                "D021"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 18,
+              "net": 3,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 22,
+              "fixed": [
+                "V003"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 21,
+              "net": 1,
+              "field_correct": 22,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 21,
+              "fixed": [
+                "D001",
+                "D003",
+                "D007",
+                "D020",
+                "D021"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 4,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 22,
+              "fixed": [
+                "V001",
+                "V003"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 20,
+              "net": 2,
+              "field_correct": 22,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "retained": 3,
+          "scores": {
+            "D": 21,
+            "V": 22
+          }
+        },
+        {
+          "step": 4,
+          "decision": "reject",
+          "parent": 3,
+          "candidate": {
+            "D": 22,
+            "V": 21
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 5,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 2,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 22,
+              "fixed": [
+                "D022"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 21,
+              "net": 1,
+              "field_correct": 22,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [],
+              "regressed": [
+                "V019"
+              ],
+              "lost": {
+                "V019": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 22,
+              "net": -1,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": [
+                "V019/intent"
+              ]
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 22,
+              "fixed": [
+                "D001",
+                "D003",
+                "D007",
+                "D020",
+                "D021",
+                "D022"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 5,
+              "field_correct": 22,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001",
+                "V003"
+              ],
+              "regressed": [
+                "V019"
+              ],
+              "lost": {
+                "V019": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": false,
+              "recovered_by_final": [
+                "V019/intent"
+              ]
+            }
+          },
+          "retained": 3,
+          "scores": {
+            "D": 21,
+            "V": 22
+          }
+        }
+      ],
+      "usage": {
+        "logical": 244,
+        "requests": 196,
+        "micro": 508360,
+        "cap_micro": 569206,
+        "target": 192,
+        "optimizer": 4,
+        "retries": 0,
+        "tokens": 233603,
+        "cached": 153216,
+        "call_ms": 160729
+      }
+    },
+    "B": {
+      "steps": [
+        {
+          "step": 1,
+          "decision": "accepted",
+          "parent": null,
+          "candidate": {
+            "D": 17,
+            "V": 21
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 17,
+              "fixed": [
+                "D001"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 0,
+              "field_correct": 17,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 17,
+              "fixed": [
+                "D001"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 0,
+              "field_correct": 17,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 21,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 20,
+              "net": 1,
+              "field_correct": 21,
+              "pass": true,
+              "recovered_by_final": []
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 17,
+            "V": 21
+          }
+        },
+        {
+          "step": 2,
+          "decision": "insufficient_gain",
+          "parent": 1,
+          "candidate": {
+            "D": 19,
+            "V": 20
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 1,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 1,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D007",
+                "D021"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 21,
+              "net": -1,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D001",
+                "D007",
+                "D021"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 20,
+              "net": 0,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 17,
+            "V": 21
+          }
+        },
+        {
+          "step": 3,
+          "decision": "insufficient_gain",
+          "parent": 1,
+          "candidate": {
+            "D": 19,
+            "V": 20
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 1,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 1,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D007",
+                "D017"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 21,
+              "net": -1,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D001",
+                "D007"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 20,
+              "net": 0,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 17,
+            "V": 21
+          }
+        },
+        {
+          "step": 4,
+          "decision": "insufficient_gain",
+          "parent": 1,
+          "candidate": {
+            "D": 19,
+            "V": 20
+          },
+          "lost_parent_repairs": {
+            "D": {
+              "observed_repairs": 1,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 1,
+              "relapsed": []
+            }
+          },
+          "vs_parent": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D007",
+                "D021"
+              ],
+              "regressed": [],
+              "lost": {},
+              "fields": 0,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": true,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 21,
+              "net": -1,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "vs_original": {
+            "D": {
+              "correct": 19,
+              "fixed": [
+                "D001",
+                "D007",
+                "D021"
+              ],
+              "regressed": [
+                "D017"
+              ],
+              "lost": {
+                "D017": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 17,
+              "net": 2,
+              "field_correct": 19,
+              "pass": false,
+              "recovered_by_final": []
+            },
+            "V": {
+              "correct": 20,
+              "fixed": [
+                "V001"
+              ],
+              "regressed": [
+                "V021"
+              ],
+              "lost": {
+                "V021": [
+                  "intent"
+                ]
+              },
+              "fields": 1,
+              "before": 20,
+              "net": 0,
+              "field_correct": 20,
+              "pass": false,
+              "recovered_by_final": [
+                "V021/intent"
+              ]
+            }
+          },
+          "retained": 1,
+          "scores": {
+            "D": 17,
+            "V": 21
+          }
+        }
+      ],
+      "usage": {
+        "logical": 276,
+        "requests": 276,
+        "micro": 1041900,
+        "cap_micro": 1041900,
+        "target": 240,
+        "optimizer": 36,
+        "retries": 0,
+        "tokens": 413646,
+        "cached": 232320,
+        "call_ms": 260197
+      }
+    }
+  },
+  "test_usage": {
+    "logical": 616,
+    "requests": 616,
+    "micro": 1132992,
+    "cap_micro": 1132992,
+    "target": 616,
+    "optimizer": 0,
+    "retries": 0,
+    "tokens": 548022,
+    "cached": 414848,
+    "call_ms": 383660
+  },
+  "total": {
+    "logical": 1136,
+    "requests": 1088,
+    "micro": 2683252,
+    "tokens": 1195271,
+    "target": 1048,
+    "optimizer": 40,
+    "retries": 0,
+    "cached": 800384
+  },
+  "elapsed_seconds": 282.39
+}

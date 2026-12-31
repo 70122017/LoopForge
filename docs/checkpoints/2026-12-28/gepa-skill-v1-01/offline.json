@@ -1,0 +1,3877 @@
+{
+  "1": {
+    "best_id": "2-0",
+    "calls": {
+      "optimizer": 2,
+      "target": 30
+    },
+    "drafts": {
+      "1-0": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nUppercase the area.",
+        "id": "1-0",
+        "parent": "seed",
+        "round": 1
+      },
+      "2-0": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nUppercase the area.\n## Normalize before writing JSON\nLeft-pad the bin to three digits with zeros.",
+        "id": "2-0",
+        "parent": "1-0",
+        "round": 2
+      },
+      "seed": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.",
+        "id": "seed",
+        "parent": null,
+        "round": 0
+      }
+    },
+    "gepa": "0.1.4",
+    "micro_cny": 0,
+    "mode": "offline",
+    "pool": [
+      "seed",
+      "1-0",
+      "2-0"
+    ],
+    "rounds": [
+      {
+        "decisions": {
+          "1-0": "selected"
+        },
+        "development": {
+          "candidates": {
+            "1-0": {
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "passed": 3,
+              "valid": 6
+            },
+            "seed": {
+              "correct_fields": 6,
+              "field_macro": 0.5,
+              "field_micro": 0.5,
+              "fields": 12,
+              "passed": 0,
+              "valid": 6
+            }
+          },
+          "comparisons": [
+            {
+              "after": "1-0",
+              "before": "seed",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            }
+          ],
+          "complete": true,
+          "correct_fields": 15,
+          "field_macro": 0.625,
+          "field_micro": 0.625,
+          "fields": 24,
+          "issues": [],
+          "observations": [
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "daeed26f7f4aa051e46a7e9e882091ed03340a608e3cf7090983cd4b5f977fb4",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "f7fbacecd7f0b4988ab65a2d030c512cafd64a6cf78510d31696e2b376911c74",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "821c0a93bfe3a41031def09026b4c4b4a54f6a51c7904d0f66e9819c4eb6733a",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "23591c5673b89709aeca163016c7c31cd5d2b759c79a840c4f7f29d099745274",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "fd702d51176196f01d02f8d6c98de2b48eda2411d55a58369572cec278af7d78",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "1d38795fdafdeebf46c89aefc98bfce8266e459298c0cd6e6067f23c060d089f",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "b3a17ddc01b97ed915551f305be907e140a19b0febbbb6524d3be9587f5fe7c0",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "3859a1154724ace858f811a1ebda492a5dad34960acf9b50b0f70197ba07ce14",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "167cbd4b693e64837cfdfae0bae367d6a5f0567a792b5dbf11c03988dcadc25d",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "e4462a8d0d6c798e3a797eb377ae77f2f349a2c8a66e66606d52f1c85f528088",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "5fc2a7b311ff26a7879364352a9e53f04a0720ecf3ca75c41b4891466717b11e",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "2e566566a83076608bf6080389863a53a10dec9adf3ea64209b9ca5d12af77c2",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            }
+          ],
+          "passed": 3,
+          "plan": {
+            "candidates": [
+              {
+                "bodies": {
+                  "warehouse": "ec30163dde22878e2b2cf0c42a799fd5a208ba75c326819d1eb48445002ff4d5"
+                },
+                "id": "seed",
+                "parent": null,
+                "round": 0
+              },
+              {
+                "bodies": {
+                  "warehouse": "cc7920fb9fea75fa588191c433807258cdfcb5c2428b31fe663e7ccf4dcf569e"
+                },
+                "id": "1-0",
+                "parent": "seed",
+                "round": 1
+              }
+            ],
+            "cases": [
+              {
+                "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+                "business": "warehouse",
+                "case": "case-0",
+                "family": "warehouse-A",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "5291178283b532bea18f1b3820b028dbb1414f8161d0c424cf488e6958661089",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+                "business": "warehouse",
+                "case": "case-1",
+                "family": "warehouse-B",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1e47dead1bebf02219461ebf62b1403701bbf04f5a1e99163ae4ddf863456f69",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+                "business": "warehouse",
+                "case": "case-2",
+                "family": "warehouse-C",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "092873b3713d0da873380b9c4c30e8c1c6b1594706b8462b4de727959eb3a39e",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+                "business": "warehouse",
+                "case": "case-3",
+                "family": "warehouse-D",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "2888867ae04fa1b45b775cc59148d8c539b0cb22ea7fff52180dba0e4e4d40af",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+                "business": "warehouse",
+                "case": "case-4",
+                "family": "warehouse-E",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1541a8010ae3d1aea585489c8becc54db9be35871df1224ff86bc997d97d889b",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+                "business": "warehouse",
+                "case": "case-5",
+                "family": "warehouse-F",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "fb6596d37bc607e34398e7276df843efa85e7f77669c064c011769de26335e47",
+                "partition": "development",
+                "positive": null
+              }
+            ],
+            "comparisons": [
+              [
+                "seed",
+                "1-0"
+              ]
+            ],
+            "context": {
+              "budget": {
+                "max_candidates_per_round": 1,
+                "max_optimizer_calls": 4,
+                "max_rounds": 2,
+                "max_seconds": null,
+                "max_target_calls": 46,
+                "max_tokens": null
+              },
+              "development_round": 1,
+              "gepa": "0.1.4",
+              "micro_cny": 0,
+              "model": "offline",
+              "permissions": [],
+              "requests": 50,
+              "rng_seed": 0,
+              "tools": [],
+              "width": 1
+            },
+            "repeats": 1
+          },
+          "planned": 12,
+          "received": 12,
+          "strata": [
+            {
+              "business": "warehouse",
+              "candidate": "seed",
+              "complete_cases": 6,
+              "correct_fields": 6,
+              "field_macro": 0.5,
+              "field_micro": 0.5,
+              "fields": 12,
+              "partition": "development",
+              "passed": 0,
+              "passed_all_repeats": 0,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "1-0",
+              "complete_cases": 6,
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "partition": "development",
+              "passed": 3,
+              "passed_all_repeats": 3,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            }
+          ],
+          "usage": {
+            "calls": 12,
+            "input": null,
+            "micro_cny": 0,
+            "output": null,
+            "seconds": null
+          },
+          "valid": 12
+        },
+        "number": 1,
+        "parent": "seed",
+        "prompt_sha256": [
+          "2ba741ecab0f1dc885ff90a6e92e501bbc35448bcd9301b2bca43a2001db72fb"
+        ],
+        "proposals": [
+          "1-0"
+        ]
+      },
+      {
+        "decisions": {
+          "2-0": "selected"
+        },
+        "development": {
+          "candidates": {
+            "1-0": {
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "passed": 3,
+              "valid": 6
+            },
+            "2-0": {
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "passed": 6,
+              "valid": 6
+            }
+          },
+          "comparisons": [
+            {
+              "after": "2-0",
+              "before": "1-0",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            }
+          ],
+          "complete": true,
+          "correct_fields": 21,
+          "field_macro": 0.875,
+          "field_micro": 0.875,
+          "fields": 24,
+          "issues": [],
+          "observations": [
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "ad57aab330675512284895bf6be8703fe53e46917479418d6c4a7bad8f616819",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "10821a96234fbb5c931697dd4ece963aa5639818f3fa0db956ca3b5a885593c9",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "8bb8b7f98191749eee8546f796c44cd2a6ca0e3056b62ec19f9f56fa52f512ac",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "68b17a39a87697b93fec82582447a7c0405791f7860d7f3b140c31b1940f1058",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "db70b4603662237b204e3df6cc3a45bc23c214590c50a839dc343e13d419efa6",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "660e98583e8461d43856f3b25ed72f3701a1c20bc53b698063186465c7463575",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "731be08f97b049d35173fd714ee7a294f73b6c4b56cd961df10b868951d8ec6c",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "8dbcf42a1574c7bde9d3bc37f13e2a7ac21877e78cf634385d19ffaaa0c04545",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "ee2b01c7533d57fc237e5ea5e7ca39b68825c3ab33f3bfae151e40b368ea8ae7",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "8d30202dfcaa2eb3211c04c484f3fc34f47072bd5a0cf1d5958abb9c0478d376",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "c7ffdc3291740aefed6a7aea12137ce240bf1719acad7963e4bdced3a519c526",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "897126dc0e63d53009fd5d65e9042a2674cb971b4f2bbdba1557f9b586a6af7b",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            }
+          ],
+          "passed": 9,
+          "plan": {
+            "candidates": [
+              {
+                "bodies": {
+                  "warehouse": "cc7920fb9fea75fa588191c433807258cdfcb5c2428b31fe663e7ccf4dcf569e"
+                },
+                "id": "1-0",
+                "parent": "seed",
+                "round": 1
+              },
+              {
+                "bodies": {
+                  "warehouse": "7707428a963cb04695f7dc7f1033e43467907dcb86985bf509b50b520aa77ca0"
+                },
+                "id": "2-0",
+                "parent": "1-0",
+                "round": 2
+              }
+            ],
+            "cases": [
+              {
+                "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+                "business": "warehouse",
+                "case": "case-0",
+                "family": "warehouse-A",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "5291178283b532bea18f1b3820b028dbb1414f8161d0c424cf488e6958661089",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+                "business": "warehouse",
+                "case": "case-1",
+                "family": "warehouse-B",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1e47dead1bebf02219461ebf62b1403701bbf04f5a1e99163ae4ddf863456f69",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+                "business": "warehouse",
+                "case": "case-2",
+                "family": "warehouse-C",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "092873b3713d0da873380b9c4c30e8c1c6b1594706b8462b4de727959eb3a39e",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+                "business": "warehouse",
+                "case": "case-3",
+                "family": "warehouse-D",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "2888867ae04fa1b45b775cc59148d8c539b0cb22ea7fff52180dba0e4e4d40af",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+                "business": "warehouse",
+                "case": "case-4",
+                "family": "warehouse-E",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1541a8010ae3d1aea585489c8becc54db9be35871df1224ff86bc997d97d889b",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+                "business": "warehouse",
+                "case": "case-5",
+                "family": "warehouse-F",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "fb6596d37bc607e34398e7276df843efa85e7f77669c064c011769de26335e47",
+                "partition": "development",
+                "positive": null
+              }
+            ],
+            "comparisons": [
+              [
+                "1-0",
+                "2-0"
+              ]
+            ],
+            "context": {
+              "budget": {
+                "max_candidates_per_round": 1,
+                "max_optimizer_calls": 4,
+                "max_rounds": 2,
+                "max_seconds": null,
+                "max_target_calls": 46,
+                "max_tokens": null
+              },
+              "development_round": 2,
+              "gepa": "0.1.4",
+              "micro_cny": 0,
+              "model": "offline",
+              "permissions": [],
+              "requests": 50,
+              "rng_seed": 0,
+              "tools": [],
+              "width": 1
+            },
+            "repeats": 1
+          },
+          "planned": 12,
+          "received": 12,
+          "strata": [
+            {
+              "business": "warehouse",
+              "candidate": "1-0",
+              "complete_cases": 6,
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "partition": "development",
+              "passed": 3,
+              "passed_all_repeats": 3,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "2-0",
+              "complete_cases": 6,
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "partition": "development",
+              "passed": 6,
+              "passed_all_repeats": 6,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            }
+          ],
+          "usage": {
+            "calls": 12,
+            "input": null,
+            "micro_cny": 0,
+            "output": null,
+            "seconds": null
+          },
+          "valid": 12
+        },
+        "number": 2,
+        "parent": "1-0",
+        "prompt_sha256": [
+          "98eb2029aeb19b3399b62b556f27e1dd26b9d3f1be9fc6d2d12ede79569278fa"
+        ],
+        "proposals": [
+          "2-0"
+        ]
+      }
+    ],
+    "stop": "max_rounds",
+    "validation": {
+      "candidates": {
+        "1-0": {
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "passed": 1,
+          "valid": 2
+        },
+        "2-0": {
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "passed": 2,
+          "valid": 2
+        },
+        "seed": {
+          "correct_fields": 2,
+          "field_macro": 0.5,
+          "field_micro": 0.5,
+          "fields": 4,
+          "passed": 0,
+          "valid": 2
+        }
+      },
+      "comparisons": [
+        {
+          "after": "1-0",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-0",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 2,
+          "fixed_both_failed": 0,
+          "fixed_fields": 2,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-0",
+          "before": "1-0",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        }
+      ],
+      "complete": true,
+      "correct_fields": 9,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 12,
+      "issues": [],
+      "observations": [
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "cace4d96781646662b136274235d9547da5b2f42d555aecfc70dcbb185365348",
+          "extra": [],
+          "fields": {
+            "area": "wrong_value",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "seed",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "09b82355a5762070576e9ccb08c28bad2c4aeb6500974553c63b6015c23c5ae7",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "wrong_value"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "seed",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "8c652842b4d2b33ba323646fb17343626bc1c5ab48902019477df7d7fe09237e",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-0",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "13f6662e47b5648398979341f1085ed09946a38e26f88165ab642da410426b57",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "wrong_value"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-0",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "188bd81747330ed44243f57f79cd0b033c726b0327697384ebf49b139a14fc3e",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-0",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "2073c9a2902d465e2163953d420d66e0433f105d13d19b615eb3413c71324c6d",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-0",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        }
+      ],
+      "passed": 3,
+      "plan": {
+        "candidates": [
+          {
+            "bodies": {
+              "warehouse": "ec30163dde22878e2b2cf0c42a799fd5a208ba75c326819d1eb48445002ff4d5"
+            },
+            "id": "seed",
+            "parent": null,
+            "round": 0
+          },
+          {
+            "bodies": {
+              "warehouse": "cc7920fb9fea75fa588191c433807258cdfcb5c2428b31fe663e7ccf4dcf569e"
+            },
+            "id": "1-0",
+            "parent": "seed",
+            "round": 1
+          },
+          {
+            "bodies": {
+              "warehouse": "7707428a963cb04695f7dc7f1033e43467907dcb86985bf509b50b520aa77ca0"
+            },
+            "id": "2-0",
+            "parent": "1-0",
+            "round": 2
+          }
+        ],
+        "cases": [
+          {
+            "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+            "business": "warehouse",
+            "case": "case-6",
+            "family": "warehouse-G",
+            "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+            "input_sha": "e5a5790d26510304c1d7311e87c1e86c9d69f887b1bb01a147ad6268d2996618",
+            "partition": "validation",
+            "positive": null
+          },
+          {
+            "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+            "business": "warehouse",
+            "case": "case-7",
+            "family": "warehouse-H",
+            "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+            "input_sha": "58d9b242853955477becfd844622aa34a4fd1267f94dc38b86408ed3bd048076",
+            "partition": "validation",
+            "positive": null
+          }
+        ],
+        "comparisons": [
+          [
+            "seed",
+            "1-0"
+          ],
+          [
+            "seed",
+            "2-0"
+          ],
+          [
+            "1-0",
+            "2-0"
+          ]
+        ],
+        "context": {
+          "budget": {
+            "max_candidates_per_round": 1,
+            "max_optimizer_calls": 4,
+            "max_rounds": 2,
+            "max_seconds": null,
+            "max_target_calls": 46,
+            "max_tokens": null
+          },
+          "gepa": "0.1.4",
+          "micro_cny": 0,
+          "model": "offline",
+          "permissions": [],
+          "requests": 50,
+          "rng_seed": 0,
+          "tools": [],
+          "width": 1
+        },
+        "repeats": 1
+      },
+      "planned": 6,
+      "received": 6,
+      "strata": [
+        {
+          "business": "warehouse",
+          "candidate": "seed",
+          "complete_cases": 2,
+          "correct_fields": 2,
+          "field_macro": 0.5,
+          "field_micro": 0.5,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 0,
+          "passed_all_repeats": 0,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "1-0",
+          "complete_cases": 2,
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 1,
+          "passed_all_repeats": 1,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "2-0",
+          "complete_cases": 2,
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 2,
+          "passed_all_repeats": 2,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        }
+      ],
+      "usage": {
+        "calls": 6,
+        "input": null,
+        "micro_cny": 0,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 6
+    }
+  },
+  "2": {
+    "best_id": "2-0",
+    "calls": {
+      "optimizer": 4,
+      "target": 46
+    },
+    "drafts": {
+      "1-0": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nUppercase the area.",
+        "id": "1-0",
+        "parent": "seed",
+        "round": 1
+      },
+      "1-1": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nLeft-pad the bin to three digits with zeros.",
+        "id": "1-1",
+        "parent": "seed",
+        "round": 1
+      },
+      "2-0": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nLeft-pad the bin to three digits with zeros.\nUppercase the area.",
+        "id": "2-0",
+        "parent": "1-1",
+        "round": 2
+      },
+      "2-1": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.\nLeft-pad the bin to three digits with zeros.\n## Normalize before writing JSON\nUppercase the area.",
+        "id": "2-1",
+        "parent": "1-1",
+        "round": 2
+      },
+      "seed": {
+        "body": "---\nname: warehouse-locator\ndescription: Normalize a warehouse location.\n---\n# Location\nSplit area:bin at the colon. Return only a JSON object with string fields area and bin.",
+        "id": "seed",
+        "parent": null,
+        "round": 0
+      }
+    },
+    "gepa": "0.1.4",
+    "micro_cny": 0,
+    "mode": "offline",
+    "pool": [
+      "seed",
+      "1-0",
+      "1-1",
+      "2-0",
+      "2-1"
+    ],
+    "rounds": [
+      {
+        "decisions": {
+          "1-0": "selected",
+          "1-1": "selected"
+        },
+        "development": {
+          "candidates": {
+            "1-0": {
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "passed": 3,
+              "valid": 6
+            },
+            "1-1": {
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "passed": 3,
+              "valid": 6
+            },
+            "seed": {
+              "correct_fields": 6,
+              "field_macro": 0.5,
+              "field_micro": 0.5,
+              "fields": 12,
+              "passed": 0,
+              "valid": 6
+            }
+          },
+          "comparisons": [
+            {
+              "after": "1-0",
+              "before": "seed",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            },
+            {
+              "after": "1-1",
+              "before": "seed",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            },
+            {
+              "after": "1-1",
+              "before": "1-0",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 3,
+              "harmed_both_failed": 0,
+              "harmed_fields": 3,
+              "planned": 6
+            }
+          ],
+          "complete": true,
+          "correct_fields": 24,
+          "field_macro": 0.6666666666666666,
+          "field_micro": 0.6666666666666666,
+          "fields": 36,
+          "issues": [],
+          "observations": [
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "506b8de2d76f91aa9522a30c00974ff5c48c42ec7090513f51331ec19771c3c0",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "e74b80b0f959707059fd37e2f92c9e2c87203d09c848de7bea7a8c0599cd8313",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "ad6a478639d25db76f97c90807c15f16f1ec9af2f794d9b9e92beba53db7392f",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "a80bffc019ad340cadfbdc668721ec690c4f1bd754adc1f84711265a9205c6e9",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "089ed4ebc9dbda274f63d0182fa7d870e960695497c1f5ec21ca4eba80f9daec",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "11844ff6dc58b461aaa0e0c409c905c98d266c4bfcf9e77e9d0aafbe0c2e8fc8",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "seed",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "5defadd9d82322e41219b5ac413e00b103a84b1335473525128f7a13f0144559",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "0c3f999c809072a6e35a3edb1bdeba13cf14388fd462499ce45d34571ed01d1d",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "9f7fedd2ca842a62be6585849bf8838100dcc3475fed024e33f02db0ae85d3d0",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "0a9868e5aa6c2d24e430051ec0414b00a6042ad58b303335eec4ee09770676ec",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "6eae28055fc00af58954a59299a704b182b6e55259f163fdedcdf423146522c9",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "9803b6a64d1431ea7657c80ee56674e308352158913af35f7e1b6ff1daef32d3",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "wrong_value"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-0",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "eb39a10d0c9c4b323dbab7765f69e4a40fc011df4a13ef78f596a1feffc61250",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "25c7e6e072f2eeda100cc157600295ac2e98b65353db2b7ff93d651c3e341056",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "84a0bfa0dee1781e5ad345dddf03bd9df8acf7aa10b4af0dbe99b0ada5440179",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "e623e77c7d293957a984b3e748831c4a72cd94166e5ae487eda2be3af62817a4",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "60a6cf903acf81222cbdb14038482a220499b6d443b8bcc03743ebd12e56e4a8",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "d1a36a65cea3384c980d744064d201ff31dab85269bb5ebfbeaec0eb06ba0561",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            }
+          ],
+          "passed": 6,
+          "plan": {
+            "candidates": [
+              {
+                "bodies": {
+                  "warehouse": "ec30163dde22878e2b2cf0c42a799fd5a208ba75c326819d1eb48445002ff4d5"
+                },
+                "id": "seed",
+                "parent": null,
+                "round": 0
+              },
+              {
+                "bodies": {
+                  "warehouse": "cc7920fb9fea75fa588191c433807258cdfcb5c2428b31fe663e7ccf4dcf569e"
+                },
+                "id": "1-0",
+                "parent": "seed",
+                "round": 1
+              },
+              {
+                "bodies": {
+                  "warehouse": "83d693de388795094155862180f3183521c3e0a080bfd3f3d7bd53d2794f145b"
+                },
+                "id": "1-1",
+                "parent": "seed",
+                "round": 1
+              }
+            ],
+            "cases": [
+              {
+                "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+                "business": "warehouse",
+                "case": "case-0",
+                "family": "warehouse-A",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "5291178283b532bea18f1b3820b028dbb1414f8161d0c424cf488e6958661089",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+                "business": "warehouse",
+                "case": "case-1",
+                "family": "warehouse-B",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1e47dead1bebf02219461ebf62b1403701bbf04f5a1e99163ae4ddf863456f69",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+                "business": "warehouse",
+                "case": "case-2",
+                "family": "warehouse-C",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "092873b3713d0da873380b9c4c30e8c1c6b1594706b8462b4de727959eb3a39e",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+                "business": "warehouse",
+                "case": "case-3",
+                "family": "warehouse-D",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "2888867ae04fa1b45b775cc59148d8c539b0cb22ea7fff52180dba0e4e4d40af",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+                "business": "warehouse",
+                "case": "case-4",
+                "family": "warehouse-E",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1541a8010ae3d1aea585489c8becc54db9be35871df1224ff86bc997d97d889b",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+                "business": "warehouse",
+                "case": "case-5",
+                "family": "warehouse-F",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "fb6596d37bc607e34398e7276df843efa85e7f77669c064c011769de26335e47",
+                "partition": "development",
+                "positive": null
+              }
+            ],
+            "comparisons": [
+              [
+                "seed",
+                "1-0"
+              ],
+              [
+                "seed",
+                "1-1"
+              ],
+              [
+                "1-0",
+                "1-1"
+              ]
+            ],
+            "context": {
+              "budget": {
+                "max_candidates_per_round": 2,
+                "max_optimizer_calls": 4,
+                "max_rounds": 2,
+                "max_seconds": null,
+                "max_target_calls": 46,
+                "max_tokens": null
+              },
+              "development_round": 1,
+              "gepa": "0.1.4",
+              "micro_cny": 0,
+              "model": "offline",
+              "permissions": [],
+              "requests": 50,
+              "rng_seed": 0,
+              "tools": [],
+              "width": 2
+            },
+            "repeats": 1
+          },
+          "planned": 18,
+          "received": 18,
+          "strata": [
+            {
+              "business": "warehouse",
+              "candidate": "seed",
+              "complete_cases": 6,
+              "correct_fields": 6,
+              "field_macro": 0.5,
+              "field_micro": 0.5,
+              "fields": 12,
+              "partition": "development",
+              "passed": 0,
+              "passed_all_repeats": 0,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "1-0",
+              "complete_cases": 6,
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "partition": "development",
+              "passed": 3,
+              "passed_all_repeats": 3,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "1-1",
+              "complete_cases": 6,
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "partition": "development",
+              "passed": 3,
+              "passed_all_repeats": 3,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            }
+          ],
+          "usage": {
+            "calls": 18,
+            "input": null,
+            "micro_cny": 0,
+            "output": null,
+            "seconds": null
+          },
+          "valid": 18
+        },
+        "number": 1,
+        "parent": "seed",
+        "prompt_sha256": [
+          "2ba741ecab0f1dc885ff90a6e92e501bbc35448bcd9301b2bca43a2001db72fb",
+          "2ba741ecab0f1dc885ff90a6e92e501bbc35448bcd9301b2bca43a2001db72fb"
+        ],
+        "proposals": [
+          "1-0",
+          "1-1"
+        ]
+      },
+      {
+        "decisions": {
+          "2-0": "selected",
+          "2-1": "selected"
+        },
+        "development": {
+          "candidates": {
+            "1-1": {
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "passed": 3,
+              "valid": 6
+            },
+            "2-0": {
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "passed": 6,
+              "valid": 6
+            },
+            "2-1": {
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "passed": 6,
+              "valid": 6
+            }
+          },
+          "comparisons": [
+            {
+              "after": "2-0",
+              "before": "1-1",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            },
+            {
+              "after": "2-1",
+              "before": "1-1",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 3,
+              "fixed_both_failed": 0,
+              "fixed_fields": 3,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            },
+            {
+              "after": "2-1",
+              "before": "2-0",
+              "comparable": 6,
+              "field_pairs": 6,
+              "fixed": 0,
+              "fixed_both_failed": 0,
+              "fixed_fields": 0,
+              "harmed": 0,
+              "harmed_both_failed": 0,
+              "harmed_fields": 0,
+              "planned": 6
+            }
+          ],
+          "complete": true,
+          "correct_fields": 33,
+          "field_macro": 0.9166666666666666,
+          "field_micro": 0.9166666666666666,
+          "fields": 36,
+          "issues": [],
+          "observations": [
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "f871ec470c3125dca8db994d6fbf301b71fb968e4acb980d0e7a050d33e4f7a0",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "bdb30b64ec996368b6eb598e36c06ae843cb58eba8815131625a194c39239c08",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "b8d6f08290dbc7f9d1640d73dcc16d2f571a0d01d5c8bb4bd3e96e17761b4e4f",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "5843bf5a9dff12a28b07ac7211b71e742783e3fabeeb737114528d5e1551770a",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "09a4a24139c568154838c73bee56fe03f41c88d7f95cd0e2028eeb9a6703849e",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "0bd6009a48ae5cf70b6d77d86ee685b1ab41ee0950e2fcab77c1f977c67680e0",
+              "extra": [],
+              "fields": {
+                "area": "wrong_value",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "1-1",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": false,
+              "reason": "json_mismatch",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "992937e77268ed7cd5426c51875a60ada497e4d7d53a227961b5fbf4faeb81a1",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "1d7c2e4927f096580089553d7213e5956119f0a1869a72b482f3051a69d52fb8",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "f5af66b5c52785586126f140ff1d18c171991e87e5fefa48ea0713eb77012e47",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "39eebfe3186bd957a291ce20d8109d245ac11559fb129f2fed897534b00046d2",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "aba4196c52be7d15006150dc53a3ffda783bb1d1e09bbf0cc9bc9e5216a65f37",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "fd6a47c891425f5cc35a2266a2f2d33b42cf15bd1bb0b08fdb9d6110b1e2b89d",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-0",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+              "contract": "2dfeedf8f471817a822cfb81d1025587e9fc99a24822ceee51c92a50f2e32cb7",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-1",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+              "contract": "c2e9ba2000d8697ae41e857347777c5efcfa55322c41795368710b0269c7f721",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-0",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+              "contract": "41d2dc192ac624e09304bc9b387dcc1b0016fb1014e2b39f2b723220dcb4961d",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-4",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+              "contract": "73f6afffe20d601c997584dbcd7913b49dfd2c2c65e42c2f3290d46b271d81af",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-5",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+              "contract": "78d8452a58a89b1edf1e0a03642eb27202afe64ec133ef1d5a7a12dc1815b121",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-3",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            },
+            {
+              "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+              "contract": "112c14829eaf7cbde439a90d36964afced8260a8685f448a7cad74cb358c9d78",
+              "extra": [],
+              "fields": {
+                "area": "correct",
+                "bin": "correct"
+              },
+              "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+              "key": {
+                "business": "warehouse",
+                "candidate": "2-1",
+                "case": "case-2",
+                "partition": "development",
+                "repeat": 1
+              },
+              "official": null,
+              "passed": true,
+              "reason": "ok",
+              "reply": null,
+              "routing": null,
+              "source": "text",
+              "status": "scored",
+              "trace": null,
+              "usage": {
+                "calls": 1,
+                "micro_cny": 0
+              }
+            }
+          ],
+          "passed": 15,
+          "plan": {
+            "candidates": [
+              {
+                "bodies": {
+                  "warehouse": "83d693de388795094155862180f3183521c3e0a080bfd3f3d7bd53d2794f145b"
+                },
+                "id": "1-1",
+                "parent": "seed",
+                "round": 1
+              },
+              {
+                "bodies": {
+                  "warehouse": "18f6762248b9d9693036612a8c476f7cd18fb2beba2a1567b72be65834846aaa"
+                },
+                "id": "2-0",
+                "parent": "1-1",
+                "round": 2
+              },
+              {
+                "bodies": {
+                  "warehouse": "f40369a4dbaceb1ac1ddbf0807fa22b857effb57780f500abacb2b9ff3604aba"
+                },
+                "id": "2-1",
+                "parent": "1-1",
+                "round": 2
+              }
+            ],
+            "cases": [
+              {
+                "answer_sha": "455b523863465678a4fc6076e9a6d6e22fc5f8078568e394a3e45816eddc3d50",
+                "business": "warehouse",
+                "case": "case-0",
+                "family": "warehouse-A",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "5291178283b532bea18f1b3820b028dbb1414f8161d0c424cf488e6958661089",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "23a18bd48e38ae513c29dc6d3b82874ebafe6266d14de27d24c90dc5cbe20013",
+                "business": "warehouse",
+                "case": "case-1",
+                "family": "warehouse-B",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1e47dead1bebf02219461ebf62b1403701bbf04f5a1e99163ae4ddf863456f69",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "34a775edf171ba9ad53bb6f7937387d395035c31af47df97ee08bd005eac5cbd",
+                "business": "warehouse",
+                "case": "case-2",
+                "family": "warehouse-C",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "092873b3713d0da873380b9c4c30e8c1c6b1594706b8462b4de727959eb3a39e",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "1c66d17d4b388b2a26290e8e94c2f317ac795f68b98f4628e6e887ada7a8cde9",
+                "business": "warehouse",
+                "case": "case-3",
+                "family": "warehouse-D",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "2888867ae04fa1b45b775cc59148d8c539b0cb22ea7fff52180dba0e4e4d40af",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "2bfb2c27913bc640a45e05353516da5caec7007b12d6b87c91b13b85f6eb7d4b",
+                "business": "warehouse",
+                "case": "case-4",
+                "family": "warehouse-E",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "1541a8010ae3d1aea585489c8becc54db9be35871df1224ff86bc997d97d889b",
+                "partition": "development",
+                "positive": null
+              },
+              {
+                "answer_sha": "f0b2f7e42c3c2df059aa81a6af6b29f286b1c3d5bd9e0aabba375bd3ca32e89d",
+                "business": "warehouse",
+                "case": "case-5",
+                "family": "warehouse-F",
+                "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+                "input_sha": "fb6596d37bc607e34398e7276df843efa85e7f77669c064c011769de26335e47",
+                "partition": "development",
+                "positive": null
+              }
+            ],
+            "comparisons": [
+              [
+                "1-1",
+                "2-0"
+              ],
+              [
+                "1-1",
+                "2-1"
+              ],
+              [
+                "2-0",
+                "2-1"
+              ]
+            ],
+            "context": {
+              "budget": {
+                "max_candidates_per_round": 2,
+                "max_optimizer_calls": 4,
+                "max_rounds": 2,
+                "max_seconds": null,
+                "max_target_calls": 46,
+                "max_tokens": null
+              },
+              "development_round": 2,
+              "gepa": "0.1.4",
+              "micro_cny": 0,
+              "model": "offline",
+              "permissions": [],
+              "requests": 50,
+              "rng_seed": 0,
+              "tools": [],
+              "width": 2
+            },
+            "repeats": 1
+          },
+          "planned": 18,
+          "received": 18,
+          "strata": [
+            {
+              "business": "warehouse",
+              "candidate": "1-1",
+              "complete_cases": 6,
+              "correct_fields": 9,
+              "field_macro": 0.75,
+              "field_micro": 0.75,
+              "fields": 12,
+              "partition": "development",
+              "passed": 3,
+              "passed_all_repeats": 3,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "2-0",
+              "complete_cases": 6,
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "partition": "development",
+              "passed": 6,
+              "passed_all_repeats": 6,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            },
+            {
+              "business": "warehouse",
+              "candidate": "2-1",
+              "complete_cases": 6,
+              "correct_fields": 12,
+              "field_macro": 1.0,
+              "field_micro": 1.0,
+              "fields": 12,
+              "partition": "development",
+              "passed": 6,
+              "passed_all_repeats": 6,
+              "planned": 6,
+              "positive": null,
+              "valid": 6
+            }
+          ],
+          "usage": {
+            "calls": 18,
+            "input": null,
+            "micro_cny": 0,
+            "output": null,
+            "seconds": null
+          },
+          "valid": 18
+        },
+        "number": 2,
+        "parent": "1-1",
+        "prompt_sha256": [
+          "1cf517fe0f4611f62034310c0010669ebede2d3204f33c6635a5fcd6cde35da7",
+          "1cf517fe0f4611f62034310c0010669ebede2d3204f33c6635a5fcd6cde35da7"
+        ],
+        "proposals": [
+          "2-0",
+          "2-1"
+        ]
+      }
+    ],
+    "stop": "max_rounds",
+    "validation": {
+      "candidates": {
+        "1-0": {
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "passed": 1,
+          "valid": 2
+        },
+        "1-1": {
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "passed": 1,
+          "valid": 2
+        },
+        "2-0": {
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "passed": 2,
+          "valid": 2
+        },
+        "2-1": {
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "passed": 2,
+          "valid": 2
+        },
+        "seed": {
+          "correct_fields": 2,
+          "field_macro": 0.5,
+          "field_micro": 0.5,
+          "fields": 4,
+          "passed": 0,
+          "valid": 2
+        }
+      },
+      "comparisons": [
+        {
+          "after": "1-0",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "1-1",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-0",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 2,
+          "fixed_both_failed": 0,
+          "fixed_fields": 2,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-1",
+          "before": "seed",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 2,
+          "fixed_both_failed": 0,
+          "fixed_fields": 2,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "1-1",
+          "before": "1-0",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 1,
+          "harmed_both_failed": 0,
+          "harmed_fields": 1,
+          "planned": 2
+        },
+        {
+          "after": "2-0",
+          "before": "1-0",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-1",
+          "before": "1-0",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-0",
+          "before": "1-1",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-1",
+          "before": "1-1",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 1,
+          "fixed_both_failed": 0,
+          "fixed_fields": 1,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        },
+        {
+          "after": "2-1",
+          "before": "2-0",
+          "comparable": 2,
+          "field_pairs": 2,
+          "fixed": 0,
+          "fixed_both_failed": 0,
+          "fixed_fields": 0,
+          "harmed": 0,
+          "harmed_both_failed": 0,
+          "harmed_fields": 0,
+          "planned": 2
+        }
+      ],
+      "complete": true,
+      "correct_fields": 16,
+      "field_macro": 0.8,
+      "field_micro": 0.8,
+      "fields": 20,
+      "issues": [],
+      "observations": [
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "92d44b0e0a35bc1cb46cb8cc07b934ed77649427db007006f30895dc8f24c3c4",
+          "extra": [],
+          "fields": {
+            "area": "wrong_value",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "seed",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "b6ca96525bff4d63fba16911a4b293897cb3f21a4d88e1437cd2abd519b155b6",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "wrong_value"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "seed",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "8cfe412c96215224485c8ce741fb5c00113833966a8aac1e19d597420041362e",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-0",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "37d63f819c9d7cc5bdc620949c94d5096080ee7b8221f6258c13eec056e68e88",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "wrong_value"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-0",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "60a154bfd305fb737dd8739af63bae0c576829dd59b2be0973efb5740ee5aa7e",
+          "extra": [],
+          "fields": {
+            "area": "wrong_value",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-1",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": false,
+          "reason": "json_mismatch",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "0e7696d5293968192ff9c1e16423cc414568d152aaa08ab2fa6a426961df2086",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "1-1",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "fcefde3abb2aac366416f418ca4bff4cd9e916b6a188d94a8f511e09c31cc4e6",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-0",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "ad7d0c21cd7d92f17a439b76548a3d48418769af45cef3966797a7186eec0899",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-0",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+          "contract": "232f9025e6348c84b24a1e4a759e669ea221ad3248429f9779d4d660bf173af4",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-1",
+            "case": "case-6",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        },
+        {
+          "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+          "contract": "acac34dbf8743a0640e628fee1dea7ae989c28e4524aad45af176687993ee45a",
+          "extra": [],
+          "fields": {
+            "area": "correct",
+            "bin": "correct"
+          },
+          "grader_sha": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+          "key": {
+            "business": "warehouse",
+            "candidate": "2-1",
+            "case": "case-7",
+            "partition": "validation",
+            "repeat": 1
+          },
+          "official": null,
+          "passed": true,
+          "reason": "ok",
+          "reply": null,
+          "routing": null,
+          "source": "text",
+          "status": "scored",
+          "trace": null,
+          "usage": {
+            "calls": 1,
+            "micro_cny": 0
+          }
+        }
+      ],
+      "passed": 6,
+      "plan": {
+        "candidates": [
+          {
+            "bodies": {
+              "warehouse": "ec30163dde22878e2b2cf0c42a799fd5a208ba75c326819d1eb48445002ff4d5"
+            },
+            "id": "seed",
+            "parent": null,
+            "round": 0
+          },
+          {
+            "bodies": {
+              "warehouse": "cc7920fb9fea75fa588191c433807258cdfcb5c2428b31fe663e7ccf4dcf569e"
+            },
+            "id": "1-0",
+            "parent": "seed",
+            "round": 1
+          },
+          {
+            "bodies": {
+              "warehouse": "83d693de388795094155862180f3183521c3e0a080bfd3f3d7bd53d2794f145b"
+            },
+            "id": "1-1",
+            "parent": "seed",
+            "round": 1
+          },
+          {
+            "bodies": {
+              "warehouse": "18f6762248b9d9693036612a8c476f7cd18fb2beba2a1567b72be65834846aaa"
+            },
+            "id": "2-0",
+            "parent": "1-1",
+            "round": 2
+          },
+          {
+            "bodies": {
+              "warehouse": "f40369a4dbaceb1ac1ddbf0807fa22b857effb57780f500abacb2b9ff3604aba"
+            },
+            "id": "2-1",
+            "parent": "1-1",
+            "round": 2
+          }
+        ],
+        "cases": [
+          {
+            "answer_sha": "1f7af7ee602db148d92e4d03534b37644eaca7f6eb5bd275cf691c8b9faec10a",
+            "business": "warehouse",
+            "case": "case-6",
+            "family": "warehouse-G",
+            "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+            "input_sha": "e5a5790d26510304c1d7311e87c1e86c9d69f887b1bb01a147ad6268d2996618",
+            "partition": "validation",
+            "positive": null
+          },
+          {
+            "answer_sha": "0c33a216be0dd16ad0e1ef8c2684e454b3219066db78719d94407f8cdb96f93f",
+            "business": "warehouse",
+            "case": "case-7",
+            "family": "warehouse-H",
+            "grader": "e59575a213d2e9ed7c1d37a97d85395c96ec8ad20b0127397476a4198294bc37",
+            "input_sha": "58d9b242853955477becfd844622aa34a4fd1267f94dc38b86408ed3bd048076",
+            "partition": "validation",
+            "positive": null
+          }
+        ],
+        "comparisons": [
+          [
+            "seed",
+            "1-0"
+          ],
+          [
+            "seed",
+            "1-1"
+          ],
+          [
+            "seed",
+            "2-0"
+          ],
+          [
+            "seed",
+            "2-1"
+          ],
+          [
+            "1-0",
+            "1-1"
+          ],
+          [
+            "1-0",
+            "2-0"
+          ],
+          [
+            "1-0",
+            "2-1"
+          ],
+          [
+            "1-1",
+            "2-0"
+          ],
+          [
+            "1-1",
+            "2-1"
+          ],
+          [
+            "2-0",
+            "2-1"
+          ]
+        ],
+        "context": {
+          "budget": {
+            "max_candidates_per_round": 2,
+            "max_optimizer_calls": 4,
+            "max_rounds": 2,
+            "max_seconds": null,
+            "max_target_calls": 46,
+            "max_tokens": null
+          },
+          "gepa": "0.1.4",
+          "micro_cny": 0,
+          "model": "offline",
+          "permissions": [],
+          "requests": 50,
+          "rng_seed": 0,
+          "tools": [],
+          "width": 2
+        },
+        "repeats": 1
+      },
+      "planned": 10,
+      "received": 10,
+      "strata": [
+        {
+          "business": "warehouse",
+          "candidate": "seed",
+          "complete_cases": 2,
+          "correct_fields": 2,
+          "field_macro": 0.5,
+          "field_micro": 0.5,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 0,
+          "passed_all_repeats": 0,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "1-0",
+          "complete_cases": 2,
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 1,
+          "passed_all_repeats": 1,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "1-1",
+          "complete_cases": 2,
+          "correct_fields": 3,
+          "field_macro": 0.75,
+          "field_micro": 0.75,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 1,
+          "passed_all_repeats": 1,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "2-0",
+          "complete_cases": 2,
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 2,
+          "passed_all_repeats": 2,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        },
+        {
+          "business": "warehouse",
+          "candidate": "2-1",
+          "complete_cases": 2,
+          "correct_fields": 4,
+          "field_macro": 1.0,
+          "field_micro": 1.0,
+          "fields": 4,
+          "partition": "validation",
+          "passed": 2,
+          "passed_all_repeats": 2,
+          "planned": 2,
+          "positive": null,
+          "valid": 2
+        }
+      ],
+      "usage": {
+        "calls": 10,
+        "input": null,
+        "micro_cny": 0,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 10
+    }
+  }
+}

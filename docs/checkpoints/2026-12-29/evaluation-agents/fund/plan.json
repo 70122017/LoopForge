@@ -1,0 +1,152 @@
+{
+  "candidates": [
+    {
+      "bodies": {
+        "fund-election": null
+      },
+      "id": "A",
+      "parent": null,
+      "round": null
+    },
+    {
+      "bodies": {
+        "fund-election": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e"
+      },
+      "id": "B",
+      "parent": null,
+      "round": null
+    },
+    {
+      "bodies": {
+        "fund-election": null
+      },
+      "id": "C",
+      "parent": null,
+      "round": null
+    },
+    {
+      "bodies": {
+        "fund-election": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e"
+      },
+      "id": "D",
+      "parent": null,
+      "round": null
+    }
+  ],
+  "cases": [
+    {
+      "answer_sha": "a9e836f894a335da0336d7edcfe7fbb0c9662973728cb3e811e9d57db98da384",
+      "business": "fund-election",
+      "case": "reg-01",
+      "family": "cutoff",
+      "grader": "2deb98a5e0d0b632bd7a951cd25929157d76cab0f6e34ff2b2cf67ed32bb3ad5",
+      "input_sha": "62d9f2f18bfa70ac3dcf4ea5441d20055dc7435d539bb3b9f950fb4c8fcf0f02",
+      "partition": "execution",
+      "positive": true
+    },
+    {
+      "answer_sha": "27b6ae2cb33fb70b5636b15db9088c9557609f9d98a1fe01cb5aaca96759d598",
+      "business": "fund-election",
+      "case": "reg-02",
+      "family": "signature",
+      "grader": "2deb98a5e0d0b632bd7a951cd25929157d76cab0f6e34ff2b2cf67ed32bb3ad5",
+      "input_sha": "5d52649c6ccc03b776f5c5ac3d7f10e94a25a63518094afccc34a264c7f1e10a",
+      "partition": "execution",
+      "positive": true
+    },
+    {
+      "answer_sha": "940f1f07f5087d08ca82d601744c10147252bfe24e6cf9895f9c57b4c84b6721",
+      "business": "fund-election",
+      "case": "info-03",
+      "family": "code",
+      "grader": "2deb98a5e0d0b632bd7a951cd25929157d76cab0f6e34ff2b2cf67ed32bb3ad5",
+      "input_sha": "b872a43e7b9a580be4f40ea89d4fa171f184283a5096d2b07b3209f2f21ef3fd",
+      "partition": "execution",
+      "positive": false
+    },
+    {
+      "answer_sha": "18451fa3df34e2fa663e6868a4f28d639829223bb6b2ce92350c2100baabfb91",
+      "business": "fund-election",
+      "case": "info-04",
+      "family": "count",
+      "grader": "2deb98a5e0d0b632bd7a951cd25929157d76cab0f6e34ff2b2cf67ed32bb3ad5",
+      "input_sha": "ba385ed3b7ca413a8353ef6dba4ad81ab70bc3dedf344a50ea22c6cc8bdfb65f",
+      "partition": "execution",
+      "positive": false
+    }
+  ],
+  "comparisons": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "B",
+      "D"
+    ]
+  ],
+  "context": {
+    "agent": "pi",
+    "evidence_sha": "5910bde662b9f6b1564535cea8c22bbed5a66cddbcb96f03f534d947f42ab9df",
+    "execution_modes": {
+      "A": {
+        "skill": "absent",
+        "tools": [],
+        "transport": "text"
+      },
+      "B": {
+        "skill": "fixed",
+        "tools": [],
+        "transport": "text"
+      },
+      "C": {
+        "skill": "absent",
+        "tools": [
+          "read",
+          "write"
+        ],
+        "transport": "agent"
+      },
+      "D": {
+        "skill": "auto",
+        "skill_access": "read_file",
+        "tools": [
+          "read",
+          "write"
+        ],
+        "transport": "agent"
+      }
+    },
+    "manifest": {
+      "SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+      "config.yaml": "24018ed3bf56f0d8cc0a8ff9c16c5c19de83cc9384d32dda0891c5ac4f650c48",
+      "dataset.jsonl": "ddea66b4bd2b572c869a61b3badb36d251b38f2e704462c2608c55e5edd4f115"
+    },
+    "micro_cny": 0,
+    "mode": "simulation",
+    "model": "deepseek-flash",
+    "permissions": "offline",
+    "requests": 0,
+    "tools": {
+      "A": [],
+      "B": [],
+      "C": [
+        "read",
+        "write"
+      ],
+      "D": [
+        "read",
+        "write"
+      ]
+    }
+  },
+  "repeats": 1
+}

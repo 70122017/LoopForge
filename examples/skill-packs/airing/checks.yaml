@@ -1,0 +1,28 @@
+- fields:
+    处理: {type: string, enum: [撤播, 拒播, 等审, 等额, 放行]}
+    扣次: {type: integer, minimum: 0, maximum: 1}
+    余次: {type: integer, minimum: 0}
+    加标: {type: boolean}
+    复审: {type: boolean}
+  rules:
+    - when: {properties: {处理: {not: {const: 放行}}}}
+      require: {properties: {扣次: {const: 0}, 加标: {const: false}, 复审: {const: false}}}
+      hint: 未放行时不能扣次、加标或复审。余额仍须独立核算。
+    - when: {properties: {处理: {const: 等额}}}
+      require: {properties: {余次: {const: 0}}}
+      hint: 请核对是否确实已无可用次数。
+    - when: {properties: {扣次: {const: 1}, 余次: {const: 0}}}
+      require: {properties: {复审: {const: true}}}
+      hint: 扣完最后一次须复审。
+    - input_matches: {required: [记录], properties: {记录: {pattern: '本次[^。；]*回看|本次[^。；]*预告'}}}
+      require: {properties: {扣次: {const: 0}}}
+      hint: 回看和预告免扣次，请核对本次申请类别。
+- fields:
+    节目编号: {type: string}
+    频道: {type: string}
+- fields:
+    正片分钟数: {type: integer, minimum: 0}
+- fields:
+    已用合计: {type: integer, minimum: 0}
+- fields:
+    片名: {type: string}

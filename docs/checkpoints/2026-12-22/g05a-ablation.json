@@ -1,0 +1,2390 @@
+{
+  "outcome": "not_triggered_perfect_baseline",
+  "independent_frozen_texts": 1,
+  "editor_calls": 0,
+  "history_effect": null,
+  "protocol": {
+    "protocol": "extraction-ablation-v1",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "target": {
+      "model": "deepseek-flash",
+      "thinking": {
+        "type": "disabled"
+      },
+      "temperature": 0,
+      "max_tokens": 192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "editor": {
+      "model": "deepseek-flash",
+      "thinking": {
+        "type": "disabled"
+      },
+      "temperature": 0.5,
+      "max_tokens": 2048,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "materials": {
+      "pilot": {
+        "n": 8,
+        "questions": "b7fa9bcd502d1b6349bfcbb43385b686dad850a8250ce066c914c8b4fa941a05",
+        "answers": "ab236f57a113011297ef4ecc874a58e31dab92472954411eb67379ff71f6ed03",
+        "sources": [
+          "发行窗口",
+          "回拨后分配",
+          "增发交收",
+          "更正专页",
+          "簿记汇总",
+          "置换结果",
+          "选择权说明",
+          "面值登记"
+        ]
+      },
+      "dev": {
+        "n": 20,
+        "questions": "8218567c9cffeb0f60fcf8f75cb0915ab33e0ab6b1bd4d26b98a0fea8525ce85",
+        "answers": "2e477ba2fd2fa16f16b183605ff53f5bd0595266e385e9987733ca4398cf3d12",
+        "sources": [
+          "份额交割",
+          "分档表",
+          "勘误文件",
+          "单券条款",
+          "双渠道确认",
+          "可续借通知",
+          "新增登记",
+          "缴款安排",
+          "路演底稿",
+          "配售快讯"
+        ]
+      },
+      "validation": {
+        "n": 20,
+        "questions": "1e138d07f9df9be020c6d9c0f59e15e23809f9e0c4a25683d915ff2543b29127",
+        "answers": "7133e2d28cb3def598e096259d10d38f2f67cb5d921514fd07468e7e002e8a07",
+        "sources": [
+          "三栏记录",
+          "分期复核",
+          "分销清册",
+          "存续公告",
+          "差额回拨",
+          "持有人通告",
+          "新增量对账",
+          "申报进展",
+          "补充披露",
+          "资本工具简报"
+        ]
+      },
+      "holdout": {
+        "n": 40,
+        "questions": "15d72bbf2bdd227edc9eb56bc58c7bc9dea6022bf5ff69f9d2830b7d1bd8dca3",
+        "answers": "c0f49ec447ecaa3b455369f678bcae7b3586f8e9a27b0c5bcf36e511b7935b2d",
+        "sources": [
+          "两券择一",
+          "利率重置",
+          "增量核定",
+          "撤销重报",
+          "汇总分拆",
+          "登记备忘",
+          "认购结算",
+          "账务交接",
+          "配售存续",
+          "额度审批"
+        ]
+      }
+    },
+    "task": {
+      "contract": "从虚构的债券公告抽取指定券的发行结果。重视不同口径、单位与未披露字段，不引入具体样本数据。不得修改字段定义。",
+      "prefix": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n",
+      "editable": "以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。",
+      "suffix": "\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。",
+      "critical": [
+        "issuer",
+        "actual_issue_amount",
+        "coupon_rate_pct",
+        "term_years",
+        "interest_start_date"
+      ],
+      "allowed_literals": [
+        "0",
+        "12",
+        "100",
+        "10000",
+        "100000000"
+      ],
+      "max_chars": 600
+    },
+    "editor_hash": "8dce4781d549044b77da21ffeadb791eb7d97ec0705df6541cf88f4f2ed602cf",
+    "arms": {
+      "A": "P0",
+      "B": "E1",
+      "C": "R3",
+      "D": "E3",
+      "E": "M3"
+    },
+    "caps": {
+      "pilot": 8,
+      "dev": 167,
+      "validation": 100,
+      "holdout": 0,
+      "calls": 275,
+      "micro_cny": 1000000
+    },
+    "design": "Two or more verified content errors on separate pilot rows required. Share first edit. D and E share evidence policy. E alone sees its own trail. Stop on perfect D. Freeze all retained texts before V. No post-V editing.",
+    "code": {
+      "g05_memory_ablation.py": "0b9673198e6214fb9e35f7d8fb9ff9ef1d985dc76d189dd4ce3cfbc937db4ec2",
+      "g05_live.py": "3f5c47c50090272e2ba9d9e58077c2feea631fc72601dde94ef99f66d3ac7a24",
+      "instruction_ablation.py": "e009ccdf2b578fc4358c4fd6b3aac2a9655747309324cdae0143ea3b2bba3d1a",
+      "instruction_memory.py": "d0eadfe1ee404d54bc7f1b1afdedac17cc6f586763de105939775302ad80a18d",
+      "instruction_evolution.py": "951457ce3bb3fbb6593f1814910c5c8f57d408fb50f32b1124dcafd90ca3df54",
+      "instruction_repair.py": "cc8229611f43539352da72b52198fca1bc7c99b0ce5355d7447c569cca98f973"
+    }
+  },
+  "historical_control": {
+    "shared_hash": "ad3ae8ad2784b17aec1595073fe2b5724ebd7a8d49965af94dec77c08c71f4b4",
+    "visible_history": [
+      0,
+      1
+    ],
+    "witnesses": [
+      [
+        "D09"
+      ]
+    ],
+    "first_correct": 11
+  },
+  "pilot": {
+    "status": "review_content",
+    "metrics": {
+      "n": 8,
+      "correct": 6,
+      "field_correct": {
+        "issuer": 8,
+        "actual_issue_amount": 6,
+        "coupon_rate_pct": 8,
+        "term_years": 8,
+        "interest_start_date": 8
+      },
+      "null_fields": 5,
+      "invented": 0,
+      "valid_format": 8
+    },
+    "content_errors": {
+      "P06": [
+        "actual_issue_amount"
+      ],
+      "P08": [
+        "actual_issue_amount"
+      ]
+    },
+    "rows": {
+      "P01": {
+        "actual": {
+          "actual_issue_amount": 375000000,
+          "coupon_rate_pct": 2.56,
+          "interest_start_date": "2026-04-08",
+          "issuer": "澜岫演示交通有限公司",
+          "term_years": 5
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P02": {
+        "actual": {
+          "actual_issue_amount": 980300000,
+          "coupon_rate_pct": 2.28,
+          "interest_start_date": "2026-10-29",
+          "issuer": "禾滩样本产业集团有限公司",
+          "term_years": 3
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P03": {
+        "actual": {
+          "actual_issue_amount": 406300000,
+          "coupon_rate_pct": 2.64,
+          "interest_start_date": "2025-09-15",
+          "issuer": "闻弦示例能源股份有限公司",
+          "term_years": 7
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P04": {
+        "actual": {
+          "actual_issue_amount": null,
+          "coupon_rate_pct": null,
+          "interest_start_date": null,
+          "issuer": "虞岚模拟工程有限公司",
+          "term_years": 3
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P05": {
+        "actual": {
+          "actual_issue_amount": 500350000,
+          "coupon_rate_pct": 2.35,
+          "interest_start_date": "2026-05-18",
+          "issuer": "舟庭示例物流有限公司",
+          "term_years": 3
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P06": {
+        "actual": {
+          "actual_issue_amount": 1304600000,
+          "coupon_rate_pct": 2.3,
+          "interest_start_date": null,
+          "issuer": "明堤样本港务有限公司",
+          "term_years": 2
+        },
+        "wrong": [
+          "actual_issue_amount"
+        ],
+        "format_error": false,
+        "passed": false
+      },
+      "P07": {
+        "actual": {
+          "actual_issue_amount": 609000000,
+          "coupon_rate_pct": 2.42,
+          "interest_start_date": "2026-08-31",
+          "issuer": "溪棠虚构建设集团股份有限公司",
+          "term_years": null
+        },
+        "wrong": [],
+        "format_error": false,
+        "passed": true
+      },
+      "P08": {
+        "actual": {
+          "actual_issue_amount": 520130000,
+          "coupon_rate_pct": 2.41,
+          "interest_start_date": "2026-12-02",
+          "issuer": "景川模拟水务股份有限公司",
+          "term_years": 5
+        },
+        "wrong": [
+          "actual_issue_amount"
+        ],
+        "format_error": false,
+        "passed": false
+      }
+    },
+    "protocol": "ddb597b1d2df3381f79cd75f7bdb03c5e58af831716e0a573dfcee2f45f1b2d9",
+    "ledger": "f0c15a86fda02bc5131e53075634afa2af2b0a15ca9cb6b88104f4f960893d5a",
+    "usage": {
+      "requests": 8,
+      "input": 2067,
+      "output": 358,
+      "cached": 0,
+      "peak_uncached_cny": 0.006998,
+      "peak_with_cache_cny": 0.006998
+    },
+    "total": {
+      "requests": 8,
+      "input": 2067,
+      "output": 358,
+      "cached": 0,
+      "peak_uncached_cny": 0.006998,
+      "peak_with_cache_cny": 0.006998
+    }
+  },
+  "verified": [
+    "P06",
+    "P08"
+  ],
+  "search": {
+    "status": "validation_complete",
+    "attempts": [],
+    "dev": {
+      "A": {
+        "metrics": {
+          "n": 20,
+          "correct": 20,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 20,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "prior_fixed": 0,
+        "prior_kept": null,
+        "shared_and_billed_to_branch": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "standalone": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "elapsed_ms_sum": 8445
+      },
+      "B": {
+        "metrics": {
+          "n": 20,
+          "correct": 20,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 20,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "prior_fixed": 0,
+        "prior_kept": 0,
+        "shared_and_billed_to_branch": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "standalone": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "elapsed_ms_sum": 8445
+      },
+      "C": {
+        "metrics": {
+          "n": 20,
+          "correct": 20,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 20,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "prior_fixed": 0,
+        "prior_kept": 0,
+        "shared_and_billed_to_branch": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "standalone": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "elapsed_ms_sum": 8445
+      },
+      "D": {
+        "metrics": {
+          "n": 20,
+          "correct": 20,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 20,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "prior_fixed": 0,
+        "prior_kept": 0,
+        "shared_and_billed_to_branch": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "standalone": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "elapsed_ms_sum": 8445
+      },
+      "E": {
+        "metrics": {
+          "n": 20,
+          "correct": 20,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 20,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "attempts": 0,
+        "accepted": 0,
+        "prior_fixed": 0,
+        "prior_kept": 0,
+        "shared_and_billed_to_branch": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "standalone": {
+          "requests": 20,
+          "input": 4792,
+          "output": 888,
+          "cached": 0,
+          "peak_uncached_cny": 0.016688,
+          "peak_with_cache_cny": 0.016688
+        },
+        "elapsed_ms_sum": 8445
+      }
+    },
+    "validation": {
+      "unique": 1,
+      "sheets": {
+        "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28": {
+          "V01": {
+            "actual": {
+              "actual_issue_amount": null,
+              "coupon_rate_pct": null,
+              "interest_start_date": null,
+              "issuer": "晴湖样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [
+              "term_years"
+            ],
+            "format_error": false,
+            "passed": false
+          },
+          "V02": {
+            "actual": {
+              "actual_issue_amount": null,
+              "coupon_rate_pct": null,
+              "interest_start_date": null,
+              "issuer": "穗涧样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V03": {
+            "actual": {
+              "actual_issue_amount": 491540000,
+              "coupon_rate_pct": 2.65,
+              "interest_start_date": "2026-04-21",
+              "issuer": "谷岭样本实业有限公司",
+              "term_years": 5
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V04": {
+            "actual": {
+              "actual_issue_amount": 627390000,
+              "coupon_rate_pct": 3.07,
+              "interest_start_date": "2026-08-16",
+              "issuer": "晴榆样本实业有限公司",
+              "term_years": 5
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V05": {
+            "actual": {
+              "actual_issue_amount": 617820000,
+              "coupon_rate_pct": 3.41,
+              "interest_start_date": "2026-07-16",
+              "issuer": "浔泽样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V06": {
+            "actual": {
+              "actual_issue_amount": 153720000,
+              "coupon_rate_pct": 2.59,
+              "interest_start_date": "2026-01-15",
+              "issuer": "洛岭样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V07": {
+            "actual": {
+              "actual_issue_amount": null,
+              "coupon_rate_pct": null,
+              "interest_start_date": null,
+              "issuer": "晴岚源样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V08": {
+            "actual": {
+              "actual_issue_amount": null,
+              "coupon_rate_pct": null,
+              "interest_start_date": null,
+              "issuer": "柏源样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [
+              "term_years"
+            ],
+            "format_error": false,
+            "passed": false
+          },
+          "V09": {
+            "actual": {
+              "actual_issue_amount": 489840000,
+              "coupon_rate_pct": 2.71,
+              "interest_start_date": "2026-05-18",
+              "issuer": "柏榆样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V10": {
+            "actual": {
+              "actual_issue_amount": 908090000,
+              "coupon_rate_pct": 2.38,
+              "interest_start_date": "2026-11-23",
+              "issuer": "谷湖样本实业有限公司",
+              "term_years": 7
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V11": {
+            "actual": {
+              "actual_issue_amount": 192840000,
+              "coupon_rate_pct": 2.12,
+              "interest_start_date": "2026-09-16",
+              "issuer": "晴源样本实业有限公司",
+              "term_years": 7
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V12": {
+            "actual": {
+              "actual_issue_amount": 389120000,
+              "coupon_rate_pct": 2.46,
+              "interest_start_date": "2026-05-08",
+              "issuer": "晴岚川样本实业有限公司",
+              "term_years": 7
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V13": {
+            "actual": {
+              "actual_issue_amount": 574640000,
+              "coupon_rate_pct": 2.45,
+              "interest_start_date": "2026-03-10",
+              "issuer": "谷川样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V14": {
+            "actual": {
+              "actual_issue_amount": 309680000,
+              "coupon_rate_pct": 1.91,
+              "interest_start_date": "2026-08-02",
+              "issuer": "浔岭样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V15": {
+            "actual": {
+              "actual_issue_amount": 518790000,
+              "coupon_rate_pct": 3.74,
+              "interest_start_date": "2026-12-27",
+              "issuer": "柳州样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V16": {
+            "actual": {
+              "actual_issue_amount": 834220000,
+              "coupon_rate_pct": 3.14,
+              "interest_start_date": "2026-02-17",
+              "issuer": "洛轩样本实业有限公司",
+              "term_years": 7
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V17": {
+            "actual": {
+              "actual_issue_amount": 432380000,
+              "coupon_rate_pct": 3.18,
+              "interest_start_date": "2026-01-26",
+              "issuer": "谷峦样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V18": {
+            "actual": {
+              "actual_issue_amount": 797120000,
+              "coupon_rate_pct": 2.65,
+              "interest_start_date": "2026-03-21",
+              "issuer": "柳川样本实业有限公司",
+              "term_years": 3
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V19": {
+            "actual": {
+              "actual_issue_amount": 682460000,
+              "coupon_rate_pct": 2.69,
+              "interest_start_date": "2026-09-06",
+              "issuer": "晴岚涧样本实业有限公司",
+              "term_years": null
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          },
+          "V20": {
+            "actual": {
+              "actual_issue_amount": 147390000,
+              "coupon_rate_pct": 2.29,
+              "interest_start_date": "2026-11-15",
+              "issuer": "微泽样本实业有限公司",
+              "term_years": 2
+            },
+            "wrong": [],
+            "format_error": false,
+            "passed": true
+          }
+        }
+      },
+      "metrics": {
+        "A": {
+          "n": 20,
+          "correct": 18,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 18,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "B": {
+          "n": 20,
+          "correct": 18,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 18,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "C": {
+          "n": 20,
+          "correct": 18,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 18,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "D": {
+          "n": 20,
+          "correct": 18,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 18,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        },
+        "E": {
+          "n": 20,
+          "correct": 18,
+          "field_correct": {
+            "issuer": 20,
+            "actual_issue_amount": 20,
+            "coupon_rate_pct": 20,
+            "term_years": 18,
+            "interest_start_date": 20
+          },
+          "null_fields": 16,
+          "invented": 0,
+          "valid_format": 20
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-B": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "D-C": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "E-D": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "E-B": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "E-A": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "D-A": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-A": {
+          "delta": {
+            "fixed": [],
+            "regressed": [],
+            "still_wrong": [
+              "V01",
+              "V08"
+            ],
+            "unchanged_correct": [
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "V06",
+              "V07",
+              "V09",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20"
+            ],
+            "changes": {},
+            "critical_losses": {},
+            "reason": "no_gain"
+          },
+          "net_pp": 0.0,
+          "groups": 10,
+          "interval_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "frozen_hash": "27e78014714c8624571df8ebd5eb318d09e4f0ec84b6df357bb0668b44073af9",
+    "pilot": "b4154def78d9f9aba2f59b2b8b31760149af012d887966ec568b72311eb2de51",
+    "development_hash": "16bedffb59ea2ea1fe57d8bc9dfdc6f017d83bbf99dbb07d0e558a9a1f31394e",
+    "per_stage": {
+      "D": {
+        "requests": 20,
+        "input": 4792,
+        "output": 888,
+        "cached": 0,
+        "peak_uncached_cny": 0.016688,
+        "peak_with_cache_cny": 0.016688
+      },
+      "V": {
+        "requests": 20,
+        "input": 4789,
+        "output": 888,
+        "cached": 0,
+        "peak_uncached_cny": 0.016682,
+        "peak_with_cache_cny": 0.016682
+      }
+    },
+    "protocol": "ddb597b1d2df3381f79cd75f7bdb03c5e58af831716e0a573dfcee2f45f1b2d9",
+    "ledger": "e6c292b863c0e075089f5b47b2aae106cc4e3e0c5d1b6e11f643b1eb3c25b151",
+    "usage": {
+      "requests": 40,
+      "input": 9581,
+      "output": 1776,
+      "cached": 0,
+      "peak_uncached_cny": 0.03337,
+      "peak_with_cache_cny": 0.03337
+    },
+    "total": {
+      "requests": 48,
+      "input": 11648,
+      "output": 2134,
+      "cached": 0,
+      "peak_uncached_cny": 0.040368,
+      "peak_with_cache_cny": 0.040368
+    }
+  },
+  "frozen": {
+    "A": {
+      "correct": 20,
+      "diff": "",
+      "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+      "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+    },
+    "B": {
+      "correct": 20,
+      "diff": "",
+      "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+      "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+    },
+    "C": {
+      "correct": 20,
+      "diff": "",
+      "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+      "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+    },
+    "D": {
+      "correct": 20,
+      "diff": "",
+      "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+      "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+    },
+    "E": {
+      "correct": 20,
+      "diff": "",
+      "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+      "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+    }
+  },
+  "development": {
+    "attempts": [],
+    "calls": 0,
+    "comparisons": {
+      "M3-E1": {
+        "changes": {},
+        "critical_losses": {},
+        "fixed": [],
+        "reason": "no_gain",
+        "regressed": [],
+        "still_wrong": [],
+        "unchanged_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ]
+      },
+      "M3-E3": {
+        "changes": {},
+        "critical_losses": {},
+        "fixed": [],
+        "reason": "no_gain",
+        "regressed": [],
+        "still_wrong": [],
+        "unchanged_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ]
+      },
+      "M3-P0": {
+        "changes": {},
+        "critical_losses": {},
+        "fixed": [],
+        "reason": "no_gain",
+        "regressed": [],
+        "still_wrong": [],
+        "unchanged_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ]
+      },
+      "M3-R3": {
+        "changes": {},
+        "critical_losses": {},
+        "fixed": [],
+        "reason": "no_gain",
+        "regressed": [],
+        "still_wrong": [],
+        "unchanged_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ]
+      }
+    },
+    "results": {
+      "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28": {
+        "D01": {
+          "actual": {
+            "actual_issue_amount": 303670000,
+            "coupon_rate_pct": 1.93,
+            "interest_start_date": "2026-05-05",
+            "issuer": "微州样本实业有限公司",
+            "term_years": 3
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D02": {
+          "actual": {
+            "actual_issue_amount": 578300000,
+            "coupon_rate_pct": 1.83,
+            "interest_start_date": "2026-03-28",
+            "issuer": "柳湖样本实业有限公司",
+            "term_years": 5
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D03": {
+          "actual": {
+            "actual_issue_amount": null,
+            "coupon_rate_pct": null,
+            "interest_start_date": null,
+            "issuer": "穗湖样本实业有限公司",
+            "term_years": 2
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D04": {
+          "actual": {
+            "actual_issue_amount": 795460000,
+            "coupon_rate_pct": 3.4,
+            "interest_start_date": "2026-09-21",
+            "issuer": "晴岚岭样本实业有限公司",
+            "term_years": null
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D05": {
+          "actual": {
+            "actual_issue_amount": 170240000,
+            "coupon_rate_pct": 2.97,
+            "interest_start_date": "2026-09-11",
+            "issuer": "微川样本实业有限公司",
+            "term_years": null
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D06": {
+          "actual": {
+            "actual_issue_amount": 806220000,
+            "coupon_rate_pct": 2.68,
+            "interest_start_date": "2026-09-17",
+            "issuer": "穗轩样本实业有限公司",
+            "term_years": 2
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D07": {
+          "actual": {
+            "actual_issue_amount": 331100000,
+            "coupon_rate_pct": 2.49,
+            "interest_start_date": "2026-09-27",
+            "issuer": "楠湖样本实业有限公司",
+            "term_years": 5
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D08": {
+          "actual": {
+            "actual_issue_amount": null,
+            "coupon_rate_pct": null,
+            "interest_start_date": null,
+            "issuer": "洛湖样本实业有限公司",
+            "term_years": 3
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D09": {
+          "actual": {
+            "actual_issue_amount": 847680000,
+            "coupon_rate_pct": 2.9,
+            "interest_start_date": "2026-10-27",
+            "issuer": "楠峦样本实业有限公司",
+            "term_years": 7
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D10": {
+          "actual": {
+            "actual_issue_amount": 777560000,
+            "coupon_rate_pct": 3.82,
+            "interest_start_date": "2026-01-02",
+            "issuer": "微榆样本实业有限公司",
+            "term_years": 3
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D11": {
+          "actual": {
+            "actual_issue_amount": 669760000,
+            "coupon_rate_pct": 2.0,
+            "interest_start_date": "2026-03-11",
+            "issuer": "谷州样本实业有限公司",
+            "term_years": 2
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D12": {
+          "actual": {
+            "actual_issue_amount": 459370000,
+            "coupon_rate_pct": 3.35,
+            "interest_start_date": "2026-03-11",
+            "issuer": "浔湖样本实业有限公司",
+            "term_years": null
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D13": {
+          "actual": {
+            "actual_issue_amount": null,
+            "coupon_rate_pct": null,
+            "interest_start_date": null,
+            "issuer": "浔源样本实业有限公司",
+            "term_years": 3
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D14": {
+          "actual": {
+            "actual_issue_amount": 372420000,
+            "coupon_rate_pct": 2.65,
+            "interest_start_date": "2026-07-11",
+            "issuer": "柳峦样本实业有限公司",
+            "term_years": 7
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D15": {
+          "actual": {
+            "actual_issue_amount": 844850000,
+            "coupon_rate_pct": 1.93,
+            "interest_start_date": "2026-11-08",
+            "issuer": "浔峦样本实业有限公司",
+            "term_years": 2
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D16": {
+          "actual": {
+            "actual_issue_amount": 802990000,
+            "coupon_rate_pct": 1.81,
+            "interest_start_date": "2026-12-27",
+            "issuer": "洛源样本实业有限公司",
+            "term_years": 7
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D17": {
+          "actual": {
+            "actual_issue_amount": 558880000,
+            "coupon_rate_pct": 3.8,
+            "interest_start_date": "2026-12-15",
+            "issuer": "微涧样本实业有限公司",
+            "term_years": null
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D18": {
+          "actual": {
+            "actual_issue_amount": 594030000,
+            "coupon_rate_pct": 1.8,
+            "interest_start_date": "2026-11-22",
+            "issuer": "微源样本实业有限公司",
+            "term_years": 5
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D19": {
+          "actual": {
+            "actual_issue_amount": null,
+            "coupon_rate_pct": null,
+            "interest_start_date": null,
+            "issuer": "洛州样本实业有限公司",
+            "term_years": 3
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        },
+        "D20": {
+          "actual": {
+            "actual_issue_amount": 800610000,
+            "coupon_rate_pct": 1.82,
+            "interest_start_date": "2026-04-02",
+            "issuer": "谷源样本实业有限公司",
+            "term_years": 5
+          },
+          "format_error": false,
+          "passed": true,
+          "wrong": []
+        }
+      }
+    },
+    "tokens": 0,
+    "versions": {
+      "E1": {
+        "correct": 20,
+        "diff": "",
+        "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+        "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+      },
+      "E3": {
+        "correct": 20,
+        "diff": "",
+        "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+        "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+      },
+      "M3": {
+        "correct": 20,
+        "diff": "",
+        "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+        "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+      },
+      "P0": {
+        "correct": 20,
+        "diff": "",
+        "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+        "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+      },
+      "R3": {
+        "correct": 20,
+        "diff": "",
+        "hash": "4ed95410ee69a9ea7198135e297cb8304729711919f0d410988caba487f66f28",
+        "text": "根据单条虚构债券公告提取指定债券的发行信息。只使用公告中的事实。\n以目标品种最终生效的条款为准。区分计划与实际发行，统一单位，无法确定的值填 null。\n只返回 JSON，恰好五个键。issuer 为发行人全称。actual_issue_amount 为本次实际发行面值（人民币元整数）。coupon_rate_pct 为初始年票面利率的百分数值，不带百分号。term_years 为合同约定总期限（整年，两段固定期限相加，无固定到期日填 null）。interest_start_date 为起息日，格式 YYYY-MM-DD。数值用 JSON 数字，空值用 null。"
+      }
+    }
+  },
+  "receipts": {
+    "pilot": [
+      {
+        "arm": "pilot",
+        "body": "0d34081a850ffa7235156306fbcca539cf3dcfa82a451ce7f3693e15631bb44f",
+        "cached": 0,
+        "content": "{\"issuer\":\"澜岫演示交通有限公司\",\"actual_issue_amount\":375000000,\"coupon_rate_pct\":2.56,\"term_years\":5,\"interest_start_date\":\"2026-04-08\"}",
+        "elapsed_ms": 497,
+        "finish": "stop",
+        "input": 250,
+        "input_bound": 3146,
+        "model": "deepseek-flash",
+        "n": 1,
+        "output": 47,
+        "reserve": 7828,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "1b33f41c3ed276cebc3449e4daa9437b9a726f4d8f28e925b0de6d57059639cb",
+        "cached": 0,
+        "content": "{\"issuer\":\"禾滩样本产业集团有限公司\",\"actual_issue_amount\":980300000,\"coupon_rate_pct\":2.28,\"term_years\":3,\"interest_start_date\":\"2026-10-29\"}",
+        "elapsed_ms": 434,
+        "finish": "stop",
+        "input": 251,
+        "input_bound": 3164,
+        "model": "deepseek-flash",
+        "n": 2,
+        "output": 46,
+        "reserve": 7864,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "2a4cc5cd59e9665cc97c991133e6ff3d5920da29e32ba5cd946fd9aab6e55c76",
+        "cached": 0,
+        "content": "{\"issuer\":\"闻弦示例能源股份有限公司\",\"actual_issue_amount\":406300000,\"coupon_rate_pct\":2.64,\"term_years\":7,\"interest_start_date\":\"2025-09-15\"}",
+        "elapsed_ms": 436,
+        "finish": "stop",
+        "input": 266,
+        "input_bound": 3215,
+        "model": "deepseek-flash",
+        "n": 3,
+        "output": 46,
+        "reserve": 7966,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "e12d389cd4cb0d414b11b6d3215dc69e1684e0d9e5885c53c65d5bc7fba3f572",
+        "cached": 0,
+        "content": "{\"issuer\":\"虞岚模拟工程有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":3,\"interest_start_date\":null}",
+        "elapsed_ms": 491,
+        "finish": "stop",
+        "input": 258,
+        "input_bound": 3202,
+        "model": "deepseek-flash",
+        "n": 4,
+        "output": 37,
+        "reserve": 7940,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "0e24e11de7ce2b7893bd56a5bf257fbd5a3b41ab6e963a4796d3379768c70ab7",
+        "cached": 0,
+        "content": "{\"issuer\":\"舟庭示例物流有限公司\",\"actual_issue_amount\":500350000,\"coupon_rate_pct\":2.35,\"term_years\":3,\"interest_start_date\":\"2026-05-18\"}",
+        "elapsed_ms": 497,
+        "finish": "stop",
+        "input": 256,
+        "input_bound": 3183,
+        "model": "deepseek-flash",
+        "n": 5,
+        "output": 46,
+        "reserve": 7902,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "2e6de4120a6a38d0edffc9be93646727cfcbdd8f429ff73859bc190f603d0b8e",
+        "cached": 0,
+        "content": "{\"issuer\":\"明堤样本港务有限公司\",\"actual_issue_amount\":1304600000,\"coupon_rate_pct\":2.30,\"term_years\":2,\"interest_start_date\":null}",
+        "elapsed_ms": 485,
+        "finish": "stop",
+        "input": 274,
+        "input_bound": 3235,
+        "model": "deepseek-flash",
+        "n": 6,
+        "output": 43,
+        "reserve": 8006,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "a54d0d88f462b7f8a894fb3f35f19ebf217d2724261a26ca887296c0d24f7270",
+        "cached": 0,
+        "content": "{\"issuer\":\"溪棠虚构建设集团股份有限公司\",\"actual_issue_amount\":609000000,\"coupon_rate_pct\":2.42,\"term_years\":null,\"interest_start_date\":\"2026-08-31\"}",
+        "elapsed_ms": 338,
+        "finish": "stop",
+        "input": 253,
+        "input_bound": 3192,
+        "model": "deepseek-flash",
+        "n": 7,
+        "output": 47,
+        "reserve": 7920,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "pilot",
+        "body": "a34aaf91e5c32f60af0e2873b54d963958007d8a4ea7879e781322d3508914f1",
+        "cached": 0,
+        "content": "{\"issuer\":\"景川模拟水务股份有限公司\",\"actual_issue_amount\":520130000,\"coupon_rate_pct\":2.41,\"term_years\":5,\"interest_start_date\":\"2026-12-02\"}",
+        "elapsed_ms": 379,
+        "finish": "stop",
+        "input": 259,
+        "input_bound": 3198,
+        "model": "deepseek-flash",
+        "n": 8,
+        "output": 46,
+        "reserve": 7932,
+        "role": "g05_answer",
+        "stage": "D"
+      }
+    ],
+    "search": [
+      {
+        "arm": "P0",
+        "body": "c4c5e0ed7b00680262e9654a8d0c0890319b5ec0cc9e2bb9fd942b0a84376141",
+        "cached": 0,
+        "content": "{\"issuer\":\"微州样本实业有限公司\",\"actual_issue_amount\":303670000,\"coupon_rate_pct\":1.93,\"term_years\":3,\"interest_start_date\":\"2026-05-05\"}",
+        "elapsed_ms": 591,
+        "finish": "stop",
+        "input": 244,
+        "input_bound": 3108,
+        "model": "deepseek-flash",
+        "n": 1,
+        "output": 46,
+        "reserve": 7752,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "9b6da8bd60681a39c8f72ed67b153d7ac67b16161f290f3c4e306c7431bc83ca",
+        "cached": 0,
+        "content": "{\"issuer\":\"柳湖样本实业有限公司\",\"actual_issue_amount\":578300000,\"coupon_rate_pct\":1.83,\"term_years\":5,\"interest_start_date\":\"2026-03-28\"}",
+        "elapsed_ms": 465,
+        "finish": "stop",
+        "input": 239,
+        "input_bound": 3095,
+        "model": "deepseek-flash",
+        "n": 2,
+        "output": 46,
+        "reserve": 7726,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "cfa7398f0c013fd8e72673861fcd1c041dcd76ab891c6b0b14c92824eab400a1",
+        "cached": 0,
+        "content": "{\"issuer\":\"穗湖样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":2,\"interest_start_date\":null}",
+        "elapsed_ms": 469,
+        "finish": "stop",
+        "input": 237,
+        "input_bound": 3117,
+        "model": "deepseek-flash",
+        "n": 3,
+        "output": 37,
+        "reserve": 7770,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "72782b758666c9d0af4e0c9b2b93ecb0637065483215218ce51f775d9b56c6dc",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴岚岭样本实业有限公司\",\"actual_issue_amount\":795460000,\"coupon_rate_pct\":3.4,\"term_years\":null,\"interest_start_date\":\"2026-09-21\"}",
+        "elapsed_ms": 563,
+        "finish": "stop",
+        "input": 229,
+        "input_bound": 3081,
+        "model": "deepseek-flash",
+        "n": 4,
+        "output": 47,
+        "reserve": 7698,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "48be4ecafd82b9736efb7e5450715229806fb8c6f7af526250c2b71996d3f40d",
+        "cached": 0,
+        "content": "{\"issuer\":\"微川样本实业有限公司\",\"actual_issue_amount\":170240000,\"coupon_rate_pct\":2.97,\"term_years\":null,\"interest_start_date\":\"2026-09-11\"}",
+        "elapsed_ms": 457,
+        "finish": "stop",
+        "input": 232,
+        "input_bound": 3111,
+        "model": "deepseek-flash",
+        "n": 5,
+        "output": 46,
+        "reserve": 7758,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "4b7e96c15a7767c2aadd6c5cd72feeb7c5e64cf2c50453bb9f9ee776f9b677a9",
+        "cached": 0,
+        "content": "{\"issuer\":\"穗轩样本实业有限公司\",\"actual_issue_amount\":806220000,\"coupon_rate_pct\":2.68,\"term_years\":2,\"interest_start_date\":\"2026-09-17\"}",
+        "elapsed_ms": 594,
+        "finish": "stop",
+        "input": 247,
+        "input_bound": 3143,
+        "model": "deepseek-flash",
+        "n": 6,
+        "output": 46,
+        "reserve": 7822,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "8854b5eb29dfb10ca53210c684feb05c3ed1e62d8bc45ac8cad9f5561b011332",
+        "cached": 0,
+        "content": "{\"issuer\":\"楠湖样本实业有限公司\",\"actual_issue_amount\":331100000,\"coupon_rate_pct\":2.49,\"term_years\":5,\"interest_start_date\":\"2026-09-27\"}",
+        "elapsed_ms": 475,
+        "finish": "stop",
+        "input": 241,
+        "input_bound": 3133,
+        "model": "deepseek-flash",
+        "n": 7,
+        "output": 46,
+        "reserve": 7802,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "fcd7d38bc6d4e7d5fce7c2708e5230705b45c10db697eea906a54c47bc37eeea",
+        "cached": 0,
+        "content": "{\"issuer\":\"洛湖样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":3,\"interest_start_date\":null}",
+        "elapsed_ms": 350,
+        "finish": "stop",
+        "input": 234,
+        "input_bound": 3113,
+        "model": "deepseek-flash",
+        "n": 8,
+        "output": 37,
+        "reserve": 7762,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "5869f660502b20946d6de9f06fea2a192b1af11e056a16fd98ba1e85db024899",
+        "cached": 0,
+        "content": "{\"issuer\":\"楠峦样本实业有限公司\",\"actual_issue_amount\":847680000,\"coupon_rate_pct\":2.9,\"term_years\":7,\"interest_start_date\":\"2026-10-27\"}",
+        "elapsed_ms": 388,
+        "finish": "stop",
+        "input": 241,
+        "input_bound": 3133,
+        "model": "deepseek-flash",
+        "n": 9,
+        "output": 46,
+        "reserve": 7802,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "3c66675e496b70f97f88a57d545db9e222c6f7dac41e181874887d2a86dc7f96",
+        "cached": 0,
+        "content": "{\"issuer\":\"微榆样本实业有限公司\",\"actual_issue_amount\":777560000,\"coupon_rate_pct\":3.82,\"term_years\":3,\"interest_start_date\":\"2026-01-02\"}",
+        "elapsed_ms": 382,
+        "finish": "stop",
+        "input": 242,
+        "input_bound": 3121,
+        "model": "deepseek-flash",
+        "n": 10,
+        "output": 46,
+        "reserve": 7778,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "04732e697993a9251816e5a078ea87af4e79ef8e732fb0880a83da0af0a9099c",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷州样本实业有限公司\",\"actual_issue_amount\":669760000,\"coupon_rate_pct\":2.0,\"term_years\":2,\"interest_start_date\":\"2026-03-11\"}",
+        "elapsed_ms": 391,
+        "finish": "stop",
+        "input": 250,
+        "input_bound": 3162,
+        "model": "deepseek-flash",
+        "n": 11,
+        "output": 46,
+        "reserve": 7860,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "4be613d1c855a557f1d53a82d2642b48cfa62cdb0addeaedd9b5cee10af55d76",
+        "cached": 0,
+        "content": "{\"issuer\":\"浔湖样本实业有限公司\",\"actual_issue_amount\":459370000,\"coupon_rate_pct\":3.35,\"term_years\":null,\"interest_start_date\":\"2026-03-11\"}",
+        "elapsed_ms": 377,
+        "finish": "stop",
+        "input": 233,
+        "input_bound": 3111,
+        "model": "deepseek-flash",
+        "n": 12,
+        "output": 47,
+        "reserve": 7758,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "ad6df96660e539a739fabb999ec86a9af2208c2ad54e1171fa8988e908180080",
+        "cached": 0,
+        "content": "{\"issuer\":\"浔源样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":3,\"interest_start_date\":null}",
+        "elapsed_ms": 380,
+        "finish": "stop",
+        "input": 235,
+        "input_bound": 3112,
+        "model": "deepseek-flash",
+        "n": 13,
+        "output": 38,
+        "reserve": 7760,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "75c1e3f7cddbd1b8c273e91f88f8dff50f7f41bdefb17ce037e0d4b25e38ba60",
+        "cached": 0,
+        "content": "{\"issuer\":\"柳峦样本实业有限公司\",\"actual_issue_amount\":372420000,\"coupon_rate_pct\":2.65,\"term_years\":7,\"interest_start_date\":\"2026-07-11\"}",
+        "elapsed_ms": 298,
+        "finish": "stop",
+        "input": 247,
+        "input_bound": 3143,
+        "model": "deepseek-flash",
+        "n": 14,
+        "output": 46,
+        "reserve": 7822,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "8a7ef117dc7df6b5baa8c676ea6879845d6b2f45780d867b80dcbbd4a8df3fd9",
+        "cached": 0,
+        "content": "{\"issuer\":\"浔峦样本实业有限公司\",\"actual_issue_amount\":844850000,\"coupon_rate_pct\":1.93,\"term_years\":2,\"interest_start_date\":\"2026-11-08\"}",
+        "elapsed_ms": 413,
+        "finish": "stop",
+        "input": 240,
+        "input_bound": 3096,
+        "model": "deepseek-flash",
+        "n": 15,
+        "output": 47,
+        "reserve": 7728,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "a63c01a2fa05bdfe689fe8ec8a686a389eb8a82ac1862bee366c354196f0043c",
+        "cached": 0,
+        "content": "{\"issuer\":\"洛源样本实业有限公司\",\"actual_issue_amount\":802990000,\"coupon_rate_pct\":1.81,\"term_years\":7,\"interest_start_date\":\"2026-12-27\"}",
+        "elapsed_ms": 414,
+        "finish": "stop",
+        "input": 244,
+        "input_bound": 3110,
+        "model": "deepseek-flash",
+        "n": 16,
+        "output": 46,
+        "reserve": 7756,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "c48f808ff7eb4981dd47b9da90b76f9dc128c20b5c3efc84bf61e93365940fb9",
+        "cached": 0,
+        "content": "{\"issuer\":\"微涧样本实业有限公司\",\"actual_issue_amount\":558880000,\"coupon_rate_pct\":3.8,\"term_years\":null,\"interest_start_date\":\"2026-12-15\"}",
+        "elapsed_ms": 303,
+        "finish": "stop",
+        "input": 228,
+        "input_bound": 3079,
+        "model": "deepseek-flash",
+        "n": 17,
+        "output": 46,
+        "reserve": 7694,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "1739d759f3a9b57c0dd591eacdba4f0ff20fd84139a24d596614b5d45c0d351e",
+        "cached": 0,
+        "content": "{\"issuer\":\"微源样本实业有限公司\",\"actual_issue_amount\":594030000,\"coupon_rate_pct\":1.8,\"term_years\":5,\"interest_start_date\":\"2026-11-22\"}",
+        "elapsed_ms": 413,
+        "finish": "stop",
+        "input": 250,
+        "input_bound": 3163,
+        "model": "deepseek-flash",
+        "n": 18,
+        "output": 46,
+        "reserve": 7862,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "dff1097feab57dd845da6620bee8293a42f45b86326aa9bf0cb943a8842bc6fb",
+        "cached": 0,
+        "content": "{\"issuer\":\"洛州样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":3,\"interest_start_date\":null}",
+        "elapsed_ms": 349,
+        "finish": "stop",
+        "input": 237,
+        "input_bound": 3117,
+        "model": "deepseek-flash",
+        "n": 19,
+        "output": 37,
+        "reserve": 7770,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "P0",
+        "body": "9a61d46e9280bc07f760a0fd6d2f1476cf61e661cf8c5c0fa8e9cd55642e1727",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷源样本实业有限公司\",\"actual_issue_amount\":800610000,\"coupon_rate_pct\":1.82,\"term_years\":5,\"interest_start_date\":\"2026-04-02\"}",
+        "elapsed_ms": 373,
+        "finish": "stop",
+        "input": 242,
+        "input_bound": 3121,
+        "model": "deepseek-flash",
+        "n": 20,
+        "output": 46,
+        "reserve": 7778,
+        "role": "g05_answer",
+        "stage": "D"
+      },
+      {
+        "arm": "frozen",
+        "body": "1c4e2cc2059b53a63e83dd261df9c155e41f6127b9e8da9af4239662fddc8e88",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴湖样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":null,\"interest_start_date\":null}",
+        "elapsed_ms": 262,
+        "finish": "stop",
+        "input": 227,
+        "input_bound": 3094,
+        "model": "deepseek-flash",
+        "n": 21,
+        "output": 37,
+        "reserve": 7724,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "8a3f73f538c6448c92e5467757fd03c7cfce12923b687a470dd73d751fd6c9cb",
+        "cached": 0,
+        "content": "{\"issuer\":\"穗涧样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":2,\"interest_start_date\":null}",
+        "elapsed_ms": 492,
+        "finish": "stop",
+        "input": 244,
+        "input_bound": 3140,
+        "model": "deepseek-flash",
+        "n": 22,
+        "output": 37,
+        "reserve": 7816,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "da79ab6d3fb99f4f57c55fe5e52765114cf84fdfadc80c0567aa5d55072d3bfc",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷岭样本实业有限公司\",\"actual_issue_amount\":491540000,\"coupon_rate_pct\":2.65,\"term_years\":5,\"interest_start_date\":\"2026-04-21\"}",
+        "elapsed_ms": 304,
+        "finish": "stop",
+        "input": 243,
+        "input_bound": 3143,
+        "model": "deepseek-flash",
+        "n": 23,
+        "output": 46,
+        "reserve": 7822,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "b7f0ab219bcbd08470641b0b5627b406a828f4fa10c927ab7651afe7a98bf2f3",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴榆样本实业有限公司\",\"actual_issue_amount\":627390000,\"coupon_rate_pct\":3.07,\"term_years\":5,\"interest_start_date\":\"2026-08-16\"}",
+        "elapsed_ms": 318,
+        "finish": "stop",
+        "input": 239,
+        "input_bound": 3122,
+        "model": "deepseek-flash",
+        "n": 24,
+        "output": 46,
+        "reserve": 7780,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "e0527cd37697267414008343d963cc8c3396745cbccaae2cfd615232f3f9939d",
+        "cached": 0,
+        "content": "{\"issuer\":\"浔泽样本实业有限公司\",\"actual_issue_amount\":617820000,\"coupon_rate_pct\":3.41,\"term_years\":2,\"interest_start_date\":\"2026-07-16\"}",
+        "elapsed_ms": 434,
+        "finish": "stop",
+        "input": 245,
+        "input_bound": 3111,
+        "model": "deepseek-flash",
+        "n": 25,
+        "output": 47,
+        "reserve": 7758,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "f256003f723540a82e8ee5d21dd5f0479027e066adebf43525aac79a307cbda2",
+        "cached": 0,
+        "content": "{\"issuer\":\"洛岭样本实业有限公司\",\"actual_issue_amount\":153720000,\"coupon_rate_pct\":2.59,\"term_years\":null,\"interest_start_date\":\"2026-01-15\"}",
+        "elapsed_ms": 303,
+        "finish": "stop",
+        "input": 231,
+        "input_bound": 3103,
+        "model": "deepseek-flash",
+        "n": 26,
+        "output": 46,
+        "reserve": 7742,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "c5e1c00398f3c57ce7e5323af60912c961ed2ed007ce236227150089f9b18dbe",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴岚源样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":2,\"interest_start_date\":null}",
+        "elapsed_ms": 306,
+        "finish": "stop",
+        "input": 245,
+        "input_bound": 3141,
+        "model": "deepseek-flash",
+        "n": 27,
+        "output": 38,
+        "reserve": 7818,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "bb2af93af295f3a3eeb017aee27ffc370b8976eac81dddb70e6de13155d53d1f",
+        "cached": 0,
+        "content": "{\"issuer\":\"柏源样本实业有限公司\",\"actual_issue_amount\":null,\"coupon_rate_pct\":null,\"term_years\":null,\"interest_start_date\":null}",
+        "elapsed_ms": 330,
+        "finish": "stop",
+        "input": 227,
+        "input_bound": 3094,
+        "model": "deepseek-flash",
+        "n": 28,
+        "output": 37,
+        "reserve": 7724,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "ac21b9ea2898ba7622f12f5423e658968cda93a7f648230bd41f698d9db3b8dd",
+        "cached": 0,
+        "content": "{\"issuer\":\"柏榆样本实业有限公司\",\"actual_issue_amount\":489840000,\"coupon_rate_pct\":2.71,\"term_years\":null,\"interest_start_date\":\"2026-05-18\"}",
+        "elapsed_ms": 343,
+        "finish": "stop",
+        "input": 236,
+        "input_bound": 3108,
+        "model": "deepseek-flash",
+        "n": 29,
+        "output": 46,
+        "reserve": 7752,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "7409fc20ba048401344ac4bd983d7b09bd5f27418aa3c4e7a5bdf4970931af69",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷湖样本实业有限公司\",\"actual_issue_amount\":908090000,\"coupon_rate_pct\":2.38,\"term_years\":7,\"interest_start_date\":\"2026-11-23\"}",
+        "elapsed_ms": 320,
+        "finish": "stop",
+        "input": 249,
+        "input_bound": 3154,
+        "model": "deepseek-flash",
+        "n": 30,
+        "output": 46,
+        "reserve": 7844,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "92430688e4245c540912876ffb886090a0335209300e4a4e616befa46167b82b",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴源样本实业有限公司\",\"actual_issue_amount\":192840000,\"coupon_rate_pct\":2.12,\"term_years\":7,\"interest_start_date\":\"2026-09-16\"}",
+        "elapsed_ms": 315,
+        "finish": "stop",
+        "input": 244,
+        "input_bound": 3111,
+        "model": "deepseek-flash",
+        "n": 31,
+        "output": 46,
+        "reserve": 7758,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "c3fc77dbe21023dc3bb281567de6f098602692b6acbce8054ee331521aef87e4",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴岚川样本实业有限公司\",\"actual_issue_amount\":389120000,\"coupon_rate_pct\":2.46,\"term_years\":7,\"interest_start_date\":\"2026-05-08\"}",
+        "elapsed_ms": 300,
+        "finish": "stop",
+        "input": 240,
+        "input_bound": 3124,
+        "model": "deepseek-flash",
+        "n": 32,
+        "output": 47,
+        "reserve": 7784,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "011ca614fe6fded2a026d5414399fae4d35120cb8f8c89eb21f91d23a124e438",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷川样本实业有限公司\",\"actual_issue_amount\":574640000,\"coupon_rate_pct\":2.45,\"term_years\":2,\"interest_start_date\":\"2026-03-10\"}",
+        "elapsed_ms": 341,
+        "finish": "stop",
+        "input": 239,
+        "input_bound": 3115,
+        "model": "deepseek-flash",
+        "n": 33,
+        "output": 46,
+        "reserve": 7766,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "7b2fa3d1b678fe3c3fc7fce2f28c53dfb55a00300aab62cba91b175a785908c3",
+        "cached": 0,
+        "content": "{\"issuer\":\"浔岭样本实业有限公司\",\"actual_issue_amount\":309680000,\"coupon_rate_pct\":1.91,\"term_years\":2,\"interest_start_date\":\"2026-08-02\"}",
+        "elapsed_ms": 339,
+        "finish": "stop",
+        "input": 244,
+        "input_bound": 3142,
+        "model": "deepseek-flash",
+        "n": 34,
+        "output": 47,
+        "reserve": 7820,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "4b618373c3eb5e3b304a753604d983207a4c1269f9bf2e996e1ddf1d6a0f85b1",
+        "cached": 0,
+        "content": "{\"issuer\":\"柳州样本实业有限公司\",\"actual_issue_amount\":518790000,\"coupon_rate_pct\":3.74,\"term_years\":null,\"interest_start_date\":\"2026-12-27\"}",
+        "elapsed_ms": 358,
+        "finish": "stop",
+        "input": 230,
+        "input_bound": 3104,
+        "model": "deepseek-flash",
+        "n": 35,
+        "output": 45,
+        "reserve": 7744,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "be03aa4de988332570030f2aa2631cdcccd9dbf50df2594fdec3efe10596d6c4",
+        "cached": 0,
+        "content": "{\"issuer\":\"洛轩样本实业有限公司\",\"actual_issue_amount\":834220000,\"coupon_rate_pct\":3.14,\"term_years\":7,\"interest_start_date\":\"2026-02-17\"}",
+        "elapsed_ms": 353,
+        "finish": "stop",
+        "input": 249,
+        "input_bound": 3153,
+        "model": "deepseek-flash",
+        "n": 36,
+        "output": 46,
+        "reserve": 7842,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "8db8ca4def60dfcdad3e38fda197d3e3ca1ccf4a30da341e9664ccd761934a3b",
+        "cached": 0,
+        "content": "{\"issuer\":\"谷峦样本实业有限公司\",\"actual_issue_amount\":432380000,\"coupon_rate_pct\":3.18,\"term_years\":2,\"interest_start_date\":\"2026-01-26\"}",
+        "elapsed_ms": 493,
+        "finish": "stop",
+        "input": 239,
+        "input_bound": 3115,
+        "model": "deepseek-flash",
+        "n": 37,
+        "output": 46,
+        "reserve": 7766,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "b03924fb9a608c6741d33d3727305e6ff785c40dc3974280266e76a7888cbce7",
+        "cached": 0,
+        "content": "{\"issuer\":\"柳川样本实业有限公司\",\"actual_issue_amount\":797120000,\"coupon_rate_pct\":2.65,\"term_years\":3,\"interest_start_date\":\"2026-03-21\"}",
+        "elapsed_ms": 352,
+        "finish": "stop",
+        "input": 240,
+        "input_bound": 3146,
+        "model": "deepseek-flash",
+        "n": 38,
+        "output": 46,
+        "reserve": 7828,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "6e413d9729abc897621cb26c427100b3ae1a779d522d281baa062ff70fd0030e",
+        "cached": 0,
+        "content": "{\"issuer\":\"晴岚涧样本实业有限公司\",\"actual_issue_amount\":682460000,\"coupon_rate_pct\":2.69,\"term_years\":null,\"interest_start_date\":\"2026-09-06\"}",
+        "elapsed_ms": 459,
+        "finish": "stop",
+        "input": 237,
+        "input_bound": 3110,
+        "model": "deepseek-flash",
+        "n": 39,
+        "output": 47,
+        "reserve": 7756,
+        "role": "g05_answer",
+        "stage": "V"
+      },
+      {
+        "arm": "frozen",
+        "body": "48e38a62a8a0ff26d510bffd849a1b08901f786eb4e22fd245edc44a660d70d7",
+        "cached": 0,
+        "content": "{\"issuer\":\"微泽样本实业有限公司\",\"actual_issue_amount\":147390000,\"coupon_rate_pct\":2.29,\"term_years\":2,\"interest_start_date\":\"2026-11-15\"}",
+        "elapsed_ms": 380,
+        "finish": "stop",
+        "input": 241,
+        "input_bound": 3148,
+        "model": "deepseek-flash",
+        "n": 40,
+        "output": 46,
+        "reserve": 7832,
+        "role": "g05_answer",
+        "stage": "V"
+      }
+    ]
+  },
+  "seals": {
+    "pilot": "b4154def78d9f9aba2f59b2b8b31760149af012d887966ec568b72311eb2de51",
+    "search": "af2e343b49b955d4cd94376a081efe746bcf1d4b7d1de1f4e7a5c32067467cbe"
+  },
+  "elapsed_ms_sum": 19104,
+  "median_ms": 380.0
+}

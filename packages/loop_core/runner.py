@@ -4,6 +4,8 @@ Wires together: DB, Adapter, reflective optimizer, LLM Client, Evaluator.
 This is the main execution engine that the Celery task calls.
 """
 
+import asyncio
+import difflib
 import inspect
 import json
 import logging
@@ -11,6 +13,7 @@ import math
 import os
 from collections.abc import Callable
 from datetime import datetime
+from threading import Lock
 
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -33,11 +36,15 @@ from apps.api.app.models import (
     Report,
     Run,
     RunPhase,
+    TaskStatus,
     TestCase,
     Trace,
 )
 from packages.adapters.errors import ADAPTER_REQUEST_ERRORS
 from packages.adapters.protocol import AdapterRequest, AdapterResponse
+from packages.evaluation.comparison import EvaluationResult, TrialKey, fingerprint
+from packages.evaluation.iteration_grading import load_grader
+from packages.evaluation.iteration_grading import observation as score_observation
 from packages.evaluation.judge import RegressionChecker
 from packages.evaluation.metrics import (
     EvaluationConfig,
@@ -48,26 +55,48 @@ from packages.evaluation.metrics import MetricDirection as EvalMetricDirection
 from packages.evaluation.splits import (
     FrozenDatasetSplit,
     cases_for_ids,
+    compute_dataset_hash,
     create_frozen_split,
     validate_frozen_split,
 )
 from packages.gepa_optimizer.pareto import CandidateScore, ParetoSelector
-from packages.loop_core.budget import BudgetConfig, BudgetTracker
+from packages.loop_core.budget import (
+    BudgetConfig,
+    BudgetTracker,
+    ResourceBudgetExhausted,
+    paired_acceptance_calls,
+)
 from packages.loop_core.controller import RunController
-from packages.loop_core.llm_client import LLMClient, LLMConfig
+from packages.loop_core.fixed import evaluate_fixed
+from packages.loop_core.llm_client import LLMClient, LLMConfig, LLMUsageError
 from packages.loop_core.progress import emitter
 from packages.loop_core.runtime_secrets import resolve_model_api_key
 from packages.loop_core.state_machine import StopReason
+from packages.optimizers import GEPA_VERSION, SKILLOPT_VERSION, OptimizerPlan
+from packages.optimizers.acceptance import frozen_identity
+from packages.optimizers.official_gepa import BATCH_PROTOCOL
+from packages.optimizers.skillopt_bridge import run_skillopt
+from packages.optimizers.skillopt_probes import fingerprint as question_fingerprint
+from packages.optimizers.skillopt_review import field_checks
+from packages.optimizers.skillopt_site_report import locked_panel, site_assessment
+from packages.optimizers.web import assessed_attempts, run_official
 
 logger = logging.getLogger(__name__)
 
 
-class ResourceBudgetExhausted(RuntimeError):
-    """Raised before starting another external call after a resource limit."""
-
-    def __init__(self, reason: str):
-        self.reason = reason
-        super().__init__(f"Resource budget exhausted: {reason}")
+def _case_partition(run, case_id):
+    """Never infer that a case may be reflected on from the presence of an answer."""
+    if run is not None and run.phase == RunPhase.REPORTING:
+        return "locked_test"
+    config = getattr(run, "run_config", None) or {}
+    split = config.get("dataset_split") or {}
+    if config.get("run_mode") in {"evaluate", "compare"} or split.get("mode") == "fixed":
+        return "execution"
+    if case_id in split.get("locked_test_ids", ()):
+        return "locked_test"
+    if split.get("mode") != "demo" and case_id in split.get("validation_ids", ()):
+        return "validation"
+    return "development" if case_id in split.get("train_ids", ()) else "execution"
 
 
 class LoopRunner:
@@ -115,6 +144,29 @@ class LoopRunner:
         adapter = None
         llm_client = None
         budget = None
+        locked_questions: dict[str, str] = {}
+        dispatched: set[str] = set()
+        dispatch_lock = Lock()
+        closed = False
+
+        def record_dispatch(question):
+            # Cancelling an asyncio.to_thread await cannot stop the transport.
+            # Either mark the dispatch before settlement or prevent the send.
+            with dispatch_lock:
+                if closed:
+                    raise RuntimeError("迭代已结束")
+                if locked_questions:
+                    dispatched.add(locked_questions[question])
+
+        def settle(run):
+            nonlocal closed
+            if (run.run_config or {}).get("business_iteration"):
+                from apps.api.app.iteration_inputs import settle_holdout
+
+                with dispatch_lock:
+                    closed = True
+                settle_holdout(db, run, dispatched)
+
         try:
             run = db.query(Run).filter(Run.id == run_id).first()
             if not run:
@@ -122,6 +174,16 @@ class LoopRunner:
 
             task = db.query(OptimizationTask).filter(OptimizationTask.id == run.task_id).first()
             project = db.query(Project).filter(Project.id == task.project_id).first()
+            business = run.run_config.get("business_iteration")
+            if business and "api" in business:
+                if business["project_id"] != project.id:
+                    raise ValueError("迭代来源项目不匹配")
+                # Existing workspaces may contain offline, Agent and text tasks.
+                # A run-scoped target must not change any other task's adapter.
+                project = Project(
+                    id=project.id, name=project.name, adapter_type="llm_classifier",
+                    adapter_config={"full_output": True},
+                )
 
             logger.info("Starting run %s: %s (type=%s)", run_id, task.name, task.artifact_type.value)
 
@@ -130,6 +192,8 @@ class LoopRunner:
 
             # Update run state
             run.phase = RunPhase.VALIDATING
+            if run.run_config.get("run_mode"):
+                task.status = TaskStatus.RUNNING
             if not resume_from_checkpoint or run.started_at is None:
                 run.started_at = datetime.now()
             run.completed_at = None
@@ -155,8 +219,59 @@ class LoopRunner:
                 raise ValueError(
                     f"Test case weights must be finite and greater than zero: {invalid_weight_ids}"
                 )
+            fixed = run.run_config.get("run_mode") in {"evaluate", "compare"}
+            replay = project.adapter_type == "replay"
+            grader = load_grader(run.run_config["grader"]) if run.run_config.get("grader") else None
+            plan = None
+            if run.run_config.get("optimizer") is not None:
+                options = dict(run.run_config["optimizer"])
+                if options.get("engine") == "skillopt":
+                    # Existing stored jobs predate the explicit protocol marker.
+                    options.setdefault("skillopt_profile", "legacy")
+                plan = OptimizerPlan.model_validate(options)
+                plan.validate_task(
+                    run.run_config.get("run_mode"), task.artifact_type.value, project.adapter_type,
+                    grader, len(test_cases),
+                )
+            engine = plan.engine if plan else "legacy"
+            skillopt = engine == "skillopt"
+            official = engine in {"gepa", "skillopt"}
+            engine_version = SKILLOPT_VERSION if skillopt else GEPA_VERSION
+            if official and resume_from_checkpoint:
+                raise ValueError("官方优化器暂不支持从旧版检查点恢复")
+            if fixed and not grader:
+                raise ValueError("固定版本评测需要预先指定评分方式")
+            if replay and (not fixed or grader.kind == "judge"):
+                raise ValueError("本地回放禁止模型调用")
+            if grader:
+                for case in test_cases:
+                    grader.reference(case.expected_answer or "")
             split = self._load_or_create_dataset_split(db, run, test_cases)
+            snapshot = task.config_snapshot or {}
+            if snapshot.get("explicit_partitions"):
+                # Before single-run manifests, only SkillOpt could use immediate
+                # acceptance with this split. Never open an old study by accident.
+                deferred_on_creation = snapshot.get("defer_locked", not skillopt)
+                if (split.strategy != "explicit_family_v1" or not plan
+                        or plan.defer_locked != deferred_on_creation
+                        or (deferred_on_creation and not plan.acceptance_budget)):
+                    raise ValueError("原始分区、验收方式或统一验收预算与任务不一致")
+            if fixed != (split.mode == "fixed"):
+                raise ValueError("任务模式与冻结题单不一致")
+            if plan and (split.mode != "separated" or any(c.weight != 1 for c in test_cases)):
+                raise ValueError("优化器对照需要等权且独立划分的题目")
             train_cases = cases_for_ids(test_cases, split.train_ids)
+            review = plan.training_review if plan else None
+            if (task.config_snapshot or {}).get("training_review_fingerprint") != (
+                review.fingerprint if review else None
+            ):
+                raise ValueError("开发题复核配置与创建任务时不一致")
+            if review:
+                if split.strategy != "explicit_family_v1":
+                    raise ValueError("开发题复核仅支持明确分区")
+                # The original split stays intact for audit and cohort matching. Both
+                # search engines receive only reviewed cases, including on resume.
+                train_cases = review.eligible(train_cases)
             validation_cases = cases_for_ids(test_cases, split.validation_ids)
             locked_test_cases = cases_for_ids(test_cases, split.locked_test_ids)
             optimization_cases = self._unique_cases(train_cases + validation_cases)
@@ -185,30 +300,36 @@ class LoopRunner:
                 "validating",
             )
 
-            # Load LLM config first (needed by both optimizer and classifier adapter)
-            llm_config = self._load_llm_config(run.run_config)
-            test_llm_config = self._load_test_llm_config(run.run_config)
-
-            # 详细日志回调：把每次 LLM 调用的请求/返回写入 run_logs（UI 控制台可见）
             def _llm_log(msg: str) -> None:
-                self._log(db, run_id, msg, "llm")
+                if run.phase != RunPhase.REPORTING:
+                    self._log(db, run_id, msg, "llm")
 
-            # 被测分类器用「测试模型」，反思/改写/评判用「优化模型」
-            adapter = self._create_adapter(project, test_llm_config, log=_llm_log)
-            capability_ok, capability_error = self._ensure_skills_capability(adapter, task)
-            if not capability_ok:
-                raise ValueError(capability_error)
-            capability_ok, capability_error = self._ensure_metric_capabilities(
-                adapter, eval_config, run.run_config
-            )
-            if not capability_ok:
-                raise ValueError(capability_error)
-
-            # Create the LLM client used by reflection, mutation, and judging.
-            if self.llm_client_factory:
-                llm_client = self.llm_client_factory(llm_config, _llm_log)
-            else:
-                llm_client = LLMClient(llm_config, log=_llm_log)
+            # Replay reads only the saved outputs. Local fixed graders never create a judge.
+            if not replay:
+                target_config = (
+                    self._load_test_llm_config(run.run_config, on_dispatch=record_dispatch)
+                    if business
+                    else self._load_test_llm_config(run.run_config)
+                )
+                adapter = self._create_adapter(project, target_config, log=_llm_log)
+                capability_ok, capability_error = self._ensure_skills_capability(adapter, task)
+                if not capability_ok:
+                    raise ValueError(capability_error)
+                capability_ok, capability_error = self._ensure_metric_capabilities(
+                    adapter, eval_config, run.run_config
+                )
+                if not capability_ok:
+                    raise ValueError(capability_error)
+            if not fixed or grader.kind == "judge":
+                llm_config = (
+                    self._load_llm_config(run.run_config, on_dispatch=record_dispatch)
+                    if business
+                    else self._load_llm_config(run.run_config)
+                )
+                if self.llm_client_factory:
+                    llm_client = self.llm_client_factory(llm_config, _llm_log)
+                else:
+                    llm_client = LLMClient(llm_config, log=_llm_log)
 
             # Load starting artifact version
             start_version = self._load_start_version(db, run)
@@ -223,7 +344,29 @@ class LoopRunner:
                 max_tokens=run.run_config.get("max_tokens"),
                 max_seconds=run.run_config.get("max_seconds"),
                 max_candidates_per_round=run.run_config.get("max_candidates_per_round", 8),
+                max_target_calls=plan.max_target_calls if plan else None,
+                max_optimizer_calls=plan.max_optimizer_calls if plan else None,
             ))
+            reserve = (business or {}).get("acceptance_target_calls")
+            if reserve is not None:
+                if reserve != paired_acceptance_calls(len(locked_test_cases)):
+                    raise ValueError("验收预留次数与冻结题单不一致")
+                budget.reserve_targets(reserve)
+            require_usage = self._requires_usage(eval_config, run.run_config)
+            if isinstance(llm_client, LLMClient):
+                llm_client.before_retry = lambda tag: budget.record_call(tag, retry=True)
+                llm_client.require_usage = require_usage
+                llm_client.remaining_tokens = budget.remaining_tokens
+            if isinstance(getattr(adapter, "llm", None), LLMClient):
+                adapter.llm.before_retry = lambda tag: budget.record_call("target", retry=True)
+                adapter.llm.require_usage = require_usage
+                adapter.llm.remaining_tokens = budget.remaining_tokens
+            if fixed:
+                return await evaluate_fixed(
+                    self, db, run, adapter, llm_client, start_version, validation_cases,
+                    eval_config, metric_definitions, budget,
+                )
+
             regression_threshold = float(
                 run.run_config.get("regression_threshold", 0.95)
             )
@@ -254,9 +397,51 @@ class LoopRunner:
             )
             if max_rounds_without_improvement <= 0:
                 raise ValueError("max_rounds_without_improvement must be greater than zero")
-            require_usage = self._requires_usage(eval_config, run.run_config)
-
-            if resume_from_checkpoint:
+            optimizer_trace = {}
+            if official:
+                search = run_skillopt if skillopt else run_official
+                label = f"SkillOpt {engine_version}" if skillopt else f"GEPA {engine_version} · {plan.selection}"
+                self._log(db, run_id, f"官方 {label}", "optimizer")
+                outcome = await search(
+                    self,
+                    db,
+                    run,
+                    plan,
+                    adapter,
+                    llm_client,
+                    start_version,
+                    train_cases,
+                    validation_cases,
+                    eval_config,
+                    metric_definitions,
+                    budget,
+                    **(
+                        {"reserved_fingerprints": {question_fingerprint(c.question) for c in locked_test_cases}}
+                        if skillopt and plan.mixed_case_count else {}
+                    ),
+                    regression={
+                        "regression_threshold": regression_threshold,
+                        "metric_tolerances": regression_metric_tolerances,
+                        "absolute_tolerances": regression_absolute_tolerances,
+                    },
+                    minimum_improvement=minimum_improvement,
+                    require_usage=require_usage,
+                )
+                baseline_validation_scores = outcome.baseline
+                metric_references = MetricCalculator.freeze_references(outcome.baseline, eval_config.metrics)
+                MetricCalculator.compute_utilities(outcome.baseline, eval_config.metrics, metric_references)
+                baseline_score = MetricCalculator.compute_composite(
+                    outcome.baseline, eval_config.metrics
+                )[0]
+                all_candidates = outcome.candidates
+                best_candidate = outcome.selected
+                best_score = best_candidate.composite_score if best_candidate else baseline_score
+                optimizer_trace = outcome.trace
+                run.run_config = {
+                    **run.run_config, "metric_references": metric_references, "evaluation_mode": split.mode,
+                }
+                start_round = run.max_rounds + 1  # Upstream owns the loop. Share the outer gate and report.
+            elif resume_from_checkpoint:
                 checkpoint = controller.load_latest_checkpoint()
                 if checkpoint is None:
                     raise ValueError("No checkpoint is available for this run")
@@ -431,13 +616,19 @@ class LoopRunner:
                 )
                 start_round = 1
 
-            # ── Main Loop ──
+            # ── Legacy search only ──
             for round_num in range(start_round, run.max_rounds + 1):
                 if budget.is_exhausted():
                     logger.info("Budget exhausted at round %d", round_num)
                     run.stop_reason = f"budget_exhausted:{budget.reason}"
                     break
 
+                if plan:
+                    count = len(self._pick_mutation_strategies(run.run_config))
+                    limit = budget.batch_limit(count * len(optimization_cases), 1 + count)
+                    if limit:
+                        run.stop_reason = f"budget_exhausted:{limit}"
+                        break
                 run.current_round = round_num
                 logger.info("=== Round %d / %d ===", round_num, run.max_rounds)
                 self._log(db, run_id, f"开始第 {round_num} 轮（共 {run.max_rounds} 轮）", "round_start")
@@ -464,6 +655,8 @@ class LoopRunner:
                 ):
                     run.stop_reason = "user_paused"
                     run.phase = RunPhase.PAUSED
+                    if run.run_config.get("run_mode"):
+                        task.status = TaskStatus.PAUSED
                     run.tokens_consumed = budget.state.tokens_used
                     run.elapsed_seconds = budget.elapsed_seconds
                     db.commit()
@@ -502,6 +695,8 @@ class LoopRunner:
                 logger.info("Phase: REFLECTING")
                 self._log(db, run_id, f"反思式优化中：分析 {len(failures)} 个失败案例...", "reflecting")
 
+                if failures:
+                    budget.record_call("reflect")
                 reflection_resp = await llm_client.reflect(
                     current_version.content,
                     task.optimization_goal or "",
@@ -560,6 +755,7 @@ class LoopRunner:
                     if not budget.can_generate_candidate():
                         break
 
+                    budget.record_call("mutate")
                     mutate_resp = await llm_client.mutate(
                         current_version.content,
                         task.optimization_goal or "",
@@ -734,7 +930,7 @@ class LoopRunner:
                 logger.info("Phase: REGRESSION")
 
                 baseline_case_scores = self._raw_scores_by_case(
-                    baseline_scores, regression_metric_names
+                    baseline_validation_scores if plan else baseline_scores, regression_metric_names
                 )
                 metric_directions = {
                     metric.name: metric.direction
@@ -745,10 +941,10 @@ class LoopRunner:
                     if not candidate.passed_constraints:
                         candidate.regression_passed = False
                         continue
-                    candidate_case_scores = self._raw_scores_by_case(
-                        candidate_results[candidate.id]["scored"],
-                        regression_metric_names,
-                    )
+                    candidate_scores = candidate_results[candidate.id]["scored"]
+                    if plan:
+                        candidate_scores = self._scores_for_cases(candidate_scores, validation_cases)
+                    candidate_case_scores = self._raw_scores_by_case(candidate_scores, regression_metric_names)
                     passed, violations = RegressionChecker.check_regression(
                         baseline_case_scores,
                         candidate_case_scores,
@@ -889,10 +1085,47 @@ class LoopRunner:
             locked_baseline_score = None
             locked_candidate_score = None
             locked_test_passed = None
+            locked_test_incomplete_reason = None
             locked_test_constraint_violations = []
             locked_test_regression_violations = []
-            if locked_test_cases:
+            deferred = bool(plan and plan.defer_locked)
+            frozen_id = best_candidate.id if best_candidate else None
+            locked_result = None
+
+            def usage_known(client):
+                return deferred or not isinstance(client, LLMClient) or client.total_usage.reported
+
+            site_skillopt = skillopt and optimizer_trace.get("profile") == "official_defaults"
+            if site_skillopt:
+                # Freeze training charges before either version sees a locked question.
+                training_cost = {
+                    "calls": dict(budget.state.calls),
+                    "retries_included": budget.state.retries,
+                    "total_tokens": budget.state.tokens_used
+                    if usage_known(llm_client) and usage_known(getattr(adapter, "llm", None))
+                    else None,
+                }
+            if skillopt and optimizer_trace.get("training_complete") is False:
+                best_candidate = None
+            if deferred:
+                # The frozen winner is for later comparison only, never a recommendation.
+                run.run_config = {**run.run_config, "cohort_batch_protocol": BATCH_PROTOCOL}
+                run.run_config = {
+                    **run.run_config,
+                    "frozen_search": frozen_identity(run, split, test_cases, start_version, best_candidate),
+                }
+                best_candidate = None
+            if reserve is not None:
+                budget.reserve_targets(0)
+            if locked_test_cases and not deferred and (not official or best_candidate is not None):
                 try:
+                    count = len(locked_test_cases)
+                    budget.require_batch(paired_acceptance_calls(count) if best_candidate else count)
+                    if business and "input_hashes" in business:
+                        locked_questions.update(
+                            (row.question, business["case_ids"][str(row.id)])
+                            for row in locked_test_cases
+                        )
                     locked_result = await self._evaluate_locked_test(
                         db=db,
                         run=run,
@@ -914,12 +1147,10 @@ class LoopRunner:
                 except ResourceBudgetExhausted as exc:
                     db.rollback()
                     run.stop_reason = f"budget_exhausted:{exc.reason}"
-                    locked_test_regression_violations = [
-                        f"locked test incomplete because {exc.reason} was exhausted"
-                    ]
-                    if best_candidate is not None:
-                        locked_test_passed = False
-                        best_candidate = None
+                    # Preserve the upstream winner as evidence. An interrupted
+                    # comparison supplies neither a verdict nor a regression.
+                    locked_test_incomplete_reason = run.stop_reason
+                    best_candidate = None
                     self._log(
                         db,
                         run_id,
@@ -930,6 +1161,10 @@ class LoopRunner:
                     locked_baseline_score = locked_result["baseline_score"]
                     locked_candidate_score = locked_result["candidate_score"]
                     locked_test_passed = locked_result["passed"]
+                    if "site_panels" in locked_result and not all(locked_result["site_panels"]):
+                        # Keep the gate decision, but do not display a failed execution
+                        # as an observed wrong answer in a paired comparison.
+                        locked_test_incomplete_reason = "incomplete_acceptance"
                     locked_test_constraint_violations = locked_result[
                         "constraint_violations"
                     ]
@@ -946,6 +1181,17 @@ class LoopRunner:
                         )
                         best_candidate = None
 
+            single_gepa = engine == "gepa" and not deferred
+            if single_gepa and best_candidate and not optimizer_trace["upstream_validation_risk_passed"]:
+                self._log(
+                    db, run_id, "GEPA 验证最佳稿未通过原站的验证风险检查，保留原稿。", "reporting",
+                )
+                best_candidate = None
+            if grader and best_candidate and (
+                not locked_test_cases or project.adapter_type in {"mock", "mock_skill"}
+            ):
+                # Demo evidence can illustrate the search, but cannot justify adoption.
+                best_candidate = None
             target_tokens = sum(
                 (execution.input_tokens or 0) + (execution.output_tokens or 0)
                 for execution in db.query(Execution).filter(Execution.run_id == run.id).all()
@@ -957,10 +1203,28 @@ class LoopRunner:
             optimizer_tokens = max(0, total_tokens - target_tokens)
             run.tokens_consumed = total_tokens
             run.elapsed_seconds = budget.elapsed_seconds
-            self._log(db, run_id, f"生成优化报告：{len(all_candidates)} 个候选，总 Token {total_tokens}", "reporting")
+            # Optional usage can be unavailable even on a successful response.
+            # Keep known charges on the non-nullable run counter. Never present
+            # an affected subtotal or the overall sum as a measured amount.
+            # Deferred GEPA cohorts have separate shared accounting at release.
+            target_known = usage_known(getattr(adapter, "llm", None))
+            optimizer_known = usage_known(llm_client)
+            usage_complete = target_known and optimizer_known
+            usage_status = {} if usage_complete else {"usage_complete": False, "known_tokens": total_tokens}
+            metered = {}
+            if usage_complete and business and "api" in business:
+                from apps.api.app.iteration_model import measured_usage
+
+                metered = measured_usage(
+                    business["api"], (getattr(adapter, "llm", None), llm_client), total_tokens
+                )
+            token_label = "总 Token" if usage_complete else "用量不完整，已知 Token"
+            self._log(db, run_id, f"生成优化报告：{len(all_candidates)} 个候选，{token_label} {total_tokens}", "reporting")
 
             recommended_score = best_score if best_candidate else baseline_score
             recommendation = "use_candidate" if best_candidate else "keep_baseline"
+            if deferred:
+                recommendation = "pending_acceptance"
             baseline_metric_summary = self._average_scores(
                 baseline_validation_scores,
                 eval_config.metrics,
@@ -997,11 +1261,19 @@ class LoopRunner:
                     }
                 )
             candidate_comparison = {
+                "search": optimizer_trace,
                 "candidates": [
                     {
                         "candidate_id": candidate.id,
                         "round": candidate.round_number,
                         "strategy": candidate.mutation_strategy,
+                        "parent_candidate_id": candidate.parent_candidate_id,
+                        "rejection_reason": (candidate.scores or {}).get("_rejection_reason"),
+                        "diff": "\n".join(difflib.unified_diff(
+                            (candidate.artifact_version.parent_version or start_version).content.split("\n"),
+                            candidate.artifact_version.content.split("\n"),
+                            fromfile="parent", tofile="candidate", lineterm="",
+                        )),
                         "composite_score": candidate.composite_score,
                         "raw_metrics": (candidate.scores or {}).get("_raw", {}),
                         "pareto_optimal": candidate.is_pareto_optimal,
@@ -1017,13 +1289,32 @@ class LoopRunner:
                     for candidate in all_candidates
                 ]
             }
+            if site_skillopt:
+                candidate_comparison["assessment"] = site_assessment(
+                    optimizer_trace, locked_result, len(locked_test_cases),
+                    training_cost, frozen_id, recommendation,
+                )
+            elif single_gepa and business:
+                candidate_comparison["search"] = {
+                    **optimizer_trace,
+                    "attempts": assessed_attempts(
+                        optimizer_trace,
+                        start_version,
+                        all_candidates,
+                        locked_result,
+                        len(locked_test_cases),
+                    ),
+                }
             report = Report(
                 run_id=run.id,
                 recommended_candidate_id=best_candidate.id if best_candidate else None,
                 summary=json.dumps({
+                    "run_mode": "optimize",
+                    "grader": run.run_config.get("grader"),
+                    "execution_source": project.adapter_type,
                     "baseline_score": baseline_score,
-                    "best_score": recommended_score,
-                    "improvement": recommended_score - baseline_score,
+                    "best_score": None if deferred else recommended_score,
+                    "improvement": None if deferred else recommended_score - baseline_score,
                     "total_rounds": run.current_round,
                     "total_candidates": len(all_candidates),
                     "recommendation": recommendation,
@@ -1034,13 +1325,26 @@ class LoopRunner:
                         "dataset split is deterministic; model output reproducibility "
                         "depends on provider seed support and model configuration"
                     ),
-                    "train_case_count": len(train_cases),
+                    "train_case_count": len(split.train_ids),
+                    **({"training_review": review.model_dump(),
+                        "eligible_train_case_count": len(train_cases)} if review else {}),
                     "validation_case_count": len(validation_cases),
                     "locked_test_case_count": len(locked_test_cases),
-                    "locked_partition_role": "one_shot_acceptance_gate",
+                    "optimizer_engine": engine,
+                    "optimizer_version": engine_version if official else "LoopRunner",
+                    "optimizer_selection": "validation_gate" if skillopt else plan.selection if official else "round_best",
+                    **({"reflection_mode": plan.reflection} if engine == "gepa" else {}),
+                    "optimizer_seed": (run.run_config.get("optimizer_seed") or 0) if official
+                                      else run.run_config.get("optimizer_seed"),
+                    "validation_winner_id": frozen_id,
+                    "validation_winner_score": best_score,
+                    **({"validation_risk_passed": optimizer_trace["upstream_validation_risk_passed"]}
+                       if single_gepa else {}),
+                    "locked_partition_role": "deferred" if deferred else "one_shot_acceptance_gate",
                     "locked_test_baseline_score": locked_baseline_score,
                     "locked_test_candidate_score": locked_candidate_score,
                     "locked_test_passed": locked_test_passed,
+                    "locked_test_incomplete_reason": locked_test_incomplete_reason,
                     "locked_test_constraint_violations": locked_test_constraint_violations,
                     "locked_test_regression_violations": locked_test_regression_violations,
                 }, ensure_ascii=False),
@@ -1050,18 +1354,26 @@ class LoopRunner:
                 },
                 candidate_comparison=candidate_comparison,
                 resource_consumption={
-                    "total_tokens": total_tokens,
-                    "target_model_tokens": target_tokens,
-                    "optimizer_and_judge_tokens": optimizer_tokens,
+                    "target_calls": budget.state.calls.get("target", 0),
+                    "optimizer_calls": sum(budget.state.calls.values()) - budget.state.calls.get("target", 0),
+                    "retries_included": budget.state.retries,
+                    **usage_status,
+                    **metered,
+                    "total_tokens": total_tokens if usage_complete else None,
+                    "target_model_tokens": target_tokens if target_known else None,
+                    "optimizer_and_judge_tokens": optimizer_tokens if optimizer_known else None,
                     "total_candidates": len(all_candidates),
                     "elapsed_seconds": budget.elapsed_seconds,
-                    "budget": budget.snapshot(),
+                    "budget": {**budget.snapshot(), **usage_status},
                 },
                 stop_reason_detail=run.stop_reason or "completed",
             )
             db.add(report)
 
             run.phase = RunPhase.COMPLETED
+            settle(run)
+            if run.run_config.get("run_mode"):
+                task.status = TaskStatus.COMPLETED
             run.completed_at = datetime.now()
             db.commit()
 
@@ -1086,10 +1398,17 @@ class LoopRunner:
                 "evaluation_mode": split.mode,
             }
 
-        except Exception as e:
+        except (Exception, asyncio.CancelledError) as e:
+            if isinstance(e, asyncio.CancelledError) and (
+                not business or run.phase == RunPhase.COMPLETED
+            ):
+                raise
             if isinstance(e, ResourceBudgetExhausted):
-                logger.exception("Run %d exhausted its budget before baseline completion", run_id)
-                reason = f"budget_exhausted:{e.reason}:baseline_incomplete"
+                logger.exception("Run %d exhausted its resource budget", run_id)
+                stage = "fixed_incomplete" if run.run_config.get("run_mode") in {"evaluate", "compare"} else "baseline_incomplete"
+                if not fixed and run.current_round:
+                    stage = "search_incomplete"
+                reason = f"budget_exhausted:{e.reason}:{stage}"
             else:
                 logger.exception("Run %d failed", run_id)
                 reason = (str(e) or type(e).__name__)[:200]
@@ -1098,10 +1417,21 @@ class LoopRunner:
                 run = db.query(Run).filter(Run.id == run_id).first()
                 if run:
                     run.phase = RunPhase.FAILED
+                    settle(run)
+                    if run.run_config.get("run_mode") and run.task:
+                        run.task.status = (
+                            TaskStatus.CANCELLED if isinstance(e, asyncio.CancelledError)
+                            else TaskStatus.FAILED
+                        )
                     run.stop_reason = reason
                     if budget is not None:
                         run.tokens_consumed = budget.state.tokens_used
                         run.elapsed_seconds = budget.elapsed_seconds
+                        failed_budget = budget.snapshot()
+                        if isinstance(e, LLMUsageError):
+                            # The recorded amount is only the known lower bound.
+                            failed_budget["usage_complete"] = False
+                        run.run_config = {**run.run_config, "failed_budget": failed_budget}
                     db.commit()
             except SQLAlchemyError as db_error:
                 logger.error("Could not record failure for run %d (%s)", run_id, type(db_error).__name__)
@@ -1119,6 +1449,11 @@ class LoopRunner:
         self, run_config: dict, artifact_type: str | None = None
     ) -> EvaluationConfig:
         """Load evaluation config from run snapshot or use defaults."""
+        if run_config.get("grader"):
+            from packages.evaluation.metrics import MetricConfig
+            return EvaluationConfig(metrics=[
+                MetricConfig("accuracy", EvalMetricDirection.HIGHER_BETTER, 1.0)
+            ])
         metrics_data = run_config.get("metrics")
         if metrics_data:
             from packages.evaluation.metrics import MetricConfig
@@ -1258,7 +1593,13 @@ class LoopRunner:
             return split
 
         split_seed = int(run_config.get("seed", run_config.get("split_seed", 0)) or 0)
-        split = create_frozen_split(test_cases, seed=split_seed)
+        if run_config.get("run_mode") in {"evaluate", "compare"}:
+            split = FrozenDatasetSplit(
+                train_ids=(), validation_ids=tuple(c.id for c in test_cases), locked_test_ids=(),
+                seed=split_seed, dataset_hash=compute_dataset_hash(test_cases), mode="fixed",
+            )
+        else:
+            split = create_frozen_split(test_cases, seed=split_seed)
         run_config["seed"] = split_seed
         run_config["dataset_split"] = split.to_dict()
         run.run_config = run_config
@@ -1391,6 +1732,7 @@ class LoopRunner:
                 weight=metric.weight,
                 is_hard_constraint=metric.is_hard_constraint,
                 threshold=metric.threshold,
+                config=run.run_config.get("grader") if metric.name == "accuracy" else None,
             )
             db.add(definition)
             db.flush()
@@ -1405,7 +1747,7 @@ class LoopRunner:
         if project.adapter_type == "llm_classifier":
             from packages.adapters.llm_classifier_adapter import LLMClassifierAdapter
             _cfg = llm_config or LLMConfig()
-            return LLMClassifierAdapter(_cfg, log=log)
+            return LLMClassifierAdapter(_cfg, log=log, full_output=(project.adapter_config or {}).get("full_output", False))
         if project.adapter_type == "mock_skill":
             from packages.adapters.mock_skill_adapter import MockSkillAdapter
             return MockSkillAdapter(
@@ -1441,8 +1783,14 @@ class LoopRunner:
             )
             return HttpAdapter(config)
 
-    def _load_llm_config(self, run_config: dict) -> LLMConfig:
+    def _load_llm_config(self, run_config: dict, *, on_dispatch=None) -> LLMConfig:
         """反思/改写 + 评判模型配置（保留 gepa_model 键以兼容旧数据）。"""
+        if "api" in run_config.get("business_iteration", {}):
+            from apps.api.app.iteration_model import workbench_model
+
+            return workbench_model(
+                self.db_session_factory, run_config["business_iteration"], on_dispatch=on_dispatch
+            )
         llm = run_config.get("gepa_model", {})
         return LLMConfig(
             provider=llm.get("provider", "openai"),
@@ -1455,10 +1803,18 @@ class LoopRunner:
             temperature=llm.get("temperature", 0.7),
             max_tokens=llm.get("max_tokens", 4096),
             seed=llm.get("seed", run_config.get("optimizer_seed")),
+            thinking_disabled=llm.get("thinking_disabled", False),
         )
 
-    def _load_test_llm_config(self, run_config: dict) -> LLMConfig:
+    def _load_test_llm_config(self, run_config: dict, *, on_dispatch=None) -> LLMConfig:
         """被测模型（跑 Prompt 的分类器）配置；未单独配置时回退到优化模型。"""
+        if "api" in run_config.get("business_iteration", {}):
+            from apps.api.app.iteration_model import workbench_model
+
+            return workbench_model(
+                self.db_session_factory, run_config["business_iteration"],
+                target=True, on_dispatch=on_dispatch,
+            )
         llm = run_config.get("test_model") or run_config.get("gepa_model", {})
         default_env = (
             "LOOPFORGE_TEST_MODEL_API_KEY"
@@ -1471,8 +1827,10 @@ class LoopRunner:
             api_base=llm.get("api_base", "https://api.openai.com/v1"),
             api_key=resolve_model_api_key(llm, default_env=default_env),
             temperature=llm.get("temperature", 0.7),
-            max_tokens=llm.get("max_tokens", 4096),
+            max_tokens=llm.get("output_limit", llm.get("max_tokens", 4096)),
             seed=llm.get("seed", run_config.get("target_seed")),
+            json_output=llm.get("json_output", False),
+            thinking_disabled=llm.get("thinking_disabled", False),
         )
 
     def _load_start_version(self, db: Session, run: Run) -> ArtifactVersion | None:
@@ -1614,19 +1972,27 @@ class LoopRunner:
         regression_absolute_tolerances: dict[str, float],
         regression_metric_names: set[str],
         require_usage: bool,
+        shared_baseline: list[Execution] | None = None,
     ) -> dict:
         """Evaluate the baseline and selected candidate on the held-out partition."""
 
-        baseline_executions = await self._execute_against_cases(
-            db,
-            run,
-            adapter,
-            start_version,
-            locked_test_cases,
-            label="锁定验收·基线",
-            budget=budget,
-            require_usage=require_usage,
-        )
+        if shared_baseline is None:
+            baseline_executions = await self._execute_against_cases(
+                db, run, adapter, start_version, locked_test_cases,
+                label="锁定验收·基线", budget=budget, require_usage=require_usage,
+            )
+        else:
+            # The cohort has already verified identical ordered questions and keys.
+            # Replay A for local review without charging its usage to C and D again.
+            baseline_executions = [
+                Execution(
+                    run_id=run.id, artifact_version_id=start_version.id, test_case_id=case.id,
+                    answer=source.answer, is_error=source.is_error, error_message=source.error_message,
+                )
+                for source, case in zip(shared_baseline, locked_test_cases, strict=True)
+            ]
+            db.add_all(baseline_executions)
+            db.flush()
         baseline_scored = await self._score_executions(
             db,
             baseline_executions,
@@ -1644,6 +2010,8 @@ class LoopRunner:
         ).get(0, 0.0)
         result = {
             "baseline_score": baseline_score,
+            "baseline_executions": baseline_executions,
+            "baseline_outcomes": self._locked_outcomes(baseline_executions, baseline_scored),
             "candidate_score": None,
             "passed": None,
             "constraint_violations": [],
@@ -1705,9 +2073,46 @@ class LoopRunner:
             absolute_tolerances=regression_absolute_tolerances,
         )
         composite_passed = candidate_score + 1e-9 >= baseline_score
+        if run.run_config.get("grader"):
+            if any(e.is_error for e in baseline_executions):
+                constraint_violations.append("锁定验收的基线执行不完整")
+                constraints_passed = False
+            # Apply the same business checks to single-run delivery, after the
+            # upstream winner is frozen. Keep deferred cohort scoring unchanged.
+            optimizer = run.run_config.get("optimizer") or {}
+            if optimizer.get("engine") == "skillopt" or (
+                optimizer.get("engine") == "gepa" and not optimizer.get("defer_locked")
+            ):
+                grader = load_grader(run.run_config["grader"])
+                original = field_checks(grader, locked_test_cases, baseline_executions)
+                candidate = field_checks(grader, locked_test_cases, candidate_executions)
+                if optimizer.get("skillopt_profile") == "official_defaults" or (
+                    optimizer.get("engine") == "gepa" and run.run_config.get("business_iteration")
+                ):
+                    result["site_panels"] = (
+                        locked_panel(
+                            run.id, grader, locked_test_cases, baseline_executions,
+                            baseline_scored, original, 0, start_version,
+                            header_length=run.run_config.get("skill_header_length", 0),
+                        ),
+                        locked_panel(
+                            run.id, grader, locked_test_cases, candidate_executions,
+                            candidate_scored, candidate, best_candidate.id,
+                            best_candidate.artifact_version,
+                            header_length=run.run_config.get("skill_header_length", 0),
+                        ),
+                    )
+                losses = sum(bool(checks - candidate[i]) for i, checks in original.items())
+                if losses:
+                    regression_passed = False
+                    regression_violations.append(f"锁定验收有 {losses} 题丢失原本正确的字段或格式")
+            if candidate_score <= baseline_score + 1e-9:
+                composite_passed = False
+                regression_violations.append("锁定验收未取得净提升")
         result.update(
             {
                 "candidate_score": candidate_score,
+                "candidate_outcomes": self._locked_outcomes(candidate_executions, candidate_scored),
                 "passed": constraints_passed
                 and regression_passed
                 and composite_passed,
@@ -1716,6 +2121,13 @@ class LoopRunner:
             }
         )
         return result
+
+    @staticmethod
+    def _locked_outcomes(executions, scored):
+        return [
+            None if row.is_error or row.answer is None else item.scores.get("accuracy", 0) >= 0.5
+            for row, item in zip(executions, scored, strict=True)
+        ]
 
     async def _execute_against_cases(
         self,
@@ -1731,13 +2143,22 @@ class LoopRunner:
         """Execute an artifact version against all test cases."""
         executions = []
         _total = len(test_cases)
+        content = version.content
+        offset = (run.run_config or {}).get("skill_header_length", 0)
+        if offset:
+            if content[:offset] != run.start_artifact_version.content[:offset]:
+                raise ValueError("Skill 候选与原稿的文件头不一致")
+            content = content[offset:]
+        if budget:
+            budget.require_batch(targets=_total)
         for _idx, tc in enumerate(test_cases):
-            self._raise_if_resource_budget_exhausted(budget)
+            if budget:
+                budget.record_call("target")
             req = AdapterRequest(
                 run_id=str(run.id),
                 case_id=str(tc.id),
                 artifact_type=run.task.artifact_type.value if run.task else "prompt",
-                artifact_content=version.content,
+                artifact_content=content,
                 input={"question": tc.question},
             )
             try:
@@ -1747,10 +2168,6 @@ class LoopRunner:
                 logger.error("Adapter error for case %d: %s", tc.id, type(exc).__name__)
                 resp = AdapterResponse(error=f"{type(exc).__name__}: adapter execution failed")
 
-            if require_usage and resp.usage is None and not resp.is_error:
-                raise ValueError(
-                    f"Adapter did not return token usage for test case {tc.id}"
-                )
             latency_ms = float(resp.latency_ms)
             if not math.isfinite(latency_ms) or latency_ms < 0:
                 raise ValueError(
@@ -1774,6 +2191,10 @@ class LoopRunner:
                             ", ".join(invalid_usage), tc.id
                         )
                     )
+            if require_usage and not resp.is_error and (
+                resp.usage is None or resp.usage.input_tokens + resp.usage.output_tokens == 0
+            ):
+                raise ValueError(f"Adapter did not return token usage for test case {tc.id}")
 
             execution = Execution(
                 run_id=run.id,
@@ -1814,7 +2235,14 @@ class LoopRunner:
                     _res = "错误:" + str(resp.error)[:40]
                 else:
                     _res = (str(getattr(resp, "answer", "") or "")[:40]).replace("\n", " ")
-            self._log(db, run.id, f"{label} {_idx + 1}/{_total}：{_q} → {_res}", "progress")
+            if run.phase == RunPhase.REPORTING:
+                self._log(db, run.id, f"{label} {_idx + 1}/{_total}", "progress")
+            else:
+                self._log(db, run.id, f"{label} {_idx + 1}/{_total}：{_q} → {_res}", "progress")
+            if budget is not None:
+                # The provider charges for input too. Keep the committed receipt
+                # and its target usage, but never score an over-budget response.
+                budget.require_token_fit()
 
         db.commit()
         return executions
@@ -1833,6 +2261,12 @@ class LoopRunner:
         """Score a set of executions using the evaluation config."""
         scored = []
         tc_map = {tc.id: tc for tc in test_cases}
+        locked = False
+        if executions:
+            current_run = db.get(Run, executions[0].run_id)
+            locked = current_run is not None and current_run.phase == RunPhase.REPORTING
+        accuracy = (metric_definitions or {}).get("accuracy")
+        grader = load_grader(accuracy.config) if accuracy and accuracy.config and "kind" in accuracy.config else None
 
         for _idx, exec_obj in enumerate(executions):
             tc = tc_map.get(exec_obj.test_case_id)
@@ -1846,22 +2280,54 @@ class LoopRunner:
                 case_weight=float(tc.weight),
             )
 
+            key = TrialKey(
+                str(exec_obj.run_id), _case_partition(current_run, tc.id),
+                str(tc.id), 1, str(candidate_id),
+            )
+            contract = fingerprint([exec_obj.run_id, exec_obj.id, tc.id, candidate_id])
+            se.partition = key.partition
             for metric in eval_config.metrics:
+                reason = None
                 if (
                     metric.name == "accuracy" or metric.name == "answer_correctness"
                 ) and exec_obj.is_error:
-                    # A failed target call is an incorrect answer.  It must not
-                    # gain an artificial efficiency advantage from missing
-                    # latency/usage telemetry.
+                    # Preserve historical cost/utility semantics, never teach from an outage.
+                    reason = "request_failed"
+                    se.accuracy_observation = EvaluationResult(
+                        key, contract, None, status="failed", reason=reason
+                    )
                     se.scores[metric.name] = 0.0
+                elif metric.name == "accuracy" and grader and grader.kind != "judge":
+                    answer = exec_obj.answer
+                    if grader.kind == "tool" and exec_obj.trace is not None:
+                        calls = exec_obj.trace.tool_calls or []
+                        answer = json.dumps([
+                            {"tool": call.get("tool"), "params": call.get("params")}
+                            for call in calls
+                        ], ensure_ascii=False)
+                    if grader.kind == "tool":
+                        se.scores[metric.name], reason = grader.grade(answer, tc.expected_answer)
+                    else:
+                        observation = score_observation(key, contract, grader, answer, tc.expected_answer)
+                        if observation.status != "scored":
+                            observation.passed = None
+                        se.accuracy_observation = observation
+                        se.scores[metric.name] = float(bool(observation.passed))
+                        reason = observation.reason
+                    se.accuracy_reason = reason
                 elif metric.name == "accuracy" or metric.name == "answer_correctness":
-                    self._raise_if_resource_budget_exhausted(budget)
+                    if budget:
+                        budget.record_call("judge")
                     judge_resp = await llm_client.judge(
                         tc.question, exec_obj.answer or "", tc.expected_answer or ""
                     )
                     if budget is not None:
                         budget.record_tokens(judge_resp.usage.total_tokens)
+                        budget.require_token_fit()
                     judge_data = judge_resp.parsed or {}
+                    if grader and (type(judge_data.get("score")) not in (int, float)
+                                   or not 0 <= judge_data["score"] <= 1):
+                        raise ValueError("模型评分缺少有效的 0 到 1 分数，评测已停止")
                     score = float(judge_data.get("score", 0.0) or 0.0)
                     if not math.isfinite(score):
                         raise ValueError(
@@ -1904,6 +2370,7 @@ class LoopRunner:
                                 "candidate_id": candidate_id,
                                 "test_case_id": tc.id,
                                 "case_weight": float(tc.weight),
+                                **({"reason": reason} if reason else {}),
                             },
                         )
                     )
@@ -1911,7 +2378,7 @@ class LoopRunner:
             scored.append(se)
             _score = se.scores.get("accuracy", se.scores.get("answer_correctness", 0.0))
             self._log(db, exec_obj.run_id, "评分 {}/{}：{} → {:.2f}".format(
-                _idx + 1, len(executions), (tc.question or "")[:40], 0.0 if _score is None else _score), "progress")
+                _idx + 1, len(executions), "锁定验收题" if locked else (tc.question or "")[:40], 0.0 if _score is None else _score), "progress")
 
         db.commit()
         return scored
@@ -1924,6 +2391,14 @@ class LoopRunner:
         }
         failures = []
         for se in scored_executions:
+            if se.test_case_id not in tc_map or getattr(se, "partition", None) != "development":
+                continue
+            source = execution_map.get(se.test_case_id)
+            if se.accuracy_reason == "no_answer" or (source is not None and source.is_error):
+                continue
+            observation = getattr(se, "accuracy_observation", None)
+            if observation is not None and observation.status != "scored":
+                continue
             quality_scores = {
                 name: score
                 for name, score in se.scores.items()
@@ -2126,6 +2601,8 @@ class LoopRunner:
                     test_case_id=execution.test_case_id,
                     case_weight=float(case_by_id[execution.test_case_id].weight),
                     scores=raw_scores,
+                    partition=_case_partition(run, execution.test_case_id),
+                    accuracy_reason="no_answer" if execution.answer is None else None,
                 )
             )
         MetricCalculator.compute_utilities(
@@ -2161,22 +2638,14 @@ class LoopRunner:
         except Exception:
             logger.exception("Failed to close optimization resource")
 
-    @staticmethod
-    def _raise_if_resource_budget_exhausted(
-        budget: BudgetTracker | None,
-    ) -> None:
-        if budget is None:
-            return
-        reason = budget.resource_exhaustion_reason()
-        if reason is not None:
-            raise ResourceBudgetExhausted(reason)
-
     def _validate_skills_trace(self, db, task, executions) -> tuple[bool, str]:
         """Validate that Skills optimization has required traces (D37)."""
-        if task.artifact_type.value != "skill":
+        if task.artifact_type.value != "skill" or (getattr(task, "config_snapshot", None) or {}).get("skill_mode") == "instructions":
             return True, ""
         from apps.api.app.models import Trace as TraceModel
         for exec_obj in executions:
+            if exec_obj.is_error:
+                continue
             trace = db.query(TraceModel).filter(TraceModel.execution_id == exec_obj.id).first()
             if trace is None:
                 return False, f"Execution {exec_obj.id} has no trace"
@@ -2186,7 +2655,7 @@ class LoopRunner:
 
     def _ensure_skills_capability(self, adapter, task) -> tuple[bool, str]:
         """Ensure the adapter supports Skills requirements (D37)."""
-        if task.artifact_type.value != "skill":
+        if task.artifact_type.value != "skill" or (getattr(task, "config_snapshot", None) or {}).get("skill_mode") == "instructions":
             return True, ""
         caps = adapter.capabilities
         if not caps.get("tool_calls", False):

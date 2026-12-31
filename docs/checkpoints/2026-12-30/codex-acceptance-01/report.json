@@ -1,0 +1,627 @@
+{
+  "scope": "independent_text_acceptance",
+  "plan_sha": "ea30e7269f088bffc24e5aefa56caed4e835cdcfcb243a8253d703e886bd4ae7",
+  "receipts_sha": "5832a7fc590d3d78c2e4a2ba4ea612d61b98904ec0b4044781abdd034e532f1a",
+  "questions": 16,
+  "repeats": 2,
+  "sessions": 64,
+  "elapsed_seconds": 496.55,
+  "usage": {
+    "input_tokens": 661612,
+    "cached_input_tokens": 440704,
+    "output_tokens": 2014
+  },
+  "scores": {
+    "original": {
+      "valid": 32,
+      "passed": 20,
+      "correct_fields": 86,
+      "fields": 128,
+      "field_micro": 0.671875,
+      "field_macro": 0.671875,
+      "correct_by_repeat": [
+        10,
+        10
+      ],
+      "passed_both": [
+        "n01",
+        "n04",
+        "n06",
+        "n08",
+        "n09",
+        "n11",
+        "n13",
+        "n14",
+        "n15",
+        "n16"
+      ],
+      "passed_once": [],
+      "failed_both": [
+        "n02",
+        "n03",
+        "n05",
+        "n07",
+        "n10",
+        "n12"
+      ],
+      "usage": {
+        "input_tokens": 325976,
+        "cached_input_tokens": 218880,
+        "output_tokens": 1134
+      }
+    },
+    "revised": {
+      "valid": 32,
+      "passed": 32,
+      "correct_fields": 128,
+      "fields": 128,
+      "field_micro": 1.0,
+      "field_macro": 1.0,
+      "correct_by_repeat": [
+        16,
+        16
+      ],
+      "passed_both": [
+        "n01",
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16"
+      ],
+      "passed_once": [],
+      "failed_both": [],
+      "usage": {
+        "input_tokens": 335636,
+        "cached_input_tokens": 221824,
+        "output_tokens": 880
+      }
+    }
+  },
+  "change": {
+    "comparable": 32,
+    "fixed": 12,
+    "harmed": 0,
+    "field_pairs": 32,
+    "fixed_fields": 42,
+    "fixed_both_failed": 0,
+    "harmed_fields": 0,
+    "harmed_both_failed": 0,
+    "critical_losses": [],
+    "original_correct": 20,
+    "repair_rate": 1.0,
+    "harm_rate": 0.0,
+    "original_wrong": 12,
+    "net": 12,
+    "fixed_ids": [
+      [
+        "n02",
+        1
+      ],
+      [
+        "n02",
+        2
+      ],
+      [
+        "n03",
+        1
+      ],
+      [
+        "n03",
+        2
+      ],
+      [
+        "n05",
+        1
+      ],
+      [
+        "n05",
+        2
+      ],
+      [
+        "n07",
+        1
+      ],
+      [
+        "n07",
+        2
+      ],
+      [
+        "n10",
+        1
+      ],
+      [
+        "n10",
+        2
+      ],
+      [
+        "n12",
+        1
+      ],
+      [
+        "n12",
+        2
+      ]
+    ],
+    "harmed_ids": [],
+    "unchanged_body": false
+  },
+  "delivery_risk": {
+    "checks": {
+      "positive_net": true,
+      "no_new_wrong_answers": true,
+      "no_critical_loss": true
+    },
+    "blockers": [],
+    "critical_losses": [],
+    "critical_fields_lost": 0,
+    "decision": "eligible_for_review",
+    "approval": "not_reviewed"
+  },
+  "by_case": {
+    "n01": {
+      "family": "恒星自行测量",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 7,
+        "开顶": true,
+        "拍摄分钟": 70
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n02": {
+      "family": "恒星自行测量",
+      "expected": {
+        "处置": "封闭",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ],
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n03": {
+      "family": "恒星自行测量",
+      "expected": {
+        "处置": "封闭",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ],
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n04": {
+      "family": "恒星自行测量",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 6,
+        "开顶": true,
+        "拍摄分钟": 60
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n05": {
+      "family": "行星状星云测光",
+      "expected": {
+        "处置": "暂缓",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ],
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n06": {
+      "family": "行星状星云测光",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 6,
+        "开顶": true,
+        "拍摄分钟": 60
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n07": {
+      "family": "行星状星云测光",
+      "expected": {
+        "处置": "暂缓",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ],
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n08": {
+      "family": "行星状星云测光",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 3,
+        "开顶": true,
+        "拍摄分钟": 30
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n09": {
+      "family": "快速射电暴光学随访",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 5,
+        "开顶": true,
+        "拍摄分钟": 50
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n10": {
+      "family": "快速射电暴光学随访",
+      "expected": {
+        "处置": "封闭",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ],
+        [
+          "处置",
+          "开顶",
+          "拍摄分钟",
+          "曝光帧"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n11": {
+      "family": "快速射电暴光学随访",
+      "expected": {
+        "处置": "封闭",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n12": {
+      "family": "快速射电暴光学随访",
+      "expected": {
+        "处置": "封闭",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        false,
+        false
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [
+          "处置"
+        ],
+        [
+          "处置"
+        ]
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n13": {
+      "family": "星系晕成像",
+      "expected": {
+        "处置": "暂缓",
+        "曝光帧": 0,
+        "开顶": false,
+        "拍摄分钟": 0
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n14": {
+      "family": "星系晕成像",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 1,
+        "开顶": true,
+        "拍摄分钟": 10
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n15": {
+      "family": "星系晕成像",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 3,
+        "开顶": true,
+        "拍摄分钟": 30
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    },
+    "n16": {
+      "family": "星系晕成像",
+      "expected": {
+        "处置": "执行",
+        "曝光帧": 8,
+        "开顶": true,
+        "拍摄分钟": 80
+      },
+      "original": [
+        true,
+        true
+      ],
+      "revised": [
+        true,
+        true
+      ],
+      "gained_fields": [
+        [],
+        []
+      ],
+      "lost_fields": [
+        [],
+        []
+      ]
+    }
+  }
+}

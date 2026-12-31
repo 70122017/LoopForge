@@ -1,0 +1,117 @@
+{
+  "mode": "offline_prefix_replay",
+  "skillopt": "0.2.0",
+  "source_sha256": "f8580adbcc3abd833d67f4dce2b4918357ae32c7da3317aa665985837f9da14c",
+  "new_model_requests": 0,
+  "runs": {
+    "course-17-A": {
+      "confirmed": 268,
+      "retained": 5,
+      "unchanged": true
+    },
+    "course-17-B": {
+      "confirmed": 265,
+      "retained": 5,
+      "unchanged": true
+    },
+    "course-17-C": {
+      "confirmed": 288,
+      "retained": 2,
+      "unchanged": true
+    },
+    "course-41-A": {
+      "confirmed": 237,
+      "retained": 2,
+      "unchanged": true
+    },
+    "course-41-B": {
+      "confirmed": 33,
+      "retained": null,
+      "stage": "analyst",
+      "issue": {
+        "code": "invalid_json",
+        "position": 1230,
+        "message": "Expecting ',' delimiter",
+        "sha256": "a3c9271f04a8edb877815f95eb3e43bd8acaaeba634e9686cb272fe8a27a8ae4"
+      },
+      "next_request": "optimizer"
+    },
+    "course-41-C": {
+      "confirmed": 75,
+      "retained": 1,
+      "stage": "analyst",
+      "issue": {
+        "code": "missing_field",
+        "field": "patch",
+        "sha256": "a689fb92f08253140756774de54aae78123303c945c8dd1654473270e5924e09"
+      },
+      "next_request": "optimizer"
+    },
+    "print-17-A": {
+      "confirmed": 33,
+      "retained": null,
+      "stage": "analyst",
+      "issue": {
+        "code": "invalid_json",
+        "position": 890,
+        "message": "Expecting ',' delimiter",
+        "sha256": "4e09fe19837acb29eede2fb1255fa71776e608ee8e979e513855d555d6c77019"
+      },
+      "next_request": "optimizer"
+    },
+    "print-17-B": {
+      "confirmed": 118,
+      "retained": 2,
+      "stage": "ranking",
+      "issue": {
+        "code": "missing_field",
+        "field": "selected_indices",
+        "sha256": "c7947618757da3c0d45c01c796f3811161c8b72d7792e92b172462a8fee342e4"
+      },
+      "next_request": "target",
+      "indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "print-17-C": {
+      "confirmed": 131,
+      "retained": 2,
+      "stage": "analyst",
+      "issue": {
+        "code": "invalid_json",
+        "position": 985,
+        "message": "Expecting ',' delimiter",
+        "sha256": "59a2286dd07fa45521bdf317ec84110a0b0fd42641188eebbca76140e78122b2"
+      },
+      "next_request": "optimizer"
+    },
+    "print-41-A": {
+      "confirmed": 275,
+      "retained": 1,
+      "unchanged": true
+    },
+    "print-41-B": {
+      "confirmed": 187,
+      "retained": 2,
+      "stage": "analyst",
+      "issue": {
+        "code": "invalid_json",
+        "position": 449,
+        "message": "Extra data",
+        "sha256": "cd36d69d2c50dfadf7f617bbc3d0d7448237db63fef081338f61d36838f3134e"
+      },
+      "next_request": "optimizer"
+    },
+    "print-41-C": {
+      "confirmed": 401,
+      "retained": 7,
+      "avoided": 12,
+      "used_micro": 1071568,
+      "targets": 20,
+      "required_micro": 288644,
+      "remaining_micro": 178432
+    }
+  }
+}

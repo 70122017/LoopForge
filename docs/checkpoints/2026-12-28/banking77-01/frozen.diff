@@ -1,0 +1,633 @@
+--- banking/original
++++ banking/A-first
+@@ -1,6 +1,15 @@
+ # Banking support intent routing
+ Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
+-## 输出格式
++
++## How to decide
++- Match on the customer's actual goal and the event being described, not on isolated keywords.
++- Prefer the most specific label. Only use a general label when no specific one fits.
++- Questions about how long something takes (delivery, transfer, refund) are timing questions unless the message says the item is already late or missing.
++- Do not confuse a card problem with a top-up problem, or an account problem with a transfer problem.
++- If the message describes a reversal, cancellation, or refund of a payment, pick the reversal label rather than a generic decline.
++- If the customer is asking about a feature, fee, or eligibility before acting, pick the label describing that feature.
++
++## Output format
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+ Allowed labels (case sensitive):
+ card_arrival
+--- banking/original
++++ banking/A-r2
+@@ -1,6 +1,15 @@
+ # Banking support intent routing
+ Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
+-## 输出格式
++
++## How to decide
++- Match on the customer's actual goal and the event being described, not on isolated keywords.
++- Prefer the most specific label. Only use a general label when no specific one fits.
++- Questions about how long something takes (delivery, transfer, refund) are timing questions unless the message says the item is already late or missing.
++- Do not confuse a card problem with a top-up problem, or an account problem with a transfer problem.
++- If the message describes a reversal, cancellation, or refund of a payment, pick the reversal label rather than a generic decline.
++- If the customer is asking about a feature, fee, or eligibility before acting, pick the label describing that feature.
++
++## Output format
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+ Allowed labels (case sensitive):
+ card_arrival
+--- banking/original
++++ banking/A-final
+@@ -1,6 +1,24 @@
+ # Banking support intent routing
+ Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
+-## 输出格式
++
++## How to decide
++- Match on the customer's actual goal and the event being described, not on isolated keywords.
++- Prefer the most specific label. Only use a general label when no specific one fits.
++- Questions about how long something takes (delivery, transfer, refund) are timing questions unless the message says the item is already late or missing.
++- Do not confuse a card problem with a top-up problem, or an account problem with a transfer problem.
++- If the message describes a reversal, cancellation, or refund of a payment, pick the reversal label rather than a generic decline.
++- If the customer is asking about a feature, fee, or eligibility before acting, pick the label describing that feature.
++
++## Distinguishing similar labels
++- Card arrival vs. delivery estimate: `card_arrival` when the customer asks about the status, whereabouts, or tracking of a card already sent; `card_delivery_estimate` when they ask how long delivery takes in general.
++- Physical card vs. PIN: `get_physical_card` when the customer asks whether they can get or have a physical card (including whether it comes with a PIN); `passcode_forgotten` only when they have forgotten or cannot recall their existing PIN. `order_physical_card` when they want to order one; `getting_spare_card` for a replacement/second card.
++- Reverted payment vs. transfer cancellation: `reverted_card_payment?` when the customer asks why a card payment was reversed/cancelled by the bank or merchant; `cancel_transfer` only when the customer wants to cancel a transfer themselves.
++- Transfer timing vs. pending/missing transfer: `transfer_timing` for how long transfers take; `pending_transfer` when a transfer is still processing; `transfer_not_received_by_recipient` when the customer says the recipient has not received it; `failed_transfer` when it failed; `declined_transfer` when it was declined.
++- Receiving money vs. transferring into own account: `receiving_money` when someone else (e.g. a spouse, employer) will send money to the customer's account; `transfer_into_account` when the customer moves money between their own accounts.
++- Top-up labels: `pending_top_up` when a top-up is delayed or not yet credited; `top_up_reverted` when a top-up was reversed/declined and returned; `top_up_failed` when a top-up attempt keeps failing or is refused; `verify_top_up` when the customer is dealing with the top-up verification step/code.
++- Top-up vs. card problem: if the customer's complaint is that a top-up has not arrived or is delayed (e.g. they need funds urgently), choose the top-up label, not `card_not_working`.
++
++## Output format
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+ Allowed labels (case sensitive):
+ card_arrival
+--- banking/original
++++ banking/B-first
+@@ -1,84 +1,114 @@
+ # Banking support intent routing
+-Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
++Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written (case sensitive). Do not answer the customer.
++
+ ## 输出格式
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+-Allowed labels (case sensitive):
++
++## How to choose a label
++1. **Read for meaning, not keywords.** Customer messages rarely contain the exact label words. Infer intent from the overall meaning and map paraphrased or colloquial descriptions (e.g. "not going through", "I don't recognize this") to the closest semantic label. Do not require literal keyword overlap with the label text.
++2. **Identify the primary request first.** Find the customer's main explicit action or question (e.g. a refund demand -> request_refund; a card-order question that also mentions a fee -> order_physical_card). Only choose a fee, charge, timing, or status label when that attribute is itself the core problem being asked about.
++3. **Decompose into action + state.** Identify the action (payment, transfer, top-up, refund, fee, withdrawal, card order, identity check) and its state (pending, failed, declined, duplicated, unrecognised, reverted, not updated).
++4. **Break ties deliberately.** Scan for every label that could plausibly match, then prefer the one describing the specific reported state or question rather than a generic category. When two labels differ only by nuance (e.g. pending vs failed vs reverted; arrival vs delivery estimate; timing vs pending), choose the one whose wording most directly matches the customer's phrasing and implied stage.
++5. **Transfers specifically:** match the reported event or question — timing -> transfer_timing; not arriving -> transfer_not_received_by_recipient; declined -> declined_transfer; failed -> failed_transfer; balance unchanged -> balance_not_updated_after_bank_transfer.
++6. **Scan by domain.** First pick the functional group below that fits the message, then choose the best label within that group.
++
++## Allowed labels (case sensitive)
++
++**Card lifecycle & delivery**
+ card_arrival
++card_delivery_estimate
++get_physical_card
++order_physical_card
++card_about_to_expire
++activate_my_card
++card_not_working
++card_acceptance
++card_swallowed
+ card_linking
++supported_cards_and_currencies
++visa_or_mastercard
++apple_pay_or_google_pay
++
++**Card security & PIN**
++lost_or_stolen_card
++compromised_card
++pin_blocked
++change_pin
++passcode_forgotten
++
++**Virtual & disposable cards**
++getting_virtual_card
++get_disposable_virtual_card
++virtual_card_not_working
++disposable_card_limits
++getting_spare_card
++
++**Top-ups**
++automatic_top_up
++topping_up_by_card
++top_up_failed
++top_up_reverted
++pending_top_up
++verify_top_up
++top_up_limits
++top_up_by_bank_transfer_charge
++top_up_by_card_charge
++top_up_by_cash_or_cheque
++
++**Transfers**
++transfer_timing
++transfer_not_received_by_recipient
++failed_transfer
++declined_transfer
++pending_transfer
++cancel_transfer
++receiving_money
++transfer_into_account
++transfer_fee_charged
++beneficiary_not_allowed
++balance_not_updated_after_bank_transfer
++balance_not_updated_after_cheque_or_cash_deposit
++
++**Payments & refunds**
++card_payment_not_recognised
++card_payment_wrong_exchange_rate
++card_payment_fee_charged
++pending_card_payment
++declined_card_payment
++reverted_card_payment?
++transaction_charged_twice
++direct_debit_payment_not_recognised
++extra_charge_on_statement
++request_refund
++Refund_not_showing_up
++
++**Cash withdrawals & ATM**
++pending_cash_withdrawal
++declined_cash_withdrawal
++cash_withdrawal_not_recognised
++cash_withdrawal_charge
++wrong_amount_of_cash_received
++wrong_exchange_rate_for_cash_withdrawal
++atm_support
++
++**Fees & exchange rates**
+ exchange_rate
+-card_payment_wrong_exchange_rate
+-extra_charge_on_statement
+-pending_cash_withdrawal
++exchange_via_app
++exchange_charge
+ fiat_currency_support
+-card_delivery_estimate
+-automatic_top_up
+-card_not_working
+-exchange_via_app
+-lost_or_stolen_card
++contactless_not_working
++
++**Identity & verification**
++verify_my_identity
++why_verify_identity
++verify_source_of_funds
++unable_to_verify_identity
++edit_personal_details
+ age_limit
+-pin_blocked
+-contactless_not_working
+-top_up_by_bank_transfer_charge
+-pending_top_up
+-cancel_transfer
+-top_up_limits
+-wrong_amount_of_cash_received
+-card_payment_fee_charged
+-transfer_not_received_by_recipient
+-supported_cards_and_currencies
+-getting_virtual_card
+-card_acceptance
+-top_up_reverted
+-balance_not_updated_after_cheque_or_cash_deposit
+-card_payment_not_recognised
+-edit_personal_details
+-why_verify_identity
+-unable_to_verify_identity
+-get_physical_card
+-visa_or_mastercard
+-topping_up_by_card
+-disposable_card_limits
+-compromised_card
+-atm_support
+-direct_debit_payment_not_recognised
+-passcode_forgotten
+-declined_cash_withdrawal
+-pending_card_payment
++
++**Account management & support**
++terminate_account
+ lost_or_stolen_phone
+-request_refund
+-declined_transfer
+-Refund_not_showing_up
+-declined_card_payment
+-pending_transfer
+-terminate_account
+-card_swallowed
+-transaction_charged_twice
+-verify_source_of_funds
+-transfer_timing
+-reverted_card_payment?
+-change_pin
+-beneficiary_not_allowed
+-transfer_fee_charged
+-receiving_money
+-failed_transfer
+-transfer_into_account
+-verify_top_up
+-getting_spare_card
+-top_up_by_cash_or_cheque
+-order_physical_card
+-virtual_card_not_working
+-wrong_exchange_rate_for_cash_withdrawal
+-get_disposable_virtual_card
+-top_up_failed
+-balance_not_updated_after_bank_transfer
+-cash_withdrawal_not_recognised
+-exchange_charge
+-top_up_by_card_charge
+-activate_my_card
+-cash_withdrawal_charge
+-card_about_to_expire
+-apple_pay_or_google_pay
+-verify_my_identity
+ country_support
+ 
+ <!-- APPENDIX_START -->
+--- banking/original
++++ banking/B-r2
+@@ -1,84 +1,114 @@
+ # Banking support intent routing
+-Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
++Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written (case sensitive). Do not answer the customer.
++
+ ## 输出格式
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+-Allowed labels (case sensitive):
++
++## How to choose a label
++1. **Read for meaning, not keywords.** Customer messages rarely contain the exact label words. Infer intent from the overall meaning and map paraphrased or colloquial descriptions (e.g. "not going through", "I don't recognize this") to the closest semantic label. Do not require literal keyword overlap with the label text.
++2. **Identify the primary request first.** Find the customer's main explicit action or question (e.g. a refund demand -> request_refund; a card-order question that also mentions a fee -> order_physical_card). Only choose a fee, charge, timing, or status label when that attribute is itself the core problem being asked about.
++3. **Decompose into action + state.** Identify the action (payment, transfer, top-up, refund, fee, withdrawal, card order, identity check) and its state (pending, failed, declined, duplicated, unrecognised, reverted, not updated).
++4. **Break ties deliberately.** Scan for every label that could plausibly match, then prefer the one describing the specific reported state or question rather than a generic category. When two labels differ only by nuance (e.g. pending vs failed vs reverted; arrival vs delivery estimate; timing vs pending), choose the one whose wording most directly matches the customer's phrasing and implied stage.
++5. **Transfers specifically:** match the reported event or question — timing -> transfer_timing; not arriving -> transfer_not_received_by_recipient; declined -> declined_transfer; failed -> failed_transfer; balance unchanged -> balance_not_updated_after_bank_transfer.
++6. **Scan by domain.** First pick the functional group below that fits the message, then choose the best label within that group.
++
++## Allowed labels (case sensitive)
++
++**Card lifecycle & delivery**
+ card_arrival
++card_delivery_estimate
++get_physical_card
++order_physical_card
++card_about_to_expire
++activate_my_card
++card_not_working
++card_acceptance
++card_swallowed
+ card_linking
++supported_cards_and_currencies
++visa_or_mastercard
++apple_pay_or_google_pay
++
++**Card security & PIN**
++lost_or_stolen_card
++compromised_card
++pin_blocked
++change_pin
++passcode_forgotten
++
++**Virtual & disposable cards**
++getting_virtual_card
++get_disposable_virtual_card
++virtual_card_not_working
++disposable_card_limits
++getting_spare_card
++
++**Top-ups**
++automatic_top_up
++topping_up_by_card
++top_up_failed
++top_up_reverted
++pending_top_up
++verify_top_up
++top_up_limits
++top_up_by_bank_transfer_charge
++top_up_by_card_charge
++top_up_by_cash_or_cheque
++
++**Transfers**
++transfer_timing
++transfer_not_received_by_recipient
++failed_transfer
++declined_transfer
++pending_transfer
++cancel_transfer
++receiving_money
++transfer_into_account
++transfer_fee_charged
++beneficiary_not_allowed
++balance_not_updated_after_bank_transfer
++balance_not_updated_after_cheque_or_cash_deposit
++
++**Payments & refunds**
++card_payment_not_recognised
++card_payment_wrong_exchange_rate
++card_payment_fee_charged
++pending_card_payment
++declined_card_payment
++reverted_card_payment?
++transaction_charged_twice
++direct_debit_payment_not_recognised
++extra_charge_on_statement
++request_refund
++Refund_not_showing_up
++
++**Cash withdrawals & ATM**
++pending_cash_withdrawal
++declined_cash_withdrawal
++cash_withdrawal_not_recognised
++cash_withdrawal_charge
++wrong_amount_of_cash_received
++wrong_exchange_rate_for_cash_withdrawal
++atm_support
++
++**Fees & exchange rates**
+ exchange_rate
+-card_payment_wrong_exchange_rate
+-extra_charge_on_statement
+-pending_cash_withdrawal
++exchange_via_app
++exchange_charge
+ fiat_currency_support
+-card_delivery_estimate
+-automatic_top_up
+-card_not_working
+-exchange_via_app
+-lost_or_stolen_card
++contactless_not_working
++
++**Identity & verification**
++verify_my_identity
++why_verify_identity
++verify_source_of_funds
++unable_to_verify_identity
++edit_personal_details
+ age_limit
+-pin_blocked
+-contactless_not_working
+-top_up_by_bank_transfer_charge
+-pending_top_up
+-cancel_transfer
+-top_up_limits
+-wrong_amount_of_cash_received
+-card_payment_fee_charged
+-transfer_not_received_by_recipient
+-supported_cards_and_currencies
+-getting_virtual_card
+-card_acceptance
+-top_up_reverted
+-balance_not_updated_after_cheque_or_cash_deposit
+-card_payment_not_recognised
+-edit_personal_details
+-why_verify_identity
+-unable_to_verify_identity
+-get_physical_card
+-visa_or_mastercard
+-topping_up_by_card
+-disposable_card_limits
+-compromised_card
+-atm_support
+-direct_debit_payment_not_recognised
+-passcode_forgotten
+-declined_cash_withdrawal
+-pending_card_payment
++
++**Account management & support**
++terminate_account
+ lost_or_stolen_phone
+-request_refund
+-declined_transfer
+-Refund_not_showing_up
+-declined_card_payment
+-pending_transfer
+-terminate_account
+-card_swallowed
+-transaction_charged_twice
+-verify_source_of_funds
+-transfer_timing
+-reverted_card_payment?
+-change_pin
+-beneficiary_not_allowed
+-transfer_fee_charged
+-receiving_money
+-failed_transfer
+-transfer_into_account
+-verify_top_up
+-getting_spare_card
+-top_up_by_cash_or_cheque
+-order_physical_card
+-virtual_card_not_working
+-wrong_exchange_rate_for_cash_withdrawal
+-get_disposable_virtual_card
+-top_up_failed
+-balance_not_updated_after_bank_transfer
+-cash_withdrawal_not_recognised
+-exchange_charge
+-top_up_by_card_charge
+-activate_my_card
+-cash_withdrawal_charge
+-card_about_to_expire
+-apple_pay_or_google_pay
+-verify_my_identity
+ country_support
+ 
+ <!-- APPENDIX_START -->
+--- banking/original
++++ banking/B-final
+@@ -1,84 +1,114 @@
+ # Banking support intent routing
+-Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written. Do not answer the customer.
++Read one customer message. Choose the single label that best describes the customer's request. Use the labels exactly as written (case sensitive). Do not answer the customer.
++
+ ## 输出格式
+ Return only JSON with one key, e.g. {"intent":"card_arrival"}.
+-Allowed labels (case sensitive):
++
++## How to choose a label
++1. **Read for meaning, not keywords.** Customer messages rarely contain the exact label words. Infer intent from the overall meaning and map paraphrased or colloquial descriptions (e.g. "not going through", "I don't recognize this") to the closest semantic label. Do not require literal keyword overlap with the label text.
++2. **Identify the primary request first.** Find the customer's main explicit action or question (e.g. a refund demand -> request_refund; a card-order question that also mentions a fee -> order_physical_card). Only choose a fee, charge, timing, or status label when that attribute is itself the core problem being asked about.
++3. **Decompose into action + state.** Identify the action (payment, transfer, top-up, refund, fee, withdrawal, card order, identity check) and its state (pending, failed, declined, duplicated, unrecognised, reverted, not updated).
++4. **Break ties deliberately.** Scan for every label that could plausibly match, then prefer the one describing the specific reported state or question rather than a generic category. When two labels differ only by nuance (e.g. pending vs failed vs reverted; arrival vs delivery estimate; timing vs pending), choose the one whose wording most directly matches the customer's phrasing and implied stage.
++5. **Transfers specifically:** match the reported event or question — timing -> transfer_timing; not arriving -> transfer_not_received_by_recipient; declined -> declined_transfer; failed -> failed_transfer; balance unchanged -> balance_not_updated_after_bank_transfer.
++6. **Scan by domain.** First pick the functional group below that fits the message, then choose the best label within that group.
++
++## Allowed labels (case sensitive)
++
++**Card lifecycle & delivery**
+ card_arrival
++card_delivery_estimate
++get_physical_card
++order_physical_card
++card_about_to_expire
++activate_my_card
++card_not_working
++card_acceptance
++card_swallowed
+ card_linking
++supported_cards_and_currencies
++visa_or_mastercard
++apple_pay_or_google_pay
++
++**Card security & PIN**
++lost_or_stolen_card
++compromised_card
++pin_blocked
++change_pin
++passcode_forgotten
++
++**Virtual & disposable cards**
++getting_virtual_card
++get_disposable_virtual_card
++virtual_card_not_working
++disposable_card_limits
++getting_spare_card
++
++**Top-ups**
++automatic_top_up
++topping_up_by_card
++top_up_failed
++top_up_reverted
++pending_top_up
++verify_top_up
++top_up_limits
++top_up_by_bank_transfer_charge
++top_up_by_card_charge
++top_up_by_cash_or_cheque
++
++**Transfers**
++transfer_timing
++transfer_not_received_by_recipient
++failed_transfer
++declined_transfer
++pending_transfer
++cancel_transfer
++receiving_money
++transfer_into_account
++transfer_fee_charged
++beneficiary_not_allowed
++balance_not_updated_after_bank_transfer
++balance_not_updated_after_cheque_or_cash_deposit
++
++**Payments & refunds**
++card_payment_not_recognised
++card_payment_wrong_exchange_rate
++card_payment_fee_charged
++pending_card_payment
++declined_card_payment
++reverted_card_payment?
++transaction_charged_twice
++direct_debit_payment_not_recognised
++extra_charge_on_statement
++request_refund
++Refund_not_showing_up
++
++**Cash withdrawals & ATM**
++pending_cash_withdrawal
++declined_cash_withdrawal
++cash_withdrawal_not_recognised
++cash_withdrawal_charge
++wrong_amount_of_cash_received
++wrong_exchange_rate_for_cash_withdrawal
++atm_support
++
++**Fees & exchange rates**
+ exchange_rate
+-card_payment_wrong_exchange_rate
+-extra_charge_on_statement
+-pending_cash_withdrawal
++exchange_via_app
++exchange_charge
+ fiat_currency_support
+-card_delivery_estimate
+-automatic_top_up
+-card_not_working
+-exchange_via_app
+-lost_or_stolen_card
++contactless_not_working
++
++**Identity & verification**
++verify_my_identity
++why_verify_identity
++verify_source_of_funds
++unable_to_verify_identity
++edit_personal_details
+ age_limit
+-pin_blocked
+-contactless_not_working
+-top_up_by_bank_transfer_charge
+-pending_top_up
+-cancel_transfer
+-top_up_limits
+-wrong_amount_of_cash_received
+-card_payment_fee_charged
+-transfer_not_received_by_recipient
+-supported_cards_and_currencies
+-getting_virtual_card
+-card_acceptance
+-top_up_reverted
+-balance_not_updated_after_cheque_or_cash_deposit
+-card_payment_not_recognised
+-edit_personal_details
+-why_verify_identity
+-unable_to_verify_identity
+-get_physical_card
+-visa_or_mastercard
+-topping_up_by_card
+-disposable_card_limits
+-compromised_card
+-atm_support
+-direct_debit_payment_not_recognised
+-passcode_forgotten
+-declined_cash_withdrawal
+-pending_card_payment
++
++**Account management & support**
++terminate_account
+ lost_or_stolen_phone
+-request_refund
+-declined_transfer
+-Refund_not_showing_up
+-declined_card_payment
+-pending_transfer
+-terminate_account
+-card_swallowed
+-transaction_charged_twice
+-verify_source_of_funds
+-transfer_timing
+-reverted_card_payment?
+-change_pin
+-beneficiary_not_allowed
+-transfer_fee_charged
+-receiving_money
+-failed_transfer
+-transfer_into_account
+-verify_top_up
+-getting_spare_card
+-top_up_by_cash_or_cheque
+-order_physical_card
+-virtual_card_not_working
+-wrong_exchange_rate_for_cash_withdrawal
+-get_disposable_virtual_card
+-top_up_failed
+-balance_not_updated_after_bank_transfer
+-cash_withdrawal_not_recognised
+-exchange_charge
+-top_up_by_card_charge
+-activate_my_card
+-cash_withdrawal_charge
+-card_about_to_expire
+-apple_pay_or_google_pay
+-verify_my_identity
+ country_support
+ 
+ <!-- APPENDIX_START -->

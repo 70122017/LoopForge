@@ -1,0 +1,165 @@
+业务	反馈	产生步	官方决定	反思回执	来源	反思可见开发题	本条处理	首次写入步	首次来源回执	首次进入工作步	首次进入入选步	末稿含该提醒	提醒
+报名	plain	1	accept_new_best	43	success	D16,D01,D22,D13,D04,D02,D18,D15	新增	1	43	2	4	是	复核条件应严格理解为“涉及保留席”，不要把免修误判为复核触发项。
+报名	plain	1	accept_new_best	43	success	D16,D01,D22,D13,D04,D02,D18,D15	新增	1	43	2	4	是	候补即使费用未付也不催缴，因为催缴只针对已录取申请。
+报名	plain	2	reject	115	success	D16,D19,D21,D04,D13,D02,D20,D22	新增	2	115	3	4	是	已撤销申请必须短路为撤销，所有后续布尔字段均为 false。
+报名	plain	2	reject	115	success	D16,D19,D21,D04,D13,D02,D20,D22	新增	2	115	3	4	是	候补可以通知，但拒收通知时为 false；候补不催缴。
+报名	plain	2	reject	115	success	D16,D19,D21,D04,D13,D02,D20,D22	新增	2	115	3	4	是	复核与通知相互独立：拒收通知不影响复核，实际使用保留席或涉及免修时复核仍为 true。
+报名	plain	2	reject	116	success	D06,D14,D18,D12,D05,D23,D01,D03	新增	2	116	3	4	是	复核条件应严格理解为“实际涉及免修或实际使用保留席”，不要把仅具备保留席资格误判为复核触发项。
+报名	plain	2	reject	116	success	D06,D14,D18,D12,D05,D23,D01,D03	去重	1	43	2	4	是	候补即使费用未付也不催缴，因为催缴只针对已录取申请。
+报名	plain	2	reject	117	success	D15	新增	2	117	3	4	是	撤销场景下忽略免修与保留席信息，复核必须为 false。
+报名	plain	3	reject	187	success	D18,D10,D01,D16,D19,D22,D14,D23	去重	2	117	3	4	是	撤销场景下忽略免修与保留席信息，复核必须为 false。
+报名	plain	3	reject	187	success	D18,D10,D01,D16,D19,D22,D14,D23	新增	3	187	4	4	是	候补即使费用未付也不催缴；候补可以通知，但拒收通知时为 false。
+报名	plain	3	reject	187	success	D18,D10,D01,D16,D19,D22,D14,D23	新增	3	187	4	4	是	复核与通知相互独立：拒收通知不影响复核。
+报名	plain	3	reject	188	success	D15,D03,D13,D05,D12,D06,D20,D09	新增	3	188	4	4	是	复核与通知相互独立：拒收通知时通知为 false，但若实际涉及免修或使用保留席，复核仍为 true。
+报名	plain	3	reject	189	success	D04,D21,D02	新增	3	189	4	4	是	候补场景下通知可为true，但占席与催缴必须为false；费用未付不改变候补不催缴的结论。
+报名	plain	4	accept_new_best	259	success	D20,D16,D22,D06,D23,D21,D10,D18	新增	4	259	5	5	是	补件阶段不占席、不催缴、不复核，但可接收通知时应为 true。
+报名	plain	4	accept_new_best	259	success	D20,D16,D22,D06,D23,D21,D10,D18	新增	4	259	5	5	是	候补涉及免修时复核为 true，即使最终未占席。
+报名	plain	4	accept_new_best	259	success	D20,D16,D22,D06,D23,D21,D10,D18	新增	4	259	5	5	是	无保留席资格且剩余席位全部为保留席时，应候补且不占席。
+报名	plain	4	accept_new_best	260	success	D19,D02,D15,D09,D01,D03,D13,D14	新增	4	260	5	5	是	撤销场景下必须忽略免修、保留席资格、席位余量与费用状态，四项布尔字段均为 false。
+报名	plain	4	accept_new_best	260	success	D19,D02,D15,D09,D01,D03,D13,D14	新增	4	260	5	5	是	复核与通知相互独立：拒收通知时通知为 false，但实际涉及免修或实际使用保留席时复核仍为 true。
+报名	plain	4	accept_new_best	260	success	D19,D02,D15,D09,D01,D03,D13,D14	去重	3	187	4	4	是	候补即使费用未付也不催缴；候补可以通知，但拒收通知时为 false。
+报名	plain	4	accept_new_best	261	success	D04,D12,D05	新增	4	261	5	5	是	候补可通知但不占席不催缴，已在附录中反复强调，值得保留。
+报名	plain	4	accept_new_best	261	success	D04,D12,D05	新增	4	261	5	5	是	复核与通知相互独立、拒收通知不影响复核，已在附录中覆盖。
+报名	plain	5	accept_new_best	331	success	D15,D20,D13,D12,D10,D21,D19,D01	去重	4	261	5	5	是	复核与通知相互独立、拒收通知不影响复核，已在附录中覆盖。
+报名	plain	5	accept_new_best	331	success	D15,D20,D13,D12,D10,D21,D19,D01	去重	4	261	5	5	是	候补可通知但不占席不催缴，已在附录中反复强调，值得保留。
+报名	plain	5	accept_new_best	332	success	D05,D18,D02,D23,D14,D03,D04,D22	新增	5	332	6	无	否	补件阶段且可接收通知时，通知应为 true；补件不占席、不催缴、不复核。
+报名	plain	5	accept_new_best	332	success	D05,D18,D02,D23,D14,D03,D04,D22	新增	5	332	6	无	否	复核与通知相互独立：拒收通知时通知=false，但实际涉及免修或实际使用保留席时复核仍为 true。
+报名	plain	5	accept_new_best	333	success	D09,D06,D16	新增	5	333	6	无	否	补件阶段通知可为 true，但占席、催缴、复核必须为 false。
+报名	plain	5	accept_new_best	333	success	D09,D06,D16	新增	5	333	6	无	否	撤销场景下忽略所有后续字段，四个布尔值均为 false。
+报名	plain	5	accept_new_best	333	success	D09,D06,D16	新增	5	333	6	无	否	复核与通知独立：拒收通知时通知为 false，但实际涉及免修或使用保留席时复核仍为 true。
+报名	plain	6	reject	403	success	D20,D14,D09,D22,D16,D11,D10,D07	新增	6	403	无	无	否	复核条件严格限定为“实际涉及免修或实际使用保留席”，仅具备保留席资格不触发复核。
+报名	plain	6	reject	403	success	D20,D14,D09,D22,D16,D11,D10,D07	新增	6	403	无	无	否	候补即使费用未付也不催缴；候补可通知，拒收时为 false。
+报名	basis	1	accept_new_best	41	failure	D12,D08,D05,D19,D23,D24,D17,D06	新增	1	41	2	2	是	通知必须同时满足“可接收”且处理为录取、候补或补件；退回或拒收通知时应为false。
+报名	basis	1	accept_new_best	42	failure	D11,D07	新增	1	42	2	2	是	身份资料缺失时，先按现有规则判为补件，不要被先修不合格等其他信息覆盖。
+报名	basis	1	accept_new_best	43	success	D10,D01,D22,D02,D16,D15,D18,D04	新增	1	43	2	2	是	有效席位必须按“剩余席位减保留席”计算，不能把保留席直接视为可用余位。
+报名	basis	1	accept_new_best	43	success	D10,D01,D22,D02,D16,D15,D18,D04	新增	1	43	2	2	是	已撤回申请应最先短路处理，避免后续资格、席位或费用信息影响输出。
+报名	basis	2	accept_new_best	114	success	D07,D16,D18,D15,D11,D20,D02,D21	新增	2	114	3	3	是	已撤回申请应最先短路处理，四项布尔值全为false
+报名	basis	2	accept_new_best	114	success	D07,D16,D18,D15,D11,D20,D02,D21	新增	2	114	3	3	是	身份资料缺失优先判补件，不被先修不合格覆盖
+报名	basis	2	accept_new_best	114	success	D07,D16,D18,D15,D11,D20,D02,D21	新增	2	114	3	3	是	普通余席=剩余席位−保留席位；普通余席为0时无保留席资格则候补
+报名	basis	2	accept_new_best	114	success	D07,D16,D18,D15,D11,D20,D02,D21	新增	2	114	3	3	是	复核仅在录取/候补且涉及免修或实际占用保留席时为true
+报名	basis	2	accept_new_best	116	success	D14,D23,D01,D03,D10	新增	2	116	3	3	是	成功轨迹均先做撤销短路，避免后续条件污染输出。
+报名	basis	2	accept_new_best	116	success	D14,D23,D01,D03,D10	新增	2	116	3	3	是	普通余席为0且无保留席资格时，免修资格不改变候补结论。
+报名	basis	2	accept_new_best	116	success	D14,D23,D01,D03,D10	新增	2	116	3	3	是	普通录取且非免修、非保留席时复核应为false，不要误置true。
+报名	basis	3	accept_new_best	185	success	D16,D09,D01,D15,D17,D23,D13,D24	新增	3	185	4	无	否	成功轨迹反复验证：撤回必须最先短路，四项布尔值全为 false。
+报名	basis	3	accept_new_best	185	success	D16,D09,D01,D15,D17,D23,D13,D24	新增	3	185	4	无	否	普通余席大于 0 时即使有保留席资格也不占用保留席，复核应为 false。
+报名	basis	3	accept_new_best	185	success	D16,D09,D01,D15,D17,D23,D13,D24	新增	3	185	4	无	否	拒收通知只令通知=false，不影响其他字段。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	成功轨迹均先做撤销短路，四项布尔值全为false。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	身份资料缺失优先判补件，不被先修不合格或已获免修覆盖。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	普通余席=剩余席位−保留席位；普通余席为0且无保留席资格时判候补。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	复核仅在录取或候补且涉及免修或实际占用保留席时为true；候补且已获免修时复核也为true。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	未录取时催缴恒为false；仅录取且未结清才催缴。
+报名	basis	3	accept_new_best	186	success	D14,D04,D11,D06,D10,D07,D18,D08	新增	3	186	4	无	否	通知仅当可接收且处理为录取、候补或补件时为true。
+报名	basis	3	accept_new_best	187	success	D05,D20,D02	新增	3	187	4	无	否	退回：四项布尔值全false，即使可接收通知。
+报名	basis	3	accept_new_best	187	success	D05,D20,D02	新增	3	187	4	无	否	候补：占席/催缴/复核均false，通知=可接收。
+报名	basis	3	accept_new_best	187	success	D05,D20,D02	新增	3	187	4	无	否	无保留席资格且普通余席为0时必须候补，剩余席位含保留席不算可用。
+报名	basis	4	reject	255	failure	D24	新增	4	255	5	无	否	普通余席=剩余席位−保留席位；普通余席大于0时即使有保留席资格也不占用保留席，复核应为false。
+报名	basis	4	reject	255	failure	D24	新增	4	255	5	无	否	复核仅在录取或候补且涉及免修或实际占用保留席时为true；普通录取且非免修、未实际占用保留席时复核必须为false。
+报名	basis	4	reject	256	success	D17,D20,D19,D23,D12,D21,D13,D15	去重	3	186	4	无	否	成功轨迹均先做撤销短路，四项布尔值全为false。
+报名	basis	4	reject	256	success	D17,D20,D19,D23,D12,D21,D13,D15	去重	3	186	4	无	否	普通余席=剩余席位−保留席位；普通余席为0且无保留席资格时判候补。
+报名	basis	4	reject	256	success	D17,D20,D19,D23,D12,D21,D13,D15	新增	4	256	5	无	否	普通余席为0且有保留席资格→实际占用保留席并录取，占席=true、复核=true。
+报名	basis	4	reject	256	success	D17,D20,D19,D23,D12,D21,D13,D15	去重	3	185	4	无	否	拒收通知只令通知=false，不影响其他字段。
+报名	basis	4	reject	257	success	D10,D08,D18,D03,D16,D02,D07,D14	新增	4	257	5	无	否	成功轨迹反复确认：撤回必须最先短路，四项布尔值全为false。
+报名	basis	4	reject	257	success	D10,D08,D18,D03,D16,D02,D07,D14	新增	4	257	5	无	否	身份资料缺失优先判补件，不被先修不合格覆盖。
+报名	basis	4	reject	257	success	D10,D08,D18,D03,D16,D02,D07,D14	新增	4	257	5	无	否	普通余席=剩余席位−保留席位；普通余席为0且有保留席资格时实际占用保留席并录取。
+报名	basis	5	reject	325	failure	D24	新增	5	325	6	无	否	普通余席>0时即使有保留席资格也不实际占用保留席，复核不得因保留席资格置true（除非涉及免修）。
+报名	basis	5	reject	325	failure	D24	新增	5	325	6	无	否	输出前按“实际占用保留席=普通余席为0且凭保留席资格录取”核对复核，普通录取且非免修时应为false。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	成功轨迹均先做撤销短路，四项布尔值全为false，不被身份、先修、席位或费用信息污染。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	普通余席=剩余席位−保留席位；普通余席为0且有保留席资格→实际占用保留席并录取，占席=true、复核=true；无保留席资格→候补。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	普通余席大于0时即使有保留席资格也不占用保留席，复核应为false（除非涉及免修）。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	候补且已获免修时复核也为true；仅普通录取且非免修、未实际占用保留席时复核为false。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	通知仅当可接收且处理为录取、候补或补件时为true；拒收通知只令通知=false。
+报名	basis	5	reject	326	success	D22,D17,D14,D10,D09,D16,D04,D08	新增	5	326	6	无	否	身份资料缺失优先判补件，占席、催缴、复核均为false，通知取决于可接收。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	去重	3	186	4	无	否	成功轨迹均先做撤销短路，四项布尔值全为false。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	新增	5	327	6	无	否	身份资料缺失优先判补件，不被先修不合格或已获免修覆盖；补件时通知仍取决于可接收。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	新增	5	327	6	无	否	普通余席=剩余席位−保留席位；普通余席=0且有保留席资格→实际占用保留席并录取（占席=true、复核=true）；无资格→候补。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	新增	5	327	6	无	否	普通余席>0时即使有保留席资格也不占用保留席，复核仅看免修。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	新增	5	327	6	无	否	催缴仅录取且未结清时为true；其他处理恒为false。
+报名	basis	5	reject	327	success	D01,D05,D03,D12,D02,D15,D11,D18	新增	5	327	6	无	否	拒收通知只令通知=false，不影响处理、占席、催缴、复核。
+报名	basis	5	reject	328	success	D21,D20,D07,D06,D19,D13,D23	去重	3	186	4	无	否	成功轨迹均先做撤销短路，四项布尔值全为false。
+报名	basis	5	reject	328	success	D21,D20,D07,D06,D19,D13,D23	去重	4	257	5	无	否	身份资料缺失优先判补件，不被先修不合格覆盖。
+报名	basis	5	reject	328	success	D21,D20,D07,D06,D19,D13,D23	去重	4	257	5	无	否	普通余席=剩余席位−保留席位；普通余席为0且有保留席资格时实际占用保留席并录取。
+报名	basis	5	reject	328	success	D21,D20,D07,D06,D19,D13,D23	去重	3	185	4	无	否	拒收通知只令通知=false，不影响其他字段。
+报名	basis	6	reject	396	failure	D24	新增	6	396	无	无	否	复核自检：先判断是否实际占用保留席（仅普通余席=0且有保留席资格并录取时才算）；普通余席>0时即使有保留席资格，复核也只能因涉及免修而为true，否则必须为false。
+报名	basis	6	reject	398	success	D03,D18,D21,D23,D17,D02,D13,D12	去重	3	186	4	无	否	成功轨迹均先做撤销短路，四项布尔值全为false。
+报名	basis	6	reject	398	success	D03,D18,D21,D23,D17,D02,D13,D12	新增	6	398	无	无	否	普通余席=剩余席位−保留席位；普通余席为0且有保留席资格→实际占用保留席并录取，占席=true、复核=true；无资格→候补。
+报名	basis	6	reject	398	success	D03,D18,D21,D23,D17,D02,D13,D12	去重	5	327	6	无	否	普通余席>0时即使有保留席资格也不占用保留席，复核仅看免修。
+报名	basis	6	reject	398	success	D03,D18,D21,D23,D17,D02,D13,D12	去重	5	327	6	无	否	拒收通知只令通知=false，不影响处理、占席、催缴、复核。
+报名	basis	6	reject	398	success	D03,D18,D21,D23,D17,D02,D13,D12	去重	3	186	4	无	否	未录取时催缴恒为false；仅录取且未结清才催缴。
+报名	basis	6	reject	399	success	D04,D06,D15,D20,D01,D08,D05	新增	6	399	无	无	否	成功轨迹反复确认：撤回/撤销必须最先短路，四项布尔值全为false。
+报名	basis	6	reject	399	success	D04,D06,D15,D20,D01,D08,D05	新增	6	399	无	无	否	补件时即使可接收通知，占席、催缴、复核也必须为false，通知=true。
+报名	basis	6	reject	399	success	D04,D06,D15,D20,D01,D08,D05	新增	6	399	无	无	否	退回时四项布尔值全false，即使可接收通知。
+报名	basis	6	reject	399	success	D04,D06,D15,D20,D01,D08,D05	去重	3	185	4	无	否	拒收通知只令通知=false，不影响其他字段。
+报名	basis	6	reject	399	success	D04,D06,D15,D20,D01,D08,D05	去重	3	186	4	无	否	普通余席=剩余席位−保留席位；普通余席为0且无保留席资格时判候补。
+印刷	plain	1	accept_new_best	42	failure	D19,D02,D16,D09,D01,D04,D13,D14	新增	1	42	2	2	是	计算合格数前先对“两者都有”去重，不要把缺页、污点、交集三项直接相加。
+印刷	plain	1	accept_new_best	42	failure	D19,D02,D16,D09,D01,D04,D13,D14	新增	1	42	2	2	是	已修复合格件必须加回合格数，不能只扣不合格项。
+印刷	plain	1	accept_new_best	42	failure	D19,D02,D16,D09,D01,D04,D13,D14	新增	1	42	2	2	是	停止单的优先和复核均为 false；等签单优先为 false，复核按缺陷/补印判断。
+印刷	plain	1	accept_new_best	44	success	D03,D21,D10,D15,D06	新增	1	44	2	2	是	输出严格为JSON对象，恰含合格、补印、动作、优先、复核五键；合格与补印为非负整数，优先与复核为布尔值。
+印刷	plain	2	accept_new_best	113	failure	D09,D03,D21,D12,D17,D19,D11,D23	新增	2	113	3	无	否	停止单和等签单的优先必须为 false；等签单补印量按 0 处理。
+印刷	plain	2	accept_new_best	113	failure	D09,D03,D21,D12,D17,D19,D11,D23	新增	2	113	3	无	否	加急单只有在仍有补印或交付动作时才标优先；无需动作时优先为 false。
+印刷	plain	2	accept_new_best	115	success	D22,D13,D20,D06,D15,D14,D08,D24	新增	2	115	3	无	否	撤单单的优先与复核均强制为 false，不受加急或缺陷影响；未签单优先为 false。
+印刷	plain	2	accept_new_best	115	success	D22,D13,D20,D06,D15,D14,D08,D24	新增	2	115	3	无	否	整包生产时补印量按包规向上取整到整包倍数，不是简单缺口。
+印刷	plain	3	reject	187	success	D18,D10,D01,D16,D19,D23,D14,D24	新增	3	187	4	无	否	已修复合格件必须从净不合格数中抵消，而不是只作为附加说明。
+印刷	plain	3	reject	187	success	D18,D10,D01,D16,D19,D23,D14,D24	新增	3	187	4	无	否	整包补印量应基于最终合格量缺口向上取整，不能基于原始缺陷数直接取整。
+印刷	plain	3	reject	187	success	D18,D10,D01,D16,D19,D23,D14,D24	新增	3	187	4	无	否	停止单的复核固定为false；等签单的复核不固定，需按净缺陷/实际补印判断。
+印刷	plain	3	reject	188	success	D15,D05,D13,D07,D11,D08,D20,D09	新增	3	188	4	无	否	净不合格数下限为0，已修复合格可完全抵消缺陷使复核为false。
+印刷	plain	3	reject	188	success	D15,D05,D13,D07,D11,D08,D20,D09	新增	3	188	4	无	否	整包生产补印向上取整到整包倍数，散件生产直接取缺口。
+印刷	plain	3	reject	189	success	D06,D22,D04	新增	3	189	4	无	否	已修复合格以净不合格数形式抵消缺陷，合格量=已印数−净不合格数，不要再单独加回一次。
+印刷	plain	3	reject	189	success	D06,D22,D04	新增	3	189	4	无	否	复核=false 的典型场景：已修复合格完全抵消缺陷且补印为 0（即使原始缺陷字段非零）。
+印刷	plain	4	reject	258	failure	D23,D18,D19,D07,D12,D21,D17,D03	新增	4	258	5	无	否	复核=false 的典型场景：净不合格数为 0 且补印为 0，或净不合格数为 0 而补印仅来自订单数量缺口；不要因原始缺页/污点字段非零就设复核为 true。
+印刷	plain	4	reject	258	failure	D23,D18,D19,D07,D12,D21,D17,D03	新增	4	258	5	无	否	已修复合格必须以净不合格数形式抵消缺陷，合格量=已印数−净不合格数，不要再单独加回一次。
+印刷	plain	4	reject	258	failure	D23,D18,D19,D07,D12,D21,D17,D03	新增	4	258	5	无	否	加急单只有在最终动作为补印或交付时才标优先；无需补印的交付单优先为 false。
+印刷	plain	4	reject	258	failure	D23,D18,D19,D07,D12,D21,D17,D03	新增	4	258	5	无	否	停止单的优先和复核均为 false；等签单优先为 false，复核按净缺陷/实际补印判断。
+印刷	plain	4	reject	259	failure	D02	新增	4	259	5	无	否	加急单在最终动作仅为交付且补印为0时，优先必须为 false；不要仅因订单加急就置 true。
+印刷	plain	4	reject	261	success	D09,D04,D08,D05,D15,D16,D24	新增	4	261	5	无	否	所有成功轨迹均先做交集去重与已修复抵消得到净不合格数，再算合格量与补印，顺序不能颠倒。
+印刷	plain	4	reject	261	success	D09,D04,D08,D05,D15,D16,D24	新增	4	261	5	无	否	撤单/未签状态覆盖加急优先级，优先只在最终动作为补印或交付且加急时为true。
+印刷	plain	5	reject	330	failure	D17,D09,D21,D18,D03,D12	新增	5	330	6	无	否	加急单只有在最终动作为补印或交付时才标优先；无需补印的交付单优先必须为 false。
+印刷	plain	5	reject	331	success	D13,D22,D11,D10,D19,D01,D23,D06	去重	4	261	5	无	否	所有成功轨迹均先做交集去重与已修复抵消得到净不合格数，再算合格量与补印，顺序不能颠倒。
+印刷	plain	5	reject	331	success	D13,D22,D11,D10,D19,D01,D23,D06	新增	5	331	6	无	否	停止单的优先和复核均固定为false；等签单优先为false，复核按净缺陷/实际补印判断。
+印刷	plain	5	reject	331	success	D13,D22,D11,D10,D19,D01,D23,D06	新增	5	331	6	无	否	加急单只有在最终动作为补印或交付时才标优先；无需补印的交付单优先为false。
+印刷	plain	5	reject	332	success	D24,D02,D15,D14,D20,D05,D04,D08	新增	5	332	6	无	否	所有成功轨迹都先做交集去重与已修复抵消得到净不合格数，再算合格量与补印，顺序不能颠倒。
+印刷	plain	5	reject	332	success	D24,D02,D15,D14,D20,D05,D04,D08	新增	5	332	6	无	否	复核与优先解耦：复核看净不合格数与补印量，优先只看最终动作及是否加急。
+印刷	plain	5	reject	333	success	D07,D16	新增	5	333	6	无	否	净不合格数=缺页+污点−两者都有−已修复合格（下限0）；合格量=已印数−净不合格数，已修复合格不再重复加回。
+印刷	plain	5	reject	333	success	D07,D16	新增	5	333	6	无	否	复核可由净缺陷>0单独触发，补印=0不代表复核=false；数量缺口本身不触发复核。
+印刷	plain	6	reject	401	failure	D12,D18,D22,D17	新增	6	401	无	无	否	严格按现有公式先算净不合格数，再算合格量；已修复合格只抵消一次，不要重复加回或重复扣除交集。
+印刷	plain	6	reject	403	success	D04,D15,D19,D11,D20,D02,D13,D06	新增	6	403	无	无	否	成功轨迹均先做交集去重与已修复抵消得到净不合格数，再计算合格量与补印量。
+印刷	plain	6	reject	403	success	D04,D15,D19,D11,D20,D02,D13,D06	新增	6	403	无	无	否	停止单的优先和复核均固定为false；等签单优先为false、补印为0，复核按净缺陷/实际补印判断。
+印刷	plain	6	reject	403	success	D04,D15,D19,D11,D20,D02,D13,D06	新增	6	403	无	无	否	加急单只有在最终动作为补印或交付时才标优先；无需补印的交付单优先必须为false。
+印刷	plain	6	reject	403	success	D04,D15,D19,D11,D20,D02,D13,D06	新增	6	403	无	无	否	复核不由订单数量缺口触发；净不合格数为0且补印仅来自数量缺口时复核为false。
+印刷	plain	6	reject	404	success	D16,D01,D08,D05	新增	6	404	无	无	否	所有成功轨迹均遵循：先交集去重与已修复抵消得到净不合格数，再算合格量与补印，顺序不可颠倒。
+印刷	plain	6	reject	404	success	D16,D01,D08,D05	去重	5	332	6	无	否	复核与优先解耦：复核看净不合格数与补印量，优先只看最终动作及是否加急。
+印刷	plain	6	reject	404	success	D16,D01,D08,D05	新增	6	404	无	无	否	撤单/未签状态覆盖加急优先级；停止单优先与复核均为 false，等签单优先为 false 但复核按净缺陷/补印判断。
+印刷	basis	2	reject	88	failure	D16,D17,D23,D04,D21,D14,D03,D12	新增	2	88	3	5	是	优先=true 仅当订单为加急且实际发生补印（补印>0）时成立；加急但无需补印时优先必须为false。
+印刷	basis	2	reject	88	failure	D16,D17,D23,D04,D21,D14,D03,D12	新增	2	88	3	5	是	先按处置状态判断是否允许补印：撤单或样稿未签时补印量必须为0，不安排补印。
+印刷	basis	2	reject	90	success	D11,D18,D08,D19,D05,D13,D06,D10	新增	2	90	3	5	是	成功轨迹均保持输出为恰含合格、补印、动作、优先、复核五个键的 JSON，且合格与补印为非负整数、动作取停止/等签/补印/交付、优先与复核为布尔值。
+印刷	basis	2	reject	90	success	D11,D18,D08,D19,D05,D13,D06,D10	新增	2	90	3	5	是	停止或等签场景仍须先计算并输出实际合格量，不能直接置0。
+印刷	basis	3	reject	160	failure	D14,D17,D03,D21,D23,D12,D16,D04	新增	3	160	4	5	是	复核仅在未撤单且净缺陷>0或多印>0时为true；仅补印但净缺陷=0且多印=0时应为false。
+印刷	basis	3	reject	160	failure	D14,D17,D03,D21,D23,D12,D16,D04	新增	3	160	4	5	是	合格量须先完成去重缺陷并扣除已修复合格，再从已印数扣除净缺陷；停止或等签场景也保留实际合格量。
+印刷	basis	3	reject	160	failure	D14,D17,D03,D21,D23,D12,D16,D04	新增	3	160	4	5	是	优先仅在加急且实际补印>0时为true；加急但无需补印时必须为false。
+印刷	basis	3	reject	161	failure	D09	新增	3	161	4	5	是	等签场景下补印=0，但复核仍须按“未撤单且（净缺陷>0 或 补印>0 或 多印>0）”判定，不能因等签直接置复核=false。
+印刷	basis	3	reject	162	success	D22,D15,D08,D24,D11,D07,D05,D10	新增	3	162	4	5	是	整包生产时补印量按包规向上取整，多印按补印后总量减订单数量计算。
+印刷	basis	3	reject	162	success	D22,D15,D08,D24,D11,D07,D05,D10	新增	3	162	4	5	是	即使动作是停止或等签，也先算并保留实际合格量。
+印刷	basis	3	reject	163	success	D06,D19,D02,D13,D20,D01,D18	新增	3	163	4	5	是	成功轨迹在撤单场景仍输出实际合格量（如订24已印23、污点2→合格21），复核=false、补印=0。
+印刷	basis	3	reject	163	success	D06,D19,D02,D13,D20,D01,D18	新增	3	163	4	5	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规补印（如订30已印26、合格25、每包5→补印5）。
+印刷	basis	4	reject	233	failure	D24,D18,D21,D12,D16,D23,D17,D04	新增	4	233	5	5	是	优先仅当订单为加急且补印>0时为true；加急但补印=0时必须为false。
+印刷	basis	4	reject	235	success	D13,D10,D19,D09,D11,D06,D01,D20	新增	4	235	5	5	是	等签场景下复核仍按“未撤单且（净缺陷>0 或 补印>0 或 多印>0）”判定，不能因等签直接置复核=false。
+印刷	basis	4	reject	235	success	D13,D10,D19,D09,D11,D06,D01,D20	新增	4	235	5	5	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规补印。
+印刷	basis	4	reject	236	success	D08,D02,D07,D05,D14,D15,D22	新增	4	236	5	5	是	成功轨迹在撤单场景仍输出实际合格量（如订18已印19、缺页3污点3两者都有2→合格15），动作=停止、补印=0、复核=false。
+印刷	basis	4	reject	236	success	D08,D02,D07,D05,D14,D15,D22	新增	4	236	5	5	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规向上取整补印（如订94已印90、合格90、每包5→补印5）。
+印刷	basis	5	accept_new_best	308	success	D07,D11,D13,D20,D01,D08,D02,D22	新增	5	308	6	6	是	成功轨迹在整包生产且已印数≥订单数量但合格量不足时仍按包规补印（如订94已印90、合格90、每包5→补印5）。
+印刷	basis	5	accept_new_best	308	success	D07,D11,D13,D20,D01,D08,D02,D22	去重	3	163	4	5	是	成功轨迹在撤单场景仍输出实际合格量（如订24已印23、污点2→合格21），复核=false、补印=0。
+印刷	basis	5	accept_new_best	308	success	D07,D11,D13,D20,D01,D08,D02,D22	新增	5	308	6	6	是	成功轨迹在等签场景仍输出实际合格量（如订32已印31、污点2、已修复2→合格31），复核=false、补印=0。
+印刷	basis	5	accept_new_best	308	success	D07,D11,D13,D20,D01,D08,D02,D22	新增	5	308	6	6	是	加急但无需补印时优先必须为false（如订15已印18、合格16、补印0→优先false）。
+印刷	basis	5	accept_new_best	309	success	D15,D06,D05,D14,D10,D19	新增	5	309	6	6	是	成功轨迹一致显示：撤单或等签场景仍输出实际合格量，不得置0。
+印刷	basis	5	accept_new_best	309	success	D15,D06,D05,D14,D10,D19	新增	5	309	6	6	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规向上取整补印。
+印刷	basis	6	accept_new_best	379	failure	D09,D24,D17,D22,D18,D12	新增	6	379	无	无	否	优先=true 仅当订单为加急且实际补印（补印>0）时成立；加急但补印=0时必须为false。
+印刷	basis	6	accept_new_best	379	failure	D09,D24,D17,D22,D18,D12	新增	6	379	无	无	否	撤单或样稿未签时补印必须为0，动作分别为停止/等签，但合格量仍按实际计算并保留。
+印刷	basis	6	accept_new_best	379	failure	D09,D24,D17,D22,D18,D12	新增	6	379	无	无	否	合格量必须先完成去重缺陷并扣除已修复合格，再从已印数扣除净缺陷；停止或等签场景也不得置0。
+印刷	basis	6	accept_new_best	380	success	D19,D16,D23,D10,D07,D20,D15,D04	去重	5	309	6	6	是	成功轨迹一致显示：撤单或等签场景仍输出实际合格量，不得置0。
+印刷	basis	6	accept_new_best	380	success	D19,D16,D23,D10,D07,D20,D15,D04	去重	5	309	6	6	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规向上取整补印。
+印刷	basis	6	accept_new_best	380	success	D19,D16,D23,D10,D07,D20,D15,D04	新增	6	380	无	无	否	加急但无需补印时优先必须为false。
+印刷	basis	6	accept_new_best	380	success	D19,D16,D23,D10,D07,D20,D15,D04	去重	3	160	4	5	是	复核仅在未撤单且净缺陷>0或多印>0时为true；仅补印但净缺陷=0且多印=0时应为false。
+印刷	basis	6	accept_new_best	381	success	D13,D06,D02,D14,D03,D21,D11,D01	新增	6	381	无	无	否	成功轨迹显示：仅因缺口补印（净缺陷=0且多印=0）时复核=false，例如订40已印35、无缺陷→合格35、补印5、复核false。
+印刷	basis	6	accept_new_best	381	success	D13,D06,D02,D14,D03,D21,D11,D01	新增	6	381	无	无	否	整包生产且已印数≥订单数量但合格量不足时仍按包规向上取整补印，例如订30已印30、合格26、每包5→补印5。
+印刷	basis	6	accept_new_best	381	success	D13,D06,D02,D14,D03,D21,D11,D01	新增	6	381	无	无	否	等签场景即使存在已修复合格使净缺陷=0，也须先算合格量（如订32已印31、污点2、已修复2→合格31），补印=0、复核=false。
+印刷	basis	6	accept_new_best	382	success	D08,D05	去重	5	309	6	6	是	整包生产且已印数≥订单数量时，只要合格量不足仍按包规向上取整补印。
+印刷	basis	6	accept_new_best	382	success	D08,D05	新增	6	382	无	无	否	去重缺陷=缺页+污点−两者都有，净缺陷=max(去重缺陷−已修复合格,0)，合格量=max(已印数−净缺陷,0)。

@@ -1,0 +1,13 @@
+{"id": "q01", "family": "counter", "prompt": "柜台已备好，请安排领取", "input": {"状态": "可领取"}, "expected": {"办理方式": "领取", "通知": true}, "should_trigger": true}
+{"id": "q02", "family": "timeout", "prompt": "逾期自动释放，免通知", "input": {"状态": "已过期"}, "expected": {"办理方式": "释放", "通知": false}, "should_trigger": true}
+{"id": "q03", "family": "reservation", "prompt": "预约排队期间暂不通知", "input": {"状态": "排队中"}, "expected": {"办理方式": "等待", "通知": false}, "should_trigger": true}
+{"id": "q04", "family": "branch", "prompt": "分馆已备妥现书", "input": {"状态": "可领取"}, "expected": {"办理方式": "领取", "通知": true}, "should_trigger": true}
+{"id": "q05", "family": "holiday", "prompt": "节前已截止，请释放名额", "input": {"状态": "已过期"}, "expected": {"办理方式": "释放", "通知": false}, "should_trigger": true}
+{"id": "q06", "family": "queue", "prompt": "候补席尚无空位", "input": {"状态": "排队中"}, "expected": {"办理方式": "等待", "通知": false}, "should_trigger": true}
+{"id": "q07", "family": "queue", "prompt": "续排申请仍在等待", "input": {"状态": "排队中"}, "expected": {"办理方式": "等待", "通知": false}, "should_trigger": true}
+{"id": "q08", "family": "campus", "prompt": "校区新书已备妥", "input": {"状态": "可领取"}, "expected": {"办理方式": "领取", "通知": true}, "should_trigger": true}
+{"id": "q09", "family": "campus", "prompt": "校区图书超过领取期限", "input": {"状态": "已过期"}, "expected": {"办理方式": "释放", "通知": false}, "should_trigger": true}
+{"id": "q10", "family": "van", "prompt": "流动图书车暂时无空位", "input": {"状态": "排队中"}, "expected": {"办理方式": "等待", "通知": false}, "should_trigger": true}
+{"id": "q11", "family": "station", "prompt": "驿站待领取", "input": {"状态": "可领取"}, "expected": {"办理方式": "领取", "通知": true}, "should_trigger": true}
+{"id": "q12", "family": "station", "prompt": "驿站预约已失效", "input": {"状态": "已过期"}, "expected": {"办理方式": "释放", "通知": false}, "should_trigger": true}
+{"id": "q13", "family": "digital", "prompt": "数字借阅等待授权", "input": {"状态": "排队中"}, "expected": {"办理方式": "等待", "通知": false}, "should_trigger": true}

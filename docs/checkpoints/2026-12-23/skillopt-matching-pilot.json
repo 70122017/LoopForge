@@ -1,0 +1,343 @@
+{
+  "plan": {
+    "phase": "pilot",
+    "materials": "b45fb0656fb46dbb0c289887ecce1bdd9ea69227ddf56bb54a3f20041ee6696b",
+    "policy": {
+      "pilot": "Repeat the original on all development items once before search. Do not select by this repetition.",
+      "training": "Two autonomous steps at most. No forced edits. Require strict validation gain and no lost cases or field checks.",
+      "held_out": "If a candidate survives, compare each distinct evaluated text once, including rejected controls. Never reselect.",
+      "primary": "Retained after step two vs retained after step one. Report retries separately from inheritance.",
+      "acceptance": "Selected vs original: at least one gain, no new errors and no lost checks."
+    },
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "version": "0.2.0",
+    "max_calls": 16,
+    "max_micro_cny": 80000,
+    "target_temperature": 0.0,
+    "thinking": false,
+    "json_output": true,
+    "grader": {
+      "kind": "json",
+      "abs_tol": 0,
+      "rel_tol": 0,
+      "numeric_key": null,
+      "version": 1
+    }
+  },
+  "schedule": [
+    [
+      "D01",
+      "original",
+      "ef63b4d1872f2068ab9e2716f3c9e0278119d93b26f3a6ffb103f8d6cc4d7943"
+    ],
+    [
+      "D02",
+      "original",
+      "2d076c8e468bb8d1f2c7a6afb01c7960d6129e643328bf88a2790106ed1f2170"
+    ],
+    [
+      "D03",
+      "original",
+      "b5f8ef04e5fd7b032b523861ed5715c595d81ad2f1c5b0675c673338eaed3433"
+    ],
+    [
+      "D04",
+      "original",
+      "e7ecacc71f09cbd137a21dd5a6aa43aa9a16de48980d9a7403ca63d0bf9af258"
+    ],
+    [
+      "D05",
+      "original",
+      "4b124ba344dc6fd12618a457810bf1976428e573d0c02c3f73902a28a5563e9d"
+    ],
+    [
+      "D06",
+      "original",
+      "adcf318f47aa23fff99e4384034fbd94a46012a55c8342ef7003262d347d5bb8"
+    ],
+    [
+      "D07",
+      "original",
+      "8112d38a7a26d6044bdbe3005a0944657a6714a8ca4694300c25500f10b7b86d"
+    ],
+    [
+      "D08",
+      "original",
+      "de7ac6e6cf9c5db546648c456a5b25deb43c5612bba35daf43d30afcd98042e0"
+    ],
+    [
+      "D09",
+      "original",
+      "5cf1c0581b82a74c7770d66f667358adbf75b2e7b4fe5456a05bd181ecfa5ecc"
+    ],
+    [
+      "D10",
+      "original",
+      "d4b4e442a8e009c21290cf2658008815a79989b773e0f0de55950a9f12f97e8c"
+    ],
+    [
+      "D11",
+      "original",
+      "c89045d7cb2a205a75838b3cb97abd4ff7c2ecfe12821f2304d35f558f47aa90"
+    ],
+    [
+      "D12",
+      "original",
+      "009598eefe45f9ac6ffeeb5b9b35ab21dff64a511cbfe501f34e2ef040b4cda9"
+    ],
+    [
+      "D13",
+      "original",
+      "4ca510704b5f1e8c84a964d368de8f6c92fe44e21272e052e2cccf9ad5327d71"
+    ],
+    [
+      "D14",
+      "original",
+      "4bf0b1fdf507e3351d7e451831e221e09541f8c9ce50eef73b6e145220312e5c"
+    ],
+    [
+      "D15",
+      "original",
+      "8ee41df4f2631255710d95f5d55099cf410385179e6077ed3271ca72b9eae118"
+    ],
+    [
+      "D16",
+      "original",
+      "8c1385d65a4f753591f4dccd5171844d4f019b424a792a7bd9e9620fb9fbab3f"
+    ]
+  ],
+  "receipts": [
+    {
+      "n": 1,
+      "role": "target",
+      "request_sha256": "ef63b4d1872f2068ab9e2716f3c9e0278119d93b26f3a6ffb103f8d6cc4d7943",
+      "model": "deepseek-flash",
+      "input": 599,
+      "output": 18,
+      "cached": 0,
+      "content": "{\"F1\":{\"units\":3,\"gap\":80,\"reason\":\"qty\"}}",
+      "elapsed_ms": 830,
+      "case": "D01",
+      "arm": "original"
+    },
+    {
+      "n": 2,
+      "role": "target",
+      "request_sha256": "2d076c8e468bb8d1f2c7a6afb01c7960d6129e643328bf88a2790106ed1f2170",
+      "model": "deepseek-flash",
+      "input": 612,
+      "output": 18,
+      "cached": 384,
+      "content": "{\"F1\":{\"units\":3,\"gap\":80,\"reason\":\"qty\"}}",
+      "elapsed_ms": 565,
+      "case": "D02",
+      "arm": "original"
+    },
+    {
+      "n": 3,
+      "role": "target",
+      "request_sha256": "b5f8ef04e5fd7b032b523861ed5715c595d81ad2f1c5b0675c673338eaed3433",
+      "model": "deepseek-flash",
+      "input": 638,
+      "output": 33,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":4,\"gap\":16,\"reason\":\"price\"},\"F2\":{\"units\":6,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 521,
+      "case": "D03",
+      "arm": "original"
+    },
+    {
+      "n": 4,
+      "role": "target",
+      "request_sha256": "e7ecacc71f09cbd137a21dd5a6aa43aa9a16de48980d9a7403ca63d0bf9af258",
+      "model": "deepseek-flash",
+      "input": 639,
+      "output": 33,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":8,\"gap\":24,\"reason\":\"price\"},\"F2\":{\"units\":8,\"gap\":8,\"reason\":\"price\"}}",
+      "elapsed_ms": 591,
+      "case": "D04",
+      "arm": "original"
+    },
+    {
+      "n": 5,
+      "role": "target",
+      "request_sha256": "4b124ba344dc6fd12618a457810bf1976428e573d0c02c3f73902a28a5563e9d",
+      "model": "deepseek-flash",
+      "input": 649,
+      "output": 50,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":4,\"gap\":28,\"reason\":\"qty\"},\"F2\":{\"units\":12,\"gap\":24,\"reason\":\"price\"},\"F3\":{\"units\":5,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 651,
+      "case": "D05",
+      "arm": "original"
+    },
+    {
+      "n": 6,
+      "role": "target",
+      "request_sha256": "adcf318f47aa23fff99e4384034fbd94a46012a55c8342ef7003262d347d5bb8",
+      "model": "deepseek-flash",
+      "input": 626,
+      "output": 17,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":12,\"gap\":60,\"reason\":\"price\"}}",
+      "elapsed_ms": 445,
+      "case": "D06",
+      "arm": "original"
+    },
+    {
+      "n": 7,
+      "role": "target",
+      "request_sha256": "8112d38a7a26d6044bdbe3005a0944657a6714a8ca4694300c25500f10b7b86d",
+      "model": "deepseek-flash",
+      "input": 612,
+      "output": 33,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":13,\"gap\":0,\"reason\":\"ok\"},\"F2\":{\"units\":5,\"gap\":55,\"reason\":\"price\"}}",
+      "elapsed_ms": 702,
+      "case": "D07",
+      "arm": "original"
+    },
+    {
+      "n": 8,
+      "role": "target",
+      "request_sha256": "de7ac6e6cf9c5db546648c456a5b25deb43c5612bba35daf43d30afcd98042e0",
+      "model": "deepseek-flash",
+      "input": 662,
+      "output": 50,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":0,\"gap\":150,\"reason\":\"missing\"},\"F2\":{\"units\":11,\"gap\":69,\"reason\":\"qty\"},\"F3\":{\"units\":12,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 571,
+      "case": "D08",
+      "arm": "original"
+    },
+    {
+      "n": 9,
+      "role": "target",
+      "request_sha256": "5cf1c0581b82a74c7770d66f667358adbf75b2e7b4fe5456a05bd181ecfa5ecc",
+      "model": "deepseek-flash",
+      "input": 599,
+      "output": 17,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":2,\"gap\":4,\"reason\":\"price\"}}",
+      "elapsed_ms": 412,
+      "case": "D09",
+      "arm": "original"
+    },
+    {
+      "n": 10,
+      "role": "target",
+      "request_sha256": "d4b4e442a8e009c21290cf2658008815a79989b773e0f0de55950a9f12f97e8c",
+      "model": "deepseek-flash",
+      "input": 662,
+      "output": 49,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":7,\"gap\":0,\"reason\":\"ok\"},\"F2\":{\"units\":4,\"gap\":120,\"reason\":\"both\"},\"F3\":{\"units\":5,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 548,
+      "case": "D10",
+      "arm": "original"
+    },
+    {
+      "n": 11,
+      "role": "target",
+      "request_sha256": "c89045d7cb2a205a75838b3cb97abd4ff7c2ecfe12821f2304d35f558f47aa90",
+      "model": "deepseek-flash",
+      "input": 641,
+      "output": 33,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":14,\"gap\":0,\"reason\":\"price\"},\"F2\":{\"units\":9,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 627,
+      "case": "D11",
+      "arm": "original"
+    },
+    {
+      "n": 12,
+      "role": "target",
+      "request_sha256": "009598eefe45f9ac6ffeeb5b9b35ab21dff64a511cbfe501f34e2ef040b4cda9",
+      "model": "deepseek-flash",
+      "input": 599,
+      "output": 17,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":8,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 562,
+      "case": "D12",
+      "arm": "original"
+    },
+    {
+      "n": 13,
+      "role": "target",
+      "request_sha256": "4ca510704b5f1e8c84a964d368de8f6c92fe44e21272e052e2cccf9ad5327d71",
+      "model": "deepseek-flash",
+      "input": 665,
+      "output": 33,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":20,\"gap\":0,\"reason\":\"price\"},\"F2\":{\"units\":19,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 888,
+      "case": "D13",
+      "arm": "original"
+    },
+    {
+      "n": 14,
+      "role": "target",
+      "request_sha256": "4bf0b1fdf507e3351d7e451831e221e09541f8c9ce50eef73b6e145220312e5c",
+      "model": "deepseek-flash",
+      "input": 651,
+      "output": 49,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":6,\"gap\":0,\"reason\":\"ok\"},\"F2\":{\"units\":6,\"gap\":24,\"reason\":\"price\"},\"F3\":{\"units\":0,\"gap\":360,\"reason\":\"both\"}}",
+      "elapsed_ms": 527,
+      "case": "D14",
+      "arm": "original"
+    },
+    {
+      "n": 15,
+      "role": "target",
+      "request_sha256": "8ee41df4f2631255710d95f5d55099cf410385179e6077ed3271ca72b9eae118",
+      "model": "deepseek-flash",
+      "input": 636,
+      "output": 34,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":0,\"gap\":690,\"reason\":\"qty\"},\"F2\":{\"units\":7,\"gap\":0,\"reason\":\"ok\"}}",
+      "elapsed_ms": 547,
+      "case": "D15",
+      "arm": "original"
+    },
+    {
+      "n": 16,
+      "role": "target",
+      "request_sha256": "8c1385d65a4f753591f4dccd5171844d4f019b424a792a7bd9e9620fb9fbab3f",
+      "model": "deepseek-flash",
+      "input": 665,
+      "output": 49,
+      "cached": 256,
+      "content": "{\"F1\":{\"units\":10,\"gap\":20,\"reason\":\"price\"},\"F2\":{\"units\":13,\"gap\":0,\"reason\":\"ok\"},\"F3\":{\"units\":0,\"gap\":261,\"reason\":\"both\"}}",
+      "elapsed_ms": 639,
+      "case": "D16",
+      "arm": "original"
+    }
+  ],
+  "result": {
+    "correct": {
+      "original": 4
+    },
+    "wrong": {
+      "original": [
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D13",
+        "D14",
+        "D16"
+      ]
+    },
+    "changes": {}
+  },
+  "peak_uncached_micro_cny": 24574
+}

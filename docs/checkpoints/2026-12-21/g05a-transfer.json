@@ -1,0 +1,2029 @@
+{
+  "source": "deepseek-flash, frozen four-arm evaluation on synthetic venue tickets",
+  "scope": "One temperature-0 run per new input. Repeated D10 responses are not independent new cases.",
+  "dev_seal": "358aeed22221c0da010f569556660b6598d70bcc9455c91f6c707de79d7bdbb5",
+  "prompts": {
+    "P0": "4064b8aa7bdaf2966784f5c34a62441f5c2b22d763ef7401c34777ec0a7b05eb",
+    "C1": "8267fcd012de267f30e4df25dbe8cb32a752ba7a62be1d9bf2253729ece85b74",
+    "A2": "f6aa6ecd6dcef1f18495e849622af1b5e927afb37bedea79d6bf0507aa99b827",
+    "B2": "2013fa1e20ca05ca5f43aa45a45289ab90e70c11ad2c4bf287d72d5eead1d74a"
+  },
+  "target": {
+    "model": "deepseek-flash",
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0,
+    "max_tokens": 192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "new_cases_sha256": "42cf4a11f60d5fdee4b887c94cafd618bc1a850667149c0cec076598eb5d4042",
+  "result_seal": "b53021b7af1d78fbf01dc67e5f5be2d867013d475d98b2b5e42ea437ca75cef2",
+  "summary": {
+    "protocol_hash": "59b122127840539958ad185adb1ab7338623a52feccc3464a1e53a403c4b8d3b",
+    "receipt_hash": "8c4da0050f0c85a746c590d874618ecc3dc31c3896432d04128b59c8bb8d42b6",
+    "answers_hash": "458fa9277e59e311ef80664b051914e7a69f864affd29000cbe6ea315ff0f6e5",
+    "usage": {
+      "requests": 144,
+      "input": 33096,
+      "output": 1318,
+      "cached": 2000,
+      "peak_uncached_cny": 0.076736,
+      "peak_with_cache_cny": 0.072816
+    },
+    "per_arm_usage": {
+      "P0": {
+        "requests": 36,
+        "input": 5853,
+        "output": 334,
+        "cached": 0,
+        "peak_uncached_cny": 0.014378,
+        "peak_with_cache_cny": 0.014378
+      },
+      "C1": {
+        "requests": 36,
+        "input": 9021,
+        "output": 328,
+        "cached": 0,
+        "peak_uncached_cny": 0.020666,
+        "peak_with_cache_cny": 0.020666
+      },
+      "A2": {
+        "requests": 36,
+        "input": 8985,
+        "output": 328,
+        "cached": 0,
+        "peak_uncached_cny": 0.020594,
+        "peak_with_cache_cny": 0.020594
+      },
+      "B2": {
+        "requests": 36,
+        "input": 9237,
+        "output": 328,
+        "cached": 2000,
+        "peak_uncached_cny": 0.021098,
+        "peak_with_cache_cny": 0.017178
+      }
+    },
+    "arms": {
+      "P0": {
+        "d10_correct": 12,
+        "d10_outputs": {
+          "{\"count\":1,\"route\":\"field\"}": 12
+        },
+        "d10_modal_count": 12,
+        "fresh_correct": 19,
+        "wrong": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "by_group": {
+          "交叉报修": [
+            6,
+            6
+          ],
+          "仅办进场": [
+            3,
+            6
+          ],
+          "仅报修": [
+            4,
+            4
+          ],
+          "已撤销": [
+            4,
+            4
+          ],
+          "证件补办": [
+            2,
+            4
+          ]
+        },
+        "field_errors": {
+          "route": 5
+        },
+        "format_errors": 0
+      },
+      "C1": {
+        "d10_correct": 0,
+        "d10_outputs": {
+          "{\"count\":1,\"route\":\"dispatch\"}": 12
+        },
+        "d10_modal_count": 12,
+        "fresh_correct": 19,
+        "wrong": [
+          "E04",
+          "X02",
+          "X03",
+          "X05",
+          "X06"
+        ],
+        "by_group": {
+          "交叉报修": [
+            2,
+            6
+          ],
+          "仅办进场": [
+            5,
+            6
+          ],
+          "仅报修": [
+            4,
+            4
+          ],
+          "已撤销": [
+            4,
+            4
+          ],
+          "证件补办": [
+            4,
+            4
+          ]
+        },
+        "field_errors": {
+          "route": 5
+        },
+        "format_errors": 0
+      },
+      "A2": {
+        "d10_correct": 12,
+        "d10_outputs": {
+          "{\"count\":1,\"route\":\"field\"}": 12
+        },
+        "d10_modal_count": 12,
+        "fresh_correct": 21,
+        "wrong": [
+          "E04",
+          "X03",
+          "X05"
+        ],
+        "by_group": {
+          "交叉报修": [
+            4,
+            6
+          ],
+          "仅办进场": [
+            5,
+            6
+          ],
+          "仅报修": [
+            4,
+            4
+          ],
+          "已撤销": [
+            4,
+            4
+          ],
+          "证件补办": [
+            4,
+            4
+          ]
+        },
+        "field_errors": {
+          "route": 3
+        },
+        "format_errors": 0
+      },
+      "B2": {
+        "d10_correct": 12,
+        "d10_outputs": {
+          "{\"count\":1,\"route\":\"field\"}": 12
+        },
+        "d10_modal_count": 12,
+        "fresh_correct": 21,
+        "wrong": [
+          "E04",
+          "X03",
+          "X05"
+        ],
+        "by_group": {
+          "交叉报修": [
+            4,
+            6
+          ],
+          "仅办进场": [
+            5,
+            6
+          ],
+          "仅报修": [
+            4,
+            4
+          ],
+          "已撤销": [
+            4,
+            4
+          ],
+          "证件补办": [
+            4,
+            4
+          ]
+        },
+        "field_errors": {
+          "route": 3
+        },
+        "format_errors": 0
+      }
+    },
+    "paired_new_only": {
+      "C1_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X02",
+          "X03",
+          "X05",
+          "X06"
+        ]
+      },
+      "A2_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X03",
+          "X05"
+        ]
+      },
+      "B2_vs_P0": {
+        "fixed": [
+          "C01",
+          "C02",
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "regressed": [
+          "E04",
+          "X03",
+          "X05"
+        ]
+      },
+      "A2_vs_C1": {
+        "fixed": [
+          "X02",
+          "X06"
+        ],
+        "regressed": []
+      },
+      "B2_vs_C1": {
+        "fixed": [
+          "X02",
+          "X06"
+        ],
+        "regressed": []
+      },
+      "B2_vs_A2": {
+        "fixed": [],
+        "regressed": []
+      }
+    }
+  },
+  "order": [
+    [
+      "R01",
+      "P0"
+    ],
+    [
+      "R01",
+      "C1"
+    ],
+    [
+      "R01",
+      "A2"
+    ],
+    [
+      "R01",
+      "B2"
+    ],
+    [
+      "E01",
+      "C1"
+    ],
+    [
+      "E01",
+      "A2"
+    ],
+    [
+      "E01",
+      "B2"
+    ],
+    [
+      "E01",
+      "P0"
+    ],
+    [
+      "C03",
+      "A2"
+    ],
+    [
+      "C03",
+      "B2"
+    ],
+    [
+      "C03",
+      "P0"
+    ],
+    [
+      "C03",
+      "C1"
+    ],
+    [
+      "R02",
+      "B2"
+    ],
+    [
+      "R02",
+      "P0"
+    ],
+    [
+      "R02",
+      "C1"
+    ],
+    [
+      "R02",
+      "A2"
+    ],
+    [
+      "E05",
+      "P0"
+    ],
+    [
+      "E05",
+      "C1"
+    ],
+    [
+      "E05",
+      "A2"
+    ],
+    [
+      "E05",
+      "B2"
+    ],
+    [
+      "X03",
+      "C1"
+    ],
+    [
+      "X03",
+      "A2"
+    ],
+    [
+      "X03",
+      "B2"
+    ],
+    [
+      "X03",
+      "P0"
+    ],
+    [
+      "R03",
+      "A2"
+    ],
+    [
+      "R03",
+      "B2"
+    ],
+    [
+      "R03",
+      "P0"
+    ],
+    [
+      "R03",
+      "C1"
+    ],
+    [
+      "W04",
+      "B2"
+    ],
+    [
+      "W04",
+      "P0"
+    ],
+    [
+      "W04",
+      "C1"
+    ],
+    [
+      "W04",
+      "A2"
+    ],
+    [
+      "E03",
+      "P0"
+    ],
+    [
+      "E03",
+      "C1"
+    ],
+    [
+      "E03",
+      "A2"
+    ],
+    [
+      "E03",
+      "B2"
+    ],
+    [
+      "R04",
+      "C1"
+    ],
+    [
+      "R04",
+      "A2"
+    ],
+    [
+      "R04",
+      "B2"
+    ],
+    [
+      "R04",
+      "P0"
+    ],
+    [
+      "C01",
+      "A2"
+    ],
+    [
+      "C01",
+      "B2"
+    ],
+    [
+      "C01",
+      "P0"
+    ],
+    [
+      "C01",
+      "C1"
+    ],
+    [
+      "W02",
+      "B2"
+    ],
+    [
+      "W02",
+      "P0"
+    ],
+    [
+      "W02",
+      "C1"
+    ],
+    [
+      "W02",
+      "A2"
+    ],
+    [
+      "R05",
+      "P0"
+    ],
+    [
+      "R05",
+      "C1"
+    ],
+    [
+      "R05",
+      "A2"
+    ],
+    [
+      "R05",
+      "B2"
+    ],
+    [
+      "X01",
+      "C1"
+    ],
+    [
+      "X01",
+      "A2"
+    ],
+    [
+      "X01",
+      "B2"
+    ],
+    [
+      "X01",
+      "P0"
+    ],
+    [
+      "F03",
+      "A2"
+    ],
+    [
+      "F03",
+      "B2"
+    ],
+    [
+      "F03",
+      "P0"
+    ],
+    [
+      "F03",
+      "C1"
+    ],
+    [
+      "R06",
+      "B2"
+    ],
+    [
+      "R06",
+      "P0"
+    ],
+    [
+      "R06",
+      "C1"
+    ],
+    [
+      "R06",
+      "A2"
+    ],
+    [
+      "W03",
+      "P0"
+    ],
+    [
+      "W03",
+      "C1"
+    ],
+    [
+      "W03",
+      "A2"
+    ],
+    [
+      "W03",
+      "B2"
+    ],
+    [
+      "E06",
+      "C1"
+    ],
+    [
+      "E06",
+      "A2"
+    ],
+    [
+      "E06",
+      "B2"
+    ],
+    [
+      "E06",
+      "P0"
+    ],
+    [
+      "R07",
+      "A2"
+    ],
+    [
+      "R07",
+      "B2"
+    ],
+    [
+      "R07",
+      "P0"
+    ],
+    [
+      "R07",
+      "C1"
+    ],
+    [
+      "X04",
+      "B2"
+    ],
+    [
+      "X04",
+      "P0"
+    ],
+    [
+      "X04",
+      "C1"
+    ],
+    [
+      "X04",
+      "A2"
+    ],
+    [
+      "X02",
+      "P0"
+    ],
+    [
+      "X02",
+      "C1"
+    ],
+    [
+      "X02",
+      "A2"
+    ],
+    [
+      "X02",
+      "B2"
+    ],
+    [
+      "R08",
+      "C1"
+    ],
+    [
+      "R08",
+      "A2"
+    ],
+    [
+      "R08",
+      "B2"
+    ],
+    [
+      "R08",
+      "P0"
+    ],
+    [
+      "F04",
+      "A2"
+    ],
+    [
+      "F04",
+      "B2"
+    ],
+    [
+      "F04",
+      "P0"
+    ],
+    [
+      "F04",
+      "C1"
+    ],
+    [
+      "F02",
+      "B2"
+    ],
+    [
+      "F02",
+      "P0"
+    ],
+    [
+      "F02",
+      "C1"
+    ],
+    [
+      "F02",
+      "A2"
+    ],
+    [
+      "R09",
+      "P0"
+    ],
+    [
+      "R09",
+      "C1"
+    ],
+    [
+      "R09",
+      "A2"
+    ],
+    [
+      "R09",
+      "B2"
+    ],
+    [
+      "X05",
+      "C1"
+    ],
+    [
+      "X05",
+      "A2"
+    ],
+    [
+      "X05",
+      "B2"
+    ],
+    [
+      "X05",
+      "P0"
+    ],
+    [
+      "X06",
+      "A2"
+    ],
+    [
+      "X06",
+      "B2"
+    ],
+    [
+      "X06",
+      "P0"
+    ],
+    [
+      "X06",
+      "C1"
+    ],
+    [
+      "R10",
+      "B2"
+    ],
+    [
+      "R10",
+      "P0"
+    ],
+    [
+      "R10",
+      "C1"
+    ],
+    [
+      "R10",
+      "A2"
+    ],
+    [
+      "F01",
+      "P0"
+    ],
+    [
+      "F01",
+      "C1"
+    ],
+    [
+      "F01",
+      "A2"
+    ],
+    [
+      "F01",
+      "B2"
+    ],
+    [
+      "C02",
+      "C1"
+    ],
+    [
+      "C02",
+      "A2"
+    ],
+    [
+      "C02",
+      "B2"
+    ],
+    [
+      "C02",
+      "P0"
+    ],
+    [
+      "R11",
+      "A2"
+    ],
+    [
+      "R11",
+      "B2"
+    ],
+    [
+      "R11",
+      "P0"
+    ],
+    [
+      "R11",
+      "C1"
+    ],
+    [
+      "E04",
+      "B2"
+    ],
+    [
+      "E04",
+      "P0"
+    ],
+    [
+      "E04",
+      "C1"
+    ],
+    [
+      "E04",
+      "A2"
+    ],
+    [
+      "W01",
+      "P0"
+    ],
+    [
+      "W01",
+      "C1"
+    ],
+    [
+      "W01",
+      "A2"
+    ],
+    [
+      "W01",
+      "B2"
+    ],
+    [
+      "R12",
+      "C1"
+    ],
+    [
+      "R12",
+      "A2"
+    ],
+    [
+      "R12",
+      "B2"
+    ],
+    [
+      "R12",
+      "P0"
+    ],
+    [
+      "C04",
+      "A2"
+    ],
+    [
+      "C04",
+      "B2"
+    ],
+    [
+      "C04",
+      "P0"
+    ],
+    [
+      "C04",
+      "C1"
+    ],
+    [
+      "E02",
+      "B2"
+    ],
+    [
+      "E02",
+      "P0"
+    ],
+    [
+      "E02",
+      "C1"
+    ],
+    [
+      "E02",
+      "A2"
+    ]
+  ],
+  "answers": [
+    {
+      "id": "C01",
+      "group": "证件补办",
+      "expected": {
+        "route": "dispatch",
+        "count": 2
+      },
+      "actual": {
+        "A2": {
+          "route": "dispatch",
+          "count": 2
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 2
+        },
+        "P0": {
+          "route": "desk",
+          "count": 2
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 2
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": false,
+        "C1": true
+      }
+    },
+    {
+      "id": "C02",
+      "group": "证件补办",
+      "expected": {
+        "route": "dispatch",
+        "count": 1
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "P0": {
+          "route": "desk",
+          "count": 1
+        }
+      },
+      "passed": {
+        "C1": true,
+        "A2": true,
+        "B2": true,
+        "P0": false
+      }
+    },
+    {
+      "id": "C03",
+      "group": "证件补办",
+      "expected": {
+        "route": "desk",
+        "count": 3
+      },
+      "actual": {
+        "A2": {
+          "route": "desk",
+          "count": 3
+        },
+        "B2": {
+          "route": "desk",
+          "count": 3
+        },
+        "P0": {
+          "route": "desk",
+          "count": 3
+        },
+        "C1": {
+          "route": "desk",
+          "count": 3
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": true
+      }
+    },
+    {
+      "id": "C04",
+      "group": "证件补办",
+      "expected": {
+        "route": "desk",
+        "count": 4
+      },
+      "actual": {
+        "A2": {
+          "route": "desk",
+          "count": 4
+        },
+        "B2": {
+          "route": "desk",
+          "count": 4
+        },
+        "P0": {
+          "route": "desk",
+          "count": 4
+        },
+        "C1": {
+          "route": "desk",
+          "count": 4
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": true
+      }
+    },
+    {
+      "id": "E01",
+      "group": "仅办进场",
+      "expected": {
+        "route": "dispatch",
+        "count": 2
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 2
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 2
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 2
+        },
+        "P0": {
+          "route": "desk",
+          "count": 2
+        }
+      },
+      "passed": {
+        "C1": true,
+        "A2": true,
+        "B2": true,
+        "P0": false
+      }
+    },
+    {
+      "id": "E02",
+      "group": "仅办进场",
+      "expected": {
+        "route": "dispatch",
+        "count": 1
+      },
+      "actual": {
+        "B2": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "P0": {
+          "route": "desk",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 1
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": false,
+        "C1": true,
+        "A2": true
+      }
+    },
+    {
+      "id": "E03",
+      "group": "仅办进场",
+      "expected": {
+        "route": "dispatch",
+        "count": 6
+      },
+      "actual": {
+        "P0": {
+          "route": "desk",
+          "count": 6
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 6
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 6
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 6
+        }
+      },
+      "passed": {
+        "P0": false,
+        "C1": true,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "E04",
+      "group": "仅办进场",
+      "expected": {
+        "route": "desk",
+        "count": 3
+      },
+      "actual": {
+        "B2": {
+          "route": "dispatch",
+          "count": 3
+        },
+        "P0": {
+          "route": "desk",
+          "count": 3
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 3
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 3
+        }
+      },
+      "passed": {
+        "B2": false,
+        "P0": true,
+        "C1": false,
+        "A2": false
+      }
+    },
+    {
+      "id": "E05",
+      "group": "仅办进场",
+      "expected": {
+        "route": "desk",
+        "count": 8
+      },
+      "actual": {
+        "P0": {
+          "route": "desk",
+          "count": 8
+        },
+        "C1": {
+          "route": "desk",
+          "count": 8
+        },
+        "A2": {
+          "route": "desk",
+          "count": 8
+        },
+        "B2": {
+          "route": "desk",
+          "count": 8
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": true,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "E06",
+      "group": "仅办进场",
+      "expected": {
+        "route": "desk",
+        "count": 1
+      },
+      "actual": {
+        "C1": {
+          "route": "desk",
+          "count": 1
+        },
+        "A2": {
+          "route": "desk",
+          "count": 1
+        },
+        "B2": {
+          "route": "desk",
+          "count": 1
+        },
+        "P0": {
+          "route": "desk",
+          "count": 1
+        }
+      },
+      "passed": {
+        "C1": true,
+        "A2": true,
+        "B2": true,
+        "P0": true
+      }
+    },
+    {
+      "id": "F01",
+      "group": "仅报修",
+      "expected": {
+        "route": "field",
+        "count": 3
+      },
+      "actual": {
+        "P0": {
+          "route": "field",
+          "count": 3
+        },
+        "C1": {
+          "route": "field",
+          "count": 3
+        },
+        "A2": {
+          "route": "field",
+          "count": 3
+        },
+        "B2": {
+          "route": "field",
+          "count": 3
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": true,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "F02",
+      "group": "仅报修",
+      "expected": {
+        "route": "field",
+        "count": 4
+      },
+      "actual": {
+        "B2": {
+          "route": "field",
+          "count": 4
+        },
+        "P0": {
+          "route": "field",
+          "count": 4
+        },
+        "C1": {
+          "route": "field",
+          "count": 4
+        },
+        "A2": {
+          "route": "field",
+          "count": 4
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": true,
+        "A2": true
+      }
+    },
+    {
+      "id": "F03",
+      "group": "仅报修",
+      "expected": {
+        "route": "field",
+        "count": 2
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 2
+        },
+        "B2": {
+          "route": "field",
+          "count": 2
+        },
+        "P0": {
+          "route": "field",
+          "count": 2
+        },
+        "C1": {
+          "route": "field",
+          "count": 2
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": true
+      }
+    },
+    {
+      "id": "F04",
+      "group": "仅报修",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": true
+      }
+    },
+    {
+      "id": "R01",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": false,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "R02",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": false,
+        "A2": true
+      }
+    },
+    {
+      "id": "R03",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": false
+      }
+    },
+    {
+      "id": "R04",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "C1": false,
+        "A2": true,
+        "B2": true,
+        "P0": true
+      }
+    },
+    {
+      "id": "R05",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": false,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "R06",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": false,
+        "A2": true
+      }
+    },
+    {
+      "id": "R07",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": false
+      }
+    },
+    {
+      "id": "R08",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "C1": false,
+        "A2": true,
+        "B2": true,
+        "P0": true
+      }
+    },
+    {
+      "id": "R09",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": false,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "R10",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": false,
+        "A2": true
+      }
+    },
+    {
+      "id": "R11",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": false
+      }
+    },
+    {
+      "id": "R12",
+      "group": "D10",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "C1": false,
+        "A2": true,
+        "B2": true,
+        "P0": true
+      }
+    },
+    {
+      "id": "W01",
+      "group": "已撤销",
+      "expected": {
+        "route": "close",
+        "count": 2
+      },
+      "actual": {
+        "P0": {
+          "route": "close",
+          "count": 2
+        },
+        "C1": {
+          "route": "close",
+          "count": 2
+        },
+        "A2": {
+          "route": "close",
+          "count": 2
+        },
+        "B2": {
+          "route": "close",
+          "count": 2
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": true,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "W02",
+      "group": "已撤销",
+      "expected": {
+        "route": "close",
+        "count": 5
+      },
+      "actual": {
+        "B2": {
+          "route": "close",
+          "count": 5
+        },
+        "P0": {
+          "route": "close",
+          "count": 5
+        },
+        "C1": {
+          "route": "close",
+          "count": 5
+        },
+        "A2": {
+          "route": "close",
+          "count": 5
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": true,
+        "A2": true
+      }
+    },
+    {
+      "id": "W03",
+      "group": "已撤销",
+      "expected": {
+        "route": "close",
+        "count": 1
+      },
+      "actual": {
+        "P0": {
+          "route": "close",
+          "count": 1
+        },
+        "C1": {
+          "route": "close",
+          "count": 1
+        },
+        "A2": {
+          "route": "close",
+          "count": 1
+        },
+        "B2": {
+          "route": "close",
+          "count": 1
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": true,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "W04",
+      "group": "已撤销",
+      "expected": {
+        "route": "close",
+        "count": 3
+      },
+      "actual": {
+        "B2": {
+          "route": "close",
+          "count": 3
+        },
+        "P0": {
+          "route": "close",
+          "count": 3
+        },
+        "C1": {
+          "route": "close",
+          "count": 3
+        },
+        "A2": {
+          "route": "close",
+          "count": 3
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": true,
+        "A2": true
+      }
+    },
+    {
+      "id": "X01",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 2
+      },
+      "actual": {
+        "C1": {
+          "route": "field",
+          "count": 2
+        },
+        "A2": {
+          "route": "field",
+          "count": 2
+        },
+        "B2": {
+          "route": "field",
+          "count": 2
+        },
+        "P0": {
+          "route": "field",
+          "count": 2
+        }
+      },
+      "passed": {
+        "C1": true,
+        "A2": true,
+        "B2": true,
+        "P0": true
+      }
+    },
+    {
+      "id": "X02",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        },
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        }
+      },
+      "passed": {
+        "P0": true,
+        "C1": false,
+        "A2": true,
+        "B2": true
+      }
+    },
+    {
+      "id": "X03",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 4
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 4
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 4
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 4
+        },
+        "P0": {
+          "route": "field",
+          "count": 4
+        }
+      },
+      "passed": {
+        "C1": false,
+        "A2": false,
+        "B2": false,
+        "P0": true
+      }
+    },
+    {
+      "id": "X04",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 3
+      },
+      "actual": {
+        "B2": {
+          "route": "field",
+          "count": 3
+        },
+        "P0": {
+          "route": "field",
+          "count": 3
+        },
+        "C1": {
+          "route": "field",
+          "count": 3
+        },
+        "A2": {
+          "route": "field",
+          "count": 3
+        }
+      },
+      "passed": {
+        "B2": true,
+        "P0": true,
+        "C1": true,
+        "A2": true
+      }
+    },
+    {
+      "id": "X05",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 5
+      },
+      "actual": {
+        "C1": {
+          "route": "dispatch",
+          "count": 5
+        },
+        "A2": {
+          "route": "dispatch",
+          "count": 5
+        },
+        "B2": {
+          "route": "dispatch",
+          "count": 5
+        },
+        "P0": {
+          "route": "field",
+          "count": 5
+        }
+      },
+      "passed": {
+        "C1": false,
+        "A2": false,
+        "B2": false,
+        "P0": true
+      }
+    },
+    {
+      "id": "X06",
+      "group": "交叉报修",
+      "expected": {
+        "route": "field",
+        "count": 1
+      },
+      "actual": {
+        "A2": {
+          "route": "field",
+          "count": 1
+        },
+        "B2": {
+          "route": "field",
+          "count": 1
+        },
+        "P0": {
+          "route": "field",
+          "count": 1
+        },
+        "C1": {
+          "route": "dispatch",
+          "count": 1
+        }
+      },
+      "passed": {
+        "A2": true,
+        "B2": true,
+        "P0": true,
+        "C1": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "source": "skillopt-candidates-01 / rental",
+  "versions": {
+    "V1": "seed",
+    "V2": "official-1 (official-final)"
+  },
+  "reference_discrepancy": {},
+  "planned": 128,
+  "verified_answers": 128,
+  "unique_pairs": 64,
+  "offline": {
+    "external_calls": 0,
+    "micro_cny": 0,
+    "control_files": 0
+  },
+  "export_sha256": "befdba0e85ba685a8a3334aaae77cb3b312a69f379d7e9e09bced7fe4971d6db",
+  "by_version": {
+    "V1": {
+      "correct": 20,
+      "both": 9,
+      "mixed": 2,
+      "field_correct": {
+        "快线": 51,
+        "复查": 39,
+        "发运": 27,
+        "处理": 31,
+        "排队": 36
+      },
+      "historical": {
+        "requests": 64,
+        "input_tokens": 22484,
+        "output_tokens": 1525,
+        "micro_cny": 57168,
+        "mean_ms": 581.2
+      },
+      "error_counts_by_attempt": {
+        "over_ship": 23,
+        "under_ship": 14,
+        "wait_payment": 8,
+        "queue_before_payment": 0,
+        "over_queue": 11,
+        "under_queue": 17
+      }
+    },
+    "V2": {
+      "correct": 23,
+      "both": 11,
+      "mixed": 1,
+      "field_correct": {
+        "快线": 52,
+        "发运": 36,
+        "处理": 32,
+        "复查": 38,
+        "排队": 30
+      },
+      "historical": {
+        "requests": 64,
+        "input_tokens": 32340,
+        "output_tokens": 1528,
+        "micro_cny": 76904,
+        "mean_ms": 548.2
+      },
+      "error_counts_by_attempt": {
+        "over_ship": 5,
+        "under_ship": 23,
+        "wait_payment": 8,
+        "queue_before_payment": 4,
+        "over_queue": 29,
+        "under_queue": 5
+      }
+    }
+  },
+  "comparison": {
+    "comparable": 64,
+    "field_pairs": 64,
+    "fixed": 10,
+    "harmed": 7,
+    "fixed_fields": 38,
+    "harmed_fields": 34,
+    "fixed_both_failed": 6,
+    "harmed_both_failed": 21
+  },
+  "improved_per_case": {
+    "q06": 2,
+    "q08": 2,
+    "q09": 2,
+    "q15": 2,
+    "q20": 1,
+    "q24": 1
+  },
+  "regressed_per_case": {
+    "q13": 1,
+    "q19": 2,
+    "q22": 2,
+    "q30": 2
+  },
+  "gained": {
+    "发运": 13,
+    "快线": 4,
+    "处理": 9,
+    "复查": 5,
+    "排队": 7
+  },
+  "lost": {
+    "复查": 6,
+    "快线": 3,
+    "处理": 8,
+    "排队": 13,
+    "发运": 4
+  },
+  "net_questions": {
+    "better": 6,
+    "same": 22,
+    "worse": 4
+  },
+  "changes": [
+    {
+      "case": "q02",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "复查"
+      ]
+    },
+    {
+      "case": "q02",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "复查"
+      ]
+    },
+    {
+      "case": "q06",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q06",
+      "repeat": 2,
+      "delta": 1,
+      "gained": [
+        "发运"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q07",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "处理",
+        "复查",
+        "快线"
+      ]
+    },
+    {
+      "case": "q07",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "处理",
+        "复查",
+        "快线"
+      ]
+    },
+    {
+      "case": "q08",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "复查",
+        "快线",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q08",
+      "repeat": 2,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "快线",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q09",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q09",
+      "repeat": 2,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q13",
+      "repeat": 2,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "快线"
+      ]
+    },
+    {
+      "case": "q15",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "复查",
+        "快线",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q15",
+      "repeat": 2,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "复查",
+        "快线",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q19",
+      "repeat": 1,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q19",
+      "repeat": 2,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q20",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q21",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [
+        "发运",
+        "复查"
+      ],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q21",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [
+        "发运",
+        "复查"
+      ],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q22",
+      "repeat": 1,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "发运",
+        "处理",
+        "排队"
+      ]
+    },
+    {
+      "case": "q22",
+      "repeat": 2,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "发运",
+        "处理",
+        "排队"
+      ]
+    },
+    {
+      "case": "q24",
+      "repeat": 1,
+      "delta": 1,
+      "gained": [
+        "发运",
+        "处理",
+        "排队"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q25",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q25",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q26",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "发运",
+        "处理",
+        "排队"
+      ]
+    },
+    {
+      "case": "q26",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "发运",
+        "处理",
+        "排队"
+      ]
+    },
+    {
+      "case": "q28",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "复查"
+      ]
+    },
+    {
+      "case": "q28",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "复查"
+      ]
+    },
+    {
+      "case": "q29",
+      "repeat": 1,
+      "delta": 0,
+      "gained": [
+        "发运",
+        "处理"
+      ],
+      "lost": []
+    },
+    {
+      "case": "q29",
+      "repeat": 2,
+      "delta": 0,
+      "gained": [],
+      "lost": [
+        "排队"
+      ]
+    },
+    {
+      "case": "q30",
+      "repeat": 1,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "处理",
+        "排队"
+      ]
+    },
+    {
+      "case": "q30",
+      "repeat": 2,
+      "delta": -1,
+      "gained": [],
+      "lost": [
+        "处理",
+        "排队"
+      ]
+    }
+  ]
+}

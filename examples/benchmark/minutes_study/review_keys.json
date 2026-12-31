@@ -1,0 +1,242 @@
+{
+  "qa01": {
+    "scenario": "单次报价",
+    "expected": {
+      "initial_price": 73100,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa02": {
+    "scenario": "表头换算",
+    "expected": {
+      "initial_price": 50320,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa03": {
+    "scenario": "分项干扰",
+    "expected": {
+      "initial_price": 33900,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa04": {
+    "scenario": "大写金额",
+    "expected": {
+      "initial_price": 123400,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa05": {
+    "scenario": "预算排除",
+    "expected": {
+      "initial_price": 908080,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa06": {
+    "scenario": "报价有效期",
+    "expected": {
+      "initial_price": 160000,
+      "agreed_price": null,
+      "status": "initial"
+    }
+  },
+  "qa07": {
+    "scenario": "条件生效",
+    "expected": {
+      "initial_price": 55000,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa08": {
+    "scenario": "口头意向",
+    "expected": {
+      "initial_price": 190000,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa09": {
+    "scenario": "签收报价",
+    "expected": {
+      "initial_price": 89000,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa10": {
+    "scenario": "待审无初报",
+    "expected": {
+      "initial_price": null,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa11": {
+    "scenario": "上轮已批",
+    "expected": {
+      "initial_price": 310000,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa12": {
+    "scenario": "推荐价",
+    "expected": {
+      "initial_price": 120800,
+      "agreed_price": null,
+      "status": "pending"
+    }
+  },
+  "qa13": {
+    "scenario": "明确确认",
+    "expected": {
+      "initial_price": 89999,
+      "agreed_price": 81234,
+      "status": "confirmed"
+    }
+  },
+  "qa14": {
+    "scenario": "等价未降",
+    "expected": {
+      "initial_price": 35600,
+      "agreed_price": 35600,
+      "status": "confirmed"
+    }
+  },
+  "qa15": {
+    "scenario": "多轮降价",
+    "expected": {
+      "initial_price": 70000,
+      "agreed_price": 65000,
+      "status": "confirmed"
+    }
+  },
+  "qa16": {
+    "scenario": "换算扣减",
+    "expected": {
+      "initial_price": 208000,
+      "agreed_price": 199700,
+      "status": "confirmed"
+    }
+  },
+  "qa17": {
+    "scenario": "付款节点",
+    "expected": {
+      "initial_price": 500000,
+      "agreed_price": 470000,
+      "status": "confirmed"
+    }
+  },
+  "qa18": {
+    "scenario": "跨标段",
+    "expected": {
+      "initial_price": 60000,
+      "agreed_price": 56000,
+      "status": "confirmed"
+    }
+  },
+  "qa19": {
+    "scenario": "更正函",
+    "expected": {
+      "initial_price": 120000,
+      "agreed_price": 108800,
+      "status": "confirmed"
+    }
+  },
+  "qa20": {
+    "scenario": "含税总价",
+    "expected": {
+      "initial_price": 49000,
+      "agreed_price": 45200,
+      "status": "confirmed"
+    }
+  },
+  "qa21": {
+    "scenario": "历史对比",
+    "expected": {
+      "initial_price": 51000,
+      "agreed_price": 47000,
+      "status": "confirmed"
+    }
+  },
+  "qa22": {
+    "scenario": "缺报价有合同",
+    "expected": {
+      "initial_price": null,
+      "agreed_price": 124500,
+      "status": "confirmed"
+    }
+  },
+  "qa23": {
+    "scenario": "免费成交",
+    "expected": {
+      "initial_price": 8000,
+      "agreed_price": 0,
+      "status": "confirmed"
+    }
+  },
+  "qa24": {
+    "scenario": "金额一致表述",
+    "expected": {
+      "initial_price": 90000,
+      "agreed_price": 82500,
+      "status": "confirmed"
+    }
+  },
+  "qa25": {
+    "scenario": "仅预算",
+    "expected": {
+      "initial_price": null,
+      "agreed_price": null,
+      "status": "clarify"
+    }
+  },
+  "qa26": {
+    "scenario": "签章冲突",
+    "expected": {
+      "initial_price": 296000,
+      "agreed_price": null,
+      "status": "clarify"
+    }
+  },
+  "qa27": {
+    "scenario": "模糊候选",
+    "expected": {
+      "initial_price": 130000,
+      "agreed_price": null,
+      "status": "clarify"
+    }
+  },
+  "qa28": {
+    "scenario": "币种缺失",
+    "expected": {
+      "initial_price": null,
+      "agreed_price": null,
+      "status": "clarify"
+    }
+  },
+  "qa29": {
+    "scenario": "成交附件遗失",
+    "expected": {
+      "initial_price": 94000,
+      "agreed_price": null,
+      "status": "confirmed"
+    }
+  },
+  "qa30": {
+    "scenario": "重复标的",
+    "expected": {
+      "initial_price": null,
+      "agreed_price": null,
+      "status": "clarify"
+    }
+  }
+}

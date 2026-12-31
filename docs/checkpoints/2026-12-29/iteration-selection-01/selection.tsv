@@ -1,0 +1,17 @@
+﻿business	proposal	body_alias	parent	action	val_parent	val_hits	val_fixed	val_harmed	parent_hits	hits	fixed	harmed	lost_fields	net_repeat1	net_repeat2	net_panel_A	net_panel_B	net_vs_seed	net_vs_first	net_vs_r2	net_vs_final	clean_vs_seed
+rental	direct-1	direct-1	seed	accept_new_best	1	9	V01,V03,V05,V06,V09,V10,V11,V12		20	33	13	0	25	7	6	9	4	13	0	0	0	False
+rental	direct-2	direct-2	direct-1	reject	9	6		V10,V11,V12	33	29	1	5	10	-2	-2	-2	-2	9	-4	-4	-4	False
+rental	direct-3	direct-3	direct-1	reject	9	8		V11	33	33	1	1	11	1	-1	-1	1	13	0	0	0	False
+rental	direct-4	direct-4	direct-1	reject	9	9	V08	V10	33	32	1	2	2	0	-1	-2	1	12	-1	-1	-1	False
+rental	official-1	official-1	seed	accept_new_best	1	8	V01,V03,V05,V06,V09,V11,V12		20	23	10	7	34	3	0	7	-4	3	0	0	0	False
+rental	official-2	official-2	official-1	reject	8	8	V08	V01	23	25	6	4	16	0	2	0	2	5	2	2	2	False
+rental	official-3	official-3	official-1	reject	8	5		V01,V03,V11	23	29	10	4	16	3	3	0	6	9	6	6	6	False
+rental	official-4	official-4	official-1	reject	8	5		V01,V09,V11	23	28	8	3	13	2	3	0	5	8	5	5	5	False
+airing	direct-1	direct-1	seed	reject	8	5		V02,V05,V06	16	14	4	6	10	0	-2	2	-4	-2	-14	-14	-14	False
+airing	direct-2	direct-2	seed	accept_new_best	8	9	V10,V12	V09	16	28	13	1	3	6	6	8	4	12	0	0	0	False
+airing	direct-3	direct-2	direct-2	reject	9	9			28	28	0	0	0	0	0	0	0	12	0	0	0	False
+airing	direct-4	direct-4	direct-2	reject	9	8		V01	28	28	0	0	1	0	0	0	0	12	0	0	0	False
+airing	official-1	official-1	seed	reject	8	7	V12	V02,V04	16	15	4	5	10	0	-1	-1	0	-1	-2	-1	-2	False
+airing	official-2	official-2	seed	reject	8	8	V03	V04	16	16	6	6	26	0	0	0	0	0	-1	0	-1	False
+airing	official-3	official-3	seed	accept_new_best	8	9	V03,V08,V12	V02,V04	16	17	7	6	22	1	0	2	-1	1	0	1	0	False
+airing	official-4	official-4	official-3	reject	9	6	V10	V01,V03,V08,V12	17	20	4	1	9	0	3	3	0	4	3	4	3	False

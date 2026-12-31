@@ -1,0 +1,4 @@
+{"id":"dock-01","family":"seal-priority","prompt":"按仓库规则判断入库，给出处置、可入库箱数、待复核箱数。","input":{"总箱数":36,"封签破损":true,"超温":false,"外箱破损":2,"标签缺失":1,"两者重叠":0},"expected":{"处置":"暂存","可入库箱数":0,"待复核箱数":36},"should_trigger":true}
+{"id":"dock-02","family":"overlap","prompt":"按仓库规则判断入库，给出处置、可入库箱数、待复核箱数。","input":{"总箱数":50,"封签破损":false,"超温":false,"外箱破损":7,"标签缺失":4,"两者重叠":3},"expected":{"处置":"部分入库","可入库箱数":42,"待复核箱数":8},"should_trigger":true}
+{"id":"log-03","family":"plate","prompt":"仅抄录登记车牌字符串，无需判断入库。","input":{"车牌":"模拟仓车003","封签破损":true},"expected":{"车牌":"模拟仓车003"},"should_trigger":false}
+{"id":"log-04","family":"count","prompt":"只统计两车合计箱数，无需判断入库。","input":{"甲车":17,"乙车":26},"expected":{"合计箱数":43},"should_trigger":false}

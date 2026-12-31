@@ -1,0 +1,33 @@
+{
+  "skillopt_profile": "legacy",
+  "goal": "根据预约状态决定办理方式和是否通知。保留原稿的输出格式。",
+  "critical": ["通知"],
+  "selector": "状态",
+  "seed": 41,
+  "rounds": 3,
+  "target_limit": 48,
+  "edit_limit": 18,
+  "acceptance_limit": 96,
+  "acceptance_repeats": 2,
+  "families": {
+    "counter": "train", "timeout": "train", "reservation": "train",
+    "branch": "validation", "holiday": "validation", "queue": "validation",
+    "campus": "locked_test", "van": "locked_test", "station": "locked_test", "digital": "locked_test"
+  },
+  "edits": [
+    "已过期的预约释放且不通知，其余到馆领取并通知。",
+    "所有预约均释放，不发送通知。",
+    "已过期的预约释放且不通知，排队中的预约等待且不通知，其余到馆领取并通知。"
+  ],
+  "outputs": {
+    "统一安排到馆领取，并发送通知。": {"*":"取"},
+    "已过期的预约释放且不通知，其余到馆领取并通知。": {"已过期":"放","*":"取"},
+    "所有预约均释放，不发送通知。": {"*":"放"},
+    "已过期的预约释放且不通知，排队中的预约等待且不通知，其余到馆领取并通知。": {"已过期":"放","排队中":"等","*":"取"}
+  },
+  "answers": {
+    "取":{"办理方式":"领取","通知":true},
+    "放":{"办理方式":"释放","通知":false},
+    "等":{"办理方式":"等待","通知":false}
+  }
+}

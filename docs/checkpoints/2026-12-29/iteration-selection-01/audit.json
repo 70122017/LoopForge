@@ -1,0 +1,9330 @@
+{
+  "relapse_evidence": {
+    "rental-official": {
+      "D03": {
+        "answers": [
+          {
+            "step": 1,
+            "request": 15,
+            "wrong_fields": [
+              "发运",
+              "处理",
+              "复查",
+              "快线",
+              "排队"
+            ]
+          },
+          {
+            "step": 1,
+            "request": 39,
+            "wrong_fields": []
+          },
+          {
+            "step": 2,
+            "request": 106,
+            "wrong_fields": []
+          },
+          {
+            "step": 3,
+            "request": 189,
+            "wrong_fields": []
+          },
+          {
+            "step": 4,
+            "request": 289,
+            "wrong_fields": [
+              "发运",
+              "处理",
+              "快线",
+              "排队"
+            ]
+          }
+        ],
+        "later_history": []
+      },
+      "D12": {
+        "answers": [
+          {
+            "step": 1,
+            "request": 24,
+            "wrong_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 1,
+            "request": 48,
+            "wrong_fields": []
+          },
+          {
+            "step": 2,
+            "request": 115,
+            "wrong_fields": [
+              "发运",
+              "处理",
+              "快线",
+              "排队"
+            ]
+          },
+          {
+            "step": 3,
+            "request": 198,
+            "wrong_fields": [
+              "发运",
+              "处理",
+              "快线",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 298,
+            "wrong_fields": [
+              "发运",
+              "处理",
+              "快线",
+              "排队"
+            ]
+          }
+        ],
+        "later_history": [
+          {
+            "step": 3,
+            "request": 180,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 3,
+            "request": 181,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 3,
+            "request": 182,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 3,
+            "request": 185,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 3,
+            "request": 186,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 279,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 280,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 281,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 284,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          },
+          {
+            "step": 4,
+            "request": 286,
+            "listed_fields": [
+              "处理",
+              "排队"
+            ]
+          }
+        ]
+      }
+    },
+    "airing-direct": {
+      "D50": {
+        "answers": [
+          {
+            "step": 2,
+            "request": 62,
+            "wrong_fields": [
+              "余次",
+              "加标",
+              "处理",
+              "复审"
+            ]
+          },
+          {
+            "step": 2,
+            "request": 95,
+            "wrong_fields": []
+          },
+          {
+            "step": 4,
+            "request": 173,
+            "wrong_fields": [
+              "加标",
+              "处理",
+              "复审"
+            ]
+          }
+        ],
+        "later_history": []
+      }
+    }
+  },
+  "matched": [
+    {
+      "business": "rental",
+      "proposal": "direct-1",
+      "key": "direct-1",
+      "arm": "direct",
+      "round": 1,
+      "parent": "seed",
+      "action": "accept_new_best",
+      "validation": 9,
+      "before": 1,
+      "retained": "direct-1",
+      "changed": true,
+      "validation_fixed": [
+        "V01",
+        "V03",
+        "V05",
+        "V06",
+        "V09",
+        "V10",
+        "V11",
+        "V12"
+      ],
+      "validation_harmed": [],
+      "parent_hits": 20,
+      "hits": 33,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "direct-1",
+        "final": "direct-1",
+        "first": "direct-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 13,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [],
+          "lost_fields": 25,
+          "clean": false,
+          "by_repeat": [
+            7,
+            6
+          ],
+          "by_panel": [
+            9,
+            4
+          ]
+        },
+        "seed": {
+          "net": 13,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [],
+          "lost_fields": 25,
+          "clean": false,
+          "by_repeat": [
+            7,
+            6
+          ],
+          "by_panel": [
+            9,
+            4
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "direct-2",
+      "key": "direct-2",
+      "arm": "direct",
+      "round": 2,
+      "parent": "direct-1",
+      "action": "reject",
+      "validation": 6,
+      "before": 9,
+      "retained": "direct-1",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V10",
+        "V11",
+        "V12"
+      ],
+      "parent_hits": 33,
+      "hits": 29,
+      "references": {
+        "parent": "direct-1",
+        "seed": "seed",
+        "r2": "direct-1",
+        "final": "direct-1",
+        "first": "direct-1"
+      },
+      "vs": {
+        "parent": {
+          "net": -4,
+          "fixed": [
+            [
+              "Q25",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            -2,
+            -2
+          ],
+          "by_panel": [
+            -2,
+            -2
+          ]
+        },
+        "seed": {
+          "net": 9,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q25",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 21,
+          "clean": false,
+          "by_repeat": [
+            5,
+            4
+          ],
+          "by_panel": [
+            7,
+            2
+          ]
+        },
+        "r2": {
+          "net": -4,
+          "fixed": [
+            [
+              "Q25",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            -2,
+            -2
+          ],
+          "by_panel": [
+            -2,
+            -2
+          ]
+        },
+        "final": {
+          "net": -4,
+          "fixed": [
+            [
+              "Q25",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            -2,
+            -2
+          ],
+          "by_panel": [
+            -2,
+            -2
+          ]
+        },
+        "first": {
+          "net": -4,
+          "fixed": [
+            [
+              "Q25",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            -2,
+            -2
+          ],
+          "by_panel": [
+            -2,
+            -2
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "direct-3",
+      "key": "direct-3",
+      "arm": "direct",
+      "round": 3,
+      "parent": "direct-1",
+      "action": "reject",
+      "validation": 8,
+      "before": 9,
+      "retained": "direct-1",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V11"
+      ],
+      "parent_hits": 33,
+      "hits": 33,
+      "references": {
+        "parent": "direct-1",
+        "seed": "seed",
+        "r2": "direct-1",
+        "final": "direct-1",
+        "first": "direct-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q06",
+              2
+            ]
+          ],
+          "lost_fields": 11,
+          "clean": false,
+          "by_repeat": [
+            1,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            1
+          ]
+        },
+        "seed": {
+          "net": 13,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [],
+          "lost_fields": 30,
+          "clean": false,
+          "by_repeat": [
+            8,
+            5
+          ],
+          "by_panel": [
+            8,
+            5
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q06",
+              2
+            ]
+          ],
+          "lost_fields": 11,
+          "clean": false,
+          "by_repeat": [
+            1,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            1
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q06",
+              2
+            ]
+          ],
+          "lost_fields": 11,
+          "clean": false,
+          "by_repeat": [
+            1,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            1
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q06",
+              2
+            ]
+          ],
+          "lost_fields": 11,
+          "clean": false,
+          "by_repeat": [
+            1,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "direct-4",
+      "key": "direct-4",
+      "arm": "direct",
+      "round": 4,
+      "parent": "direct-1",
+      "action": "reject",
+      "validation": 9,
+      "before": 9,
+      "retained": "direct-1",
+      "changed": true,
+      "validation_fixed": [
+        "V08"
+      ],
+      "validation_harmed": [
+        "V10"
+      ],
+      "parent_hits": 33,
+      "hits": 32,
+      "references": {
+        "parent": "direct-1",
+        "seed": "seed",
+        "r2": "direct-1",
+        "final": "direct-1",
+        "first": "direct-1"
+      },
+      "vs": {
+        "parent": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 2,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        },
+        "seed": {
+          "net": 12,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 23,
+          "clean": false,
+          "by_repeat": [
+            7,
+            5
+          ],
+          "by_panel": [
+            7,
+            5
+          ]
+        },
+        "r2": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 2,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        },
+        "final": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 2,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        },
+        "first": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ]
+          ],
+          "lost_fields": 2,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "official-1",
+      "key": "official-1",
+      "arm": "official",
+      "round": 1,
+      "parent": "seed",
+      "action": "accept_new_best",
+      "validation": 8,
+      "before": 1,
+      "retained": "official-1",
+      "changed": true,
+      "validation_fixed": [
+        "V01",
+        "V03",
+        "V05",
+        "V06",
+        "V09",
+        "V11",
+        "V12"
+      ],
+      "validation_harmed": [],
+      "parent_hits": 20,
+      "hits": 23,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "official-1",
+        "final": "official-1",
+        "first": "official-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 3,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q22",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "lost_fields": 34,
+          "clean": false,
+          "by_repeat": [
+            3,
+            0
+          ],
+          "by_panel": [
+            7,
+            -4
+          ]
+        },
+        "seed": {
+          "net": 3,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q22",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "lost_fields": 34,
+          "clean": false,
+          "by_repeat": [
+            3,
+            0
+          ],
+          "by_panel": [
+            7,
+            -4
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "official-2",
+      "key": "official-2",
+      "arm": "official",
+      "round": 2,
+      "parent": "official-1",
+      "action": "reject",
+      "validation": 8,
+      "before": 8,
+      "retained": "official-1",
+      "changed": true,
+      "validation_fixed": [
+        "V08"
+      ],
+      "validation_harmed": [
+        "V01"
+      ],
+      "parent_hits": 23,
+      "hits": 25,
+      "references": {
+        "parent": "official-1",
+        "seed": "seed",
+        "r2": "official-1",
+        "final": "official-1",
+        "first": "official-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 2,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            0,
+            2
+          ],
+          "by_panel": [
+            0,
+            2
+          ]
+        },
+        "seed": {
+          "net": 5,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q22",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 33,
+          "clean": false,
+          "by_repeat": [
+            3,
+            2
+          ],
+          "by_panel": [
+            7,
+            -2
+          ]
+        },
+        "r2": {
+          "net": 2,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            0,
+            2
+          ],
+          "by_panel": [
+            0,
+            2
+          ]
+        },
+        "final": {
+          "net": 2,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            0,
+            2
+          ],
+          "by_panel": [
+            0,
+            2
+          ]
+        },
+        "first": {
+          "net": 2,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            0,
+            2
+          ],
+          "by_panel": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "official-3",
+      "key": "official-3",
+      "arm": "official",
+      "round": 3,
+      "parent": "official-1",
+      "action": "reject",
+      "validation": 5,
+      "before": 8,
+      "retained": "official-1",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V01",
+        "V03",
+        "V11"
+      ],
+      "parent_hits": 23,
+      "hits": 29,
+      "references": {
+        "parent": "official-1",
+        "seed": "seed",
+        "r2": "official-1",
+        "final": "official-1",
+        "first": "official-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 6,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q25",
+              1
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            3,
+            3
+          ],
+          "by_panel": [
+            0,
+            6
+          ]
+        },
+        "seed": {
+          "net": 9,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q25",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q22",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 25,
+          "clean": false,
+          "by_repeat": [
+            6,
+            3
+          ],
+          "by_panel": [
+            7,
+            2
+          ]
+        },
+        "r2": {
+          "net": 6,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q25",
+              1
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            3,
+            3
+          ],
+          "by_panel": [
+            0,
+            6
+          ]
+        },
+        "final": {
+          "net": 6,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q25",
+              1
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            3,
+            3
+          ],
+          "by_panel": [
+            0,
+            6
+          ]
+        },
+        "first": {
+          "net": 6,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q25",
+              1
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ],
+            [
+              "Q31",
+              1
+            ]
+          ],
+          "lost_fields": 16,
+          "clean": false,
+          "by_repeat": [
+            3,
+            3
+          ],
+          "by_panel": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "business": "rental",
+      "proposal": "official-4",
+      "key": "official-4",
+      "arm": "official",
+      "round": 4,
+      "parent": "official-1",
+      "action": "reject",
+      "validation": 5,
+      "before": 8,
+      "retained": "official-1",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V01",
+        "V09",
+        "V11"
+      ],
+      "parent_hits": 23,
+      "hits": 28,
+      "references": {
+        "parent": "official-1",
+        "seed": "seed",
+        "r2": "official-1",
+        "final": "official-1",
+        "first": "official-1"
+      },
+      "vs": {
+        "parent": {
+          "net": 5,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ]
+          ],
+          "lost_fields": 13,
+          "clean": false,
+          "by_repeat": [
+            2,
+            3
+          ],
+          "by_panel": [
+            0,
+            5
+          ]
+        },
+        "seed": {
+          "net": 8,
+          "fixed": [
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q09",
+              1
+            ],
+            [
+              "Q09",
+              2
+            ],
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ]
+          ],
+          "harmed": [
+            [
+              "Q22",
+              1
+            ],
+            [
+              "Q22",
+              2
+            ]
+          ],
+          "lost_fields": 27,
+          "clean": false,
+          "by_repeat": [
+            5,
+            3
+          ],
+          "by_panel": [
+            7,
+            1
+          ]
+        },
+        "r2": {
+          "net": 5,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ]
+          ],
+          "lost_fields": 13,
+          "clean": false,
+          "by_repeat": [
+            2,
+            3
+          ],
+          "by_panel": [
+            0,
+            5
+          ]
+        },
+        "final": {
+          "net": 5,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ]
+          ],
+          "lost_fields": 13,
+          "clean": false,
+          "by_repeat": [
+            2,
+            3
+          ],
+          "by_panel": [
+            0,
+            5
+          ]
+        },
+        "first": {
+          "net": 5,
+          "fixed": [
+            [
+              "Q13",
+              1
+            ],
+            [
+              "Q13",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q30",
+              1
+            ],
+            [
+              "Q30",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q15",
+              1
+            ],
+            [
+              "Q15",
+              2
+            ],
+            [
+              "Q20",
+              1
+            ]
+          ],
+          "lost_fields": 13,
+          "clean": false,
+          "by_repeat": [
+            2,
+            3
+          ],
+          "by_panel": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "direct-1",
+      "key": "direct-1",
+      "arm": "direct",
+      "round": 1,
+      "parent": "seed",
+      "action": "reject",
+      "validation": 5,
+      "before": 8,
+      "retained": "direct-2",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V02",
+        "V05",
+        "V06"
+      ],
+      "parent_hits": 16,
+      "hits": 14,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "direct-2",
+        "final": "direct-2",
+        "first": "direct-2"
+      },
+      "vs": {
+        "parent": {
+          "net": -2,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q28",
+              1
+            ],
+            [
+              "Q28",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -2
+          ],
+          "by_panel": [
+            2,
+            -4
+          ]
+        },
+        "seed": {
+          "net": -2,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q28",
+              1
+            ],
+            [
+              "Q28",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -2
+          ],
+          "by_panel": [
+            2,
+            -4
+          ]
+        },
+        "r2": {
+          "net": -14,
+          "fixed": [
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q04",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q28",
+              1
+            ],
+            [
+              "Q28",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            -6,
+            -8
+          ],
+          "by_panel": [
+            -6,
+            -8
+          ]
+        },
+        "final": {
+          "net": -14,
+          "fixed": [
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q04",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q28",
+              1
+            ],
+            [
+              "Q28",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            -6,
+            -8
+          ],
+          "by_panel": [
+            -6,
+            -8
+          ]
+        },
+        "first": {
+          "net": -14,
+          "fixed": [
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q04",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q20",
+              2
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q28",
+              1
+            ],
+            [
+              "Q28",
+              2
+            ],
+            [
+              "Q31",
+              1
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            -6,
+            -8
+          ],
+          "by_panel": [
+            -6,
+            -8
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "direct-2",
+      "key": "direct-2",
+      "arm": "direct",
+      "round": 2,
+      "parent": "seed",
+      "action": "accept_new_best",
+      "validation": 9,
+      "before": 8,
+      "retained": "direct-2",
+      "changed": true,
+      "validation_fixed": [
+        "V10",
+        "V12"
+      ],
+      "validation_harmed": [
+        "V09"
+      ],
+      "parent_hits": 16,
+      "hits": 28,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "direct-2",
+        "final": "direct-2",
+        "first": "direct-2"
+      },
+      "vs": {
+        "parent": {
+          "net": 12,
+          "fixed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q04",
+              1
+            ]
+          ],
+          "lost_fields": 3,
+          "clean": false,
+          "by_repeat": [
+            6,
+            6
+          ],
+          "by_panel": [
+            8,
+            4
+          ]
+        },
+        "seed": {
+          "net": 12,
+          "fixed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q04",
+              1
+            ]
+          ],
+          "lost_fields": 3,
+          "clean": false,
+          "by_repeat": [
+            6,
+            6
+          ],
+          "by_panel": [
+            8,
+            4
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "direct-3",
+      "key": "direct-2",
+      "arm": "direct",
+      "round": 3,
+      "parent": "direct-2",
+      "action": "reject",
+      "validation": 9,
+      "before": 9,
+      "retained": "direct-2",
+      "changed": false,
+      "validation_fixed": [],
+      "validation_harmed": [],
+      "parent_hits": 28,
+      "hits": 28,
+      "references": {
+        "parent": "direct-2",
+        "seed": "seed",
+        "r2": "direct-2",
+        "final": "direct-2",
+        "first": "direct-2"
+      },
+      "vs": {
+        "parent": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "seed": {
+          "net": 12,
+          "fixed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q04",
+              1
+            ]
+          ],
+          "lost_fields": 3,
+          "clean": false,
+          "by_repeat": [
+            6,
+            6
+          ],
+          "by_panel": [
+            8,
+            4
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "direct-4",
+      "key": "direct-4",
+      "arm": "direct",
+      "round": 4,
+      "parent": "direct-2",
+      "action": "reject",
+      "validation": 8,
+      "before": 9,
+      "retained": "direct-2",
+      "changed": true,
+      "validation_fixed": [],
+      "validation_harmed": [
+        "V01"
+      ],
+      "parent_hits": 28,
+      "hits": 28,
+      "references": {
+        "parent": "direct-2",
+        "seed": "seed",
+        "r2": "direct-2",
+        "final": "direct-2",
+        "first": "direct-2"
+      },
+      "vs": {
+        "parent": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 1,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "seed": {
+          "net": 12,
+          "fixed": [
+            [
+              "Q03",
+              1
+            ],
+            [
+              "Q03",
+              2
+            ],
+            [
+              "Q05",
+              1
+            ],
+            [
+              "Q05",
+              2
+            ],
+            [
+              "Q06",
+              1
+            ],
+            [
+              "Q06",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q04",
+              1
+            ]
+          ],
+          "lost_fields": 2,
+          "clean": false,
+          "by_repeat": [
+            6,
+            6
+          ],
+          "by_panel": [
+            8,
+            4
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 1,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 1,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 1,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "official-1",
+      "key": "official-1",
+      "arm": "official",
+      "round": 1,
+      "parent": "seed",
+      "action": "reject",
+      "validation": 7,
+      "before": 8,
+      "retained": "official-3",
+      "changed": true,
+      "validation_fixed": [
+        "V12"
+      ],
+      "validation_harmed": [
+        "V02",
+        "V04"
+      ],
+      "parent_hits": 16,
+      "hits": 15,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "seed",
+        "final": "official-3",
+        "first": "official-3"
+      },
+      "vs": {
+        "parent": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q12",
+              1
+            ],
+            [
+              "Q12",
+              2
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            0
+          ]
+        },
+        "seed": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q12",
+              1
+            ],
+            [
+              "Q12",
+              2
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            0
+          ]
+        },
+        "r2": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q12",
+              1
+            ],
+            [
+              "Q12",
+              2
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ]
+          ],
+          "lost_fields": 10,
+          "clean": false,
+          "by_repeat": [
+            0,
+            -1
+          ],
+          "by_panel": [
+            -1,
+            0
+          ]
+        },
+        "final": {
+          "net": -2,
+          "fixed": [
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q12",
+              1
+            ],
+            [
+              "Q12",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "lost_fields": 36,
+          "clean": false,
+          "by_repeat": [
+            -1,
+            -1
+          ],
+          "by_panel": [
+            -3,
+            1
+          ]
+        },
+        "first": {
+          "net": -2,
+          "fixed": [
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q12",
+              1
+            ],
+            [
+              "Q12",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "lost_fields": 36,
+          "clean": false,
+          "by_repeat": [
+            -1,
+            -1
+          ],
+          "by_panel": [
+            -3,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "official-2",
+      "key": "official-2",
+      "arm": "official",
+      "round": 2,
+      "parent": "seed",
+      "action": "reject",
+      "validation": 8,
+      "before": 8,
+      "retained": "official-3",
+      "changed": true,
+      "validation_fixed": [
+        "V03"
+      ],
+      "validation_harmed": [
+        "V04"
+      ],
+      "parent_hits": 16,
+      "hits": 16,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "seed",
+        "final": "official-3",
+        "first": "official-3"
+      },
+      "vs": {
+        "parent": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q01",
+              1
+            ],
+            [
+              "Q01",
+              2
+            ],
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ]
+          ],
+          "lost_fields": 26,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "seed": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q01",
+              1
+            ],
+            [
+              "Q01",
+              2
+            ],
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ]
+          ],
+          "lost_fields": 26,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "r2": {
+          "net": 0,
+          "fixed": [
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q01",
+              1
+            ],
+            [
+              "Q01",
+              2
+            ],
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ]
+          ],
+          "lost_fields": 26,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "final": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q01",
+              1
+            ],
+            [
+              "Q01",
+              2
+            ],
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "lost_fields": 27,
+          "clean": false,
+          "by_repeat": [
+            -1,
+            0
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        },
+        "first": {
+          "net": -1,
+          "fixed": [
+            [
+              "Q14",
+              1
+            ],
+            [
+              "Q14",
+              2
+            ],
+            [
+              "Q17",
+              1
+            ],
+            [
+              "Q17",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q01",
+              1
+            ],
+            [
+              "Q01",
+              2
+            ],
+            [
+              "Q04",
+              1
+            ],
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "lost_fields": 27,
+          "clean": false,
+          "by_repeat": [
+            -1,
+            0
+          ],
+          "by_panel": [
+            -2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "official-3",
+      "key": "official-3",
+      "arm": "official",
+      "round": 3,
+      "parent": "seed",
+      "action": "accept_new_best",
+      "validation": 9,
+      "before": 8,
+      "retained": "official-3",
+      "changed": true,
+      "validation_fixed": [
+        "V03",
+        "V08",
+        "V12"
+      ],
+      "validation_harmed": [
+        "V02",
+        "V04"
+      ],
+      "parent_hits": 16,
+      "hits": 17,
+      "references": {
+        "parent": "seed",
+        "seed": "seed",
+        "r2": "seed",
+        "final": "official-3",
+        "first": "official-3"
+      },
+      "vs": {
+        "parent": {
+          "net": 1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            1,
+            0
+          ],
+          "by_panel": [
+            2,
+            -1
+          ]
+        },
+        "seed": {
+          "net": 1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            1,
+            0
+          ],
+          "by_panel": [
+            2,
+            -1
+          ]
+        },
+        "r2": {
+          "net": 1,
+          "fixed": [
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q21",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "lost_fields": 22,
+          "clean": false,
+          "by_repeat": [
+            1,
+            0
+          ],
+          "by_panel": [
+            2,
+            -1
+          ]
+        },
+        "final": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        },
+        "first": {
+          "net": 0,
+          "fixed": [],
+          "harmed": [],
+          "lost_fields": 0,
+          "clean": false,
+          "by_repeat": [
+            0,
+            0
+          ],
+          "by_panel": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "business": "airing",
+      "proposal": "official-4",
+      "key": "official-4",
+      "arm": "official",
+      "round": 4,
+      "parent": "official-3",
+      "action": "reject",
+      "validation": 6,
+      "before": 9,
+      "retained": "official-3",
+      "changed": true,
+      "validation_fixed": [
+        "V10"
+      ],
+      "validation_harmed": [
+        "V01",
+        "V03",
+        "V08",
+        "V12"
+      ],
+      "parent_hits": 17,
+      "hits": 20,
+      "references": {
+        "parent": "official-3",
+        "seed": "seed",
+        "r2": "seed",
+        "final": "official-3",
+        "first": "official-3"
+      },
+      "vs": {
+        "parent": {
+          "net": 3,
+          "fixed": [
+            [
+              "Q02",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "lost_fields": 9,
+          "clean": false,
+          "by_repeat": [
+            0,
+            3
+          ],
+          "by_panel": [
+            3,
+            0
+          ]
+        },
+        "seed": {
+          "net": 4,
+          "fixed": [
+            [
+              "Q02",
+              2
+            ],
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ]
+          ],
+          "lost_fields": 24,
+          "clean": false,
+          "by_repeat": [
+            1,
+            3
+          ],
+          "by_panel": [
+            5,
+            -1
+          ]
+        },
+        "r2": {
+          "net": 4,
+          "fixed": [
+            [
+              "Q02",
+              2
+            ],
+            [
+              "Q04",
+              2
+            ],
+            [
+              "Q08",
+              1
+            ],
+            [
+              "Q08",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q21",
+              2
+            ],
+            [
+              "Q24",
+              1
+            ],
+            [
+              "Q24",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q19",
+              1
+            ],
+            [
+              "Q19",
+              2
+            ],
+            [
+              "Q26",
+              1
+            ],
+            [
+              "Q26",
+              2
+            ]
+          ],
+          "lost_fields": 24,
+          "clean": false,
+          "by_repeat": [
+            1,
+            3
+          ],
+          "by_panel": [
+            5,
+            -1
+          ]
+        },
+        "final": {
+          "net": 3,
+          "fixed": [
+            [
+              "Q02",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "lost_fields": 9,
+          "clean": false,
+          "by_repeat": [
+            0,
+            3
+          ],
+          "by_panel": [
+            3,
+            0
+          ]
+        },
+        "first": {
+          "net": 3,
+          "fixed": [
+            [
+              "Q02",
+              2
+            ],
+            [
+              "Q16",
+              1
+            ],
+            [
+              "Q16",
+              2
+            ],
+            [
+              "Q31",
+              2
+            ]
+          ],
+          "harmed": [
+            [
+              "Q21",
+              1
+            ]
+          ],
+          "lost_fields": 9,
+          "clean": false,
+          "by_repeat": [
+            0,
+            3
+          ],
+          "by_panel": [
+            3,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "pairs": {
+    "rental-direct": {
+      "agree": 3,
+      "diagnostic_tie": 1,
+      "validation_tie": 1,
+      "reverse": 1
+    },
+    "rental-official": {
+      "validation_tie": 2,
+      "reverse": 4
+    },
+    "airing-direct": {
+      "agree": 2,
+      "diagnostic_tie": 1
+    },
+    "airing-official": {
+      "agree": 3,
+      "reverse": 3
+    }
+  },
+  "v3": [
+    {
+      "business": "rental",
+      "arm": "direct",
+      "round": 1,
+      "candidate": 1,
+      "action": "accept_new_best",
+      "parent_validation": 1,
+      "validation": 7,
+      "digest": "dfbfd5133f513068cba42064d3d50538e31d5a006969ea04ddd07bc2b5586ac8",
+      "changed": true,
+      "recommended": true,
+      "tested_as": [
+        "direct-r2",
+        "direct-final",
+        "direct-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "direct",
+      "round": 2,
+      "candidate": 2,
+      "action": "reject",
+      "parent_validation": 7,
+      "validation": 7,
+      "digest": "dfbfd5133f513068cba42064d3d50538e31d5a006969ea04ddd07bc2b5586ac8",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "direct-r2",
+        "direct-final",
+        "direct-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "direct",
+      "round": 3,
+      "candidate": 3,
+      "action": "reject",
+      "parent_validation": 7,
+      "validation": 7,
+      "digest": "601cb9d108f376dca8023279ec976b3b14d46abcf621db28a5e5c5cdd1788056",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "direct",
+      "round": 4,
+      "candidate": 4,
+      "action": "reject",
+      "parent_validation": 7,
+      "validation": 7,
+      "digest": "2f0769be0215c654111062dac1bca91ca0dce60dd7857f214e3f9c6a93328f9c",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "official",
+      "round": 1,
+      "candidate": 1,
+      "action": "accept_new_best",
+      "parent_validation": 1,
+      "validation": 5,
+      "digest": "25a8ff42e13af83f3269b3629503aa22169c34601b31fa7576eab33c5f5d038a",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [
+        "official-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "official",
+      "round": 2,
+      "candidate": 2,
+      "action": "accept_new_best",
+      "parent_validation": 5,
+      "validation": 7,
+      "digest": "5a577f2a8d60dc40e1b33d047ab11186dd3f8e8eb92667e5cd210d12080206d7",
+      "changed": true,
+      "recommended": true,
+      "tested_as": [
+        "official-r2",
+        "official-final"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "official",
+      "round": 3,
+      "candidate": 3,
+      "action": "reject",
+      "parent_validation": 7,
+      "validation": 6,
+      "digest": "140b046eaace7eb1ba30b96855d37442140b08a483e47666a01ca7e77a0f71f6",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "official",
+      "round": 4,
+      "candidate": 4,
+      "action": "reject",
+      "parent_validation": 7,
+      "validation": 5,
+      "digest": "127b4d3083c485df5115cef32d546a214842399523c0f855fdb6ad9becd919af",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "single",
+      "round": 1,
+      "candidate": "1-0",
+      "action": "selected",
+      "parent_validation": 1,
+      "validation": 8,
+      "digest": "91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22",
+      "changed": true,
+      "recommended": true,
+      "tested_as": [
+        "single-r2",
+        "single-final",
+        "single-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "single",
+      "round": 2,
+      "candidate": "2-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "single-r2",
+        "single-final",
+        "single-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "single",
+      "round": 3,
+      "candidate": "3-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "91a699fc619ff9d40870586cae360339f3454fbd32853d70f468e54a38270f22",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "single-r2",
+        "single-final",
+        "single-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "single",
+      "round": 4,
+      "candidate": "4-0",
+      "action": "selected",
+      "parent_validation": 8,
+      "validation": 7,
+      "digest": "14f14c34b914a34b7f0eb3b93927e917649146abd95485f72e9f19d5553f9dba",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 1,
+      "candidate": "1-0",
+      "action": "selected",
+      "parent_validation": 1,
+      "validation": 7,
+      "digest": "42ddc374d619c8308389a67948edc185238e130219bc06ee998d1b722c133e57",
+      "changed": true,
+      "recommended": true,
+      "tested_as": [
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 1,
+      "candidate": "1-1",
+      "action": "selected",
+      "parent_validation": 1,
+      "validation": 6,
+      "digest": "d02630fe6e34d71c85998dc29a2a02ce4d051d058558f27e66f1f0763f272159",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 2,
+      "candidate": "2-0",
+      "action": "selected",
+      "parent_validation": 1,
+      "validation": 7,
+      "digest": "ff0cd43e55ccecbc130bb1d8864a92f622d813e2e1f954c61c12e0646cb08f34",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 2,
+      "candidate": "2-1",
+      "action": "selected",
+      "parent_validation": 1,
+      "validation": 3,
+      "digest": "20e0dd46925a0a9f74d400141124f0452be98374bcc14dc8d5b336dcd7cd4652",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 3,
+      "candidate": "3-0",
+      "action": "selected",
+      "parent_validation": 7,
+      "validation": 3,
+      "digest": "771f9cdf5b4f7b85132f7b325917afa0eba423e8e10d24b166426b9f39b7ad0d",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 3,
+      "candidate": "3-1",
+      "action": "rejected",
+      "parent_validation": 7,
+      "validation": null,
+      "digest": "339b302b7161f4ac58a596d2a1888eb5d79eecfafaef67d2ecf29ed706a56378",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 4,
+      "candidate": "4-0",
+      "action": "selected",
+      "parent_validation": 7,
+      "validation": 7,
+      "digest": "c9e02f56354f9f3794587cbc5ec6dde75816d1c0d59b9e3b66f728430e61311f",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "rental",
+      "arm": "double",
+      "round": 4,
+      "candidate": "4-1",
+      "action": "selected",
+      "parent_validation": 7,
+      "validation": 7,
+      "digest": "cde96a326f6b7d56349508db8dac18c1b102325f3671972abc6bc9aa7ddebdcd",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "direct",
+      "round": 1,
+      "candidate": 1,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 6,
+      "digest": "a518a82bd24a62e49dae376cd6cb3abf2c6ab818faa6cb65b2834cac236d6ff2",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "direct",
+      "round": 2,
+      "candidate": 2,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 5,
+      "digest": "1fabb8e309cc18b8a4127e6b257333d04607310e694ce3fc7fa8c043e70fefd0",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "direct",
+      "round": 3,
+      "candidate": 3,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 6,
+      "digest": "bd78371806564056026510c571de601716d9605dd16302d2be10e9f0ac2b3206",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "direct",
+      "round": 4,
+      "candidate": 4,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 6,
+      "digest": "f504d4879a5bfe95be58ddff61e8cd8c09eb2e1b9282fd819177cd4360b2abfd",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "official",
+      "round": 1,
+      "candidate": 1,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 8,
+      "digest": "37d693cae3437d8c8f51952d16aa2678c917cbbad34156ae62a0be21fd305d5d",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "official",
+      "round": 2,
+      "candidate": 2,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 6,
+      "digest": "48faa54ff34200de93de7db6f82110b91c8505d65886d603d27d992263510cb7",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "official",
+      "round": 3,
+      "candidate": null,
+      "action": "skip_no_rewrite",
+      "parent_validation": null,
+      "validation": null,
+      "digest": null,
+      "changed": null,
+      "recommended": null,
+      "tested_as": [],
+      "evidence": "skipped"
+    },
+    {
+      "business": "airing",
+      "arm": "official",
+      "round": 4,
+      "candidate": 3,
+      "action": "reject",
+      "parent_validation": 8,
+      "validation": 5,
+      "digest": "8a0bb433c7629cd1944017b07ee33293a5da3793b434c028db836a503ece2b7f",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "single",
+      "round": 1,
+      "candidate": "1-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "85a50c866028a74fd439136a5a65379cf020e2d11ca4dd5dedb553b12c58998b",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "single",
+      "round": 2,
+      "candidate": "2-0",
+      "action": "selected",
+      "parent_validation": 8,
+      "validation": 7,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "single",
+      "round": 3,
+      "candidate": "3-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "single",
+      "round": 4,
+      "candidate": "4-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 1,
+      "candidate": "1-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 1,
+      "candidate": "1-1",
+      "action": "selected",
+      "parent_validation": 8,
+      "validation": 7,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 2,
+      "candidate": "2-0",
+      "action": "selected",
+      "parent_validation": 8,
+      "validation": 8,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 2,
+      "candidate": "2-1",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "5eda82b40399c03666f7feabb0933a82718dafce7a30d0a4c4e5b5100dda1dea",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 3,
+      "candidate": "3-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 3,
+      "candidate": "3-1",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 4,
+      "candidate": "4-0",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "b0e3ae8d6cff6e9ad2b29792bea1a27d0acd2b34b676d4be9884f4509da61b51",
+      "changed": false,
+      "recommended": true,
+      "tested_as": [
+        "original",
+        "official-r2",
+        "official-final",
+        "direct-r2",
+        "direct-final",
+        "single-r2",
+        "single-final",
+        "single-first",
+        "double-r2",
+        "double-final",
+        "double-first"
+      ],
+      "evidence": "measured"
+    },
+    {
+      "business": "airing",
+      "arm": "double",
+      "round": 4,
+      "candidate": "4-1",
+      "action": "rejected",
+      "parent_validation": 8,
+      "validation": null,
+      "digest": "aa0c1009f514f13b0acabbae3c0ea3ec9dafb5904e0c4cd236f6325552b90c2e",
+      "changed": true,
+      "recommended": false,
+      "tested_as": [],
+      "evidence": "unknown"
+    }
+  ],
+  "feedback": [
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "direct",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 29,
+          "stage": "direct",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D03",
+        "D09",
+        "D15",
+        "D16"
+      ],
+      "dev_regressed": [
+        "D01"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "direct",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 74,
+          "stage": "direct",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D07",
+        "D11"
+      ],
+      "dev_regressed": [
+        "D13",
+        "D40"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "direct",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 135,
+          "stage": "direct",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D11"
+      ],
+      "dev_regressed": []
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "direct",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 212,
+          "stage": "direct",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D07",
+        "D12",
+        "D26",
+        "D35",
+        "D51",
+        "D57"
+      ],
+      "dev_regressed": [
+        "D54"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "official",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 3,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 29,
+          "stage": "analyst",
+          "examples": [
+            "D02",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D11",
+            "D12",
+            "D14"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "analyst",
+          "examples": [
+            "D03",
+            "D10",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 31,
+          "stage": "analyst",
+          "examples": [
+            "D01",
+            "D04",
+            "D05",
+            "D13"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 32,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 33,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 34,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 35,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 36,
+          "stage": "rewrite",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": 3
+        }
+      ],
+      "dev_fixed": [
+        "D03",
+        "D07",
+        "D09",
+        "D12",
+        "D15",
+        "D16"
+      ],
+      "dev_regressed": [
+        "D01",
+        "D13"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "official",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 3,
+      "trial_relapses": [
+        "D12"
+      ],
+      "messages": [
+        {
+          "request": 97,
+          "stage": "analyst",
+          "examples": [
+            "D18",
+            "D30",
+            "D32",
+            "D36",
+            "D42",
+            "D45",
+            "D50",
+            "D57"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 98,
+          "stage": "analyst",
+          "examples": [
+            "D48",
+            "D60"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 99,
+          "stage": "analyst",
+          "examples": [
+            "D21",
+            "D23",
+            "D40",
+            "D54",
+            "D56",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 100,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 101,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 102,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 103,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": 3
+        }
+      ],
+      "dev_fixed": [
+        "D30"
+      ],
+      "dev_regressed": [
+        "D12",
+        "D63"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "official",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "rewrite": 0
+      },
+      "selected": 4,
+      "trial_relapses": [
+        "D12"
+      ],
+      "messages": [
+        {
+          "request": 180,
+          "stage": "analyst",
+          "examples": [
+            "D19",
+            "D28",
+            "D33",
+            "D34",
+            "D41",
+            "D49",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 181,
+          "stage": "analyst",
+          "examples": [
+            "D35",
+            "D38"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 182,
+          "stage": "analyst",
+          "examples": [
+            "D24",
+            "D37",
+            "D39",
+            "D43",
+            "D47",
+            "D55"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 183,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 184,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 185,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 186,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D12"
+          ],
+          "instructions_present": 4
+        }
+      ],
+      "dev_fixed": [
+        "D14",
+        "D19",
+        "D30",
+        "D35",
+        "D41",
+        "D57",
+        "D61"
+      ],
+      "dev_regressed": [
+        "D12"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "rental",
+      "arm": "official",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 2,
+      "trial_relapses": [
+        "D03",
+        "D12"
+      ],
+      "messages": [
+        {
+          "request": 279,
+          "stage": "analyst",
+          "examples": [
+            "D17",
+            "D20",
+            "D25",
+            "D29",
+            "D44",
+            "D46",
+            "D51",
+            "D52"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D03",
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 280,
+          "stage": "analyst",
+          "examples": [
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D03",
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 281,
+          "stage": "analyst",
+          "examples": [
+            "D22",
+            "D26",
+            "D27",
+            "D31",
+            "D53",
+            "D58",
+            "D59"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D03",
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 282,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 283,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 284,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D03",
+            "D12"
+          ],
+          "instructions_present": null
+        },
+        {
+          "request": 285,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 286,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [
+            "D03",
+            "D12"
+          ],
+          "instructions_present": 2
+        }
+      ],
+      "dev_fixed": [
+        "D14",
+        "D19",
+        "D25",
+        "D30",
+        "D41",
+        "D46",
+        "D51",
+        "D57",
+        "D62"
+      ],
+      "dev_regressed": [
+        "D03",
+        "D12",
+        "D26",
+        "D56"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "direct",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 29,
+          "stage": "direct",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D05",
+        "D08"
+      ],
+      "dev_regressed": [
+        "D06",
+        "D15"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "direct",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 74,
+          "stage": "direct",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D02",
+        "D05",
+        "D07",
+        "D08",
+        "D10",
+        "D12",
+        "D13",
+        "D18",
+        "D30",
+        "D36",
+        "D42",
+        "D50",
+        "D54"
+      ],
+      "dev_regressed": [
+        "D14",
+        "D15"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "direct",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 135,
+          "stage": "direct",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [],
+      "dev_regressed": []
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "direct",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": [
+        "D50"
+      ],
+      "messages": [
+        {
+          "request": 152,
+          "stage": "direct",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [
+            "D50"
+          ],
+          "instructions_present": null
+        }
+      ],
+      "dev_fixed": [
+        "D16",
+        "D25",
+        "D44",
+        "D56"
+      ],
+      "dev_regressed": [
+        "D50"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "official",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 4,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 29,
+          "stage": "analyst",
+          "examples": [
+            "D01",
+            "D03",
+            "D04",
+            "D05",
+            "D07",
+            "D10",
+            "D12",
+            "D13"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "analyst",
+          "examples": [
+            "D02",
+            "D08",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 31,
+          "stage": "analyst",
+          "examples": [
+            "D06",
+            "D09",
+            "D11",
+            "D14",
+            "D15"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 32,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 33,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 34,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 35,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 36,
+          "stage": "rewrite",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": 4
+        }
+      ],
+      "dev_fixed": [
+        "D01",
+        "D05",
+        "D08"
+      ],
+      "dev_regressed": [
+        "D15"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "official",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "rewrite": 0
+      },
+      "selected": 5,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 81,
+          "stage": "analyst",
+          "examples": [
+            "D18",
+            "D21",
+            "D36",
+            "D40",
+            "D42",
+            "D50",
+            "D56",
+            "D57"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 82,
+          "stage": "analyst",
+          "examples": [
+            "D23",
+            "D32",
+            "D45",
+            "D48",
+            "D54",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 83,
+          "stage": "analyst",
+          "examples": [
+            "D30"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 84,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 85,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 86,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 87,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 5
+        }
+      ],
+      "dev_fixed": [
+        "D02",
+        "D03",
+        "D05",
+        "D07",
+        "D13",
+        "D16",
+        "D18",
+        "D36",
+        "D40",
+        "D50",
+        "D54"
+      ],
+      "dev_regressed": [
+        "D15"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "official",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "rewrite": 0
+      },
+      "selected": 5,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 148,
+          "stage": "analyst",
+          "examples": [
+            "D24",
+            "D34",
+            "D37",
+            "D39",
+            "D43",
+            "D47",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 149,
+          "stage": "analyst",
+          "examples": [
+            "D19",
+            "D28",
+            "D35",
+            "D38",
+            "D41"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 150,
+          "stage": "analyst",
+          "examples": [
+            "D33",
+            "D49",
+            "D55"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 151,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 152,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 153,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 154,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 5
+        }
+      ],
+      "dev_fixed": [
+        "D03",
+        "D05",
+        "D07",
+        "D12",
+        "D13",
+        "D24",
+        "D28",
+        "D40"
+      ],
+      "dev_regressed": [
+        "D14",
+        "D15",
+        "D55"
+      ]
+    },
+    {
+      "cohort": "matched",
+      "business": "airing",
+      "arm": "official",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 2,
+      "trial_relapses": [],
+      "messages": [
+        {
+          "request": 247,
+          "stage": "analyst",
+          "examples": [
+            "D22",
+            "D27",
+            "D29",
+            "D31",
+            "D46",
+            "D51",
+            "D58",
+            "D59"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 248,
+          "stage": "analyst",
+          "examples": [
+            "D26",
+            "D44",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 249,
+          "stage": "analyst",
+          "examples": [
+            "D17",
+            "D20",
+            "D25",
+            "D52",
+            "D53"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 250,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 251,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 252,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 253,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 254,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 2
+        }
+      ],
+      "dev_fixed": [
+        "D10",
+        "D14",
+        "D16",
+        "D18",
+        "D31",
+        "D36",
+        "D38",
+        "D43",
+        "D47",
+        "D50",
+        "D57"
+      ],
+      "dev_regressed": [
+        "D11",
+        "D25",
+        "D33"
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "direct",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "direct",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "direct",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 74,
+          "stage": "direct",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "direct",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 91,
+          "stage": "direct",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "direct",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 168,
+          "stage": "direct",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "official",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "rewrite": 0
+      },
+      "selected": 5,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "analyst",
+          "examples": [
+            "D02",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D11",
+            "D12",
+            "D14"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "analyst",
+          "examples": [
+            "D03",
+            "D10",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 31,
+          "stage": "analyst",
+          "examples": [
+            "D01",
+            "D04",
+            "D05",
+            "D13"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 32,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 33,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 34,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 35,
+          "stage": "rewrite",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": 5
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "official",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 3,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 96,
+          "stage": "analyst",
+          "examples": [
+            "D18",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D50",
+            "D57"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 97,
+          "stage": "analyst",
+          "examples": [
+            "D30",
+            "D48",
+            "D60"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 98,
+          "stage": "analyst",
+          "examples": [
+            "D21",
+            "D23",
+            "D54",
+            "D56",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 99,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 100,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 101,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 102,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 103,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 3
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "official",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 3,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 180,
+          "stage": "analyst",
+          "examples": [
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D43",
+            "D49",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 181,
+          "stage": "analyst",
+          "examples": [
+            "D19",
+            "D24",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D47",
+            "D61"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 182,
+          "stage": "analyst",
+          "examples": [
+            "D55"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 183,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 184,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 185,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 186,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 187,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 3
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "official",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 3,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 280,
+          "stage": "analyst",
+          "examples": [
+            "D17",
+            "D20",
+            "D26",
+            "D27",
+            "D29",
+            "D46",
+            "D51",
+            "D52"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 281,
+          "stage": "analyst",
+          "examples": [
+            "D44"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 282,
+          "stage": "analyst",
+          "examples": [
+            "D22",
+            "D25",
+            "D31",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 283,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 284,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 285,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 286,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 3
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "single",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "single",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "single",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 74,
+          "stage": "single",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "single",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 107,
+          "stage": "single",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "single",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 140,
+          "stage": "single",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "double",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "double",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "double",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "double",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 103,
+          "stage": "double",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 104,
+          "stage": "double",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "double",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 177,
+          "stage": "double",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 178,
+          "stage": "double",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "rental",
+      "arm": "double",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 239,
+          "stage": "double",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 240,
+          "stage": "double",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "direct",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "direct",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "direct",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 74,
+          "stage": "direct",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "direct",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 135,
+          "stage": "direct",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "direct",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "direct": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 212,
+          "stage": "direct",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "official",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 2,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "analyst",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D07",
+            "D10",
+            "D13"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "analyst",
+          "examples": [
+            "D06",
+            "D08",
+            "D09",
+            "D11",
+            "D12",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 31,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 32,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 33,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 34,
+          "stage": "rewrite",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": 2
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "official",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "rewrite": 0
+      },
+      "selected": 4,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 79,
+          "stage": "analyst",
+          "examples": [
+            "D18",
+            "D21",
+            "D36",
+            "D42",
+            "D45",
+            "D50",
+            "D54",
+            "D57"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 80,
+          "stage": "analyst",
+          "examples": [
+            "D23",
+            "D30",
+            "D32",
+            "D40",
+            "D48",
+            "D56",
+            "D60",
+            "D63"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 81,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 82,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 83,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 4
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "official",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 144,
+          "stage": "analyst",
+          "examples": [
+            "D24",
+            "D34",
+            "D37",
+            "D39",
+            "D43",
+            "D47",
+            "D61",
+            "D64"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 145,
+          "stage": "analyst",
+          "examples": [
+            "D19",
+            "D28",
+            "D35",
+            "D38",
+            "D41"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 146,
+          "stage": "analyst",
+          "examples": [
+            "D33",
+            "D49",
+            "D55"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 147,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 148,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 149,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "official",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "analyst": 16,
+        "merge": 0,
+        "lr_autonomous": 0,
+        "ranking": 0,
+        "rewrite": 0
+      },
+      "selected": 2,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 166,
+          "stage": "analyst",
+          "examples": [
+            "D20",
+            "D27",
+            "D31",
+            "D44",
+            "D46",
+            "D52",
+            "D58",
+            "D59"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 167,
+          "stage": "analyst",
+          "examples": [
+            "D22",
+            "D25",
+            "D26",
+            "D51",
+            "D53",
+            "D62"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 168,
+          "stage": "analyst",
+          "examples": [
+            "D17",
+            "D29"
+          ],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 169,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 170,
+          "stage": "merge",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 171,
+          "stage": "lr_autonomous",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 172,
+          "stage": "ranking",
+          "examples": [],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 173,
+          "stage": "rewrite",
+          "examples": [],
+          "history": true,
+          "relapse_ids_present": [],
+          "instructions_present": 2
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "single",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "single",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "single",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 62,
+          "stage": "single",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "single",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 107,
+          "stage": "single",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "single",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "single": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 140,
+          "stage": "single",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "double",
+      "round": 1,
+      "batch": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 29,
+          "stage": "double",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 30,
+          "stage": "double",
+          "examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "double",
+      "round": 2,
+      "batch": [
+        "D18",
+        "D21",
+        "D23",
+        "D30",
+        "D32",
+        "D36",
+        "D40",
+        "D42",
+        "D45",
+        "D48",
+        "D50",
+        "D54",
+        "D56",
+        "D57",
+        "D60",
+        "D63"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 91,
+          "stage": "double",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 92,
+          "stage": "double",
+          "examples": [
+            "D18",
+            "D21",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D40",
+            "D42",
+            "D45",
+            "D48",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "double",
+      "round": 3,
+      "batch": [
+        "D19",
+        "D24",
+        "D28",
+        "D33",
+        "D34",
+        "D35",
+        "D37",
+        "D38",
+        "D39",
+        "D41",
+        "D43",
+        "D47",
+        "D49",
+        "D55",
+        "D61",
+        "D64"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 153,
+          "stage": "double",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 154,
+          "stage": "double",
+          "examples": [
+            "D19",
+            "D24",
+            "D28",
+            "D33",
+            "D34",
+            "D35",
+            "D37",
+            "D38",
+            "D39",
+            "D41",
+            "D43",
+            "D47",
+            "D49",
+            "D55",
+            "D61",
+            "D64"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    },
+    {
+      "cohort": "v3",
+      "business": "airing",
+      "arm": "double",
+      "round": 4,
+      "batch": [
+        "D17",
+        "D20",
+        "D22",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D31",
+        "D44",
+        "D46",
+        "D51",
+        "D52",
+        "D53",
+        "D58",
+        "D59",
+        "D62"
+      ],
+      "stage_examples": {
+        "double": 16
+      },
+      "selected": 0,
+      "trial_relapses": null,
+      "messages": [
+        {
+          "request": 203,
+          "stage": "double",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        },
+        {
+          "request": 204,
+          "stage": "double",
+          "examples": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "history": false,
+          "relapse_ids_present": [],
+          "instructions_present": null
+        }
+      ]
+    }
+  ]
+}

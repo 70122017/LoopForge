@@ -1,0 +1,71 @@
+{
+  "preview": {
+    "schema": "iteration.offline.v1",
+    "external_calls": 0,
+    "micro_cny": 0,
+    "routes": {
+      "prompt": [
+        "direct",
+        "gepa"
+      ],
+      "skill": [
+        "direct",
+        "skillopt"
+      ]
+    },
+    "engines": {
+      "gepa": "0.1.4",
+      "skillopt": "0.2.0"
+    },
+    "selection": {
+      "gepa": "current_best",
+      "skillopt": "hard",
+      "direct": "hard"
+    },
+    "runtime_sha": "0edddf8e9b17ef4bd79c32d5f62be06422a46c7902170a6d83dbf37463cc3eed",
+    "manifest": {
+      "config.yaml": "67faf75ae7f87cc25efc8ec38f6e38f350b66dd991747e1ae4c8edd79267ec15",
+      "SKILL.md": "c73b8e1452e70cc850aac86071dc484056d11f513d0a8059d5ba96e20e2fd571",
+      "dataset.jsonl": "417f60a455c67b0bc21080bb0dbbd76edac2e2373feece3dde60bec5712210a0"
+    },
+    "simulation_sha": "2d0478623a4c1b46c1318c0688d835f4b69ad287bd96ff21f0cf6cdd172d2e77",
+    "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+    "goal": "根据预约状态决定办理方式和是否通知。保留原稿的输出格式。",
+    "critical": [
+      "通知"
+    ],
+    "rounds": 3,
+    "seed": 41,
+    "partitions": {
+      "train": 3,
+      "validation": 4,
+      "locked_test": 6
+    },
+    "binding_sha": {
+      "prompt": "df2cffa06f50443a707ac158f258965b3e5502893685fff6d95ec9f738ba48a2",
+      "skill": "0c39d10ee715ce5c119976847b4c1b59ba13e1441a8bece135e655a812d42b98"
+    },
+    "per_lane": {
+      "target": 48,
+      "optimizer": 18
+    },
+    "acceptance": {
+      "target": 96,
+      "repeats": 2,
+      "snapshots": [
+        "original",
+        "first",
+        "second",
+        "final"
+      ]
+    },
+    "reuse": "within lane by request; acceptance within target by body and repeat",
+    "tools": [],
+    "model": "offline-script",
+    "editable": "body_only",
+    "train_repeats": 1,
+    "max_tokens": 1024,
+    "seal": "b47daf9026f36a35c3b9a8512924c361b2dbd29cb96c8ac5f3099068474b2fe3"
+  },
+  "confirmed": "b47daf9026f36a35c3b9a8512924c361b2dbd29cb96c8ac5f3099068474b2fe3"
+}

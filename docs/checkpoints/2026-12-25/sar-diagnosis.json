@@ -1,0 +1,5467 @@
+{
+  "course-ordinary": {
+    "steps": [
+      {
+        "round": 1,
+        "parent": null,
+        "working_sha": "e987629c881c9c4cfc90a70e61c7b62fcfa1530a5be548c8cc7c5ba6ff297196",
+        "development_errors": {
+          "D06": [
+            "复核"
+          ],
+          "D07": [
+            "处理",
+            "通知"
+          ],
+          "D08": [
+            "复核",
+            "通知"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D12": [
+            "催缴",
+            "占席",
+            "处理",
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D19": [
+            "占席",
+            "处理",
+            "通知"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 41,
+              "source": "failure",
+              "cases": [
+                "D07",
+                "D23",
+                "D11",
+                "D24",
+                "D06",
+                "D19",
+                "D17",
+                "D12"
+              ],
+              "edits": [
+                "420b650e0804bb1e6757ae725b0595955dc3a6ba3054b32b90bf2fa3bd8d208f",
+                "49f6af888692f19607eaa0c4ed6dda5ed58242be33579969e97103131d4cee3b",
+                "8e0c8b50ff0bab0bc0678799a9291369deda5aa0cde819e6740a507c1ad0e93e"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 42,
+              "source": "failure",
+              "cases": [
+                "D08"
+              ],
+              "edits": [
+                "c5ffe8e6fcf17113c06dcf275cf7fb7f90b247e88c0ea7195f169b4353d4b191"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 43,
+              "source": "success",
+              "cases": [
+                "D09",
+                "D01",
+                "D22",
+                "D02",
+                "D15",
+                "D14",
+                "D20",
+                "D04"
+              ],
+              "edits": [
+                "f94f9f435371ead5d977fcd24a0dfa0f78f7844f30b29669e21e5741fbf5ee8c",
+                "de7e45266e2dc052c67751cd62edf40aec2d9b59e45ffb68ff4cfe5977244901",
+                "162aa5343d36631ae64733078455f603092dabe20f7600e2ece68572d93613c2"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 44,
+              "source": "success",
+              "cases": [
+                "D13",
+                "D05",
+                "D16",
+                "D21",
+                "D18",
+                "D10",
+                "D03"
+              ],
+              "edits": [
+                "f5bafb47d8a7600f906baae3e93aa8a0dbbd2ff75ec10989be78be99b4f5d193",
+                "946514dd8ebabfd4df702bd2c2e946755dbb1d58ce78efa54459afb0f9c4d0b4",
+                "d3c03e16f8b63cc9e54d4fdac3cac6bab15c26196a87706d4289f79becdb1f5b"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 45,
+              "edits": [
+                "8e0c8b50ff0bab0bc0678799a9291369deda5aa0cde819e6740a507c1ad0e93e",
+                "420b650e0804bb1e6757ae725b0595955dc3a6ba3054b32b90bf2fa3bd8d208f",
+                "0f70501b3a471bac513140da4030243d7aaca7f6d2ac05bd1551acaa51788c42"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 46,
+              "edits": [
+                "e52c45423ac88633ca35fcf2d047d03439358e13ddd92fcd63bfc97b08f44344",
+                "d3cc1d67e5804df4b16d4a9558e950ea5b49cfc22e7477c21f3a6a08e9f1bd01",
+                "6d9f151f419486a4adfa25e13bf9bf8e582ed73ace7d13d031b88bc97538f3a3"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 47,
+              "edits": [
+                "a2b4bde98e96788fb7cfd3a5317d91bf118a465986bb4bfd8506032828212a09",
+                "c09bcb440334f167e2aed121266df1757ea430238ba4be031b443e15a33cc370",
+                "b4a5cf14a8f1949e94cd60ff5a491e1cafe5cf48350bfe1adb0298e67c1f12c9"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "已撤销申请按撤销处理。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。身份核验缺失要补件。",
+              "content": "已撤销申请优先按撤销处理，不再判断资格、席位、缴费，占席、催缴、通知、复核均为 false。资格检查按顺序进行：先处理撤销；身份资料缺失时先补件，不因先修结果直接退回；身份完整后再按免修/先修结果判断资格。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，有余位就录取，否则候补。保留席也算席位。录取且未结清的申请要催缴。缴费结清包括已付和免单。",
+              "content": "资格满足后，先计算可用席位：剩余席位减去保留席位数；申请人有保留席资格时，保留席可计入可用席位，无保留席资格时保留席不可计入。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。录取且未结清的申请要催缴；仅录取且费用未结清时催缴为 true。缴费结清包括已付和免单。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "录取和候补需通知本人。申请涉及免修或保留席的，要复核。",
+              "content": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "support_count": 9,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 3,
+          "ranked_indices": [
+            0,
+            1,
+            2
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "accepted",
+        "candidate": 1,
+        "candidate_errors": {
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "催缴",
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V05": [
+            "通知"
+          ],
+          "V06": [
+            "通知"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 2,
+        "parent": 1,
+        "working_sha": "ba39233246e4927641b5f7985e36364cf24cabfc4af1dfda127db0834d43dc32",
+        "development_errors": {
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "催缴",
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 89,
+              "source": "failure",
+              "cases": [
+                "D11",
+                "D17",
+                "D07",
+                "D24",
+                "D08"
+              ],
+              "edits": [
+                "222c7f1ace806b7ad6a2f51d46a266124bd92f916535d9334eed3095b78fc13b",
+                "fa6e66a5f0ae99a29eff7cdafe270157650d4a3f756b2cf9ea9bdafeea8dee01",
+                "7bce92a01f37bde1ca39548d14f8c0389d77c3f4323b092de9c45d5a50dc5f18"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  3
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 90,
+              "source": "success",
+              "cases": [
+                "D15",
+                "D14",
+                "D18",
+                "D20",
+                "D16",
+                "D02",
+                "D21",
+                "D10"
+              ],
+              "edits": [
+                "89664e6af944f27951c8c91d0ccd243215cbec329bb791575739f9588088d49e",
+                "7506e446e6eed29c8e2418858735913911571698b5565af1a43575800b29ecb3"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 91,
+              "source": "success",
+              "cases": [
+                "D05",
+                "D04",
+                "D22",
+                "D06",
+                "D12",
+                "D19",
+                "D09",
+                "D23"
+              ],
+              "edits": [
+                "3b27b2d825e10ddecdf1ca624dff18ab539fffe9687ce44f8779f3f6a483e769",
+                "93174437ffdea1e2b595b1d18c732668b2ee486644ed46ffa51c2f8fdb6bfc0a",
+                "5a0cda29d1ec16c625ccbf253848a17ac7d53416d346aa358ed5df7b2d1e4334",
+                "6cc2070264c8e8b5792c09d7bec04b40535fd27a40eb528e0076ebb18a79941a"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 92,
+              "source": "success",
+              "cases": [
+                "D01",
+                "D03",
+                "D13"
+              ],
+              "edits": [
+                "33512a66170ba13e2c0651fda4ec28aa2c54310a1b08ad4620f114354edc59cf",
+                "f53f762b054a9d12f15ad3658f51d0814cf9a2effbc1f32f9ff6d1db4d10bfd3",
+                "b13fb7d6b1d9e04c07759ff4c9290eca62b79febe5637f036af8a76ad5959b65"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 93,
+              "edits": [
+                "36361d2e7a8107bad2937893dbe79cb2a4fbf66dca1e200d22ef0ec40f6a2252",
+                "6cc2070264c8e8b5792c09d7bec04b40535fd27a40eb528e0076ebb18a79941a",
+                "e38bd11c314ce8221e3e7dd5ec9057fba29a7899871c6c758464cc76a2a7e1b8",
+                "720d4b7e1f9ac9206b8eed879ab3f4dd785dbb4589215354614bd7575517d25e",
+                "b13fb7d6b1d9e04c07759ff4c9290eca62b79febe5637f036af8a76ad5959b65"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                [
+                  2
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 94,
+              "edits": [
+                "36361d2e7a8107bad2937893dbe79cb2a4fbf66dca1e200d22ef0ec40f6a2252",
+                "b9c1450f9d40f9f7896454832000b61d4abd1573f416df4a439a6da445f3571e",
+                "e38bd11c314ce8221e3e7dd5ec9057fba29a7899871c6c758464cc76a2a7e1b8",
+                "fa6e66a5f0ae99a29eff7cdafe270157650d4a3f756b2cf9ea9bdafeea8dee01",
+                "4b67cd93617d3529ee31b9a713424bdce1aa268b151718445c6cb4b8010dfec6"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "已撤销申请优先按撤销处理，不再判断资格、席位、缴费，占席、催缴、通知、复核均为 false。",
+              "content": "已撤销申请优先按撤销处理并立即短路：不再判断资格、席位、缴费，占席、催缴、通知、复核均为 false；即使身份已核验、先修合格、有保留席资格、费用未付且可接收通知，也一律输出撤销与四个 false。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "资格检查按顺序进行：先处理撤销；身份资料缺失时先补件，不因先修结果直接退回；身份完整后再按免修/先修结果判断资格。",
+              "content": "资格检查按顺序进行：先处理撤销；身份资料缺失时优先补件，即使先修不合格也不得直接退回；身份完整后再按免修/先修结果判断资格。\n身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定。",
+              "support_count": 5,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，先计算可用席位：剩余席位减去保留席位数；申请人有保留席资格时，保留席可计入可用席位，无保留席资格时保留席不可计入。",
+              "content": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。即无保留席资格时保留席不可计入，有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。",
+              "content": "通知仅由“申请人可接收通知且申请有效”决定，与处理结果无关：可接收通知且申请有效时为真，拒收通知时为假；补件、退回等情形下只要可接收通知且申请有效，通知仍为真。",
+              "support_count": 5,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "content": "复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假。仅有保留席资格但未实际使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。注意：有保留席资格本身不等于“实际使用保留席”，需结合席位计算判断是否使用。",
+              "support_count": 5,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 3,
+          "ranked_indices": [
+            0,
+            2,
+            1
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "accepted",
+        "candidate": 2,
+        "candidate_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 3,
+        "parent": 2,
+        "working_sha": "d49d09f4a11af867a76d279275f6bf345194dffaed8e8e351c13b9d813db3266",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 137,
+              "source": "failure",
+              "cases": [
+                "D23",
+                "D24",
+                "D17"
+              ],
+              "edits": [
+                "7cfeac7576bc7f985ffe6c9d4f53f4e1a43e1f8fd6ef0477cff4ed66a5daa25f",
+                "941aad941e2381f7f008befb425f48ed40839cb87ce95d626cd7578cff9dde12"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 138,
+              "source": "success",
+              "cases": [
+                "D15",
+                "D08",
+                "D01",
+                "D14",
+                "D19",
+                "D20",
+                "D11",
+                "D22"
+              ],
+              "edits": [
+                "260e4bb4f348d4a7076345489e2295b8549d3ef64a9e0d7c2776ec4d0e46bdbc",
+                "f46c0174afde04e94cd6d431ae91910728073d0d7b2b4a96e5476950b736dedd",
+                "3fb8cdf5db1238f368aab64d5af848bc9de7f102ce03abb8557a6a4b23cc9da0"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 139,
+              "source": "success",
+              "cases": [
+                "D16",
+                "D12",
+                "D03",
+                "D10",
+                "D05",
+                "D09",
+                "D06",
+                "D13"
+              ],
+              "edits": [
+                "deb761fc83316f1810bf37a3ad350f888d4cedd4e9b0687c9b52392de7b85c18",
+                "54a02c976540c0bca06c072f5fe2b721984c74cc0985a4877ccd722e1b2670b0",
+                "9ba021a99bdc47b1c553fc9a8fed6f1df25554cb32d541af5a7977ff604cfc98",
+                "11668cfb4b90949ac31353df7a26640cb57699513e3dfa0255afb2fa11fa4f56"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 140,
+              "source": "success",
+              "cases": [
+                "D07",
+                "D21",
+                "D04",
+                "D18",
+                "D02"
+              ],
+              "edits": [
+                "d57db780aa614cb4a1445839278bf5a8068d878fde490746db1527fc19d6e406",
+                "aaf846749b67a0fc0721fd6d56258e32e22cbdb4a32fe78f3a08b7c46faa859e",
+                "cc9a89253f1e4c48e9b48e10e33de2104ef0ae7e234eef440811e69562c16f3a"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 141,
+              "edits": [
+                "deb761fc83316f1810bf37a3ad350f888d4cedd4e9b0687c9b52392de7b85c18",
+                "2a5f37b9bcad079feb30349756d7b0fba2f5892fb4bd83c4a9071e16b23cc9a4",
+                "bcd7f0b75bbc65158ae2a06b21239d928f58d0e23cd713ef4578c75ed109efbe",
+                "4fb33091d98c3b861d23891dea99bb04a931863ecf5b1b58ff5697284533bd0e"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 142,
+              "edits": [
+                "deb761fc83316f1810bf37a3ad350f888d4cedd4e9b0687c9b52392de7b85c18",
+                "2a5f37b9bcad079feb30349756d7b0fba2f5892fb4bd83c4a9071e16b23cc9a4",
+                "d8746d897f465fb0ce99c3742a92636ca736b8e5433d172b9648dfd1fc496bc9",
+                "168957c1fa691624da4f6f2a31a520caf806afb63fbb987d248114e9f85cfd5d"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "insert_after",
+              "target": "已撤销申请优先按撤销处理并立即短路：不再判断资格、席位、缴费，占席、催缴、通知、复核均为 false；即使身份已核验、先修合格、有保留席资格、费用未付且可接收通知，也一律输出撤销与四个 false。",
+              "content": "先修待出分（未出结果）时处理为补件：占席、催缴、复核为 false，通知仍按“可接收通知且申请有效”独立判定。先修不合格且身份已核验时处理为退回：占席、催缴、通知、复核均为 false，不因可接收通知而置通知为 true。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "content": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定，不因补件而置假（可接收且申请有效则通知为 true，拒收或申请无效则为 false）。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。即无保留席资格时保留席不可计入，有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。录取且未结清的申请要催缴；仅录取且费用未结清时催缴为 true。缴费结清包括已付和免单。",
+              "content": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。无保留席资格时，即使剩余席位全部为保留席，可用席位也必须扣除全部保留席后计算；即无保留席资格时保留席不可计入（可用席位仅为剩余席位减保留席位数；若剩余席位全为保留席，则可用席位为0，应候补），有保留席资格时保留席可计入可用席位。无保留席资格时即使已获免修，保留席也不可计入，可用席位为0即候补。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补、退回、补件或撤销为 false。仅录取且费用未结清时催缴为 true，其余情形催缴为 false；缴费结清包括已付和免单。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "content": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假；退回、补件、撤销情形下即使可接收通知也为假；补件时通知仍按“可接收通知且申请有效”独立判定，不因补件而置假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假。仅有保留席资格但未实际使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。判断“实际涉及保留席”时，应看本次席位计算是否实际计入了保留席（即申请人有保留席资格且可用席位计算中确实使用了保留席），不能仅因申请人“有保留席资格”就置复核为真。已获免修并最终录取或候补时，复核为真。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 4,
+          "ranked_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_replace",
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 3,
+        "candidate_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D18": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V03": [
+            "占席",
+            "处理"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V13": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 4,
+        "parent": 2,
+        "working_sha": "d49d09f4a11af867a76d279275f6bf345194dffaed8e8e351c13b9d813db3266",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 184,
+              "source": "failure",
+              "cases": [
+                "D23",
+                "D17",
+                "D24"
+              ],
+              "edits": [
+                "360cdb847c658a50862f3947066d06dc879c22acddaf23757677ca1d162e732d",
+                "dd27f0a199d57ff07137a2bc128356c0767f90715b032dbe7ae19bbaca727cc9"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 185,
+              "source": "success",
+              "cases": [
+                "D16",
+                "D22",
+                "D14",
+                "D19",
+                "D10",
+                "D12",
+                "D20",
+                "D21"
+              ],
+              "edits": [
+                "cf6a7477e9355511250da146a62c2d06b455c5d6ab99368c92499bba9a13ba0c"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 186,
+              "source": "success",
+              "cases": [
+                "D08",
+                "D18",
+                "D03",
+                "D13",
+                "D02",
+                "D15",
+                "D07",
+                "D01"
+              ],
+              "edits": [
+                "9f1f9b2a6e15444ca09f0d6a4895f57325e4fe29397fddc2702cdedf78e5bcde",
+                "6faf39b720c95ec817cab000566c211719edcaf143f4b30667bafd6a8a8599fd",
+                "8b0c6e1c106e2877906534d66674f4138372793fcaf1855c9012345541090f65",
+                "9ba676f2843a0555e41aee6c676326c222defc6746e989b1e16fcdb03757fdc7"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 187,
+              "source": "success",
+              "cases": [
+                "D06",
+                "D11",
+                "D04",
+                "D09",
+                "D05"
+              ],
+              "edits": [
+                "56af8da469b6d5cae0e89121bcf01367ded81033816bdbe6734edb09a8e31d9b",
+                "b4444b87a16f6cad4f4db7703bf75f7c328a4a896c91807bef685d42310706b0",
+                "d8746d897f465fb0ce99c3742a92636ca736b8e5433d172b9648dfd1fc496bc9"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  1
+                ],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 188,
+              "edits": [
+                "9f1f9b2a6e15444ca09f0d6a4895f57325e4fe29397fddc2702cdedf78e5bcde",
+                "56af8da469b6d5cae0e89121bcf01367ded81033816bdbe6734edb09a8e31d9b",
+                "24c60c009ff3e32514fc362b9be1d524fb1c0eca40c23f3fef3fea8ccb085199",
+                "3a77b8eae0f772324810e2ee0eae0207cc793215cbaf589deaafcf7068c1437c"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 189,
+              "edits": [
+                "9f1f9b2a6e15444ca09f0d6a4895f57325e4fe29397fddc2702cdedf78e5bcde",
+                "56af8da469b6d5cae0e89121bcf01367ded81033816bdbe6734edb09a8e31d9b",
+                "aa206a937d876db65908aaccd49b23d057c4dd747923820f898a3cffafc8bfb7",
+                "a1620ff47c6b4d239e885cfcfd984ed72f9509c81e859dded0adb68e217a9afa"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "insert_after",
+              "target": "已撤销申请优先按撤销处理并立即短路：不再判断资格、席位、缴费，占席、催缴、通知、复核均为 false；即使身份已核验、先修合格、有保留席资格、费用未付且可接收通知，也一律输出撤销与四个 false。",
+              "content": "撤销为最高优先级：一旦申请已撤回/撤销，无论其他字段如何，均直接输出处理=撤销且占席、催缴、通知、复核全为 false。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "content": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定，不因补件而置假（可接收且申请有效则通知为 true，拒收或申请无效则为 false）。已获免修或先修合格才有资格。先修不通过且身份已核验时退回，此时占席、催缴、通知、复核均为 false，不因可接收通知而置通知为 true；先修未出结果时等待补件，占席、催缴、复核为 false，通知仍按“可接收通知且申请有效”独立判定。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。即无保留席资格时保留席不可计入，有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。录取且未结清的申请要催缴；仅录取且费用未结清时催缴为 true。缴费结清包括已付和免单。",
+              "content": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。无保留席资格时，即使剩余席位全部为保留席，也必须先扣除全部保留席再计算，可用席位为0即候补、不占席；有保留席资格时保留席可计入可用席位。无保留席资格时即使已获免修，保留席也不可计入，可用席位为0即候补。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补、退回、补件或撤销为 false。仅录取且费用未结清时催缴为 true，其余情形催缴为 false；缴费结清包括已付和免单。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "content": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假；退回、撤销情形下即使可接收通知也为假；补件时通知仍按“可接收通知且申请有效”独立判定，不因补件而置假。复核仅在处理为录取或候补且申请实际涉及免修或实际使用保留席时为真；补件、退回、撤销等情形一律为假。判断“实际涉及保留席”时，必须看本次可用席位计算是否实际计入了保留席（即申请人有保留席资格且计算中确实使用了保留席）；仅有保留席资格但未实际使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。已获免修并最终录取或候补时，复核为真。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            2,
+            3
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 4,
+        "candidate_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D18": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V03": [
+            "占席",
+            "处理"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 5,
+        "parent": 2,
+        "working_sha": "d49d09f4a11af867a76d279275f6bf345194dffaed8e8e351c13b9d813db3266",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 232,
+              "source": "failure",
+              "cases": [
+                "D24",
+                "D17",
+                "D23"
+              ],
+              "edits": [
+                "c4811f378febc5560c9c6cf21ac35ee07d2223da126ed38b125e0a80dff039b5",
+                "41502af30bd8d77750ec503c82961d82ff5a421557de1134e1be57b17ed1f43e"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 233,
+              "source": "success",
+              "cases": [
+                "D12",
+                "D16",
+                "D22",
+                "D10",
+                "D09",
+                "D18",
+                "D04",
+                "D08"
+              ],
+              "edits": [
+                "f9a1b4fc55b67f1bebffa625dd50b721ed7d64e33e1d76e7bacae005259d6df2"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 234,
+              "source": "success",
+              "cases": [
+                "D01",
+                "D05",
+                "D15",
+                "D02",
+                "D14",
+                "D11",
+                "D03",
+                "D19"
+              ],
+              "edits": [
+                "bba4e9c2b63d45564527fa0c4595a11f87b6ec33aeb991246eecae910413f22f",
+                "ebc3a34f4474361abbe4f83fec72c04bf60e674ed0c0af7df82f78b177cdd6c6"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 235,
+              "source": "success",
+              "cases": [
+                "D21",
+                "D07",
+                "D06",
+                "D20",
+                "D13"
+              ],
+              "edits": [
+                "812a2461c4f5b5f72c29a7cac18e02dcdc402fb30d9e9c2d4d40f906c0f4fb8c",
+                "90b9209eec3fe64dd7eaa78b59e5ada7dfd9309f5764b831b33c23f88dd14ad1",
+                "82cec06b45b0a40ed47124e9ff5b954d19ada0147fb79f692bb29299935f7f6c"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 236,
+              "edits": [
+                "812a2461c4f5b5f72c29a7cac18e02dcdc402fb30d9e9c2d4d40f906c0f4fb8c",
+                "ae580b39fb5fac140a378954fc867ff5b9261cb7e6f5633b2827db393a1ed84b",
+                "54626ae08446ec666faec9d21f8d6e96531b83564a81b9e584c287629ec7f9f3"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 237,
+              "edits": [
+                "812a2461c4f5b5f72c29a7cac18e02dcdc402fb30d9e9c2d4d40f906c0f4fb8c",
+                "e5bfa54e0852368f4faa19837a06e40fefa2fb0e7ea5cf573c2a2eb1cee5adbf",
+                "361df9cca8a8d5b435a4ca9dce16493c5b7259328b0c60bbb0e68e9eb9d11954"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "content": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定，不因补件而置假。先修待出分（未出结果）同样按补件处理：占席、催缴、复核为 false，通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过且身份已核验时退回，占席、催缴、通知、复核均为 false。",
+              "support_count": 5,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。即无保留席资格时保留席不可计入，有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。录取且未结清的申请要催缴；仅录取且费用未结清时催缴为 true。缴费结清包括已付和免单。",
+              "content": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。无保留席资格时，必须先从剩余席位中扣除全部保留席位数；若剩余席位全部为保留席（剩余席位 = 保留席位数），则可用席位为 0，应候补且不占席，不得因剩余席位总数大于0而录取。有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补、退回、补件或撤销为 false。仅录取且费用未结清时催缴为 true，其余情形催缴为 false；缴费结清包括已付和免单。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "content": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假；退回、撤销时即使可接收通知也为假；补件时通知仍按“可接收通知且申请有效”独立判定，不因补件而置假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假。判断“实际涉及保留席”时，必须看本次可用席位计算是否实际计入了保留席：仅当申请人有保留席资格且可用席位计算中确实使用了保留席时才为真；若申请人有保留席资格但按可用席位公式计算时保留席未被实际计入（例如剩余席位本身已足够、未动用保留席），则复核为假，不能仅因“有保留席资格”就置真。仅处于补件/待出分状态不单独触发复核；撤销申请不复核。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 3,
+          "ranked_indices": [
+            0,
+            1,
+            2
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 5,
+        "candidate_errors": {
+          "D09": [
+            "复核"
+          ],
+          "D10": [
+            "复核"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D18": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V03": [
+            "占席",
+            "处理"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V13": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 6,
+        "parent": 2,
+        "working_sha": "d49d09f4a11af867a76d279275f6bf345194dffaed8e8e351c13b9d813db3266",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 279,
+              "source": "failure",
+              "cases": [
+                "D24",
+                "D23",
+                "D17"
+              ],
+              "edits": [
+                "e5bfa54e0852368f4faa19837a06e40fefa2fb0e7ea5cf573c2a2eb1cee5adbf",
+                "361df9cca8a8d5b435a4ca9dce16493c5b7259328b0c60bbb0e68e9eb9d11954"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  1
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 280,
+              "source": "success",
+              "cases": [
+                "D21",
+                "D09",
+                "D03",
+                "D14",
+                "D07",
+                "D19",
+                "D10",
+                "D13"
+              ],
+              "edits": [
+                "4bbb8303977fc744fea10a196f69b3f004329e51c33f1df9aa48f51a3a6a9903",
+                "8dc940f7d3740ad35bedb541d8a5d9957e04e17e9a4fa12b4f7fc806f68dea71"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 281,
+              "source": "success",
+              "cases": [
+                "D20",
+                "D22",
+                "D16",
+                "D02",
+                "D18",
+                "D11",
+                "D12",
+                "D04"
+              ],
+              "edits": [
+                "c2ebf149cfab8321d76eccd66782224e0df5303d8a37a181b9c5683233f38908",
+                "b15b9300bd1fe3b4d12dd4affc5d159a8dee1a3dcf96311370cd2f19e45223f3",
+                "268e409a75a67beb2895e553e24c8f1903d407f3cb665585eaf78ff35bbef239"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 282,
+              "source": "success",
+              "cases": [
+                "D06",
+                "D15",
+                "D01",
+                "D08",
+                "D05"
+              ],
+              "edits": [
+                "8efc4ad1bacf6651245705386201de5de176246de43dbd038a857b1313dcfb57"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 283,
+              "edits": [
+                "540a5692d5ee84dcc6085dff570d036b7bb3da8db099a21d936108c200dd09bc",
+                "c2ebf149cfab8321d76eccd66782224e0df5303d8a37a181b9c5683233f38908",
+                "e02a896e8a51cd96dac0f36a98238cb3c79fa8180ba7f5a284a524433e3decb6"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 284,
+              "edits": [
+                "540a5692d5ee84dcc6085dff570d036b7bb3da8db099a21d936108c200dd09bc",
+                "e5bfa54e0852368f4faa19837a06e40fefa2fb0e7ea5cf573c2a2eb1cee5adbf",
+                "a8c7d7383335606fc73192f1166adf3df717542ca97ade6e4b3c13f118a1759c"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。",
+              "content": "身份资料缺失时立即判定为补件并停止后续判断：不再计算资格、席位或缴费，占席、催缴、复核一律为 false；通知仍按“可接收通知且申请有效”独立判定（可接收且申请有效则通知为 true，拒收或申请无效则为 false），不因补件而置假。先修待出分（未出结果）同样按补件处理：占席、催缴、复核为 false，通知仍按“可接收通知且申请有效”独立判定。已获免修或先修合格才有资格。先修不通过且身份已核验时判为退回：占席、催缴、通知、复核均为 false，即使可接收通知也不置通知为 true。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。即无保留席资格时保留席不可计入，有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补或撤销为 false。录取且未结清的申请要催缴；仅录取且费用未结清时催缴为 true。缴费结清包括已付和免单。",
+              "content": "资格满足后，先计算可用席位：可用席位 = 剩余席位 - 保留席位数 +（有保留席资格时计入保留席位数，否则计入0）。无保留席资格时，必须先从剩余席位中扣除全部保留席位数；若剩余席位全部为保留席（剩余席位 = 保留席位数），则可用席位为 0，应候补且不占席，不得因剩余席位总数大于0而录取。有保留席资格时保留席可计入可用席位。可用席位大于0就录取并占席，否则候补且不占席；仅录取时占席为 true，候补、退回、补件或撤销为 false。仅录取且费用未结清时催缴为 true，其余情形催缴为 false；缴费结清包括已付和免单。",
+              "support_count": 3,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假，仅有保留席资格但未使用保留席、或仅处于补件/待出分状态，不单独触发复核；撤销申请不复核。",
+              "content": "通知仅在处理为录取或候补且申请人可接收通知时为真；拒收通知时为假；退回、撤销时即使可接收通知也为假；补件时通知仍按“可接收通知且申请有效”独立判定，不因补件而置假。复核仅在处理为录取或候补且申请实际涉及免修或保留席时为真；补件、退回、撤销等情形一律为假。判断“实际涉及保留席”时，必须看本次可用席位计算是否实际计入了保留席：仅当申请人有保留席资格且可用席位计算中确实使用了保留席时才为真；若申请人有保留席资格但按可用席位公式计算时保留席未被实际计入（例如剩余席位本身已足够、未动用保留席），则复核为假，不能仅因“有保留席资格”就置真。已获免修并最终录取或候补时复核为真。仅处于补件/待出分状态不单独触发复核；撤销申请不复核。",
+              "support_count": 3,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 1,
+          "ranked_indices": [
+            0
+          ],
+          "statuses": [
+            "applied_replace"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "accepted",
+        "candidate": 6,
+        "candidate_errors": {
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V16"
+        ]
+      }
+    ],
+    "receipts": 326,
+    "adoption": {
+      "failure_pool": 14,
+      "selected": 10,
+      "accepted": 4
+    },
+    "selected_path": [
+      null,
+      1,
+      2,
+      6
+    ],
+    "development": {
+      "repeated": [
+        "D07/通知",
+        "D08/复核",
+        "D11/通知",
+        "D17/复核",
+        "D24/复核"
+      ],
+      "resolved": [
+        "D07/通知",
+        "D08/复核",
+        "D11/通知"
+      ],
+      "repaired": [
+        "D06/复核",
+        "D07/处理",
+        "D07/通知",
+        "D08/催缴",
+        "D08/占席",
+        "D08/处理",
+        "D08/复核",
+        "D08/通知",
+        "D11/通知",
+        "D12/催缴",
+        "D12/占席",
+        "D12/处理",
+        "D12/通知",
+        "D19/占席",
+        "D19/处理",
+        "D19/通知",
+        "D23/占席",
+        "D23/处理"
+      ],
+      "relapsed": [
+        "D23/占席",
+        "D23/处理"
+      ]
+    }
+  },
+  "course-sar": {
+    "steps": [
+      {
+        "round": 1,
+        "parent": null,
+        "working_sha": "496d4a7d660b5807376713045b835d85090f89bc1aad5a8d2285460f9bccd581",
+        "development_errors": {
+          "D06": [
+            "复核"
+          ],
+          "D07": [
+            "处理",
+            "通知"
+          ],
+          "D08": [
+            "复核",
+            "通知"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D12": [
+            "催缴",
+            "处理",
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D19": [
+            "占席",
+            "处理",
+            "通知"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 41,
+              "source": "failure",
+              "cases": [
+                "D07",
+                "D12",
+                "D11",
+                "D19",
+                "D06",
+                "D17",
+                "D24",
+                "D08"
+              ],
+              "edits": [
+                "d78cc37a1d23ccd9067ac76e28118ad3037299ac13f472c496c61e9e4e62c038",
+                "70e2be7232fba04aa74439f63e97730f801e0f57e56b43b4034311a0397b914e",
+                "6bcd6802df4d59052a08e98b88709dece7ce0213f3f3990336a55c7ae1a8847b"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [
+                  0
+                ]
+              ]
+            },
+            {
+              "receipt": 42,
+              "source": "success",
+              "cases": [
+                "D14",
+                "D03",
+                "D01",
+                "D23",
+                "D02",
+                "D21",
+                "D20",
+                "D15"
+              ],
+              "edits": [],
+              "response_issue": {
+                "code": "missing_field",
+                "field": "patch",
+                "sha256": "88d475144600a615876bf0de517f20863489d08269712d17400d8d0c6c4552ff"
+              },
+              "exact_pool_matches": []
+            },
+            {
+              "receipt": 43,
+              "source": "success",
+              "cases": [
+                "D04",
+                "D13",
+                "D05",
+                "D16",
+                "D22",
+                "D18",
+                "D10",
+                "D09"
+              ],
+              "edits": [
+                "27dbf295a49d263874855502b24bdf4585a27df5c19f74f4856a4ba595e7ff39",
+                "46475b6eed908ae9b31fc67f6077d72a8f020139e8530a2d0422393b1327ee43",
+                "b6e71f378c51be516df4d06a1f773aa9def6bbb5187d973e877e8cc5ae799f67",
+                "976d52ef217d1809a90d6dbafa7a431d4d98782b9784bd0d7f1d8f0845949fe8"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  1
+                ],
+                [],
+                [],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 44,
+              "edits": [
+                "6bcd6802df4d59052a08e98b88709dece7ce0213f3f3990336a55c7ae1a8847b",
+                "27dbf295a49d263874855502b24bdf4585a27df5c19f74f4856a4ba595e7ff39",
+                "d6e3ecdd191332084aabf9a36245d5d2486c9364eb4adcda4346f2bb9efa7111",
+                "b7ece26de5a9f5b09a93bf44a2ec909b1698833999e5bb7f21dd4f87668c8b2c",
+                "976d52ef217d1809a90d6dbafa7a431d4d98782b9784bd0d7f1d8f0845949fe8"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "insert_after",
+              "target": "已撤销申请按撤销处理。已获免修或先修合格才有资格。先修不通过则退回，未出结果的等待补件。身份核验缺失要补件。",
+              "content": "\n处理优先级：撤销 > 补件（身份资料缺失或先修未出结果） > 退回（先修不合格） > 录取/候补。身份资料缺失时即使先修不合格，也先按补件处理。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "insert_after",
+              "target": "## 资格",
+              "content": "已撤销申请优先按撤销处理，其余占席、催缴、通知、复核均为否，不再继续判断资格、席位或费用。先修不合格直接退回，也不触发占席、催缴、通知或复核。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "insert_after",
+              "target": "资格满足后，有余位就录取，否则候补。保留席也算席位。录取且未结清的申请要催缴。缴费结清包括已付和免单。",
+              "content": "\n保留席计入剩余席位；但申请人无保留席资格时，保留席不能作为其可用席位。只要剩余席位总数大于0（含保留席），且资格满足，即可录取；仅当剩余席位为0时候补。候补不占席也不催缴；录取且费用未结清（非已付、非免单）才催缴。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "insert_after",
+              "target": "录取和候补需通知本人。申请涉及免修或保留席的，要复核。",
+              "content": "\n通知仅针对处理为“录取”或“候补”的申请；处理为补件、退回、撤销时不通知。若记录明确“拒收通知”，则通知为 false。\n复核仅针对处理为“录取”或“候补”且申请涉及免修或保留席的情况；处理为补件、退回、撤销时复核为 false。复核与先修是否待出分、是否补件无关。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "各布尔字段独立按最终处理推导：占席=录取；催缴=录取且未结清；通知=录取或候补且可接收；复核=涉及免修或保留席资格。不要因一个条件改变其他字段。",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 5,
+          "ranked_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_insert_after",
+            "applied_insert_after",
+            "applied_insert_after",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "accepted",
+        "candidate": 1,
+        "candidate_errors": {
+          "D02": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "通知"
+          ],
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V01": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V02": [
+            "占席",
+            "处理"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V05": [
+            "通知"
+          ],
+          "V06": [
+            "通知"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V15": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 2,
+        "parent": 1,
+        "working_sha": "96ab249c4df1f0074f7147cf1eb94ff4dc8fcce95e75e73e0097ee1402839dca",
+        "development_errors": {
+          "D02": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "通知"
+          ],
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 86,
+              "source": "failure",
+              "cases": [
+                "D23",
+                "D24",
+                "D17",
+                "D10",
+                "D11",
+                "D02",
+                "D07",
+                "D08"
+              ],
+              "edits": [
+                "5f3eae6e2642bc2847b8216ff1d839001e5a34d5c8ba19200034aca6143676a7",
+                "9baa15e793b46f354441dabd286126dd600aaa7700e0a7a2579143ed18c66bc5",
+                "170781099c4d66e74cdefe172d266470a5444f566258d90f282b42b6792c4754"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 87,
+              "source": "success",
+              "cases": [
+                "D18",
+                "D09",
+                "D05",
+                "D13",
+                "D19",
+                "D04",
+                "D16",
+                "D14"
+              ],
+              "edits": [
+                "827100877f30adfd6a34644774d2bef371fd872b1d10cebdefa250d922234066",
+                "479c9d07e193a7c13036b3f189f8f5860b367a4dc226364230b0a0b50857af1b"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 88,
+              "source": "success",
+              "cases": [
+                "D12",
+                "D06",
+                "D22",
+                "D01",
+                "D03",
+                "D20",
+                "D21",
+                "D15"
+              ],
+              "edits": [
+                "ddad71908d9be4662668bb3a25f1bc7765e810136cf477f9fa8a0e5d1c773a41",
+                "0c4404b3a2182b2cb18f2f3b10111f67abc95bb8bcf71223796f5f5cd5e609d6",
+                "d9b762cb47f3698de469c1e52d1802cf6cf0301ac3d139cff2b2ec09d6cbf4b8"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 89,
+              "edits": [
+                "ddad71908d9be4662668bb3a25f1bc7765e810136cf477f9fa8a0e5d1c773a41",
+                "0c4404b3a2182b2cb18f2f3b10111f67abc95bb8bcf71223796f5f5cd5e609d6",
+                "d9b762cb47f3698de469c1e52d1802cf6cf0301ac3d139cff2b2ec09d6cbf4b8",
+                "b5ee7f536ce8e610fac590ccfcf622f9f41de40dfb3345cc76a143caf7026383"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 90,
+              "edits": [
+                "5f3eae6e2642bc2847b8216ff1d839001e5a34d5c8ba19200034aca6143676a7",
+                "b92934cb6d078fedf458bfc4716fee748c97d40f6f6406838028969261a09798",
+                "170781099c4d66e74cdefe172d266470a5444f566258d90f282b42b6792c4754",
+                "a49b0c9315d1860cf01d6e10d218e39fe1aa12c14d9372214b9c5e3e1431df00",
+                "c7f3856f22c89c4b13d1944a759a60f225a3013c6a9a9b1195ea9fce04a77375"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "保留席计入剩余席位；但申请人无保留席资格时，保留席不能作为其可用席位。只要剩余席位总数大于0（含保留席），且资格满足，即可录取；仅当剩余席位为0时候补。候补不占席也不催缴；录取且费用未结清（非已付、非免单）才催缴。",
+              "content": "可用席位 = 普通剩余席位 + （申请人有保留席资格 ? 保留席数 : 0）。只要可用席位大于0且资格满足即可录取，否则候补。候补不占席也不催缴；录取且费用未结清（非已付、非免单）才催缴。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "复核仅针对处理为“录取”或“候补”且申请涉及免修或保留席的情况；处理为补件、退回、撤销时复核为 false。复核与先修是否待出分、是否补件无关。",
+              "content": "复核仅由申请是否涉及免修或保留席资格决定：涉及则为 true，否则为 false。复核与最终处理类型（录取/候补/补件/退回/撤销）、先修是否待出分、是否补件均无关。是否涉及保留席以申请人是否具有保留席资格（或记录明确涉及保留席）为准，不因剩余席位中含保留席就自动复核。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅针对处理为“录取”或“候补”的申请；处理为补件、退回、撤销时不通知。若记录明确“拒收通知”，则通知为 false。",
+              "content": "通知由“可接收通知”字段独立决定：可接收则为 true，明确“拒收通知”则为 false。通知与处理类型无关，补件、退回、撤销时仍按可接收通知判定。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "已撤销申请优先按撤销处理，其余占席、催缴、通知、复核均为否，不再继续判断资格、席位或费用。先修不合格直接退回，也不触发占席、催缴、通知或复核。",
+              "content": "已撤销申请优先按撤销处理，其余占席、催缴、通知、复核均为否，不再继续判断资格、席位或费用。先修待出分或身份资料缺失按补件处理，占席、催缴、复核均为否（通知仍按可接收通知独立判定）；先修不合格直接退回，占席、催缴、复核均为否（通知仍按可接收通知独立判定）。",
+              "support_count": 8,
+              "source_type": "success",
+              "merge_level": 1
+            },
+            {
+              "op": "insert_after",
+              "target": "## 输出格式",
+              "content": "\n### 判定顺序（先处理，后布尔）\n1. 先确定唯一“处理”：撤销 > 补件（身份资料缺失或先修未出结果） > 退回（先修不合格） > 录取/候补。\n2. 再以最终“处理”为唯一依据，独立推导占席、催缴、通知、复核；任一字段不得反向改变“处理”或其他字段。\n3. 撤销时四项布尔一律为否；补件、退回时占席、催缴、复核为否，通知按可接收通知独立判定。\n",
+              "support_count": 8,
+              "source_type": "success",
+              "merge_level": 1
+            }
+          ],
+          "autonomous_count": 1,
+          "ranked_indices": [
+            4
+          ],
+          "statuses": [
+            "applied_insert_after"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 2,
+        "candidate_errors": {
+          "D02": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "通知"
+          ],
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V01": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V02": [
+            "占席",
+            "处理"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V05": [
+            "通知"
+          ],
+          "V06": [
+            "通知"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V15": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 3,
+        "parent": 1,
+        "working_sha": "96ab249c4df1f0074f7147cf1eb94ff4dc8fcce95e75e73e0097ee1402839dca",
+        "development_errors": {
+          "D02": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "通知"
+          ],
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D23": [
+            "占席",
+            "处理"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 133,
+              "source": "failure",
+              "cases": [
+                "D07",
+                "D11",
+                "D23",
+                "D24",
+                "D10",
+                "D17",
+                "D02",
+                "D08"
+              ],
+              "edits": [
+                "ac59176130b7d06d8a6912c7f604dc236bad485f8b27efde990bab0b05366e64",
+                "d99c8ebafdf99afb0124ce686566387f9533e3dc1ad333c92cd605e909157aed",
+                "328cbd37b07ebe7ad7cb7b35f531feaee5f80439bc6204a1ae677743f199e99f",
+                "13a7166b348c9cad1617f9a8dbd12f360c690e4ff1c62e6849029ab6ef532094"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "receipt": 134,
+              "source": "success",
+              "cases": [
+                "D16",
+                "D18",
+                "D01",
+                "D04",
+                "D15",
+                "D21",
+                "D13",
+                "D06"
+              ],
+              "edits": [
+                "595dbf2d282502ca64a8e75edf9fe12c474fa00c104c10dbc0ce370a06301b78",
+                "59afb46e2c3915405fbc76d24594904183076df56e0fec8fee5b7904e7c59fe1",
+                "8a44cfce225e57e9f05ce580b7286e8448711037fbc3752963468d1b31734c01",
+                "0c6b14b142ebf5e41c1ff3b1878de43facb0414603b0b41e451a66651d07d996"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 135,
+              "source": "success",
+              "cases": [
+                "D09",
+                "D12",
+                "D05",
+                "D20",
+                "D22",
+                "D14",
+                "D19",
+                "D03"
+              ],
+              "edits": [
+                "435373a864630a15e4bf27c8124efbdb96ecd32b695f958401094dea47089066"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 136,
+              "edits": [
+                "595dbf2d282502ca64a8e75edf9fe12c474fa00c104c10dbc0ce370a06301b78",
+                "59afb46e2c3915405fbc76d24594904183076df56e0fec8fee5b7904e7c59fe1",
+                "8a44cfce225e57e9f05ce580b7286e8448711037fbc3752963468d1b31734c01",
+                "0c6b14b142ebf5e41c1ff3b1878de43facb0414603b0b41e451a66651d07d996",
+                "435373a864630a15e4bf27c8124efbdb96ecd32b695f958401094dea47089066"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 137,
+              "edits": [
+                "ac59176130b7d06d8a6912c7f604dc236bad485f8b27efde990bab0b05366e64",
+                "d99c8ebafdf99afb0124ce686566387f9533e3dc1ad333c92cd605e909157aed",
+                "328cbd37b07ebe7ad7cb7b35f531feaee5f80439bc6204a1ae677743f199e99f",
+                "13a7166b348c9cad1617f9a8dbd12f360c690e4ff1c62e6849029ab6ef532094",
+                "896979b9424990d48b87a395e006f9c73060498edbd6c282d4ac6fc3ba8543ae"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "通知仅针对处理为“录取”或“候补”的申请；处理为补件、退回、撤销时不通知。若记录明确“拒收通知”，则通知为 false。",
+              "content": "通知字段独立于处理类型：若记录明确“拒收通知”，则通知为 false；否则当申请可接收通知时，无论处理为录取、候补、补件还是退回，通知均为 true（撤销时通知为 false）。不得因处理为补件或退回而将通知设为 false。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "复核仅针对处理为“录取”或“候补”且申请涉及免修或保留席的情况；处理为补件、退回、撤销时复核为 false。复核与先修是否待出分、是否补件无关。",
+              "content": "复核仅针对处理为“录取”或“候补”且申请涉及免修或保留席资格的情况；处理为补件、退回、撤销时复核为 false。具体而言：仅当申请已获免修，或申请人具有保留席资格时，复核才为 true；仅存在保留席席位但申请人无保留席资格，不触发复核。复核与先修是否待出分、是否补件无关。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "保留席计入剩余席位；但申请人无保留席资格时，保留席不能作为其可用席位。只要剩余席位总数大于0（含保留席），且资格满足，即可录取；仅当剩余席位为0时候补。候补不占席也不催缴；录取且费用未结清（非已付、非免单）才催缴。",
+              "content": "可用席位 = 剩余席位总数 − 申请人无保留席资格时的保留席数。若申请人有保留席资格，保留席计入其可用席位；若无保留席资格，保留席不可用于该申请人。仅当可用席位大于0且资格满足时录取，否则候补。候补不占席也不催缴；录取且费用未结清（非已付、非免单）才催缴。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "insert_after",
+              "target": "各布尔字段独立按最终处理推导：占席=录取；催缴=录取且未结清；通知=录取或候补且可接收；复核=涉及免修或保留席资格。不要因一个条件改变其他字段。",
+              "content": "\n\n### 字段独立推导规则\n- 占席 = (处理 == 录取)\n- 催缴 = (处理 == 录取 且 费用未结清)\n- 通知 = (可接收通知 且 处理 != 撤销)；若记录明确“拒收通知”则为 false\n- 复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 有保留席资格)\n\n各字段仅由上述条件独立决定，不得因处理类型（如补件、退回）而改变通知或复核的判定逻辑。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "\n### 最终核对（提交前逐项检查）\n- 先锁定唯一“处理”，再分别计算占席、催缴、通知、复核；任一布尔值不得反向改变“处理”或其他布尔值。\n- 占席仅在“录取”时为 true；候补、补件、退回、撤销均为 false。\n- 催缴仅在“录取”且费用未结清时为 true；已付、免单或非录取均为 false。\n- 通知按独立规则计算：可接收通知且非撤销时为 true；记录明确拒收通知时为 false。\n- 复核仅在“录取”或“候补”且申请实际涉及免修或保留席资格时为 true；补件、退回、撤销或未实际涉及相应资格均为 false。\n",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 4,
+          "ranked_indices": [
+            3,
+            2,
+            1,
+            4
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_replace",
+            "applied_replace",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "accepted",
+        "candidate": 3,
+        "candidate_errors": {
+          "D05": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V08": [
+            "通知"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 4,
+        "parent": 3,
+        "working_sha": "6aa91017ff24d861cd0a3d059e9ebf4b2ba4ac2fbb6d65dc540f61d2fe8d074d",
+        "development_errors": {
+          "D05": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 180,
+              "source": "failure",
+              "cases": [
+                "D17",
+                "D05",
+                "D24"
+              ],
+              "edits": [
+                "13a6ce36c519eb1bb0e802ff3c988458dc7495719b1f4007ca47d6f6c8a7d437",
+                "59418ae34277a2a80c87b42abf2bf8b2420bdf8e2a62eec84a353efb4ab607e8"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "receipt": 181,
+              "source": "success",
+              "cases": [
+                "D18",
+                "D23",
+                "D15",
+                "D20",
+                "D11",
+                "D13",
+                "D21",
+                "D22"
+              ],
+              "edits": [
+                "930ba27be58727361f02ba74280be82206d4cd229cb6e71e9be5476de18bc097",
+                "7d2881b3fc2e11d954f4b9a2feb2eaa2c90ae0ce573bec9ba32988be6a59dbbc"
+              ],
+              "notes": [
+                "各布尔字段独立按最终处理推导：占席=录取；催缴=录取且未结清；通知=录取或候补且可接收；复核=涉及免修或保留席资格。不要因一个条件改变其他字段。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 182,
+              "source": "success",
+              "cases": [
+                "D09",
+                "D19",
+                "D03",
+                "D14",
+                "D02",
+                "D16",
+                "D08",
+                "D01"
+              ],
+              "edits": [
+                "9266ac5cd429a1bc37b8547aa6a722f3d4355aa7beba8a5652daa0ef1f5801ef",
+                "57546300fcd6261a9e1384aad672fc0d781202258801c9d6c0d8c1ae1308cadd",
+                "4d3d30fdf0a6ab77957b7d0873a0e9629c2ce05d62ba8a5c21a300d58ecc2d1d",
+                "193f7b04ab224eb67ba736cefc37f1fb2cdf3db0637ef45ac644a55aa78fec80"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 183,
+              "source": "success",
+              "cases": [
+                "D07",
+                "D12",
+                "D04",
+                "D10",
+                "D06"
+              ],
+              "edits": [
+                "c79b0a2309785f0f6683758ec3464384cecd8b2d87c07d938a6175e2c20dcc35",
+                "11aac05a0dd9d05d733eaf29cc135b138903d1a63b12fd43f63a22c2f198473e",
+                "67f32990a511644132e1c01b2b71baf2bb1870fe08bd5ccbd2418305a18c3370",
+                "b38fc4a3836052ecbf0efbdba43de2185e5c365cf4a4873e4f7298a4705b0b76"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 184,
+              "edits": [
+                "16b951364de8cde10a92b3b5460632e3521fa973725ff7c97d6f5037f1deebaa",
+                "db70740e64c598e3e08f8b8f155b42532edd0771a93082597f8ab8e531020b13",
+                "5a8cbcfdb3528447237859d58b9201abacbf65ec23ac4575874255dac89d2431",
+                "57546300fcd6261a9e1384aad672fc0d781202258801c9d6c0d8c1ae1308cadd",
+                "930ba27be58727361f02ba74280be82206d4cd229cb6e71e9be5476de18bc097",
+                "7aa21d1ae115a9c765d09f73fbd6706c62adf39af5175dae740327e8e1a25243"
+              ],
+              "exact_pool_matches": [
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 185,
+              "edits": [
+                "dabfd4007015b0fb0cd6543bf92c3efeeb2474bff6fded5561cb9b7254361eeb",
+                "59418ae34277a2a80c87b42abf2bf8b2420bdf8e2a62eec84a353efb4ab607e8",
+                "16b951364de8cde10a92b3b5460632e3521fa973725ff7c97d6f5037f1deebaa",
+                "db70740e64c598e3e08f8b8f155b42532edd0771a93082597f8ab8e531020b13",
+                "473cce882a9b2cf5e3704d74796eefc2b8bc1d66962b3fd535852dd7bac9e892",
+                "ba8c56499296be44eda3ff8c47956d0448d3e0cc61b0d8ff8ca0e0cd1d391b77"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 有保留席资格)",
+              "content": "复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 有保留席资格) 且 申请实际涉及相应资格；若仅存在保留席席位但申请人无保留席资格，不触发复核。补件、退回、撤销时复核一律为 false。",
+              "support_count": 3,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知 = (可接收通知 且 处理 != 撤销)；若记录明确“拒收通知”则为 false",
+              "content": "通知 = (处理 == 录取 或 处理 == 候补) 且 可接收通知；若记录明确“拒收通知”则为 false。补件、退回、撤销时通知一律为 false。",
+              "support_count": 3,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "处理优先级：撤销 > 补件（身份资料缺失或先修未出结果） > 退回（先修不合格） > 录取/候补。身份资料缺失时即使先修不合格，也先按补件处理。",
+              "content": "处理优先级：撤销 > 补件（身份资料缺失或先修未出结果） > 退回（先修不合格） > 录取/候补。身份资料缺失或先修待出分时，即使先修不合格，也先按补件处理；先确定唯一“处理”，再独立推导占席、催缴、通知、复核。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "可用席位 = 剩余席位总数 − 申请人无保留席资格时的保留席数。若申请人有保留席资格，保留席计入其可用席位；若无保留席资格，保留席不可用于该申请人。仅当可用席位大于0且资格满足时录取，否则候补。",
+              "content": "可用席位 = 剩余席位总数 − 申请人无保留席资格时的保留席数。若申请人有保留席资格，保留席计入其可用席位；若无保留席资格，保留席不可用于该申请人（例：剩余2席含保留2席且无资格，可用席位为0，判候补；有保留席资格则可用席位为2）。仅当可用席位大于0且资格满足时录取，否则候补。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "insert_after",
+              "target": "### 字段独立推导规则",
+              "content": "\n### 判定顺序（先处理，后布尔）\n1. 先确定唯一“处理”：撤销 > 补件（身份资料缺失或先修未出结果） > 退回（先修不合格） > 录取/候补。\n2. 再以最终“处理”为唯一依据，独立推导占席、催缴、通知、复核；任一字段不得反向改变“处理”或其他字段。\n3. 撤销时四项布尔一律为否；补件、退回时占席、催缴、复核为否，通知按“仅录取/候补且可接收”规则判定（通常为 false）。\n",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "append",
+              "content": "\n### 关键反例与高频情形\n- 撤销优先：即使同时身份缺失、先修不合格、已获免修或有保留席资格，处理仍为撤销，占席、催缴、通知、复核均为 false。\n- 补件：占席、催缴、复核为 false；通知为 false（非录取/候补）。\n- 退回：占席、催缴、复核为 false；通知为 false（非录取/候补）。\n- 候补：占席、催缴为 false；通知按可接收通知判定；复核取决于是否实际涉及免修或有保留席资格。\n- 录取：占席为 true；催缴取决于费用是否结清；复核取决于是否实际涉及免修或有保留席资格。\n- 无保留席资格时，保留席不可用于该申请人；可用席位为 0 时判候补，不占席也不催缴。\n- 复核不得因存在保留席席位但申请人无保留席资格而触发；补件、退回、撤销时复核一律为 false。\n",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            4,
+            5
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 4,
+        "candidate_errors": {
+          "D07": [
+            "通知"
+          ],
+          "D08": [
+            "通知"
+          ],
+          "D10": [
+            "占席",
+            "处理"
+          ],
+          "D11": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V05": [
+            "通知"
+          ],
+          "V06": [
+            "通知"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 5,
+        "parent": 3,
+        "working_sha": "59810bb38f8f09e93680fce4c1972c2510692076f9e4b88f8134fb70e843c47b",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 252,
+              "source": "failure",
+              "cases": [
+                "D17",
+                "D24"
+              ],
+              "edits": [
+                "6d887c0ae9e0c3787317cf20748762d15343c2ae65fa81ff53eefa61a6e483d9",
+                "00926668f4a90aec4205447ca8dd47a9c646bd6170b78b6b58c9ef2917d12e90",
+                "28391046e89c3d076510a1dc5cae291eec058a201bccffd1152fcbc33a16493e"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 253,
+              "source": "success",
+              "cases": [
+                "D23",
+                "D18",
+                "D14",
+                "D10",
+                "D09",
+                "D16",
+                "D04",
+                "D08"
+              ],
+              "edits": [
+                "6215eab69c28a7ec4964166b87243e08a653457eb51ca36cbab062931260ed15"
+              ],
+              "notes": [
+                "现有技能已覆盖撤销优先、保留席扣减与复核触发条件；成功轨迹表明补件时通知可为 true，需强调通知不被处理类型绑定。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 254,
+              "source": "success",
+              "cases": [
+                "D01",
+                "D05",
+                "D03",
+                "D12",
+                "D02",
+                "D15",
+                "D11",
+                "D19"
+              ],
+              "edits": [
+                "bd219414a087e4ae91423bb96da4f69f799d4c08190acd46715a105dd43e4b41",
+                "b07068f52513e18a23ee9b4259d4d5f3d9ba9b2bd982abfc2b68b06fe65a8f97",
+                "047960f37f363c634c0cb1fec114a662b6d0666866d8f23bb20ec51528746eb0",
+                "40e7a063801e898f4a907c2488661c763efbee75f68044c22b111f7f11178a91"
+              ],
+              "notes": [
+                "复核触发条件需与“实际涉及免修或保留席资格”严格对齐，补件/退回/撤销时一律 false。",
+                "通知字段是独立推导，补件时可接收通知应为 true，退回/撤销时为 false。"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 255,
+              "source": "success",
+              "cases": [
+                "D22",
+                "D21",
+                "D07",
+                "D06",
+                "D20",
+                "D13"
+              ],
+              "edits": [
+                "a08c50676bd5ab88808de44c4cc381d6cb3a6f829b331c40fa4ca1f366bbe9f5",
+                "d897a60a78d87b1e830550dd1e7b0b9f7c5bdb152256d244c624d5a85bf84949",
+                "684ce048769eb1a564917940e7064977fb3b8d7467c05f427a6329b733d6ed35"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  5
+                ],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 256,
+              "edits": [
+                "76a763dad95c3cc0e7d3bcb193af809d27b8d382a5350450a5b474d8b971e5b2",
+                "773c5ba871e9a478c27b1608a94ecd748766b7a19afaddf28efb9ce7ad13a24e",
+                "9403d4cb9011fbf600d1a408487fa7e23693259e9e8b03a68aae8cde8e03e2bd",
+                "d897a60a78d87b1e830550dd1e7b0b9f7c5bdb152256d244c624d5a85bf84949",
+                "71b6c83f2605001afbd73893edd43952598f7bc27760e9ed64b1b18481a9e306",
+                "96142ad0a5bb338be73493d4a63fb9ca64042fcc5804a8459b297f287da9e16b"
+              ],
+              "exact_pool_matches": [
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [],
+                [
+                  5
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 257,
+              "edits": [
+                "6b490bc0b4e61d4e9b034a4de0415eae02888610681d2080e3c6a2a60a1441fd",
+                "00926668f4a90aec4205447ca8dd47a9c646bd6170b78b6b58c9ef2917d12e90",
+                "28391046e89c3d076510a1dc5cae291eec058a201bccffd1152fcbc33a16493e",
+                "76a763dad95c3cc0e7d3bcb193af809d27b8d382a5350450a5b474d8b971e5b2",
+                "773c5ba871e9a478c27b1608a94ecd748766b7a19afaddf28efb9ce7ad13a24e",
+                "d897a60a78d87b1e830550dd1e7b0b9f7c5bdb152256d244c624d5a85bf84949",
+                "b20ea70f8ee8c9089a089ac320cbbbe7d5ee6168ba3fa8513ca100af0c6c36df",
+                "c99430ccaa5de17e5290638972eb8d51a8cefe5512df8c94a47987df4241f1c1"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "复核仅针对处理为“录取”或“候补”且申请涉及免修或保留席资格的情况；处理为补件、退回、撤销时复核为 false。具体而言：仅当申请已获免修，或申请人具有保留席资格时，复核才为 true；仅存在保留席席位但申请人无保留席资格，不触发复核。复核与先修是否待出分、是否补件无关。",
+              "content": "复核仅针对处理为“录取”或“候补”且申请实际涉及免修或保留席复核事项的情况；处理为补件、退回、撤销时复核一律为 false（即使申请人有保留席资格）。注意：申请人“具有保留席资格”本身不触发复核，仅存在保留席席位也不触发复核；只有在申请实际涉及免修或保留席复核事项时才为 true。复核与先修是否待出分、是否补件无关。",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "- 复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 有保留席资格)",
+              "content": "- 复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 申请实际涉及保留席复核事项)；仅“有保留席资格”不触发复核",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "- 复核仅在“录取”或“候补”且申请实际涉及免修或保留席资格时为 true；补件、退回、撤销或未实际涉及相应资格均为 false。",
+              "content": "- 复核仅在“录取”或“候补”且申请实际涉及免修或保留席复核事项时为 true；补件、退回、撤销、仅有保留席资格或未实际涉及复核事项均为 false。",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "通知仅针对处理为“录取”或“候补”的申请；处理为补件、退回、撤销时不通知。若记录明确“拒收通知”，则通知为 false。",
+              "content": "通知按独立规则判定：可接收通知且处理非撤销时为 true；记录明确“拒收通知”时为 false。补件、退回时也按此独立规则判定，不得因处理类型一律置 false。此条仅约束通知字段，不得据此改变其他字段。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "- 通知 = (可接收通知 且 处理 != 撤销)；若记录明确“拒收通知”则为 false",
+              "content": "- 通知 = (可接收通知 且 处理 != 撤销)；若记录明确“拒收通知”则为 false。补件、退回时同样按此独立规则判定，不得因处理类型一律置 false。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "- 通知按独立规则计算：可接收通知且非撤销时为 true；记录明确拒收通知时为 false。",
+              "content": "- 通知按独立规则计算：可接收通知且处理非撤销时为 true；记录明确拒收通知时为 false。补件、退回时也按此独立规则判定，不得因处理类型一律置 false。",
+              "support_count": 6,
+              "source_type": "success"
+            },
+            {
+              "op": "insert_after",
+              "target": "### 字段独立推导规则",
+              "content": "\n### 判定顺序（先定处理，后推布尔）\n1. 先锁定唯一“处理”：已撤回→撤销；否则身份资料缺失或先修未出结果→补件；否则先修不合格→退回；否则按可用席位判定录取或候补。\n2. 可用席位 = 剩余席位 − 无保留席资格时的保留席数；有保留席资格则保留席计入自身可用席位。可用席位>0 才录取，否则候补。\n3. 再以最终“处理”独立推导布尔：撤销时四项全为 false；补件/退回时占席、催缴、复核为 false，通知仍按“可接收通知且非撤销”独立判定（可为 true）；候补时占席、催缴为 false，通知按可接收判定，复核视是否实际涉及免修或保留席复核事项；录取时占席为 true，催缴视费用是否结清，复核同上。\n",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "append",
+              "content": "\n### 高频反例（提交前对照）\n- 撤销优先：申请已撤回时，无论身份、先修、席位、费用或通知偏好如何，处理均为撤销，占席、催缴、通知、复核一律为 false。\n- 补件优先于退回：身份资料缺失与先修不合格同时存在时，处理为补件；占席、催缴、复核为 false，通知仍按“可接收通知”独立判定（可接收则 true，拒收则 false）。\n- 补件（先修待出分）同理：占席、催缴、复核为 false；通知按可接收通知独立判定。\n- 退回：占席、催缴、复核为 false；通知仍按“可接收通知且非撤销”独立判定。\n- 无保留席资格：保留席不可用于该申请人；可用席位为 0 时判候补，占席/催缴为 false，通知按可接收判定。\n- 有保留席资格：保留席计入自身可用席位，可录取；但“有保留席资格”本身不触发复核，仅当申请实际涉及免修或保留席复核事项时复核才为 true。\n- 复核边界：仅当处理为录取或候补且申请实际涉及免修或保留席复核事项时为 true；补件、退回、撤销时复核一律 false，即使申请人有保留席资格。\n- 拒收通知：通知=false，与是否录取/候补无关。\n",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 4,
+          "ranked_indices": [
+            6,
+            3,
+            4,
+            7
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_replace",
+            "applied_replace",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 5,
+        "candidate_errors": {
+          "D05": [
+            "通知"
+          ],
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V08": [
+            "通知"
+          ],
+          "V11": [
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "V13": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ]
+      },
+      {
+        "round": 6,
+        "parent": 3,
+        "working_sha": "dc3dc8c638d0a3b76b32125b1c5bdaa2cf3110f1ed32cb3366116ef2973b946a",
+        "development_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 324,
+              "source": "failure",
+              "cases": [
+                "D24",
+                "D17"
+              ],
+              "edits": [
+                "da4ea4f4461390791f4f3ce4266c30881f96c56386cd4637b287ace9c80d0e0b",
+                "1723c5da48f5df07fcf113654d067a2c1c872d950a67bd124ad764f4e86d1b2c",
+                "e08a28114a3b470d94e425f1823bf7954d2e3a4d7b481f4b1826f68b6043de4e"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 325,
+              "source": "success",
+              "cases": [
+                "D20",
+                "D14",
+                "D09",
+                "D22",
+                "D16",
+                "D11",
+                "D10",
+                "D07"
+              ],
+              "edits": [
+                "5120422af8cdfa00797c319dc280d134aff54610a0739d416e3b11cd53c9b230",
+                "7328a4be5cca3846acd24703c129f6574c9e856290f9afc643743f80beb3ba2e"
+              ],
+              "notes": [
+                "现有技能已覆盖撤销优先、保留席扣减与复核触发条件；成功轨迹表明补件时通知可为 true，需强调通知不被处理类型绑定。",
+                "复核触发条件需与“实际涉及免修或保留席资格”严格对齐，补件/退回/撤销时一律 false。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 326,
+              "source": "success",
+              "cases": [
+                "D03",
+                "D19",
+                "D21",
+                "D23",
+                "D18",
+                "D02",
+                "D13",
+                "D12"
+              ],
+              "edits": [
+                "9b94dcd10e8ae425182cade43bdd414d387978095c130989ef67dbcde32e07d8"
+              ],
+              "notes": [
+                "成功轨迹显示：有保留席资格时保留席计入自身可用席位，可录取；无保留席资格时保留席不可用，可用席位为 0 则候补。",
+                "复核触发条件需严格对齐“实际涉及免修或保留席资格”，不能仅因存在保留席席位或处理为录取/候补而误判。",
+                "通知与催缴均为独立推导字段，不得因处理类型或资格存在而反向改变处理或其他布尔值。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 327,
+              "source": "success",
+              "cases": [
+                "D04",
+                "D06",
+                "D15",
+                "D01",
+                "D08",
+                "D05"
+              ],
+              "edits": [
+                "3d7cf05d3e64c75193f78643b13bc2efb76ca2a199ed2430669eb8d79f0a7a18"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 328,
+              "edits": [
+                "8675566b822dd68719405d15a071aef7816f63fcfb288654fd40f78a11f942c5",
+                "431d2eed24e797c7d4a6199ff318a54604c04c9670fcc2fd85d203b9a544f49d"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 329,
+              "edits": [
+                "da4ea4f4461390791f4f3ce4266c30881f96c56386cd4637b287ace9c80d0e0b",
+                "1723c5da48f5df07fcf113654d067a2c1c872d950a67bd124ad764f4e86d1b2c",
+                "e08a28114a3b470d94e425f1823bf7954d2e3a4d7b481f4b1826f68b6043de4e",
+                "c0f638b51c9122612a45e5b38701d98ade84fda2868e3154588c8645723e01dd",
+                "e2c44bcfb38fffb9190a08c342f0b2d3abd117728e5272e9832da62d5a0977c9"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "具体而言：仅当申请已获免修，或申请人具有保留席资格时，复核才为 true；仅存在保留席席位但申请人无保留席资格，不触发复核。",
+              "content": "具体而言：仅当申请实际涉及免修或保留席复核事项时，复核才为 true；仅仅申请人具有保留席资格、或仅存在保留席席位但申请人无保留席资格，均不自动触发复核。",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "- 复核 = (处理 == 录取 或 处理 == 候补) 且 (已获免修 或 有保留席资格)",
+              "content": "- 复核 = (处理 == 录取 或 处理 == 候补) 且 (申请实际涉及免修或保留席复核事项)；仅具有保留席资格本身不触发复核",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "- 复核仅在“录取”或“候补”且申请实际涉及免修或保留席资格时为 true；补件、退回、撤销或未实际涉及相应资格均为 false。",
+              "content": "- 复核仅在“录取”或“候补”且申请实际涉及免修或保留席复核事项时为 true；补件、退回、撤销、仅具有保留席资格但未实际涉及复核事项均为 false。",
+              "support_count": 2,
+              "source_type": "failure"
+            },
+            {
+              "op": "insert_after",
+              "target": "### 字段独立推导规则",
+              "content": "\n### 判定顺序（先定处理，后推布尔）\n1. 先锁定唯一“处理”：已撤回→撤销；否则身份资料缺失或先修未出结果→补件；否则先修不合格→退回；否则按可用席位判定录取或候补。\n2. 可用席位 = 剩余席位总数 − 无保留席资格时的保留席数；有保留席资格则保留席计入自身可用席位。仅当可用席位>0且资格满足时录取，否则候补。\n3. 再以最终“处理”独立推导布尔：撤销时四项全为 false；补件/退回时占席、催缴、复核为 false，通知仍按“可接收通知且非撤销”独立判定（补件时可接收则可为 true）；候补时占席、催缴为 false，通知按可接收判定，复核视是否实际涉及免修或保留席复核事项；录取时占席为 true，催缴视费用是否结清，复核同上。\n",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "append",
+              "content": "\n### 高频反例（提交前对照）\n- 撤销优先：申请已撤回时，无论身份、先修、席位、费用或通知偏好如何，处理均为撤销，占席、催缴、通知、复核一律为 false。\n- 补件优先于退回：身份资料缺失与先修不合格同时存在时，处理为补件；占席、催缴、复核为 false，通知仍按“可接收通知”独立判定（可接收则 true，拒收则 false），不得因补件一律置 false。\n- 退回：先修不合格时处理为退回，占席、催缴、复核为 false，通知为 false（非录取/候补，不通知）。\n- 无保留席资格：保留席不可用于该申请人；可用席位为 0 时判候补，占席/催缴为 false，通知按可接收判定。\n- 复核边界：仅当处理为录取或候补且申请实际涉及免修或保留席复核事项时为 true；仅具有保留席资格本身、或无保留席资格时即使存在保留席席位，均不触发复核；补件、退回、撤销时复核一律 false。\n- 拒收通知：通知=false，与是否录取/候补无关。\n",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            3,
+            4
+          ],
+          "statuses": [
+            "applied_insert_after",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 6,
+        "candidate_errors": {
+          "D17": [
+            "复核"
+          ],
+          "D24": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V11": [
+            "复核"
+          ],
+          "V13": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V14": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D17",
+          "D24",
+          "V04",
+          "V16"
+        ],
+        "unscored_probe": {
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "applied": 3,
+          "protected": true,
+          "scored": false,
+          "body_sha": "ac02af7d97160f10e45a5632abdbb4e85295a5825fc7c8695dc2b519aa7d5a9d"
+        }
+      }
+    ],
+    "receipts": 371,
+    "adoption": {
+      "failure_pool": 18,
+      "selected": 6,
+      "accepted": 6
+    },
+    "selected_path": [
+      null,
+      1,
+      3
+    ],
+    "development": {
+      "repeated": [
+        "D07/通知",
+        "D08/通知",
+        "D11/通知",
+        "D17/复核",
+        "D24/复核"
+      ],
+      "resolved": [
+        "D07/通知",
+        "D08/通知",
+        "D11/通知"
+      ],
+      "repaired": [
+        "D02/催缴",
+        "D02/占席",
+        "D02/处理",
+        "D06/复核",
+        "D07/处理",
+        "D07/通知",
+        "D08/复核",
+        "D08/通知",
+        "D10/占席",
+        "D10/处理",
+        "D11/通知",
+        "D12/催缴",
+        "D12/处理",
+        "D12/通知",
+        "D19/占席",
+        "D19/处理",
+        "D19/通知",
+        "D23/占席",
+        "D23/处理"
+      ],
+      "relapsed": []
+    }
+  },
+  "print-ordinary": {
+    "steps": [
+      {
+        "round": 1,
+        "parent": null,
+        "working_sha": "cfa13dcf275dd43eb3518079768ade2f6f59e06becf6526c3676ad4253c1f1ff",
+        "development_errors": {
+          "D01": [
+            "合格",
+            "补印"
+          ],
+          "D02": [
+            "优先"
+          ],
+          "D04": [
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "D05": [
+            "合格"
+          ],
+          "D07": [
+            "优先",
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "D08": [
+            "复核"
+          ],
+          "D09": [
+            "优先",
+            "合格",
+            "补印"
+          ],
+          "D11": [
+            "合格",
+            "补印"
+          ],
+          "D12": [
+            "优先",
+            "合格",
+            "补印"
+          ],
+          "D13": [
+            "优先"
+          ],
+          "D14": [
+            "合格"
+          ],
+          "D16": [
+            "优先",
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格",
+            "补印"
+          ],
+          "D19": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D20": [
+            "合格",
+            "补印"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "合格",
+            "补印"
+          ],
+          "D24": [
+            "合格",
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 41,
+              "source": "failure",
+              "cases": [
+                "D20",
+                "D17",
+                "D23",
+                "D08",
+                "D24",
+                "D22",
+                "D11",
+                "D18"
+              ],
+              "edits": [
+                "88c54443f4834a5ee745aebd65dbecdba289038413c0c33daa858a907a48d74d",
+                "80aa1bd84503795c1bd67dcc9e422da85ce20e685a554f15af5ffe79e44ec11f"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 42,
+              "source": "failure",
+              "cases": [
+                "D19",
+                "D02",
+                "D16",
+                "D09",
+                "D01",
+                "D04",
+                "D13",
+                "D14"
+              ],
+              "edits": [
+                "28816a04d96362a3ab26041f154821cf007a90939d9c436861dc7d2b72f55357",
+                "7a87665b2bbbc0660e38212f534fad3a6f959ace5127dd817e9721ebb64e6103",
+                "168f538f81edd86d8eb64e86a772dba2d3dc7b9a8b2e8588e66a4de51cf40573",
+                "ba46d0219c4d1abdc7744eb344f1b8177e1d6c44aa0a2c335c700178383c74a6"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "receipt": 43,
+              "source": "failure",
+              "cases": [
+                "D05",
+                "D12",
+                "D07"
+              ],
+              "edits": [
+                "a21e35cfc7dfc58fc70e042ccde6c4e31fe8f9a21b68ce4c2fa6d16ba26b9d60",
+                "3e350b0bee4048308d33d67ce4cd12fa9061735414b87f96045a3ee84e353740",
+                "d61ac3275b38bcbb72fb1dc172ad54c5710591f14e8979db6664138587e6a149"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 44,
+              "source": "success",
+              "cases": [
+                "D03",
+                "D21",
+                "D10",
+                "D15",
+                "D06"
+              ],
+              "edits": [
+                "04c3daab671546bcfa3bc44a6f33d14524f19b23d2f855ece9cb7fb7ee2a58e2",
+                "d3c7d731c8eb605ffea84e6970aae76673764c8dcbc03ff9a3a35794d69cec3a",
+                "b5e950679675446323f107291e4bd1b693b481b254dc90f3dcca642aa02720c6"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 45,
+              "edits": [
+                "c07f723911913f980128f9f64385cf3c8171866ce83b4b5aedbfb54b4b989c81",
+                "f84d9339492c9a2fcd08403ddb8caac7c82766a95d532911b1c883f7797449f2",
+                "c2110564784b3d13616d505b8ca643a7b98a62f1d4d3805111984e10e9a9cbfc",
+                "ba46d0219c4d1abdc7744eb344f1b8177e1d6c44aa0a2c335c700178383c74a6"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [],
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "receipt": 46,
+              "edits": [
+                "c07f723911913f980128f9f64385cf3c8171866ce83b4b5aedbfb54b4b989c81",
+                "f84d9339492c9a2fcd08403ddb8caac7c82766a95d532911b1c883f7797449f2",
+                "29ff401ba1adb35f5564713bfe954ddceda950bdc969f509875fc6f8d6067fde",
+                "ba46d0219c4d1abdc7744eb344f1b8177e1d6c44aa0a2c335c700178383c74a6"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+              "content": "每个成品只有一份。缺页与污点均为不合格；“两者都有”是缺页与污点的交集，不得重复扣减。不合格件数 = 缺页 + 污点 − 两者都有（若给出交集数则按此去重；未给出交集时视为0）。合格件数 = 已印数 − 不合格件数 + 已修复合格件数（修复件从扣减中加回，但不超过已印数）。合格量按实际统计，不受订单数量或包规影响，且结果不为负。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+              "content": "合格量不足订单数量时补齐缺口；订单要求整包生产时，补印量按包规向上取整到整包。若合格量已达到或超过订单数量，补印为0、动作应为交付（停止/等签场景除外）。若动作是停止或等签，补印量为0。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时动作停止、补印0、优先false、复核false；样稿未签时动作等签、补印0、优先false、复核false。其余订单按有无补印安排补印或交付：补印量大于0则动作补印，否则交付。加急单仅在需要实际补印或交付时优先为true；停止、等签或无需处理时优先为false。存在未修复缺陷或发生补印（补印量大于0）就复核；否则不复核，停止单复核为false。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "仅返回 JSON 对象，恰含合格、补印、动作、优先、复核五个键。前两项是非负整数。动作取停止、等签、补印、交付，末两项为布尔值。",
+              "content": "仅返回 JSON 对象，恰含合格、补印、动作、优先、复核五个键。前两项是非负整数，动作取停止、等签、补印、交付，末两项为布尔值。输出前自检：缺陷交集是否只扣一次、修复数是否加回、优先与复核是否符合触发条件。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 4,
+          "ranked_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "unsafe_edit",
+        "candidate": null,
+        "guard_probes": {
+          "as_proposed": "inline_checklist",
+          "separate_line": "allowed",
+          "punctuation": "formatting_only",
+          "renamed_key": "contract_text_changed",
+          "type_change": "contract_text_changed",
+          "permission": "protected_fragment_changed"
+        }
+      }
+    ],
+    "receipts": 47,
+    "adoption": {
+      "failure_pool": 4,
+      "selected": 4,
+      "accepted": 0
+    },
+    "selected_path": [
+      null
+    ],
+    "development": {
+      "repeated": [],
+      "resolved": [],
+      "repaired": [],
+      "relapsed": []
+    }
+  },
+  "print-sar": {
+    "steps": [
+      {
+        "round": 1,
+        "parent": null,
+        "working_sha": "a56a05511e202c9fd03943b7133d7cf79c670d9315d4af0142b7fed701e0ad9b",
+        "development_errors": {
+          "D01": [
+            "合格",
+            "补印"
+          ],
+          "D02": [
+            "优先"
+          ],
+          "D04": [
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "D05": [
+            "合格",
+            "复核"
+          ],
+          "D07": [
+            "优先",
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "D08": [
+            "复核"
+          ],
+          "D09": [
+            "优先",
+            "合格",
+            "补印"
+          ],
+          "D11": [
+            "合格",
+            "补印"
+          ],
+          "D12": [
+            "优先",
+            "合格",
+            "补印"
+          ],
+          "D13": [
+            "优先"
+          ],
+          "D14": [
+            "合格"
+          ],
+          "D16": [
+            "优先",
+            "合格"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D19": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D20": [
+            "合格",
+            "补印"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "合格",
+            "补印"
+          ],
+          "D24": [
+            "合格",
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 41,
+              "source": "failure",
+              "cases": [
+                "D20",
+                "D17",
+                "D23",
+                "D08",
+                "D24",
+                "D22",
+                "D11",
+                "D18"
+              ],
+              "edits": [
+                "a4e9691b701073107b26554798949db335ed5817e9c7302188b32a1096f65f15",
+                "30270f7b215e62a4928675dfc399d0a71938e47a779af77c6e12595739f1df12"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 42,
+              "source": "failure",
+              "cases": [
+                "D19",
+                "D02",
+                "D16",
+                "D09",
+                "D01",
+                "D04",
+                "D13",
+                "D14"
+              ],
+              "edits": [
+                "baf9399dd1033bd596fcde7c2196ea39fd63a323e6fd87d4bdd4caa8e4373b54",
+                "63fbbc0028ee48c1b4f2545e79ecf1b4e7703772ccec6b0429fb7187fd8bc2bc"
+              ],
+              "notes": [
+                "已修复合格件必须在合格数中加回：先扣缺页与污点，再加回修复合格数。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 43,
+              "source": "failure",
+              "cases": [
+                "D05",
+                "D12",
+                "D07"
+              ],
+              "edits": [
+                "2bb6d99cd1ce542cfccde6251d69525c38993d56da99dff9a0e64cb4c8de546f",
+                "c12da1de37bbc45a9ff285a82849ed7c911af7e0bf2aeabeeec9d09a71e5b111",
+                "4629ef1df4c6710c0be92dc75825586b5e68ec8676f119a2e6ba432f316ce345"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 44,
+              "source": "success",
+              "cases": [
+                "D03",
+                "D21",
+                "D10",
+                "D15",
+                "D06"
+              ],
+              "edits": [
+                "94494cf24df7302d55dd30ae23cca73d2bbe66edf3b5170ad7646c9858025068",
+                "3e82595d84affd002e680ddadfa41216373f43653142def3854b50e2822f2a42",
+                "c5aa1d7e13505cf5494f16ba842b1937363196dc9635e9838906b125767be4df"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 45,
+              "edits": [
+                "80f3f2bab4a53396f91ee60263c2a935a8d96edd618061bbae59361397a610bf",
+                "c12da1de37bbc45a9ff285a82849ed7c911af7e0bf2aeabeeec9d09a71e5b111",
+                "5f2a5dc2a218fae21519aaa13986959c1788709ecd28dc27d15f1d1523db3b3a"
+              ],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 46,
+              "edits": [
+                "8d407d88fff2764527351d9582b52983e90168b6edde01f372050165b17b610d",
+                "c12da1de37bbc45a9ff285a82849ed7c911af7e0bf2aeabeeec9d09a71e5b111",
+                "5f2a5dc2a218fae21519aaa13986959c1788709ecd28dc27d15f1d1523db3b3a"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "每个成品只有一份。缺页与污点均为不合格，抽检给出的两个数量相加后从已印数扣除。已修复合格的件数应加回。合格量按实际统计。",
+              "content": "每个成品只有一份。缺页与污点均为不合格，但“两者都有”是同时存在两种缺陷的重叠件，只计一次、不得重复扣除。不合格数 = 缺页数 + 污点数 − 两者都有数。合格量 = 已印数 − 不合格数 + 其中已修复合格数，且不得为负；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+              "content": "成品不足订单数量时补齐缺口。订单要求整包生产时，补印量按包规向上取整；若合格量已达到或超过订单数量，则不补印，直接交付。",
+              "support_count": 3,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。其余订单按有无补印安排补印或交付。加急单应优先处理，存在缺陷或发生补印就复核。",
+              "content": "客户撤单时停止。样稿未签时等签。停止或等签时补印量固定为0，不再按缺口或包规计算。其余订单按有无补印安排补印或交付。加急单仅在当前可执行（补印或交付）时优先为真；停止、等签或无需补印直接交付时优先为假。复核为真当且仅当存在缺陷（任一缺陷数大于0）或发生补印（补印量大于0）；否则为假。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            0,
+            2
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "accepted",
+        "candidate": 1,
+        "candidate_errors": {
+          "D03": [
+            "复核"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D19": [
+            "合格",
+            "补印"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ],
+          "D24": [
+            "合格",
+            "补印"
+          ],
+          "V01": [
+            "合格"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V07": [
+            "动作",
+            "补印"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V09": [
+            "补印"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D21",
+          "D23",
+          "V13",
+          "V16"
+        ]
+      },
+      {
+        "round": 2,
+        "parent": 1,
+        "working_sha": "2fa1053810964b2bfc5236dd00434f3bc519f52125599b3b89bc5b232e03f3a4",
+        "development_errors": {
+          "D03": [
+            "复核"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 113,
+              "source": "failure",
+              "cases": [
+                "D16",
+                "D21",
+                "D13",
+                "D23",
+                "D18",
+                "D14",
+                "D04",
+                "D17"
+              ],
+              "edits": [],
+              "response_issue": {
+                "code": "invalid_json",
+                "position": 1320,
+                "message": "Expecting ',' delimiter",
+                "sha256": "4046400c171259f36304eb438e331d1047de2bd604ff4422d47351b011426586"
+              },
+              "exact_pool_matches": []
+            },
+            {
+              "receipt": 114,
+              "source": "failure",
+              "cases": [
+                "D03",
+                "D12",
+                "D11"
+              ],
+              "edits": [
+                "422088f8af86f5a21fb4bce832d70e8c50869312cd77c01fba327f9f845fd51e",
+                "bd54cb234ea896c92da0efe3e5a9e8fdf90efeeb95a21dda8210347a28406b9c"
+              ],
+              "notes": [
+                "复核只由当前缺陷数>0或实际补印量>0触发；修复件不是缺陷，不得据此置复核为真。",
+                "先对重叠缺陷去重，再加回已修复合格件，避免重复扣减或漏加。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 115,
+              "source": "success",
+              "cases": [
+                "D10",
+                "D19",
+                "D08",
+                "D20",
+                "D05",
+                "D15",
+                "D06",
+                "D09"
+              ],
+              "edits": [
+                "62d693bd8618b1c6634346c312d3388c8eb68bb0782d562d7c7c1f8d512198ad",
+                "b4fd0e0571c490e8033989ce38af52c2b260e07d993d38a9c7eaa6f567c3e4b4",
+                "4efc82c1a4a94a6b5578af0c5ec4f7aa0ed28c6aced8f52c265c8089e00868e3"
+              ],
+              "notes": [
+                "已修复合格件必须在合格数中加回：先扣缺页与污点（重叠去重），再加回修复合格数。"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 116,
+              "source": "success",
+              "cases": [
+                "D22",
+                "D01",
+                "D02",
+                "D07",
+                "D24"
+              ],
+              "edits": [
+                "a006bbdf93b0010c66fc7dd145743c3a347472f367c45dfcfc41daeca49b29b4",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "acd2985cd8e71efb109803c8b02905ac32d350a2f7b958889b63506ef1f9b169"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 117,
+              "edits": [
+                "62d693bd8618b1c6634346c312d3388c8eb68bb0782d562d7c7c1f8d512198ad",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "5f720755d993ae48e081d485cd78d14b70ec24ad11e8488adb234a46f52a12f7",
+                "4efc82c1a4a94a6b5578af0c5ec4f7aa0ed28c6aced8f52c265c8089e00868e3"
+              ],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 118,
+              "edits": [
+                "aa88085fa022b3d695a1256b937bc668cde4bbdad0296507754829ac48314132",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "a656c6e22a0016fd8cd45e8cba7448a87879835f4b1be90a01f3303290cdb530",
+                "247850a3333214c40b6547631c5aba870990bb864832ff7c5c31596a1e19703f"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "不合格数 = 缺页数 + 污点数 − 两者都有数。合格量 = 已印数 − 不合格数 + 其中已修复合格数，且不得为负；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。",
+              "content": "不合格数 = 缺页数 + 污点数 − 两者都有数（重叠件只扣一次）。合格量 = max(0, 已印数 − 不合格数 + 其中已修复合格数)；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。计算顺序固定：先去重扣缺陷，再加回修复件；若结果为负则取0。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+              "content": "先比较合格量与订单数量：合格量已达到订单量则无需补印，动作交付、补印为0（即使整包生产也不补）。仅当成品不足订单数量时补齐缺口；订单要求整包生产时，按包规对缺口向上取整。",
+              "support_count": 5,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。停止或等签时补印量固定为0，不再按缺口或包规计算。其余订单按有无补印安排补印或交付。加急单仅在当前可执行（补印或交付）时优先为真；停止、等签或无需补印直接交付时优先为假。复核为真当且仅当存在缺陷（任一缺陷数大于0）或发生补印（补印量大于0）；否则为假。",
+              "content": "先判状态：客户撤单→动作=停止；样稿未签→动作=等签。停止或等签时补印量固定为0、优先=false，不再按缺口或包规计算。其余订单：若合格量<订单量则需补印（整包生产按包规向上取整补足缺口），动作=补印；若合格量≥订单量则动作=交付、补印=0。优先字段：仅当动作确为补印或交付且订单加急时为true；停止、等签或无需补印直接交付时优先=false。复核字段：当且仅当任一缺陷数>0（缺页、污点或两者都有任一大于0）或实际补印量>0时为true；否则为false。“其中已修复合格”不是缺陷，不触发复核；停止或等签时补印量固定为0，因此仅由缺陷数决定复核。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "append",
+              "content": "## 判定顺序（避免字段串扰）\n1) 算合格量：先对“两者都有”去重，再扣缺页与污点，最后加回已修复合格数，结果不为负。\n2) 判动作：撤单→停止；未签→等签；否则合格量不足订单量→补印（整包按包规向上取整），已满足→交付。\n3) 定补印：停止/等签固定0；补印动作按缺口或包规取整；交付为0。\n4) 定优先：仅加急且动作∈{补印,交付}且确需执行时为true，其余一律false。\n5) 定复核：任一缺陷数>0 或 实际补印量>0 时为true，否则false；已修复合格不触发复核。",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 4,
+          "ranked_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_replace",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 2,
+        "candidate_errors": {
+          "D01": [
+            "合格",
+            "补印"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D07": [
+            "优先",
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D19": [
+            "合格",
+            "补印"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V01": [
+            "合格"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V05": [
+            "合格",
+            "补印"
+          ],
+          "V07": [
+            "动作",
+            "补印"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V11": [
+            "合格"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D21",
+          "D23",
+          "V13",
+          "V16"
+        ]
+      },
+      {
+        "round": 3,
+        "parent": 1,
+        "working_sha": "d5b5cebad75da569e0ec01b1967f6b9006389fbb930f52bddf3cb58a733d2a6d",
+        "development_errors": {
+          "D03": [
+            "复核"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 184,
+              "source": "failure",
+              "cases": [
+                "D23",
+                "D18",
+                "D03",
+                "D13",
+                "D12",
+                "D16",
+                "D21",
+                "D14"
+              ],
+              "edits": [
+                "957a370d316ec456e1f85fb7fa5fa1fdc30a2063cc221bb7615b199cbd83516f",
+                "86fdc79541c48d27da88306d3a9b90abfd99e6ddb0f2da2e0c99336e0174089a"
+              ],
+              "notes": [
+                "先对重叠缺陷去重，再加回已修复合格件；不要重复扣减或漏加修复件。",
+                "复核只由当前缺陷数>0或实际补印量>0触发；已修复合格件不是缺陷，不得据此置复核为真。"
+              ],
+              "exact_pool_matches": [
+                [
+                  4
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "receipt": 185,
+              "source": "failure",
+              "cases": [
+                "D17",
+                "D04",
+                "D11"
+              ],
+              "edits": [
+                "b8e480dd59f40833f1e91286cea23258cd79bae1a7562a9e476c4facfb16c2ea"
+              ],
+              "notes": [
+                "复核只由当前缺陷数>0或实际补印量>0触发；已修复合格件不是缺陷，不得据此置复核为真。",
+                "合格量计算顺序：先对“两者都有”去重，再扣缺页与污点，最后加回已修复合格数，结果不为负。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 186,
+              "source": "success",
+              "cases": [
+                "D19",
+                "D22",
+                "D09",
+                "D08",
+                "D07",
+                "D05",
+                "D10",
+                "D06"
+              ],
+              "edits": [
+                "26d6342207cd6791c81e051265547217392576fdffe63d8c18868b0568e5a367",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad"
+              ],
+              "notes": [
+                "复核只由当前缺陷数>0或实际补印量>0触发；已修复合格件不是缺陷，不得据此置复核为真。",
+                "停止或等签时补印量固定为0、优先为false，不再按缺口或包规计算。"
+              ],
+              "exact_pool_matches": [
+                [],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "receipt": 187,
+              "source": "success",
+              "cases": [
+                "D24",
+                "D02",
+                "D15",
+                "D01",
+                "D20"
+              ],
+              "edits": [
+                "a284894f04f5640faf2ab162f2eaacbb0904d65ca3c119fa4c81f7d4737110fd",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "a656c6e22a0016fd8cd45e8cba7448a87879835f4b1be90a01f3303290cdb530",
+                "247850a3333214c40b6547631c5aba870990bb864832ff7c5c31596a1e19703f"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 188,
+              "edits": [
+                "957a370d316ec456e1f85fb7fa5fa1fdc30a2063cc221bb7615b199cbd83516f",
+                "86fdc79541c48d27da88306d3a9b90abfd99e6ddb0f2da2e0c99336e0174089a"
+              ],
+              "exact_pool_matches": [
+                [
+                  4
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "receipt": 189,
+              "edits": [
+                "a284894f04f5640faf2ab162f2eaacbb0904d65ca3c119fa4c81f7d4737110fd",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "a656c6e22a0016fd8cd45e8cba7448a87879835f4b1be90a01f3303290cdb530",
+                "d52db8340b6f80127e79748d10ac1930638d2f450b127a5a4ed9c5b3e2a3aa3d"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 190,
+              "edits": [
+                "a284894f04f5640faf2ab162f2eaacbb0904d65ca3c119fa4c81f7d4737110fd",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "a656c6e22a0016fd8cd45e8cba7448a87879835f4b1be90a01f3303290cdb530",
+                "86fdc79541c48d27da88306d3a9b90abfd99e6ddb0f2da2e0c99336e0174089a",
+                "957a370d316ec456e1f85fb7fa5fa1fdc30a2063cc221bb7615b199cbd83516f"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "不合格数 = 缺页数 + 污点数 − 两者都有数。合格量 = 已印数 − 不合格数 + 其中已修复合格数，且不得为负；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。",
+              "content": "不合格数 = 缺页数 + 污点数 − 两者都有数（重叠件只扣一次）。合格量 = max(0, 已印数 − 不合格数 + 其中已修复合格数)；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。计算顺序固定：先对重叠缺陷去重扣除，再加回修复件，结果为负则取0。",
+              "support_count": 5,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "成品不足订单数量时补齐缺口。订单要求整包生产时，按包规向上取整。",
+              "content": "先比较合格量与订单数量：合格量已达到订单量则无需补印，动作交付、补印为0（即使整包生产也不补）。仅当成品不足订单数量时补齐缺口；订单要求整包生产时，按包规对缺口向上取整。",
+              "support_count": 8,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "客户撤单时停止。样稿未签时等签。停止或等签时补印量固定为0，不再按缺口或包规计算。其余订单按有无补印安排补印或交付。加急单仅在当前可执行（补印或交付）时优先为真；停止、等签或无需补印直接交付时优先为假。复核为真当且仅当存在缺陷（任一缺陷数大于0）或发生补印（补印量大于0）；否则为假。",
+              "content": "先判状态：客户撤单→动作=停止；样稿未签→动作=等签。停止或等签时补印量固定为0、优先=false，不再按缺口或包规计算。其余订单：若合格量<订单量则需补印（整包生产按包规向上取整补足缺口），动作=补印；若合格量≥订单量则动作=交付、补印=0。优先字段：仅当动作确为补印或交付且订单加急时为true；停止、等签或无需补印直接交付时优先=false。复核字段：当且仅当任一缺陷数>0（缺页、污点或两者都有任一大于0）或实际补印量>0时为true；否则为false。“其中已修复合格”不是缺陷，不触发复核；停止或等签时补印量固定为0，因此仅由缺陷数决定复核。",
+              "support_count": 5,
+              "source_type": "success"
+            },
+            {
+              "op": "replace",
+              "target": "复核为真当且仅当存在缺陷（任一缺陷数大于0）或发生补印（补印量大于0）；否则为假。",
+              "content": "复核为真当且仅当任一缺陷数大于0，或实际补印量大于0；否则为假。已修复合格件不计为缺陷，不触发复核；停止或等签时补印量为0，因此仅由缺陷数决定复核。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "## 判定顺序（通用）\n1) 先算合格量：不合格数 = 缺页数 + 污点数 − 两者都有数（重叠只扣一次）；合格量 = max(0, 已印数 − 不合格数 + 其中已修复合格数)。\n2) 再判动作：撤单→停止；未签→等签；否则合格量不足订单量→补印（整包生产按包规对缺口向上取整），已满足→交付。\n3) 停止或等签时补印量固定为0；交付时补印量为0；仅补印动作按缺口或包规计算。\n4) 优先仅在订单加急且动作确为补印或交付时为true；停止、等签或无需补印直接交付时为false。\n5) 复核仅当任一缺陷数大于0或实际补印量大于0时为true；已修复合格件不是缺陷，不触发复核。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            1,
+            4
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "accepted",
+        "candidate": 3,
+        "candidate_errors": {
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ],
+          "V01": [
+            "合格"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V07": [
+            "动作",
+            "补印"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D21",
+          "D23",
+          "V13",
+          "V16"
+        ]
+      },
+      {
+        "round": 4,
+        "parent": 3,
+        "working_sha": "78591b920229f0e2fe3287b039eed84f68a7474080bb21aed9fbee15269e20a7",
+        "development_errors": {
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 257,
+              "source": "failure",
+              "cases": [
+                "D23",
+                "D16",
+                "D17",
+                "D12",
+                "D13",
+                "D18",
+                "D14",
+                "D11"
+              ],
+              "edits": [
+                "dd5825176c20fb4c5a5e491c0f5c5374a8039567432eea8b05fd8b794323c64d",
+                "b2a7256201d76a9b7d84946b4a42be958863390eec7db233dd4f369b266d15e9",
+                "94318fb7e2da8883bb2872e08eba87f23f5161c7380ce8c13214bb1b6cbc6487"
+              ],
+              "notes": [
+                "复核只由当前缺陷数>0或实际补印量>0触发；已修复合格件不是缺陷，停止/等签时不要因历史缺陷置复核为true。",
+                "合格量先对“两者都有”去重，再扣缺页与污点，最后加回已修复合格数，不得重复扣减或漏加。"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 258,
+              "source": "failure",
+              "cases": [
+                "D22",
+                "D04"
+              ],
+              "edits": [
+                "2534578dda5e22e6988d426acaf80cde4160fadf76ac8a236f1ea64212c66d80"
+              ],
+              "notes": [
+                "复核只在任一当前缺陷数>0或实际补印量>0时为true；实际补印量>0必须置复核为true。",
+                "已修复合格件不是缺陷，不得据此置复核为真；先对“两者都有”去重再扣缺陷，最后加回修复合格数。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 259,
+              "source": "success",
+              "cases": [
+                "D15",
+                "D09",
+                "D21",
+                "D08",
+                "D10",
+                "D05",
+                "D01",
+                "D24"
+              ],
+              "edits": [
+                "c25358d1eb9b3673ca455fa987c7dc853a9c40a1e6ae1540d8ee02b2dd93eb18"
+              ],
+              "notes": [
+                "复核触发只看“当前缺陷数>0”或“实际补印量>0”，修复件与动作类型均不构成复核理由。",
+                "停止/等签时补印与优先必须同时固定为0/false，不得再套用缺口或包规。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 260,
+              "source": "success",
+              "cases": [
+                "D07",
+                "D02",
+                "D06",
+                "D03",
+                "D19",
+                "D20"
+              ],
+              "edits": [
+                "8ba3eb7f68979c0c5f93bf85b74b7eebad4aed1864335108301367de8cd1b6d4"
+              ],
+              "notes": [
+                "成功轨迹反复验证：达标交付时即使整包生产也不补印、优先为false。",
+                "复核由原始缺陷数或实际补印量触发，已修复合格件不触发复核。"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 261,
+              "edits": [
+                "dd5825176c20fb4c5a5e491c0f5c5374a8039567432eea8b05fd8b794323c64d",
+                "b2a7256201d76a9b7d84946b4a42be958863390eec7db233dd4f369b266d15e9",
+                "690dce6f54e2c700ba9d44a6c1eb6a8891293f4069f1a30d2c2a79dc56422a8b"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 262,
+              "edits": [
+                "071013d8ac1249379a6290c245b876117bf1b7ed5698eef3f0beb5f7f5314619"
+              ],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 263,
+              "edits": [
+                "dd5825176c20fb4c5a5e491c0f5c5374a8039567432eea8b05fd8b794323c64d",
+                "b2a7256201d76a9b7d84946b4a42be958863390eec7db233dd4f369b266d15e9",
+                "690dce6f54e2c700ba9d44a6c1eb6a8891293f4069f1a30d2c2a79dc56422a8b"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "append",
+              "content": "## 复核判定（精确边界）\n复核仅由当前缺陷数或实际补印量决定：\n- 缺陷数指当前统计的缺页数、污点数、两者都有数中任一大于0；已修复合格件不是缺陷，不触发复核。\n- 实际补印量指最终输出的补印量大于0；停止、等签或无需补印直接交付时补印量为0，因此不因“曾计算缺口”触发复核。\n- 停止或等签时，复核只由当前缺陷数是否大于0决定；若缺陷数为0则复核为false，即使历史上有过缺陷或修复记录。\n- 复核为false当且仅当所有缺陷数均为0且实际补印量为0。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "## 合格量计算顺序（防重复扣减）\n固定按以下顺序计算，不得调换：\n1) 不合格数 = 缺页数 + 污点数 − 两者都有数（“两者都有”已包含在缺页与污点中，只扣一次）。\n2) 合格量 = max(0, 已印数 − 不合格数 + 其中已修复合格数)。\n3) 已修复合格件只在第2步加回一次，不得重复计入已印数，也不得再次从缺陷中扣除。\n4) 按实际统计计算，不按订单量截断；结果不得为负。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "## 动作与优先的联动（逐项独立计算）\n- 先判动作：撤单→停止；未签→等签；否则合格量<订单量→补印（整包生产按包规对缺口向上取整），合格量≥订单量→交付。\n- 补印量：停止或等签时固定为0；交付时固定为0；仅补印动作按缺口或包规计算（整包向上取整）。\n- 优先：仅当订单加急且动作确为补印或交付时为true；停止、等签或无需补印直接交付时为false。\n- 各字段逐项独立计算，避免复核、补印量与优先之间串扰。",
+              "support_count": 8,
+              "source_type": "failure"
+            }
+          ],
+          "autonomous_count": 2,
+          "ranked_indices": [
+            0,
+            2
+          ],
+          "statuses": [
+            "applied_append_before_protected_region",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 4,
+        "candidate_errors": {
+          "D03": [
+            "复核"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D19": [
+            "合格",
+            "补印"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V07": [
+            "动作",
+            "补印"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V09": [
+            "复核"
+          ],
+          "V11": [
+            "合格"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格",
+            "补印"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D21",
+          "D23",
+          "V13",
+          "V16"
+        ]
+      },
+      {
+        "round": 5,
+        "parent": 3,
+        "working_sha": "6ebce6043650840bec7b23cee5c7d8d7dd6e27621714c305b3e7e4fea6b2a578",
+        "development_errors": {
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D19": [
+            "合格",
+            "补印"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 330,
+              "source": "failure",
+              "cases": [
+                "D22",
+                "D16",
+                "D19",
+                "D12",
+                "D18",
+                "D17",
+                "D13",
+                "D23"
+              ],
+              "edits": [
+                "a2428cc777cd2b11c3b36c5854aff4811032f8ac91dcd8e415dce5e39785b458",
+                "158bd3a404b04b3f0677c9a13fb9ef13355e3604c184501d57d8b9a15083fba3"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 331,
+              "source": "failure",
+              "cases": [
+                "D04",
+                "D11",
+                "D14"
+              ],
+              "edits": [
+                "6a0884503337cb0afdc8cf3fefa39fdf16bfde5257723a7bdc570c04b9f4f7e4",
+                "4d5f9d0373ebc2005342ae206271fea70301c0ebfed2e7fb74c0c5b2a26e0bb1"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 332,
+              "source": "success",
+              "cases": [
+                "D06",
+                "D10",
+                "D09",
+                "D07",
+                "D01",
+                "D24",
+                "D02",
+                "D20"
+              ],
+              "edits": [
+                "205edaa75b0445f1a1859fe8be172c20855c42033d59a3fa1ba20de4cadc97f9",
+                "d9d292f7f24dfb6d650b7f5d10db9d7ad352660ce85638ccee0fd9555ee6565f"
+              ],
+              "notes": [
+                "成功轨迹反复验证：合格量先去重扣缺陷再加回修复件，修复件不触发复核。",
+                "成功轨迹反复验证：停止/等签/交付时补印恒为0，优先仅在加急且确需补印或交付时为true。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 333,
+              "source": "success",
+              "cases": [
+                "D05",
+                "D03",
+                "D15",
+                "D08",
+                "D21"
+              ],
+              "edits": [
+                "24c2f9b86cf40145fc8739a99f1e783d83af058f02f52061a7e4c062dd025b2f",
+                "a46250e21c6000741ba92a519a7ded3f762d40b160caf2c9391c43dafc4a938c"
+              ],
+              "notes": [
+                "成功轨迹反复验证：达标交付时即使整包生产也不补印、优先为false。",
+                "复核由当前缺陷数>0或最终补印量>0触发；已修复合格件与历史缺陷不触发复核。"
+              ],
+              "exact_pool_matches": [
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 334,
+              "edits": [
+                "0ca3810f81e7e225c6f6477bfbbaf226194e42345aa9dae7481e55bc765334ac",
+                "464edc974100cccb85f5c8fcd17cc3e887a68382f84e255a0c55cb4742325a50"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "receipt": 335,
+              "edits": [
+                "3f68bcee9e4d8faee058c2154cd38e46f496af25e9c53f649ef22d5a30aece9d",
+                "8f281f1c053f5e789e51aeabf32f34c81488c37738a56d7b35492b85bd0db976"
+              ],
+              "exact_pool_matches": [
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 336,
+              "edits": [
+                "0ca3810f81e7e225c6f6477bfbbaf226194e42345aa9dae7481e55bc765334ac",
+                "464edc974100cccb85f5c8fcd17cc3e887a68382f84e255a0c55cb4742325a50",
+                "8f281f1c053f5e789e51aeabf32f34c81488c37738a56d7b35492b85bd0db976"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "replace",
+              "target": "不合格数 = 缺页数 + 污点数 − 两者都有数。合格量 = 已印数 − 不合格数 + 其中已修复合格数，且不得为负；按实际统计而非按订单量。已修复合格件仅在计算合格量时加回，不能重复计入已印数。",
+              "content": "不合格数 = 缺页数 + 污点数 − 两者都有数（“两者都有”是缺页与污点的重叠件，已同时包含在缺页数和污点数中，只能扣一次，不得重复扣除）。合格量 = max(0, 已印数 − 不合格数 + 其中已修复合格数)；按实际统计而非按订单量。计算顺序固定：先对“两者都有”去重，再扣缺页与污点，最后加回已修复合格数；已修复合格件仅在计算合格量时加回，不能重复计入已印数。示例校验：已印33、缺页4、污点3、两者都有1、修复1 → 不合格=4+3−1=6，合格=33−6+1=28。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "replace",
+              "target": "复核为真当且仅当存在缺陷（任一缺陷数大于0）或发生补印（补印量大于0）；否则为假。",
+              "content": "复核字段必须严格按以下边界判定：复核=true 当且仅当“当前任一缺陷数（缺页、污点、两者都有）大于0”或“最终输出补印量大于0”；其余情况一律复核=false。特别地：已修复合格件不是缺陷、不触发复核；停止或等签时补印量固定为0、优先为false，若当前缺陷数均为0则复核=false；无需补印直接交付且无缺陷时复核=false，即使曾计算过缺口或整包取整；补印动作下若实际补印量>0，复核必须为true。不要把复核与“是否曾计算缺口/是否加急/是否有修复记录”挂钩。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "content": "\n- 整包生产仅在确需补印时按包规对缺口向上取整；合格量已达标则直接交付、补印为0，不得因整包而补印。\n- 停止/等签时补印=0、优先=false；复核仅看当前缺陷数是否>0或最终补印量是否>0，不得因曾计算缺口而置复核为true。\n- 加急单在无需补印直接交付时优先=false，不得因加急置true。",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 3,
+          "ranked_indices": [
+            0,
+            1,
+            2
+          ],
+          "statuses": [
+            "applied_replace",
+            "applied_replace",
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "not_required"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 5,
+        "candidate_errors": {
+          "D03": [
+            "复核"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D21": [
+            "复核"
+          ],
+          "D23": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V01": [
+            "合格"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V11": [
+            "合格"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D21",
+          "D23",
+          "V13",
+          "V16"
+        ]
+      },
+      {
+        "round": 6,
+        "parent": 3,
+        "working_sha": "e6177d05cff384d07ffff24a4e951110b8dc3347d2fa4355d309614a314d3279",
+        "development_errors": {
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ]
+        },
+        "edits": {
+          "analysts": [
+            {
+              "receipt": 402,
+              "source": "failure",
+              "cases": [
+                "D16",
+                "D12",
+                "D04",
+                "D22",
+                "D23",
+                "D14",
+                "D17",
+                "D18"
+              ],
+              "edits": [
+                "a3816ba9b67e5a46a0e6e3a24fc71c67bbd23c58b96d59c299bc2e977d035c35",
+                "a35fe3eeac8fa7e7d99de098c350172a4738af9879e1d08e2f14c3c0b6d92d19"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                []
+              ]
+            },
+            {
+              "receipt": 403,
+              "source": "failure",
+              "cases": [
+                "D13"
+              ],
+              "edits": [
+                "cf43278d4e0a02153c99500cc3cc7fcf380d163764219df2288403fd0db04b6e"
+              ],
+              "notes": [],
+              "exact_pool_matches": [
+                []
+              ]
+            },
+            {
+              "receipt": 404,
+              "source": "success",
+              "cases": [
+                "D06",
+                "D15",
+                "D20",
+                "D19",
+                "D10",
+                "D08",
+                "D07",
+                "D02"
+              ],
+              "edits": [
+                "62d3b17655352cdfa7235bc4058a8f763478c9972be41969191513c3e47474bb",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "f39223527bb99a7af70c985669f09531b38ed7a1f36ea99bfc22e8063a52fb90",
+                "6382c4c48b2a968939fb8ef7e8d0e7030ad4b4ebd79c93defa72b73f7f4dbe5e"
+              ],
+              "notes": [
+                "成功轨迹反复验证：达标交付时即使整包生产也不补印、优先为false。",
+                "成功轨迹反复验证：复核只由当前缺陷数>0或实际补印量>0触发，修复件不触发。"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "receipt": 405,
+              "source": "success",
+              "cases": [
+                "D21",
+                "D09",
+                "D11",
+                "D01",
+                "D05",
+                "D03",
+                "D24"
+              ],
+              "edits": [
+                "ea446c6d881492fb185e19bb1cd4eadfa8d8e427c1a0d35c109fd3f486f970e0",
+                "47ad77a35206ecfb09cdc2c9e8f332809360d0dba247f127148ac65d89bafa92",
+                "27c1c724cceff78355f3b9391887f572aa99569ff4afcdc26669bfdbe8e4c146"
+              ],
+              "notes": [
+                "成功轨迹反复验证：合格量先去重扣缺陷再加回修复件，修复件不触发复核。",
+                "成功轨迹反复验证：停止/等签/交付时补印恒为0，优先仅在加急且确需补印或交付时为true。",
+                "成功轨迹反复验证：达标交付时即使整包生产也不补印、优先为false。"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                []
+              ]
+            }
+          ],
+          "merges": [
+            {
+              "receipt": 406,
+              "edits": [
+                "a3816ba9b67e5a46a0e6e3a24fc71c67bbd23c58b96d59c299bc2e977d035c35",
+                "7364922d0d8a1ad336cf6ddaf826a49c11539957561f212a586422e151f5680e"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "receipt": 407,
+              "edits": [
+                "74638dd5c05c1d2b5cbb43bbacd1d9744cd636a6de3251f79bac59b621a18ffa",
+                "0e26c578be0951049881428d110125598e543ec218b0dd05a27a2bc59e54fcad",
+                "e2a9cba0dcece0a9481891f57e46df3a4c47ebc646e480e1ffbf6ae701414d65",
+                "a431d3fa1acd50400ce0c078bb3f10c0236dd423177ab5f582e9179448c27316"
+              ],
+              "exact_pool_matches": [
+                [],
+                [],
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "receipt": 408,
+              "edits": [
+                "a3816ba9b67e5a46a0e6e3a24fc71c67bbd23c58b96d59c299bc2e977d035c35",
+                "7364922d0d8a1ad336cf6ddaf826a49c11539957561f212a586422e151f5680e",
+                "a431d3fa1acd50400ce0c078bb3f10c0236dd423177ab5f582e9179448c27316"
+              ],
+              "exact_pool_matches": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "pool": [
+            {
+              "op": "append",
+              "target": "",
+              "content": "\n## 合格量计算校验\n- 公式固定：不合格 = 缺页 + 污点 − 两者都有；合格 = max(0, 已印 − 不合格 + 已修复合格)。\n- “两者都有”已同时包含在缺页与污点中，只能扣一次；修复合格件只在最后加回，不重复计入已印。\n- 先用该公式独立算出合格量，再据此判断是否达到订单量。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "target": "",
+              "content": "\n## 复核与优先的精确边界\n- 复核=true 当且仅当：当前任一缺陷数（缺页数、污点数、两者都有数）>0，或最终输出补印量 >0；否则复核=false。\n- 已修复合格件不是缺陷，不触发复核；停止/等签时补印=0，因此复核仅由当前缺陷数决定，不得因历史缺陷、曾计算缺口或动作类型而置为true。\n- 优先=true 仅当订单加急且动作确为补印或交付；停止、等签或无需补印直接交付时优先=false。\n- 各字段逐项独立计算，不得因加急、历史缺陷或曾计算缺口而串扰复核/优先。",
+              "support_count": 8,
+              "source_type": "failure"
+            },
+            {
+              "op": "append",
+              "target": "",
+              "content": "\n## 字段独立核对清单\n- 合格：先对“两者都有”去重并扣缺页与污点，再加回已修复合格数，取非负。\n- 动作：撤单→停止；未签→等签；否则合格量<订单量→补印，合格量≥订单量→交付。\n- 补印：停止、等签、交付恒为0；仅补印动作按缺口或包规计算，整包生产对缺口向上取整。\n- 优先：仅订单加急且动作确为补印或交付时为true；停止、等签或无需补印直接交付时为false。\n- 复核：当前任一缺陷数>0 或最终实际补印量>0 时为true；已修复合格件、历史缺陷或曾计算缺口均不触发。\n- 五个字段逐项独立计算，避免复核、补印量与优先之间串扰。\n",
+              "support_count": 8,
+              "source_type": "success"
+            }
+          ],
+          "autonomous_count": 1,
+          "ranked_indices": [
+            2
+          ],
+          "statuses": [
+            "applied_append_before_protected_region"
+          ],
+          "ranking_mode": "ranked"
+        },
+        "decision": "insufficient_gain",
+        "candidate": 6,
+        "candidate_errors": {
+          "D02": [
+            "优先"
+          ],
+          "D04": [
+            "合格",
+            "复核"
+          ],
+          "D07": [
+            "优先"
+          ],
+          "D09": [
+            "复核"
+          ],
+          "D11": [
+            "复核"
+          ],
+          "D12": [
+            "合格"
+          ],
+          "D13": [
+            "复核"
+          ],
+          "D14": [
+            "复核"
+          ],
+          "D16": [
+            "合格",
+            "复核"
+          ],
+          "D17": [
+            "优先",
+            "动作",
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "D18": [
+            "合格"
+          ],
+          "D19": [
+            "合格",
+            "补印"
+          ],
+          "D22": [
+            "复核"
+          ],
+          "D23": [
+            "复核"
+          ],
+          "V02": [
+            "优先"
+          ],
+          "V04": [
+            "复核"
+          ],
+          "V07": [
+            "动作",
+            "补印"
+          ],
+          "V08": [
+            "复核"
+          ],
+          "V09": [
+            "复核"
+          ],
+          "V11": [
+            "合格"
+          ],
+          "V12": [
+            "复核"
+          ],
+          "V13": [
+            "合格",
+            "复核",
+            "补印"
+          ],
+          "V14": [
+            "合格",
+            "补印"
+          ],
+          "V16": [
+            "复核"
+          ]
+        },
+        "review_errors": [
+          "D23",
+          "V13",
+          "V16"
+        ]
+      }
+    ],
+    "receipts": 450,
+    "adoption": {
+      "failure_pool": 12,
+      "selected": 7,
+      "accepted": 3
+    },
+    "selected_path": [
+      null,
+      1,
+      3
+    ],
+    "development": {
+      "repeated": [
+        "D04/合格",
+        "D04/复核",
+        "D11/复核",
+        "D12/合格",
+        "D13/复核",
+        "D14/复核",
+        "D16/合格",
+        "D16/复核",
+        "D17/优先",
+        "D17/动作",
+        "D17/合格",
+        "D17/复核",
+        "D17/补印",
+        "D18/合格",
+        "D19/合格",
+        "D19/补印",
+        "D21/复核",
+        "D23/复核",
+        "D24/合格"
+      ],
+      "resolved": [
+        "D19/合格",
+        "D19/补印",
+        "D24/合格"
+      ],
+      "repaired": [
+        "D01/合格",
+        "D01/补印",
+        "D02/优先",
+        "D03/复核",
+        "D04/动作",
+        "D04/补印",
+        "D05/合格",
+        "D05/复核",
+        "D07/优先",
+        "D07/动作",
+        "D07/合格",
+        "D07/补印",
+        "D08/复核",
+        "D09/优先",
+        "D09/合格",
+        "D09/补印",
+        "D11/合格",
+        "D11/补印",
+        "D12/优先",
+        "D12/补印",
+        "D13/优先",
+        "D14/合格",
+        "D16/优先",
+        "D18/复核",
+        "D18/补印",
+        "D19/合格",
+        "D19/复核",
+        "D19/补印",
+        "D20/合格",
+        "D20/补印",
+        "D22/复核",
+        "D23/合格",
+        "D23/补印",
+        "D24/合格",
+        "D24/复核",
+        "D24/补印"
+      ],
+      "relapsed": [
+        "D22/复核"
+      ]
+    }
+  }
+}

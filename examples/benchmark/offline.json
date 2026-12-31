@@ -1,0 +1,14 @@
+{
+  "mode": "offline",
+  "seed": 1217,
+  "repeats": 3,
+  "model": "synthetic-fixture-v1",
+  "max_calls": 600,
+  "max_tokens": 300000,
+  "max_seconds": 120,
+  "timeout_ms": 1200,
+  "datasets": ["levels.json", "minutes.json"],
+  "answers": "answers.json",
+  "prompts": {"P0": "p0.md", "P1": "p1.md"},
+  "skills": {"v1": "skills/v1", "v2": "skills/v2"}
+}

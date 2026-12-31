@@ -1,0 +1,221 @@
+{
+  "schema": "observatory.skill.p2.v2",
+  "offline": true,
+  "external_calls": 0,
+  "real_cost_cny": 0,
+  "plan_sha": "f2a55d82b5db4fc2be15de5e7f05f411875c1011f029219ff5f868132ff48242",
+  "runtime": "544a15c0df08486af5a768b9bdbdad4f6dd97a753164158a3f8a267106dca1ab",
+  "skillopt": "0d4e5f17496734c742b051846c01a6df37c394f4",
+  "runs": [
+    {
+      "id": 1,
+      "simulated_requests": 814,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "d91ed9f6912cbc2e0c33e380444a409768ba80492cc3f1ee6ef7827ebf74e937"
+    },
+    {
+      "id": 2,
+      "simulated_requests": 814,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "88091d6036f645a51ef3cf601d683b730b36418efc1c1e427f2515c4867b79b2"
+    },
+    {
+      "id": 3,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "c06b01a92b2dfe6428cadf4ae2380f006c65f123a2dd35d154866b675ea70662"
+    },
+    {
+      "id": 4,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "c06b01a92b2dfe6428cadf4ae2380f006c65f123a2dd35d154866b675ea70662"
+    },
+    {
+      "id": 5,
+      "simulated_requests": 814,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "bebee236a0410a5f0d3c97f384fc58e02d97c8ba38109835826b48e164121f70"
+    },
+    {
+      "id": 6,
+      "simulated_requests": 814,
+      "analyst_order_changed": true,
+      "unsettled": 0,
+      "training_sha": "db190a5d15daf4142425b3a2ea007a02a6fbe3b8402c0ed0de97b601f7b5d8ff"
+    },
+    {
+      "id": 7,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "c06b01a92b2dfe6428cadf4ae2380f006c65f123a2dd35d154866b675ea70662"
+    },
+    {
+      "id": 8,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "ccf6746f7a8359f12f849ac98c7bf5cb39be20b87ddb80b5396744b844c38c73"
+    },
+    {
+      "id": 9,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "c06b01a92b2dfe6428cadf4ae2380f006c65f123a2dd35d154866b675ea70662"
+    },
+    {
+      "id": 10,
+      "simulated_requests": 814,
+      "analyst_order_changed": false,
+      "unsettled": 0,
+      "training_sha": "d4900c49cb69acb6ec502b255161f3ffc31168b9802afb64a923c12b720d6e4d"
+    }
+  ],
+  "prefix_sha": "f03fabc9ccd0e279a3053b9dde2a651bf54e040279faa0e4b1cee56be8d9fcf8",
+  "snapshots_sha": "7cd78af61a077324f4e125b5758d32c299acf67df000f2591e9b2968de08d82d",
+  "feedback_rounds": {
+    "off": [],
+    "on": [
+      2,
+      3,
+      4
+    ]
+  },
+  "reused_after_seed": 32,
+  "seed": 28,
+  "training": 558,
+  "acceptance": 256,
+  "first_repair_status": [
+    "no_first_admission",
+    "no_paired_ordinary_rollouts",
+    "no_paired_ordinary_rollouts",
+    "no_paired_ordinary_rollouts"
+  ],
+  "training_sha_after_ordering_parallel_analysts": "324634d8840d5acb42dac54a14995ceea3798466e350334a8419d160995630c7",
+  "analyst_order_changed_runs": 4,
+  "acceptance_trials_sha": "be599b391cf0ad2809b948b926f6df1dfc2f7b5fabee78ee5e0cd05192e5b915",
+  "multi_batch_probe": {
+    "cases": 41,
+    "steps": [
+      {
+        "step": 1,
+        "coverage": {
+          "total": 41,
+          "observed": 40,
+          "original": 40,
+          "previous": 0,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 0,
+        "first_repair_status": "no_first_admission"
+      },
+      {
+        "step": 2,
+        "coverage": {
+          "total": 41,
+          "observed": 1,
+          "original": 0,
+          "previous": 0,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 0,
+        "first_repair_status": "same_body"
+      },
+      {
+        "step": 3,
+        "coverage": {
+          "total": 41,
+          "observed": 40,
+          "original": 39,
+          "previous": 40,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 38,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      },
+      {
+        "step": 4,
+        "coverage": {
+          "total": 41,
+          "observed": 1,
+          "original": 1,
+          "previous": 1,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 1,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      },
+      {
+        "step": 5,
+        "coverage": {
+          "total": 41,
+          "observed": 40,
+          "original": 39,
+          "previous": 40,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 38,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      },
+      {
+        "step": 6,
+        "coverage": {
+          "total": 41,
+          "observed": 1,
+          "original": 1,
+          "previous": 1,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 1,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      },
+      {
+        "step": 7,
+        "coverage": {
+          "total": 41,
+          "observed": 40,
+          "original": 39,
+          "previous": 40,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 38,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      },
+      {
+        "step": 8,
+        "coverage": {
+          "total": 41,
+          "observed": 1,
+          "original": 1,
+          "previous": 1,
+          "first": 0,
+          "repeat": 0
+        },
+        "feedback_cases": 1,
+        "first_repair_status": "no_paired_ordinary_rollouts"
+      }
+    ],
+    "in_analyst_requests": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  }
+}

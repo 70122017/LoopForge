@@ -1,0 +1,3963 @@
+{
+  "protocol": "e907e8966b46c3a50ac955acb4cbe77e48623d901ecc8cf65d39e4e1da319b74",
+  "totals": {
+    "requests": 3404,
+    "tokens": 3532583,
+    "hit": 1707752,
+    "micro": 8802664,
+    "request_ms": 2448220,
+    "retries": 0,
+    "unconfirmed": 0,
+    "reserved_micro": 0
+  },
+  "tasks": {
+    "course": {
+      "original": 13,
+      "common_micro": {
+        "17": 65192,
+        "41": 655196
+      },
+      "runs": {
+        "17-A": {
+          "initial": {
+            "correct": 13,
+            "fixed": [
+              "T07"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T06": [
+                "通知"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "final": {
+            "correct": 13,
+            "fixed": [
+              "T07"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T06": [
+                "通知"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "after_first": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 626616,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              3,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "unchanged"
+            ]
+          ],
+          "seconds": 122.94,
+          "usage": {
+            "requests": 233,
+            "tokens": 238932,
+            "hit": 92647,
+            "micro": 626616,
+            "request_ms": 189233,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 120,
+              "tokens": 68611,
+              "hit": 29042,
+              "micro": 154016,
+              "request_ms": 58360
+            },
+            "validation": {
+              "requests": 72,
+              "tokens": 41495,
+              "hit": 24565,
+              "micro": 93064,
+              "request_ms": 38389
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 41,
+              "tokens": 128826,
+              "hit": 39040,
+              "micro": 379536,
+              "request_ms": 92484
+            }
+          },
+          "accepted_at_micro": [
+            [
+              108112,
+              1
+            ]
+          ],
+          "matched_candidate": null,
+          "first_candidate": 1,
+          "final_candidate": 1,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": null,
+              "decision": "unchanged",
+              "gap": null,
+              "validation": null,
+              "retained_validation": 7,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 4,
+          "steps": 6,
+          "response_issues": [],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "17-B": {
+          "initial": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "final": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "after_first": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 72856,
+          "stop": "no_supported_prompt_change",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "unsafe_edit"
+            ]
+          ],
+          "seconds": 19.62,
+          "usage": {
+            "requests": 38,
+            "tokens": 24746,
+            "hit": 11623,
+            "micro": 72856,
+            "request_ms": 24774,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 20,
+              "tokens": 5651,
+              "hit": 1394,
+              "micro": 14116,
+              "request_ms": 7358
+            },
+            "validation": {
+              "requests": 12,
+              "tokens": 3443,
+              "hit": 1525,
+              "micro": 8560,
+              "request_ms": 5497
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 6,
+              "tokens": 15652,
+              "hit": 8704,
+              "micro": 50180,
+              "request_ms": 11919
+            }
+          },
+          "accepted_at_micro": [],
+          "matched_candidate": null,
+          "first_candidate": null,
+          "final_candidate": null,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": null,
+              "decision": "unsafe_edit",
+              "gap": "输出约定或权限声明被改动",
+              "validation": null,
+              "retained_validation": 4,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 4,
+          "steps": 1,
+          "response_issues": [],
+          "slow_pairs": [],
+          "training_complete": false
+        },
+        "17-C": {
+          "initial": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "final": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "after_first": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 65192,
+          "stop": "no_supported_prompt_change",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "unsafe_edit"
+            ]
+          ],
+          "seconds": 19.0,
+          "usage": {
+            "requests": 37,
+            "tokens": 22513,
+            "hit": 11239,
+            "micro": 65192,
+            "request_ms": 24846,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 20,
+              "tokens": 5651,
+              "hit": 1394,
+              "micro": 14116,
+              "request_ms": 8282
+            },
+            "validation": {
+              "requests": 12,
+              "tokens": 3442,
+              "hit": 1525,
+              "micro": 8552,
+              "request_ms": 5872
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 5,
+              "tokens": 13420,
+              "hit": 8320,
+              "micro": 42524,
+              "request_ms": 10692
+            }
+          },
+          "accepted_at_micro": [],
+          "matched_candidate": null,
+          "first_candidate": null,
+          "final_candidate": null,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": null,
+              "decision": "unsafe_edit",
+              "gap": "输出约定或权限声明被改动",
+              "validation": null,
+              "retained_validation": 4,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 4,
+          "steps": 1,
+          "response_issues": [
+            {
+              "step": 1,
+              "stage": "analyst",
+              "code": "invalid_json",
+              "position": 1032,
+              "message": "Expecting ',' delimiter",
+              "sha256": "13b9a99276bd0b0ca045cece2a31f1a083ade2aa67258112f4415d4e67e73eaa"
+            }
+          ],
+          "slow_pairs": [],
+          "training_complete": false
+        },
+        "41-A": {
+          "initial": {
+            "correct": 15,
+            "fixed": [
+              "T01",
+              "T07",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02",
+              "T04"
+            ],
+            "lost": {
+              "T02": [
+                "催缴",
+                "占席",
+                "处理",
+                "复核"
+              ],
+              "T04": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T06": [
+                "通知"
+              ]
+            },
+            "fields": 8
+          },
+          "final": {
+            "correct": 17,
+            "fixed": [
+              "T01",
+              "T05",
+              "T06",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02"
+            ],
+            "lost": {
+              "T02": [
+                "复核"
+              ]
+            },
+            "fields": 1
+          },
+          "after_first": {
+            "correct": 17,
+            "fixed": [
+              "T04",
+              "T05",
+              "T06"
+            ],
+            "regressed": [
+              "T07"
+            ],
+            "lost": {
+              "T07": [
+                "复核"
+              ]
+            },
+            "fields": 1
+          },
+          "common": {
+            "correct": 17,
+            "fixed": [
+              "T01",
+              "T05",
+              "T06",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02"
+            ],
+            "lost": {
+              "T02": [
+                "复核"
+              ]
+            },
+            "fields": 1
+          },
+          "cost": 655196,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "accepted"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 125.24,
+          "usage": {
+            "requests": 262,
+            "tokens": 246223,
+            "hit": 85095,
+            "micro": 655196,
+            "request_ms": 198059,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 140,
+              "tokens": 76378,
+              "hit": 28786,
+              "micro": 172460,
+              "request_ms": 62951
+            },
+            "validation": {
+              "requests": 84,
+              "tokens": 46213,
+              "hit": 24693,
+              "micro": 104264,
+              "request_ms": 43341
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 38,
+              "tokens": 123632,
+              "hit": 31616,
+              "micro": 378472,
+              "request_ms": 91767
+            }
+          },
+          "accepted_at_micro": [
+            [
+              100346,
+              1
+            ],
+            [
+              195286,
+              2
+            ],
+            [
+              278792,
+              3
+            ]
+          ],
+          "matched_candidate": 3,
+          "first_candidate": 1,
+          "final_candidate": 3,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 8,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 9,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 12,
+              "retained_validation": 12,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 12,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 12,
+              "retained_validation": 12,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 11,
+              "retained_validation": 12,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 5,
+          "steps": 6,
+          "response_issues": [
+            {
+              "step": 3,
+              "stage": "analyst",
+              "code": "missing_field",
+              "field": "patch",
+              "sha256": "96e5be38fe2255a31df2316232f6764fa3e82f266e6c146f08de89f1c4aa9c14"
+            }
+          ],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "41-B": {
+          "initial": {
+            "correct": 12,
+            "fixed": [
+              "T07",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02",
+              "T04",
+              "T17",
+              "T18"
+            ],
+            "lost": {
+              "T02": [
+                "催缴",
+                "处理",
+                "复核"
+              ],
+              "T03": [
+                "复核"
+              ],
+              "T04": [
+                "催缴",
+                "处理"
+              ],
+              "T06": [
+                "通知"
+              ],
+              "T17": [
+                "占席"
+              ],
+              "T18": [
+                "占席",
+                "复核"
+              ]
+            },
+            "fields": 10
+          },
+          "final": {
+            "correct": 17,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T06",
+              "T07",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02",
+              "T04",
+              "T18"
+            ],
+            "lost": {
+              "T02": [
+                "催缴",
+                "占席",
+                "处理",
+                "复核"
+              ],
+              "T04": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 8
+          },
+          "after_first": {
+            "correct": 17,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T06",
+              "T17"
+            ],
+            "regressed": [],
+            "lost": {
+              "T02": [
+                "占席"
+              ],
+              "T04": [
+                "占席"
+              ]
+            },
+            "fields": 2
+          },
+          "common": {
+            "correct": 17,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T06",
+              "T07",
+              "T14",
+              "T20"
+            ],
+            "regressed": [
+              "T02",
+              "T04",
+              "T18"
+            ],
+            "lost": {
+              "T02": [
+                "催缴",
+                "占席",
+                "处理",
+                "复核"
+              ],
+              "T04": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 8
+          },
+          "cost": 749692,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "step",
+              "accepted"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 145.78,
+          "usage": {
+            "requests": 269,
+            "tokens": 283766,
+            "hit": 114791,
+            "micro": 749692,
+            "request_ms": 217277,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 140,
+              "tokens": 94470,
+              "hit": 45554,
+              "micro": 208716,
+              "request_ms": 65328
+            },
+            "validation": {
+              "requests": 84,
+              "tokens": 57065,
+              "hit": 36853,
+              "micro": 125992,
+              "request_ms": 38396
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 45,
+              "tokens": 132231,
+              "hit": 32384,
+              "micro": 414984,
+              "request_ms": 113553
+            }
+          },
+          "accepted_at_micro": [
+            [
+              102678,
+              1
+            ],
+            [
+              231570,
+              2
+            ],
+            [
+              479754,
+              4
+            ]
+          ],
+          "matched_candidate": 4,
+          "first_candidate": 1,
+          "final_candidate": 4,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 6,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 4,
+          "steps": 6,
+          "response_issues": [],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "41-C": {
+          "initial": {
+            "correct": 14,
+            "fixed": [
+              "T01",
+              "T03",
+              "T07"
+            ],
+            "regressed": [
+              "T02",
+              "T04"
+            ],
+            "lost": {
+              "T02": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T04": [
+                "催缴",
+                "占席",
+                "处理"
+              ],
+              "T06": [
+                "通知"
+              ],
+              "T20": [
+                "催缴",
+                "占席",
+                "处理"
+              ]
+            },
+            "fields": 10
+          },
+          "final": {
+            "correct": 18,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T06",
+              "T07"
+            ],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "after_first": {
+            "correct": 18,
+            "fixed": [
+              "T02",
+              "T04",
+              "T05",
+              "T06"
+            ],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 18,
+            "fixed": [
+              "T01",
+              "T03",
+              "T05",
+              "T06",
+              "T07"
+            ],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 1013870,
+          "stop": "max_rounds_reached",
+          "passed": true,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "accepted"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "slow",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "slow",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 159.54,
+          "usage": {
+            "requests": 433,
+            "tokens": 409216,
+            "hit": 197351,
+            "micro": 1013870,
+            "request_ms": 289741,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 200,
+              "tokens": 145353,
+              "hit": 79858,
+              "micro": 318864,
+              "request_ms": 98723
+            },
+            "validation": {
+              "requests": 108,
+              "tokens": 81496,
+              "hit": 54773,
+              "micro": 178208,
+              "request_ms": 50310
+            },
+            "rollout_prev": {
+              "requests": 40,
+              "tokens": 25604,
+              "hit": 15360,
+              "micro": 56848,
+              "request_ms": 17720
+            },
+            "rollout_curr": {
+              "requests": 40,
+              "tokens": 30500,
+              "hit": 20480,
+              "micro": 66616,
+              "request_ms": 17225
+            },
+            "optimizer": {
+              "requests": 45,
+              "tokens": 126263,
+              "hit": 26880,
+              "micro": 393334,
+              "request_ms": 105763
+            }
+          },
+          "accepted_at_micro": [
+            [
+              104968,
+              1
+            ],
+            [
+              211702,
+              2
+            ],
+            [
+              340302,
+              3
+            ]
+          ],
+          "matched_candidate": 3,
+          "first_candidate": 1,
+          "final_candidate": 3,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 6,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 9,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "slow",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 10,
+              "categories": {
+                "stable_success": 16,
+                "improved": 3,
+                "persistent_fail": 1
+              }
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 7,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "slow",
+              "candidate": 8,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {
+                "stable_success": 19,
+                "persistent_fail": 1
+              }
+            }
+          ],
+          "baseline_validation": 4,
+          "steps": 6,
+          "response_issues": [],
+          "slow_pairs": [
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": 3,
+              "candidate": 5,
+              "test_change": null
+            },
+            {
+              "step": 6,
+              "decision": "insufficient_gain",
+              "parent": 3,
+              "candidate": 8,
+              "test_change": null
+            }
+          ],
+          "training_complete": true
+        }
+      },
+      "paired": {
+        "17-AB-final": {
+          "correct": 13,
+          "fixed": [
+            "T18"
+          ],
+          "regressed": [
+            "T07"
+          ],
+          "lost": {
+            "T06": [
+              "处理"
+            ],
+            "T07": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "17-AB-common": {
+          "correct": 13,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "17-BC-final": {
+          "correct": 13,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "17-BC-common": {
+          "correct": 13,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "17-AC-final": {
+          "correct": 13,
+          "fixed": [
+            "T18"
+          ],
+          "regressed": [
+            "T07"
+          ],
+          "lost": {
+            "T06": [
+              "处理"
+            ],
+            "T07": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "17-AC-common": {
+          "correct": 13,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "41-AB-final": {
+          "correct": 17,
+          "fixed": [
+            "T03",
+            "T07"
+          ],
+          "regressed": [
+            "T04",
+            "T18"
+          ],
+          "lost": {
+            "T02": [
+              "催缴",
+              "占席",
+              "处理"
+            ],
+            "T04": [
+              "催缴",
+              "占席",
+              "处理"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 7
+        },
+        "41-AB-common": {
+          "correct": 17,
+          "fixed": [
+            "T03",
+            "T07"
+          ],
+          "regressed": [
+            "T04",
+            "T18"
+          ],
+          "lost": {
+            "T02": [
+              "催缴",
+              "占席",
+              "处理"
+            ],
+            "T04": [
+              "催缴",
+              "占席",
+              "处理"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 7
+        },
+        "41-BC-final": {
+          "correct": 18,
+          "fixed": [
+            "T02",
+            "T04",
+            "T18"
+          ],
+          "regressed": [
+            "T14",
+            "T20"
+          ],
+          "lost": {
+            "T14": [
+              "复核"
+            ],
+            "T20": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "41-BC-common": {
+          "correct": 18,
+          "fixed": [
+            "T02",
+            "T04",
+            "T18"
+          ],
+          "regressed": [
+            "T14",
+            "T20"
+          ],
+          "lost": {
+            "T14": [
+              "复核"
+            ],
+            "T20": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "41-AC-final": {
+          "correct": 18,
+          "fixed": [
+            "T02",
+            "T03",
+            "T07"
+          ],
+          "regressed": [
+            "T14",
+            "T20"
+          ],
+          "lost": {
+            "T14": [
+              "复核"
+            ],
+            "T20": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "41-AC-common": {
+          "correct": 18,
+          "fixed": [
+            "T02",
+            "T03",
+            "T07"
+          ],
+          "regressed": [
+            "T14",
+            "T20"
+          ],
+          "lost": {
+            "T14": [
+              "复核"
+            ],
+            "T20": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "repeat-A": {
+          "correct": 17,
+          "fixed": [
+            "T01",
+            "T05",
+            "T06",
+            "T14",
+            "T18",
+            "T20"
+          ],
+          "regressed": [
+            "T02",
+            "T07"
+          ],
+          "lost": {
+            "T02": [
+              "复核"
+            ],
+            "T07": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "repeat-B": {
+          "correct": 17,
+          "fixed": [
+            "T01",
+            "T03",
+            "T05",
+            "T06",
+            "T07",
+            "T14",
+            "T20"
+          ],
+          "regressed": [
+            "T02",
+            "T04",
+            "T18"
+          ],
+          "lost": {
+            "T02": [
+              "催缴",
+              "占席",
+              "处理",
+              "复核"
+            ],
+            "T04": [
+              "催缴",
+              "占席",
+              "处理"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 8
+        },
+        "repeat-C": {
+          "correct": 18,
+          "fixed": [
+            "T01",
+            "T03",
+            "T05",
+            "T06",
+            "T07"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        }
+      },
+      "test_usage": {
+        "requests": 200,
+        "tokens": 125582,
+        "hit": 76928,
+        "micro": 279196,
+        "request_ms": 89808
+      },
+      "families": {
+        "original": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-A-first": {
+          "course-third-0": 2,
+          "course-third-1": 2,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 2
+        },
+        "17-A-final": {
+          "course-third-0": 2,
+          "course-third-1": 2,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 2
+        },
+        "17-A-common": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-B-first": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-B-final": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-B-common": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-C-first": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-C-final": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "17-C-common": {
+          "course-third-0": 2,
+          "course-third-1": 1,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "41-A-first": {
+          "course-third-0": 1,
+          "course-third-1": 2,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 4
+        },
+        "41-A-final": {
+          "course-third-0": 2,
+          "course-third-1": 3,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 4
+        },
+        "41-A-common": {
+          "course-third-0": 2,
+          "course-third-1": 3,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 4
+        },
+        "41-B-first": {
+          "course-third-0": 0,
+          "course-third-1": 2,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 2
+        },
+        "41-B-final": {
+          "course-third-0": 2,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 3
+        },
+        "41-B-common": {
+          "course-third-0": 2,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 3
+        },
+        "41-C-first": {
+          "course-third-0": 2,
+          "course-third-1": 2,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "41-C-final": {
+          "course-third-0": 4,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "41-C-common": {
+          "course-third-0": 4,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "prior-17-C-slow-6-parent": {
+          "course-third-0": 4,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 3,
+          "course-third-4": 3
+        },
+        "prior-17-C-slow-6-child": {
+          "course-third-0": 4,
+          "course-third-1": 4,
+          "course-third-2": 4,
+          "course-third-3": 4,
+          "course-third-4": 4
+        }
+      },
+      "adoptions": {
+        "prior-17-C-slow-6": {
+          "parent_sha": "da646644268d34eef2fa7973edcab549b97135e87f97a8ed4fc6dc53f2dff252",
+          "child_sha": "242c641f55175b1a0540eeb6afd11040df9d7a5fcbe31683e6f2f63ed4314a0e",
+          "before": 18,
+          "correct": 20,
+          "fixed": [
+            "T14",
+            "T20"
+          ],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        }
+      }
+    },
+    "print": {
+      "original": 3,
+      "common_micro": {
+        "17": 726882,
+        "41": 82508
+      },
+      "runs": {
+        "17-A": {
+          "initial": {
+            "correct": 8,
+            "fixed": [
+              "T05",
+              "T08",
+              "T12",
+              "T14",
+              "T20"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ]
+            },
+            "fields": 1
+          },
+          "final": {
+            "correct": 9,
+            "fixed": [
+              "T03",
+              "T08",
+              "T12",
+              "T14",
+              "T16",
+              "T19"
+            ],
+            "regressed": [],
+            "lost": {
+              "T05": [
+                "补印"
+              ]
+            },
+            "fields": 1
+          },
+          "after_first": {
+            "correct": 9,
+            "fixed": [
+              "T03",
+              "T16",
+              "T19"
+            ],
+            "regressed": [
+              "T05",
+              "T20"
+            ],
+            "lost": {
+              "T05": [
+                "复核",
+                "补印"
+              ],
+              "T13": [
+                "合格"
+              ],
+              "T20": [
+                "优先",
+                "动作",
+                "合格",
+                "补印"
+              ]
+            },
+            "fields": 7
+          },
+          "common": {
+            "correct": 9,
+            "fixed": [
+              "T03",
+              "T08",
+              "T12",
+              "T14",
+              "T16",
+              "T19"
+            ],
+            "regressed": [],
+            "lost": {
+              "T05": [
+                "补印"
+              ]
+            },
+            "fields": 1
+          },
+          "cost": 826320,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "accepted"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 144.37,
+          "usage": {
+            "requests": 264,
+            "tokens": 328989,
+            "hit": 151168,
+            "micro": 826320,
+            "request_ms": 216476,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 140,
+              "tokens": 112817,
+              "hit": 62848,
+              "micro": 244672,
+              "request_ms": 66819
+            },
+            "validation": {
+              "requests": 84,
+              "tokens": 68327,
+              "hit": 48128,
+              "micro": 148084,
+              "request_ms": 39004
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 40,
+              "tokens": 147845,
+              "hit": 40192,
+              "micro": 433564,
+              "request_ms": 110653
+            }
+          },
+          "accepted_at_micro": [
+            [
+              105544,
+              1
+            ],
+            [
+              254134,
+              2
+            ],
+            [
+              686286,
+              5
+            ]
+          ],
+          "matched_candidate": 5,
+          "first_candidate": 1,
+          "final_candidate": 5,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 8,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 8,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 8,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 9,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 9,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 6,
+          "response_issues": [
+            {
+              "step": 1,
+              "stage": "analyst",
+              "code": "invalid_json",
+              "position": 839,
+              "message": "Expecting ',' delimiter",
+              "sha256": "3fe269e0f4d2f053e84f985d3823152fc1bdcd06bba25b42acf36993e5e3edf9"
+            },
+            {
+              "step": 6,
+              "stage": "analyst",
+              "code": "missing_field",
+              "field": "patch",
+              "sha256": "ef01197a8c003b3ef82f5ba7a9079964d7cb6616ac368d48f775b2cc6d50c321"
+            }
+          ],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "17-B": {
+          "initial": {
+            "correct": 10,
+            "fixed": [
+              "T01",
+              "T02",
+              "T03",
+              "T08",
+              "T12",
+              "T19",
+              "T20"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T05": [
+                "补印"
+              ],
+              "T11": [
+                "动作"
+              ],
+              "T14": [
+                "复核"
+              ]
+            },
+            "fields": 4
+          },
+          "final": {
+            "correct": 7,
+            "fixed": [
+              "T02",
+              "T03",
+              "T08",
+              "T14"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T09": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "after_first": {
+            "correct": 7,
+            "fixed": [
+              "T14"
+            ],
+            "regressed": [
+              "T01",
+              "T12",
+              "T19",
+              "T20"
+            ],
+            "lost": {
+              "T01": [
+                "合格",
+                "补印"
+              ],
+              "T05": [
+                "复核"
+              ],
+              "T09": [
+                "合格",
+                "复核"
+              ],
+              "T12": [
+                "复核"
+              ],
+              "T13": [
+                "合格"
+              ],
+              "T19": [
+                "合格",
+                "补印"
+              ],
+              "T20": [
+                "优先",
+                "动作",
+                "合格",
+                "补印"
+              ]
+            },
+            "fields": 13
+          },
+          "common": {
+            "correct": 7,
+            "fixed": [
+              "T02",
+              "T03",
+              "T08",
+              "T14"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T09": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "cost": 726882,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "accepted"
+            ],
+            [
+              4,
+              "step",
+              "accepted"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 130.2,
+          "usage": {
+            "requests": 262,
+            "tokens": 285600,
+            "hit": 121728,
+            "micro": 726882,
+            "request_ms": 215429,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 140,
+              "tokens": 103397,
+              "hit": 50688,
+              "micro": 225832,
+              "request_ms": 74468
+            },
+            "validation": {
+              "requests": 84,
+              "tokens": 62675,
+              "hit": 41984,
+              "micro": 136780,
+              "request_ms": 47613
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 38,
+              "tokens": 119528,
+              "hit": 29056,
+              "micro": 364270,
+              "request_ms": 93348
+            }
+          },
+          "accepted_at_micro": [
+            [
+              112258,
+              1
+            ],
+            [
+              243064,
+              2
+            ],
+            [
+              325856,
+              3
+            ],
+            [
+              452470,
+              4
+            ]
+          ],
+          "matched_candidate": 4,
+          "first_candidate": 1,
+          "final_candidate": 4,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 6,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 8,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 9,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 9,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 9,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 6,
+          "response_issues": [
+            {
+              "step": 3,
+              "stage": "analyst",
+              "code": "missing_field",
+              "field": "patch",
+              "sha256": "715e812e21059f817f735c0c57eb2d65868b2d8825632f64fc0fe13df6631993"
+            },
+            {
+              "step": 3,
+              "stage": "analyst",
+              "code": "invalid_json",
+              "position": 263,
+              "message": "Extra data",
+              "sha256": "56263de37150cde35e07b6ef6eb04f9e6636f0d34191d997768203db3405a452"
+            }
+          ],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "17-C": {
+          "initial": {
+            "correct": 9,
+            "fixed": [
+              "T01",
+              "T02",
+              "T05",
+              "T08",
+              "T09",
+              "T12",
+              "T19"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T14": [
+                "复核"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 3
+          },
+          "final": {
+            "correct": 15,
+            "fixed": [
+              "T01",
+              "T02",
+              "T03",
+              "T05",
+              "T07",
+              "T08",
+              "T09",
+              "T12",
+              "T13",
+              "T14",
+              "T17",
+              "T19",
+              "T20"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "after_first": {
+            "correct": 15,
+            "fixed": [
+              "T03",
+              "T07",
+              "T13",
+              "T14",
+              "T17",
+              "T20"
+            ],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 15,
+            "fixed": [
+              "T01",
+              "T02",
+              "T03",
+              "T05",
+              "T07",
+              "T08",
+              "T09",
+              "T12",
+              "T13",
+              "T14",
+              "T17",
+              "T19",
+              "T20"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 2
+          },
+          "cost": 1264078,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              3,
+              "step",
+              "accepted"
+            ],
+            [
+              4,
+              "step",
+              "accepted"
+            ],
+            [
+              4,
+              "slow",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "slow",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 166.06,
+          "usage": {
+            "requests": 427,
+            "tokens": 529205,
+            "hit": 288640,
+            "micro": 1264078,
+            "request_ms": 295512,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 200,
+              "tokens": 198712,
+              "hit": 123264,
+              "micro": 424616,
+              "request_ms": 94580
+            },
+            "validation": {
+              "requests": 108,
+              "tokens": 112243,
+              "hit": 84736,
+              "micro": 239180,
+              "request_ms": 51946
+            },
+            "rollout_prev": {
+              "requests": 40,
+              "tokens": 32510,
+              "hit": 23040,
+              "micro": 70456,
+              "request_ms": 18430
+            },
+            "rollout_curr": {
+              "requests": 40,
+              "tokens": 39010,
+              "hit": 30720,
+              "micro": 83456,
+              "request_ms": 18302
+            },
+            "optimizer": {
+              "requests": 39,
+              "tokens": 146730,
+              "hit": 26880,
+              "micro": 446370,
+              "request_ms": 112254
+            }
+          },
+          "accepted_at_micro": [
+            [
+              130776,
+              1
+            ],
+            [
+              421144,
+              3
+            ],
+            [
+              546248,
+              4
+            ]
+          ],
+          "matched_candidate": 4,
+          "first_candidate": 1,
+          "final_candidate": 4,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 6,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 6,
+              "retained_validation": 6,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "slow",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 10,
+              "categories": {
+                "stable_success": 7,
+                "improved": 7,
+                "persistent_fail": 6
+              }
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 7,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "slow",
+              "candidate": 8,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 8,
+              "retained_validation": 10,
+              "categories": {
+                "stable_success": 14,
+                "persistent_fail": 6
+              }
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 6,
+          "response_issues": [
+            {
+              "step": 4,
+              "stage": "analyst",
+              "code": "invalid_json",
+              "position": 1125,
+              "message": "Expecting ',' delimiter",
+              "sha256": "28cb06efc41ab15c49180efd270a33f5e2c83ec1c43e5915c7fa27b418c65a28"
+            }
+          ],
+          "slow_pairs": [
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": 4,
+              "candidate": 5,
+              "test_change": null
+            },
+            {
+              "step": 6,
+              "decision": "insufficient_gain",
+              "parent": 4,
+              "candidate": 8,
+              "test_change": null
+            }
+          ],
+          "training_complete": true
+        },
+        "41-A": {
+          "initial": {
+            "correct": 5,
+            "fixed": [
+              "T03",
+              "T14"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T05": [
+                "补印"
+              ],
+              "T09": [
+                "复核"
+              ]
+            },
+            "fields": 3
+          },
+          "final": {
+            "correct": 5,
+            "fixed": [
+              "T03",
+              "T14"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T05": [
+                "补印"
+              ],
+              "T09": [
+                "复核"
+              ]
+            },
+            "fields": 3
+          },
+          "after_first": {
+            "correct": 5,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 685170,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              3,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              5,
+              "step",
+              "duplicate"
+            ],
+            [
+              6,
+              "step",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 138.13,
+          "usage": {
+            "requests": 233,
+            "tokens": 259194,
+            "hit": 99584,
+            "micro": 685170,
+            "request_ms": 201991,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 120,
+              "tokens": 65932,
+              "hit": 27776,
+              "micro": 148184,
+              "request_ms": 58942
+            },
+            "validation": {
+              "requests": 72,
+              "tokens": 40112,
+              "hit": 23040,
+              "micro": 90064,
+              "request_ms": 35279
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 41,
+              "tokens": 153150,
+              "hit": 48768,
+              "micro": 446922,
+              "request_ms": 107770
+            }
+          },
+          "accepted_at_micro": [
+            [
+              114690,
+              1
+            ]
+          ],
+          "matched_candidate": null,
+          "first_candidate": 1,
+          "final_candidate": 1,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 5,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 5,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 4,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": null,
+              "decision": "duplicate",
+              "gap": null,
+              "validation": null,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 5,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 4,
+              "retained_validation": 7,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 6,
+          "response_issues": [],
+          "slow_pairs": [],
+          "training_complete": true
+        },
+        "41-B": {
+          "initial": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "final": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "after_first": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "common": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 82508,
+          "stop": "no_supported_prompt_change",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "unsafe_edit"
+            ]
+          ],
+          "seconds": 23.69,
+          "usage": {
+            "requests": 38,
+            "tokens": 28258,
+            "hit": 10112,
+            "micro": 82508,
+            "request_ms": 29711,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 20,
+              "tokens": 6027,
+              "hit": 2560,
+              "micro": 14784,
+              "request_ms": 7609
+            },
+            "validation": {
+              "requests": 12,
+              "tokens": 3707,
+              "hit": 1536,
+              "micro": 9052,
+              "request_ms": 6109
+            },
+            "rollout_prev": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "rollout_curr": {
+              "requests": 0,
+              "tokens": 0,
+              "hit": 0,
+              "micro": 0,
+              "request_ms": 0
+            },
+            "optimizer": {
+              "requests": 6,
+              "tokens": 18524,
+              "hit": 6016,
+              "micro": 58672,
+              "request_ms": 15993
+            }
+          },
+          "accepted_at_micro": [],
+          "matched_candidate": null,
+          "first_candidate": null,
+          "final_candidate": null,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": null,
+              "decision": "unsafe_edit",
+              "gap": "输出约定或权限声明被改动",
+              "validation": null,
+              "retained_validation": 0,
+              "categories": {}
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 1,
+          "response_issues": [],
+          "slow_pairs": [],
+          "training_complete": false
+        },
+        "41-C": {
+          "initial": {
+            "correct": 4,
+            "fixed": [
+              "T19"
+            ],
+            "regressed": [],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T05": [
+                "补印"
+              ],
+              "T12": [
+                "合格"
+              ],
+              "T14": [
+                "复核"
+              ]
+            },
+            "fields": 4
+          },
+          "final": {
+            "correct": 8,
+            "fixed": [
+              "T02",
+              "T03",
+              "T08",
+              "T14",
+              "T16",
+              "T19"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T04": [
+                "复核"
+              ],
+              "T05": [
+                "补印"
+              ],
+              "T09": [
+                "复核"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 4
+          },
+          "after_first": {
+            "correct": 8,
+            "fixed": [
+              "T02",
+              "T03",
+              "T08",
+              "T14",
+              "T16"
+            ],
+            "regressed": [
+              "T18"
+            ],
+            "lost": {
+              "T09": [
+                "复核"
+              ],
+              "T12": [
+                "复核"
+              ],
+              "T13": [
+                "合格"
+              ],
+              "T18": [
+                "复核"
+              ]
+            },
+            "fields": 4
+          },
+          "common": {
+            "correct": 3,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0
+          },
+          "cost": 1238880,
+          "stop": "max_rounds_reached",
+          "passed": false,
+          "trajectory": [
+            [
+              1,
+              "step",
+              "accepted"
+            ],
+            [
+              2,
+              "step",
+              "accepted"
+            ],
+            [
+              3,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              4,
+              "slow",
+              "accepted"
+            ],
+            [
+              5,
+              "step",
+              "insufficient_gain"
+            ],
+            [
+              6,
+              "step",
+              "accepted"
+            ],
+            [
+              6,
+              "slow",
+              "insufficient_gain"
+            ]
+          ],
+          "seconds": 166.75,
+          "usage": {
+            "requests": 428,
+            "tokens": 512160,
+            "hit": 277374,
+            "micro": 1238880,
+            "request_ms": 308054,
+            "unconfirmed": 0
+          },
+          "stages": {
+            "train": {
+              "requests": 200,
+              "tokens": 184865,
+              "hit": 110592,
+              "micro": 401800,
+              "request_ms": 107595
+            },
+            "validation": {
+              "requests": 108,
+              "tokens": 103979,
+              "hit": 76800,
+              "micro": 226060,
+              "request_ms": 55144
+            },
+            "rollout_prev": {
+              "requests": 40,
+              "tokens": 36466,
+              "hit": 25600,
+              "micro": 79424,
+              "request_ms": 19406
+            },
+            "rollout_curr": {
+              "requests": 40,
+              "tokens": 38526,
+              "hit": 28160,
+              "micro": 83904,
+              "request_ms": 18924
+            },
+            "optimizer": {
+              "requests": 40,
+              "tokens": 148324,
+              "hit": 36222,
+              "micro": 447692,
+              "request_ms": 106985
+            }
+          },
+          "accepted_at_micro": [
+            [
+              113860,
+              1
+            ],
+            [
+              226938,
+              2
+            ],
+            [
+              668576,
+              5
+            ],
+            [
+              1016284,
+              7
+            ]
+          ],
+          "matched_candidate": null,
+          "first_candidate": 1,
+          "final_candidate": 7,
+          "decisions": [
+            {
+              "step": 1,
+              "kind": "step",
+              "candidate": 1,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 2,
+              "retained_validation": 2,
+              "categories": {}
+            },
+            {
+              "step": 2,
+              "kind": "step",
+              "candidate": 2,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 3,
+              "kind": "step",
+              "candidate": 3,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "step",
+              "candidate": 4,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 7,
+              "retained_validation": 7,
+              "categories": {}
+            },
+            {
+              "step": 4,
+              "kind": "slow",
+              "candidate": 5,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 10,
+              "categories": {
+                "stable_success": 13,
+                "persistent_fail": 7
+              }
+            },
+            {
+              "step": 5,
+              "kind": "step",
+              "candidate": 6,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 9,
+              "retained_validation": 10,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "step",
+              "candidate": 7,
+              "decision": "accepted",
+              "gap": null,
+              "validation": 11,
+              "retained_validation": 11,
+              "categories": {}
+            },
+            {
+              "step": 6,
+              "kind": "slow",
+              "candidate": 8,
+              "decision": "insufficient_gain",
+              "gap": null,
+              "validation": 10,
+              "retained_validation": 11,
+              "categories": {
+                "stable_success": 14,
+                "persistent_fail": 5,
+                "regressed": 1
+              }
+            }
+          ],
+          "baseline_validation": 0,
+          "steps": 6,
+          "response_issues": [
+            {
+              "step": 4,
+              "stage": "analyst",
+              "code": "missing_field",
+              "field": "patch",
+              "sha256": "d04df35aaef1732c2d41bdbdca14d6f191c1af3fe8f4e1ced28ee53e80aa71b0"
+            }
+          ],
+          "slow_pairs": [
+            {
+              "step": 4,
+              "decision": "accepted",
+              "parent": 2,
+              "candidate": 5,
+              "test_change": {
+                "correct": 10,
+                "fixed": [
+                  "T02",
+                  "T03",
+                  "T05",
+                  "T08",
+                  "T16",
+                  "T20"
+                ],
+                "regressed": [
+                  "T18"
+                ],
+                "lost": {
+                  "T09": [
+                    "复核"
+                  ],
+                  "T18": [
+                    "复核"
+                  ]
+                },
+                "fields": 2
+              }
+            },
+            {
+              "step": 6,
+              "decision": "insufficient_gain",
+              "parent": 7,
+              "candidate": 8,
+              "test_change": null
+            }
+          ],
+          "training_complete": true
+        }
+      },
+      "paired": {
+        "17-AB-final": {
+          "correct": 7,
+          "fixed": [
+            "T02"
+          ],
+          "regressed": [
+            "T12",
+            "T16",
+            "T19"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T09": [
+              "复核"
+            ],
+            "T12": [
+              "复核"
+            ],
+            "T16": [
+              "合格"
+            ],
+            "T17": [
+              "复核"
+            ],
+            "T19": [
+              "合格",
+              "补印"
+            ]
+          },
+          "fields": 7
+        },
+        "17-AB-common": {
+          "correct": 7,
+          "fixed": [
+            "T02"
+          ],
+          "regressed": [
+            "T12",
+            "T16",
+            "T19"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T09": [
+              "复核"
+            ],
+            "T12": [
+              "复核"
+            ],
+            "T16": [
+              "合格"
+            ],
+            "T17": [
+              "复核"
+            ],
+            "T19": [
+              "合格",
+              "补印"
+            ]
+          },
+          "fields": 7
+        },
+        "17-BC-final": {
+          "correct": 15,
+          "fixed": [
+            "T01",
+            "T05",
+            "T07",
+            "T09",
+            "T12",
+            "T13",
+            "T17",
+            "T19",
+            "T20"
+          ],
+          "regressed": [
+            "T18"
+          ],
+          "lost": {
+            "T11": [
+              "复核"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "17-BC-common": {
+          "correct": 15,
+          "fixed": [
+            "T01",
+            "T05",
+            "T07",
+            "T09",
+            "T12",
+            "T13",
+            "T17",
+            "T19",
+            "T20"
+          ],
+          "regressed": [
+            "T18"
+          ],
+          "lost": {
+            "T11": [
+              "复核"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "17-AC-final": {
+          "correct": 15,
+          "fixed": [
+            "T01",
+            "T02",
+            "T05",
+            "T07",
+            "T09",
+            "T13",
+            "T17",
+            "T20"
+          ],
+          "regressed": [
+            "T16",
+            "T18"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T11": [
+              "复核"
+            ],
+            "T16": [
+              "合格"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 4
+        },
+        "17-AC-common": {
+          "correct": 15,
+          "fixed": [
+            "T01",
+            "T02",
+            "T05",
+            "T07",
+            "T09",
+            "T13",
+            "T17",
+            "T20"
+          ],
+          "regressed": [
+            "T16",
+            "T18"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T11": [
+              "复核"
+            ],
+            "T16": [
+              "合格"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 4
+        },
+        "41-AB-final": {
+          "correct": 3,
+          "fixed": [],
+          "regressed": [
+            "T03",
+            "T14"
+          ],
+          "lost": {
+            "T02": [
+              "复核"
+            ],
+            "T03": [
+              "优先",
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "T07": [
+              "补印"
+            ],
+            "T09": [
+              "优先"
+            ],
+            "T11": [
+              "优先",
+              "复核"
+            ],
+            "T13": [
+              "优先",
+              "复核"
+            ],
+            "T14": [
+              "合格"
+            ],
+            "T16": [
+              "优先",
+              "复核"
+            ]
+          },
+          "fields": 14
+        },
+        "41-AB-common": {
+          "correct": 3,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "41-BC-final": {
+          "correct": 8,
+          "fixed": [
+            "T02",
+            "T03",
+            "T08",
+            "T14",
+            "T16",
+            "T19"
+          ],
+          "regressed": [
+            "T18"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T05": [
+              "补印"
+            ],
+            "T09": [
+              "复核"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 4
+        },
+        "41-BC-common": {
+          "correct": 3,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "41-AC-final": {
+          "correct": 8,
+          "fixed": [
+            "T02",
+            "T08",
+            "T16",
+            "T19"
+          ],
+          "regressed": [
+            "T18"
+          ],
+          "lost": {
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 1
+        },
+        "41-AC-common": {
+          "correct": 3,
+          "fixed": [],
+          "regressed": [],
+          "lost": {},
+          "fields": 0
+        },
+        "repeat-A": {
+          "correct": 5,
+          "fixed": [],
+          "regressed": [
+            "T08",
+            "T12",
+            "T16",
+            "T19"
+          ],
+          "lost": {
+            "T04": [
+              "复核"
+            ],
+            "T08": [
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "T09": [
+              "复核"
+            ],
+            "T11": [
+              "补印"
+            ],
+            "T12": [
+              "复核"
+            ],
+            "T16": [
+              "合格"
+            ],
+            "T17": [
+              "复核"
+            ],
+            "T19": [
+              "合格",
+              "补印"
+            ]
+          },
+          "fields": 11
+        },
+        "repeat-B": {
+          "correct": 3,
+          "fixed": [],
+          "regressed": [
+            "T02",
+            "T03",
+            "T08",
+            "T14"
+          ],
+          "lost": {
+            "T02": [
+              "动作",
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "T03": [
+              "优先",
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "T07": [
+              "补印"
+            ],
+            "T08": [
+              "动作",
+              "合格",
+              "补印"
+            ],
+            "T09": [
+              "优先",
+              "补印"
+            ],
+            "T11": [
+              "优先",
+              "复核",
+              "补印"
+            ],
+            "T13": [
+              "优先",
+              "复核"
+            ],
+            "T14": [
+              "合格"
+            ],
+            "T16": [
+              "优先",
+              "复核"
+            ]
+          },
+          "fields": 22
+        },
+        "repeat-C": {
+          "correct": 8,
+          "fixed": [
+            "T16"
+          ],
+          "regressed": [
+            "T01",
+            "T05",
+            "T07",
+            "T09",
+            "T12",
+            "T13",
+            "T17",
+            "T20"
+          ],
+          "lost": {
+            "T01": [
+              "合格",
+              "补印"
+            ],
+            "T05": [
+              "补印"
+            ],
+            "T06": [
+              "合格"
+            ],
+            "T07": [
+              "合格"
+            ],
+            "T09": [
+              "合格",
+              "复核",
+              "补印"
+            ],
+            "T11": [
+              "合格"
+            ],
+            "T12": [
+              "复核"
+            ],
+            "T13": [
+              "合格"
+            ],
+            "T17": [
+              "复核"
+            ],
+            "T20": [
+              "优先",
+              "动作",
+              "合格",
+              "补印"
+            ]
+          },
+          "fields": 16
+        }
+      },
+      "test_usage": {
+        "requests": 280,
+        "tokens": 238199,
+        "hit": 169472,
+        "micro": 516208,
+        "request_ms": 147309
+      },
+      "families": {
+        "original": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "17-A-first": {
+          "print-third-0": 0,
+          "print-third-1": 2,
+          "print-third-2": 2,
+          "print-third-3": 2,
+          "print-third-4": 2
+        },
+        "17-A-final": {
+          "print-third-0": 1,
+          "print-third-1": 1,
+          "print-third-2": 2,
+          "print-third-3": 3,
+          "print-third-4": 2
+        },
+        "17-A-common": {
+          "print-third-0": 1,
+          "print-third-1": 1,
+          "print-third-2": 2,
+          "print-third-3": 3,
+          "print-third-4": 2
+        },
+        "17-B-first": {
+          "print-third-0": 3,
+          "print-third-1": 1,
+          "print-third-2": 2,
+          "print-third-3": 1,
+          "print-third-4": 3
+        },
+        "17-B-final": {
+          "print-third-0": 2,
+          "print-third-1": 1,
+          "print-third-2": 1,
+          "print-third-3": 2,
+          "print-third-4": 1
+        },
+        "17-B-common": {
+          "print-third-0": 2,
+          "print-third-1": 1,
+          "print-third-2": 1,
+          "print-third-3": 2,
+          "print-third-4": 1
+        },
+        "17-C-first": {
+          "print-third-0": 2,
+          "print-third-1": 2,
+          "print-third-2": 3,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "17-C-final": {
+          "print-third-0": 3,
+          "print-third-1": 3,
+          "print-third-2": 3,
+          "print-third-3": 3,
+          "print-third-4": 3
+        },
+        "17-C-common": {
+          "print-third-0": 3,
+          "print-third-1": 3,
+          "print-third-2": 3,
+          "print-third-3": 3,
+          "print-third-4": 3
+        },
+        "41-A-first": {
+          "print-third-0": 1,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 2,
+          "print-third-4": 1
+        },
+        "41-A-final": {
+          "print-third-0": 1,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 2,
+          "print-third-4": 1
+        },
+        "41-A-common": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "41-B-first": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "41-B-final": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "41-B-common": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "41-C-first": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 2
+        },
+        "41-C-final": {
+          "print-third-0": 2,
+          "print-third-1": 1,
+          "print-third-2": 1,
+          "print-third-3": 3,
+          "print-third-4": 1
+        },
+        "41-C-common": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 1,
+          "print-third-4": 1
+        },
+        "41-C-slow-4-parent": {
+          "print-third-0": 0,
+          "print-third-1": 0,
+          "print-third-2": 1,
+          "print-third-3": 2,
+          "print-third-4": 2
+        },
+        "41-C-slow-4-child": {
+          "print-third-0": 2,
+          "print-third-1": 2,
+          "print-third-2": 1,
+          "print-third-3": 3,
+          "print-third-4": 2
+        },
+        "prior-41-C-slow-4-parent": {
+          "print-third-0": 2,
+          "print-third-1": 3,
+          "print-third-2": 3,
+          "print-third-3": 3,
+          "print-third-4": 3
+        },
+        "prior-41-C-slow-4-child": {
+          "print-third-0": 2,
+          "print-third-1": 3,
+          "print-third-2": 3,
+          "print-third-3": 2,
+          "print-third-4": 3
+        }
+      },
+      "adoptions": {
+        "41-C-slow-4": {
+          "parent_sha": "26d77808ce47c4ce9c0798def69ef8a79e332d02de369fd96b04c6408f1c7857",
+          "child_sha": "4b9f8794288fc60865aa988ca582f8636ca4f4f70fdbe6324d75f6e171b83d7c",
+          "before": 5,
+          "correct": 10,
+          "fixed": [
+            "T02",
+            "T03",
+            "T05",
+            "T08",
+            "T16",
+            "T20"
+          ],
+          "regressed": [
+            "T18"
+          ],
+          "lost": {
+            "T09": [
+              "复核"
+            ],
+            "T18": [
+              "复核"
+            ]
+          },
+          "fields": 2
+        },
+        "prior-41-C-slow-4": {
+          "parent_sha": "a956243f45b8fd875e5a455ef816fcdfb3fadddbd3b48ca3689fcffbfcd486c8",
+          "child_sha": "ab1307781805bcd8c80033e2eb7435691fa24baf49dafb746ec01b0412d907df",
+          "before": 14,
+          "correct": 13,
+          "fixed": [],
+          "regressed": [
+            "T14"
+          ],
+          "lost": {
+            "T06": [
+              "补印"
+            ],
+            "T13": [
+              "复核"
+            ],
+            "T14": [
+              "复核"
+            ]
+          },
+          "fields": 3
+        }
+      }
+    }
+  }
+}

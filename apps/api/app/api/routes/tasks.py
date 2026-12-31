@@ -3,8 +3,9 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from apps.api.app import access
 from apps.api.app.api.dependencies import DbSession
-from apps.api.app.models import ArtifactType, OptimizationTask, TaskStatus
+from apps.api.app.models import ArtifactType, OptimizationTask, Project, TaskStatus
 
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
 
@@ -22,6 +23,9 @@ async def create_task(
     db: DbSession,
 ):
     """Create a Prompt or Skills optimization task."""
+    access.check_project(db, body.project_id)
+    if not db.get(Project, body.project_id):
+        raise HTTPException(404, "项目不存在")
     if body.artifact_type not in ("prompt", "skill"):
         raise HTTPException(status_code=400, detail="artifact_type must be 'prompt' or 'skill'")
 
@@ -46,7 +50,7 @@ async def create_task(
 
 @router.get("")
 async def list_tasks(project_id: int | None = None, *, db: DbSession):
-    query = db.query(OptimizationTask)
+    query = access.visible(db, db.query(OptimizationTask), OptimizationTask.project_id)
     if project_id:
         query = query.filter(OptimizationTask.project_id == project_id)
     tasks = query.order_by(OptimizationTask.created_at.desc()).all()

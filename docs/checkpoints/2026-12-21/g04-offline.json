@@ -1,0 +1,581 @@
+{
+  "source": "offline_simulation",
+  "protocol": "g04-offline-v1",
+  "gepa": "0.1.4",
+  "external_requests": 0,
+  "token_unit": "local_regex_v1",
+  "scenarios": [
+    {
+      "scenario": "early",
+      "first": {
+        "round": 1,
+        "candidate_id": 1,
+        "proposal_sha256": "071458fcadb73b92d5f9c3d0c079405f82e222458e4e0ba954e755e7277e6d9f",
+        "delivered_id": 1,
+        "delivered_sha256": "071458fcadb73b92d5f9c3d0c079405f82e222458e4e0ba954e755e7277e6d9f",
+        "reason": "accepted",
+        "usage": {
+          "target_calls": 12,
+          "optimizer_calls": 1,
+          "units": 1013
+        }
+      },
+      "stop": "budget_exhausted:max_rounds",
+      "rounds": [
+        {
+          "round": 1,
+          "prompt": "变动率用小数表示，上升为正，下降或减少为负。",
+          "selected": true,
+          "validation": 3
+        },
+        {
+          "round": 2,
+          "prompt": null,
+          "selected": false,
+          "validation": null
+        }
+      ],
+      "direct": {
+        "misses": 4,
+        "reason": "accepted",
+        "proposal": "变动率用小数表示。遇到“下降”时输出负数，其他情况输出正数。",
+        "exclusive": {
+          "target_calls": 9,
+          "optimizer_calls": 1,
+          "units": 856
+        }
+      },
+      "arms": {
+        "P0": {
+          "prompt": "请用小数表示变动率，只返回数值。",
+          "sha256": "224216a705b954560c46778ef4cce12a66aae3db6acd710315c1134e510dd4e8",
+          "usage": {
+            "target_calls": 0,
+            "optimizer_calls": 0,
+            "units": 0
+          },
+          "correct": 2,
+          "units": 156,
+          "shared_with": null
+        },
+        "S": {
+          "prompt": "变动率用小数表示。遇到“下降”时输出负数，其他情况输出正数。",
+          "sha256": "7b7bc0bf622c18ae8e957324c52e3447a308cfb1c542159c72a4a976fcaf96dd",
+          "usage": {
+            "target_calls": 12,
+            "optimizer_calls": 1,
+            "units": 973
+          },
+          "correct": 3,
+          "units": 213,
+          "shared_with": null
+        },
+        "G1": {
+          "prompt": "变动率用小数表示，上升为正，下降或减少为负。",
+          "sha256": "071458fcadb73b92d5f9c3d0c079405f82e222458e4e0ba954e755e7277e6d9f",
+          "usage": {
+            "target_calls": 12,
+            "optimizer_calls": 1,
+            "units": 1013
+          },
+          "correct": 4,
+          "units": 182,
+          "shared_with": null
+        },
+        "GK": {
+          "prompt": "变动率用小数表示，上升为正，下降或减少为负。",
+          "sha256": "071458fcadb73b92d5f9c3d0c079405f82e222458e4e0ba954e755e7277e6d9f",
+          "usage": {
+            "target_calls": 15,
+            "optimizer_calls": 1,
+            "units": 1150
+          },
+          "correct": 4,
+          "units": 182,
+          "shared_with": "G1"
+        }
+      },
+      "validation_count": 3,
+      "train_count": 6,
+      "increment": {
+        "target_calls": 3,
+        "optimizer_calls": 0,
+        "units": 137
+      },
+      "total": {
+        "target_calls": 36,
+        "optimizer_calls": 2,
+        "units": 2557
+      },
+      "acceptance": {
+        "sha256": "341ed10b71d84a23cb644d5493e193af93647c69ac01877740f2aa8360671cfa",
+        "planned": 4,
+        "distinct": 3,
+        "calls": 12,
+        "units": 551,
+        "by_arm": {
+          "P0": {
+            "correct": 2,
+            "units": 156,
+            "shared_with": null
+          },
+          "S": {
+            "correct": 3,
+            "units": 213,
+            "shared_with": null
+          },
+          "G1": {
+            "correct": 4,
+            "units": 182,
+            "shared_with": null
+          },
+          "GK": {
+            "correct": 4,
+            "units": 182,
+            "shared_with": "G1"
+          }
+        },
+        "pairs": {
+          "GK-G1": {
+            "kept": 4,
+            "fixed": 0,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 0.0,
+            "changes": [],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "GK-S": {
+            "kept": 3,
+            "fixed": 1,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 25.0,
+            "changes": [
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              75.0
+            ]
+          },
+          "S-P0": {
+            "kept": 2,
+            "fixed": 1,
+            "regressed": 0,
+            "failed": 1,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 25.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              75.0
+            ]
+          },
+          "G1-P0": {
+            "kept": 2,
+            "fixed": 2,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 50.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              },
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              100.0
+            ]
+          },
+          "GK-P0": {
+            "kept": 2,
+            "fixed": 2,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 50.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              },
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              100.0
+            ]
+          }
+        },
+        "cases": [
+          {
+            "question": "样本10：收入同比上升16%，变动率是多少？",
+            "outcomes": {
+              "P0": true,
+              "S": true,
+              "G1": true,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本11：收入同比下降20%，变动率是多少？",
+            "outcomes": {
+              "P0": false,
+              "S": true,
+              "G1": true,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本12：收入同比减少22%，变动率是多少？",
+            "outcomes": {
+              "P0": false,
+              "S": false,
+              "G1": true,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本13：收入同比上升23%，变动率是多少？",
+            "outcomes": {
+              "P0": true,
+              "S": true,
+              "G1": true,
+              "GK": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "later",
+      "first": {
+        "round": 1,
+        "candidate_id": 1,
+        "proposal_sha256": "abe54a6eafa7e03439264fe2102d87089391a2af930f56a1a2104b48fb0dcc0c",
+        "delivered_id": null,
+        "delivered_sha256": "224216a705b954560c46778ef4cce12a66aae3db6acd710315c1134e510dd4e8",
+        "reason": "regression",
+        "usage": {
+          "target_calls": 12,
+          "optimizer_calls": 1,
+          "units": 945
+        }
+      },
+      "stop": "budget_exhausted:max_rounds",
+      "rounds": [
+        {
+          "round": 1,
+          "prompt": "所有变动都输出负的小数。",
+          "selected": false,
+          "validation": 2
+        },
+        {
+          "round": 2,
+          "prompt": "变动率用小数表示，上升为正，下降或减少为负。",
+          "selected": true,
+          "validation": 3
+        }
+      ],
+      "direct": {
+        "misses": 4,
+        "reason": "accepted",
+        "proposal": "变动率用小数表示。遇到“下降”时输出负数，其他情况输出正数。",
+        "exclusive": {
+          "target_calls": 9,
+          "optimizer_calls": 1,
+          "units": 856
+        }
+      },
+      "arms": {
+        "P0": {
+          "prompt": "请用小数表示变动率，只返回数值。",
+          "sha256": "224216a705b954560c46778ef4cce12a66aae3db6acd710315c1134e510dd4e8",
+          "usage": {
+            "target_calls": 0,
+            "optimizer_calls": 0,
+            "units": 0
+          },
+          "correct": 2,
+          "units": 156,
+          "shared_with": null
+        },
+        "S": {
+          "prompt": "变动率用小数表示。遇到“下降”时输出负数，其他情况输出正数。",
+          "sha256": "7b7bc0bf622c18ae8e957324c52e3447a308cfb1c542159c72a4a976fcaf96dd",
+          "usage": {
+            "target_calls": 12,
+            "optimizer_calls": 1,
+            "units": 973
+          },
+          "correct": 3,
+          "units": 213,
+          "shared_with": null
+        },
+        "G1": {
+          "prompt": "请用小数表示变动率，只返回数值。",
+          "sha256": "224216a705b954560c46778ef4cce12a66aae3db6acd710315c1134e510dd4e8",
+          "usage": {
+            "target_calls": 12,
+            "optimizer_calls": 1,
+            "units": 945
+          },
+          "correct": 2,
+          "units": 156,
+          "shared_with": "P0"
+        },
+        "GK": {
+          "prompt": "变动率用小数表示，上升为正，下降或减少为负。",
+          "sha256": "071458fcadb73b92d5f9c3d0c079405f82e222458e4e0ba954e755e7277e6d9f",
+          "usage": {
+            "target_calls": 21,
+            "optimizer_calls": 2,
+            "units": 1831
+          },
+          "correct": 4,
+          "units": 182,
+          "shared_with": null
+        }
+      },
+      "validation_count": 3,
+      "train_count": 6,
+      "increment": {
+        "target_calls": 9,
+        "optimizer_calls": 1,
+        "units": 886
+      },
+      "total": {
+        "target_calls": 42,
+        "optimizer_calls": 3,
+        "units": 3238
+      },
+      "acceptance": {
+        "sha256": "cb6e71d276a8cba0768b2fabfecd45c148ba6065228190379fa47e7dd3ed88c7",
+        "planned": 4,
+        "distinct": 3,
+        "calls": 12,
+        "units": 551,
+        "by_arm": {
+          "P0": {
+            "correct": 2,
+            "units": 156,
+            "shared_with": null
+          },
+          "S": {
+            "correct": 3,
+            "units": 213,
+            "shared_with": null
+          },
+          "G1": {
+            "correct": 2,
+            "units": 156,
+            "shared_with": "P0"
+          },
+          "GK": {
+            "correct": 4,
+            "units": 182,
+            "shared_with": null
+          }
+        },
+        "pairs": {
+          "GK-G1": {
+            "kept": 2,
+            "fixed": 2,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 50.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              },
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              100.0
+            ]
+          },
+          "GK-S": {
+            "kept": 3,
+            "fixed": 1,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 25.0,
+            "changes": [
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              75.0
+            ]
+          },
+          "S-P0": {
+            "kept": 2,
+            "fixed": 1,
+            "regressed": 0,
+            "failed": 1,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 25.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              75.0
+            ]
+          },
+          "G1-P0": {
+            "kept": 2,
+            "fixed": 0,
+            "regressed": 0,
+            "failed": 2,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 0.0,
+            "changes": [],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "GK-P0": {
+            "kept": 2,
+            "fixed": 2,
+            "regressed": 0,
+            "failed": 0,
+            "missing": 0,
+            "paired": 4,
+            "coverage": 1.0,
+            "net_pp": 50.0,
+            "changes": [
+              {
+                "case_id": 11,
+                "repeat": 1,
+                "outcome": "fixed"
+              },
+              {
+                "case_id": 12,
+                "repeat": 1,
+                "outcome": "fixed"
+              }
+            ],
+            "families": 4,
+            "family_interval_pp": [
+              0.0,
+              100.0
+            ]
+          }
+        },
+        "cases": [
+          {
+            "question": "样本10：收入同比上升16%，变动率是多少？",
+            "outcomes": {
+              "P0": true,
+              "S": true,
+              "G1": true,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本11：收入同比下降20%，变动率是多少？",
+            "outcomes": {
+              "P0": false,
+              "S": true,
+              "G1": false,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本12：收入同比减少22%，变动率是多少？",
+            "outcomes": {
+              "P0": false,
+              "S": false,
+              "G1": false,
+              "GK": true
+            }
+          },
+          {
+            "question": "样本13：收入同比上升23%，变动率是多少？",
+            "outcomes": {
+              "P0": true,
+              "S": true,
+              "G1": true,
+              "GK": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

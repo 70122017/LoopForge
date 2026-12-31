@@ -1,0 +1,556 @@
+{
+  "experiment": "FinQA G04",
+  "date": "2026-12-21",
+  "scope": "search_and_validation_only",
+  "model": "deepseek-flash",
+  "gepa": "0.1.4",
+  "selection": "pareto",
+  "seed": 13,
+  "train": 18,
+  "validation_size": 12,
+  "locked_cases": 26,
+  "locked_executions": 0,
+  "status": "pending_acceptance",
+  "freeze_sha256": "fa096bb1a826f3bb4ec2c1af562f8668a96e585b0f5d69f6a955f30a7a7b83e1",
+  "manifest_sha256": "4a05340ed2cbb9d2978463a4d86a4a9806bd677a8c09354dff7fe51aa8eeaf60",
+  "receipts_sha256": "f6ca08181359f6387e5e7230aa249a5e0699a4ac45b6fcc0a06ce3e95ddee9f4",
+  "validation_request_set_sha256": "f3231d7509f364149a8c4f97e02075225cb9fa9dfa9e26fc4925bbab9f57691d",
+  "prior_g02_same_original_passed": {
+    "B": 6,
+    "C": 8,
+    "D": 8
+  },
+  "sha256": {
+    "G1": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "GK": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "P0": "75a829b23efd78857d644b62d5183401c6f23c2208c163f8d34577c364d6a2a5",
+    "S": "76db7d6ea6a8363710703057b3bce4f8b3f97f6641de63c820bb25e06fafdad5"
+  },
+  "prompt_chars": {
+    "G1": 1594,
+    "GK": 1594,
+    "P0": 388,
+    "S": 1331
+  },
+  "validation": {
+    "G1": {
+      "correct": 10,
+      "fixed": [
+        1,
+        2,
+        5
+      ],
+      "gain_depends_on_disputed": false,
+      "net_without_disputed": 2,
+      "regressed": []
+    },
+    "GK": {
+      "correct": 10,
+      "fixed": [
+        1,
+        2,
+        5
+      ],
+      "gain_depends_on_disputed": false,
+      "net_without_disputed": 2,
+      "regressed": []
+    },
+    "P0": {
+      "correct": 7,
+      "fixed": [],
+      "gain_depends_on_disputed": false,
+      "net_without_disputed": 0,
+      "regressed": []
+    },
+    "S": {
+      "correct": 9,
+      "fixed": [
+        1,
+        2
+      ],
+      "gain_depends_on_disputed": false,
+      "net_without_disputed": 1,
+      "regressed": []
+    }
+  },
+  "direct": {
+    "exclusive": {
+      "optimizer_calls": 1,
+      "target_calls": 30,
+      "units": 35919
+    },
+    "misses": 4,
+    "reason": "accepted",
+    "validation": {
+      "correct": 9,
+      "fixed": [
+        1,
+        2
+      ],
+      "gain_depends_on_disputed": false,
+      "net_without_disputed": 1,
+      "regressed": []
+    }
+  },
+  "first": {
+    "candidate_id": 1,
+    "delivered_id": 1,
+    "delivered_sha256": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "proposal_sha256": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "reason": "accepted",
+    "round": 1,
+    "usage": {
+      "optimizer_calls": 1,
+      "target_calls": 30,
+      "units": 37340
+    }
+  },
+  "winner": 1,
+  "stop": "budget_exhausted:max_rounds",
+  "rounds": [
+    {
+      "candidate_id": 1,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 1,
+        "target_calls": 30,
+        "units": 37340
+      },
+      "current_best_index": 0,
+      "decision": "accepted_into_pool",
+      "parent_index": 0,
+      "pool_index": 1,
+      "proposal_sha256": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+      "reflection_usage": {
+        "input_chars": 12654,
+        "input_tokens": 2970,
+        "output_tokens": 358
+      },
+      "round": 1,
+      "training_ids": [
+        7,
+        13,
+        16
+      ],
+      "training_positions": [
+        7,
+        13,
+        16
+      ],
+      "validation": {
+        "correct": 10,
+        "fixed": [
+          1,
+          2,
+          5
+        ],
+        "gain_depends_on_disputed": false,
+        "net_without_disputed": 2,
+        "regressed": []
+      }
+    },
+    {
+      "candidate_id": 2,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 2,
+        "target_calls": 36,
+        "units": 47255
+      },
+      "current_best_index": 1,
+      "decision": "New subsample score 2.0 not better than old score 2.0",
+      "parent_index": 1,
+      "pool_index": null,
+      "proposal_sha256": "cd602fe5383654332f3527d2505216a8275186d26b94ad136f5708783f4f69ef",
+      "reflection_usage": {
+        "input_chars": 11177,
+        "input_tokens": 2644,
+        "output_tokens": 576
+      },
+      "round": 2,
+      "training_ids": [
+        1,
+        18,
+        8
+      ],
+      "training_positions": [
+        1,
+        18,
+        8
+      ],
+      "validation": null
+    },
+    {
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 2,
+        "target_calls": 39,
+        "units": 51120
+      },
+      "current_best_index": 1,
+      "decision": "all_scores_perfect",
+      "parent_index": 1,
+      "pool_index": null,
+      "proposal_sha256": null,
+      "reflection_usage": null,
+      "round": 3,
+      "training_ids": [
+        5,
+        2,
+        17
+      ],
+      "training_positions": [
+        5,
+        2,
+        17
+      ],
+      "validation": null
+    },
+    {
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 2,
+        "target_calls": 42,
+        "units": 55049
+      },
+      "current_best_index": 1,
+      "decision": "all_scores_perfect",
+      "parent_index": 1,
+      "pool_index": null,
+      "proposal_sha256": null,
+      "reflection_usage": null,
+      "round": 4,
+      "training_ids": [
+        12,
+        14,
+        3
+      ],
+      "training_positions": [
+        12,
+        14,
+        3
+      ],
+      "validation": null
+    },
+    {
+      "candidate_id": 3,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 3,
+        "target_calls": 60,
+        "units": 87799
+      },
+      "current_best_index": 1,
+      "decision": "accepted_into_pool",
+      "parent_index": 1,
+      "pool_index": 2,
+      "proposal_sha256": "efd6d951fbb4b8e80aa4f45efd17a1e65a74ed45c50076f32f762b0058ff47ca",
+      "reflection_usage": {
+        "input_chars": 17120,
+        "input_tokens": 3988,
+        "output_tokens": 622
+      },
+      "round": 5,
+      "training_ids": [
+        15,
+        4,
+        11
+      ],
+      "training_positions": [
+        15,
+        4,
+        11
+      ],
+      "validation": {
+        "correct": 8,
+        "fixed": [
+          1,
+          2
+        ],
+        "gain_depends_on_disputed": true,
+        "net_without_disputed": 0,
+        "regressed": [
+          3
+        ]
+      }
+    },
+    {
+      "candidate_id": 4,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 4,
+        "target_calls": 78,
+        "units": 118184
+      },
+      "current_best_index": 1,
+      "decision": "accepted_into_pool",
+      "parent_index": 1,
+      "pool_index": 3,
+      "proposal_sha256": "d180078d9d922f56d8b834a2e7b3e2e95746b868a95b16c83b41db36dd143d86",
+      "reflection_usage": {
+        "input_chars": 15502,
+        "input_tokens": 3488,
+        "output_tokens": 569
+      },
+      "round": 6,
+      "training_ids": [
+        6,
+        10,
+        9
+      ],
+      "training_positions": [
+        6,
+        10,
+        9
+      ],
+      "validation": {
+        "correct": 10,
+        "fixed": [
+          1,
+          2,
+          5
+        ],
+        "gain_depends_on_disputed": false,
+        "net_without_disputed": 2,
+        "regressed": []
+      }
+    },
+    {
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 4,
+        "target_calls": 81,
+        "units": 122120
+      },
+      "current_best_index": 1,
+      "decision": "all_scores_perfect",
+      "parent_index": 3,
+      "pool_index": null,
+      "proposal_sha256": null,
+      "reflection_usage": null,
+      "round": 7,
+      "training_ids": [
+        18,
+        6,
+        10
+      ],
+      "training_positions": [
+        18,
+        6,
+        10
+      ],
+      "validation": null
+    },
+    {
+      "candidate_id": 5,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 5,
+        "target_calls": 99,
+        "units": 158183
+      },
+      "current_best_index": 1,
+      "decision": "accepted_into_pool",
+      "parent_index": 3,
+      "pool_index": 4,
+      "proposal_sha256": "8cf27b1c42b47cfba87b2c2b1388274e71d44c85ac4c2cad5497f6d9d6af928c",
+      "reflection_usage": {
+        "input_chars": 18119,
+        "input_tokens": 4211,
+        "output_tokens": 776
+      },
+      "round": 8,
+      "training_ids": [
+        11,
+        4,
+        15
+      ],
+      "training_positions": [
+        11,
+        4,
+        15
+      ],
+      "validation": {
+        "correct": 9,
+        "fixed": [
+          1,
+          2
+        ],
+        "gain_depends_on_disputed": false,
+        "net_without_disputed": 1,
+        "regressed": []
+      }
+    },
+    {
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 5,
+        "target_calls": 102,
+        "units": 163371
+      },
+      "current_best_index": 1,
+      "decision": "all_scores_perfect",
+      "parent_index": 3,
+      "pool_index": null,
+      "proposal_sha256": null,
+      "reflection_usage": null,
+      "round": 9,
+      "training_ids": [
+        17,
+        12,
+        3
+      ],
+      "training_positions": [
+        17,
+        12,
+        3
+      ],
+      "validation": null
+    },
+    {
+      "candidate_id": 6,
+      "contrasts": [],
+      "cumulative_usage": {
+        "optimizer_calls": 6,
+        "target_calls": 108,
+        "units": 175540
+      },
+      "current_best_index": 1,
+      "decision": "New subsample score 2.0 not better than old score 2.0",
+      "parent_index": 3,
+      "pool_index": null,
+      "proposal_sha256": "6fab8e8afaee663fd5a11c15a7d7373d81641fdbf65ccf5a24019933b54f7579",
+      "reflection_usage": {
+        "input_chars": 14455,
+        "input_tokens": 3283,
+        "output_tokens": 611
+      },
+      "round": 10,
+      "training_ids": [
+        7,
+        8,
+        16
+      ],
+      "training_positions": [
+        7,
+        8,
+        16
+      ],
+      "validation": null
+    }
+  ],
+  "calls_by_arm_excluding_shared_from_S": {
+    "GK": {
+      "target": 108,
+      "optimizer": 6
+    },
+    "S": {
+      "target": 30,
+      "optimizer": 1
+    }
+  },
+  "usage": {
+    "direct_exclusive": {
+      "cached": 15224,
+      "input": 34911,
+      "output": 1008,
+      "peak_uncached_cny": 0.077886,
+      "peak_with_cache_cny": 0.04804696,
+      "requests": 31
+    },
+    "extra_after_first": {
+      "cached": 34304,
+      "input": 133108,
+      "output": 5092,
+      "peak_uncached_cny": 0.306952,
+      "peak_with_cache_cny": 0.23971616,
+      "requests": 83
+    },
+    "shared_baseline": {
+      "cached": 9472,
+      "input": 11865,
+      "output": 303,
+      "peak_uncached_cny": 0.026154,
+      "peak_with_cache_cny": 0.00758888,
+      "requests": 12
+    },
+    "standalone": {
+      "G1": {
+        "cached": 16000,
+        "input": 36224,
+        "output": 1116,
+        "peak_uncached_cny": 0.081376,
+        "peak_with_cache_cny": 0.050016,
+        "requests": 31
+      },
+      "GK": {
+        "cached": 50304,
+        "input": 169332,
+        "output": 6208,
+        "peak_uncached_cny": 0.388328,
+        "peak_with_cache_cny": 0.28973216,
+        "requests": 114
+      },
+      "P0": {
+        "cached": 0,
+        "input": 0,
+        "output": 0,
+        "peak_uncached_cny": 0.0,
+        "peak_with_cache_cny": 0.0,
+        "requests": 0
+      },
+      "S": {
+        "cached": 24696,
+        "input": 46776,
+        "output": 1311,
+        "peak_uncached_cny": 0.10404,
+        "peak_with_cache_cny": 0.05563584,
+        "requests": 43
+      }
+    },
+    "total": {
+      "cached": 65528,
+      "input": 204243,
+      "output": 7216,
+      "peak_uncached_cny": 0.466214,
+      "peak_with_cache_cny": 0.33777912,
+      "requests": 145
+    }
+  },
+  "estimated_cost": {
+    "observed_attempt_file_mtimes_asia_shanghai": [
+      "2026-12-21T13:19:57.017786+08:00",
+      "2026-12-21T13:21:44.402310+08:00"
+    ],
+    "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "off_peak_cny_per_million": {
+      "uncached_input": 1,
+      "cached_input": 0.02,
+      "output": 4
+    },
+    "cny": {
+      "direct_exclusive": 0.02402348,
+      "extra_after_first": 0.11985808,
+      "shared_baseline": 0.00379444,
+      "total": 0.16888956
+    },
+    "standalone_cny": {
+      "G1": 0.025008,
+      "GK": 0.14486608,
+      "P0": 0.0,
+      "S": 0.02781792
+    },
+    "billing_confirmed": false
+  },
+  "audit": {
+    "first_and_final_identical": true,
+    "incorrect_conversion_in_G1_GK": "41.9% -> 0.41935",
+    "correct_decimal": "0.419",
+    "matching_train_position_rounded_to_5_places": 13,
+    "validation_dispute": 1,
+    "raw_responses_archived": false,
+    "default_changed": false
+  },
+  "distinct_versions": 3,
+  "acceptance_requests_if_separately_authorized": 78
+}

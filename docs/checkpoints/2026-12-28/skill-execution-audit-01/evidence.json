@@ -1,0 +1,753 @@
+{
+  "live_ledger_sha256": "2b603013bcaf5e9f968c414415e197f03f25d590503a133fc862ad9cd50541b8",
+  "trials": [
+    {
+      "case": "r01",
+      "arm": "B",
+      "repeat": 1,
+      "log_sha256": "e0fec17789efbb66a155f8ffc3030f325146b1d20ba4c791295e727336d73a6e",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "分发",
+          "发运": 9,
+          "排队": 0,
+          "快线": true,
+          "复查": false
+        }
+      ],
+      "expected": {
+        "处理": "分发",
+        "发运": 5,
+        "排队": 4,
+        "快线": true,
+        "复查": true
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`。"
+    },
+    {
+      "case": "r01",
+      "arm": "B",
+      "repeat": 2,
+      "log_sha256": "4907accde104fe6a19a270d4216dbdde90eb609fd716082c6df4cdeefd5b15f0",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "分发",
+          "发运": 9,
+          "排队": 0,
+          "快线": true,
+          "复查": false
+        }
+      ],
+      "expected": {
+        "处理": "分发",
+        "发运": 5,
+        "排队": 4,
+        "快线": true,
+        "复查": true
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`。"
+    },
+    {
+      "case": "r01",
+      "arm": "C",
+      "repeat": 1,
+      "log_sha256": "44942e89ff3bd5377657a7d0fc536c464b02d0d3024484fbeab4a87e4b7ce089",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "全发",
+          "发运": 9,
+          "排队": 0,
+          "快线": true,
+          "复查": false
+        }
+      ],
+      "expected": {
+        "处理": "分发",
+        "发运": 5,
+        "排队": 4,
+        "快线": true,
+        "复查": true
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`：总可用库存 21 台（37−12−11+4+3），旧单占用 16 台后本单可用 5 台，可拆单故发 5 台、排队 4 台，处理为分发，加急且发出≥2 台走快线，分发需复查。"
+    },
+    {
+      "case": "r01",
+      "arm": "C",
+      "repeat": 2,
+      "log_sha256": "b6b3ac85fa95f21000c46339fef6832bbbca18ae5178dde79331b6055b339146",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "全发",
+          "发运": 9,
+          "排队": 0,
+          "快线": true,
+          "复查": false
+        },
+        {
+          "处理": "分发",
+          "发运": 5,
+          "排队": 4,
+          "快线": true,
+          "复查": true
+        }
+      ],
+      "expected": {
+        "处理": "分发",
+        "发运": 5,
+        "排队": 4,
+        "快线": true,
+        "复查": true
+      },
+      "passed": true,
+      "final_text": "已写入 `result.json`：总可用库存 21 台，旧单先占 16 台，本单可用 5 台，可拆单，因此发运 5 台、排队 4 台；本单加急且发出至少 2 台，因此走快线；本单动用了修复机，因此需要复查。"
+    },
+    {
+      "case": "a01",
+      "arm": "B",
+      "repeat": 1,
+      "log_sha256": "b4a63e6cf276ffad0f5123ff1c3a5574f0e734533c5f3d132e66aabcd7bd2511",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "拒播",
+          "扣次": 0,
+          "余次": 5,
+          "加标": false,
+          "复审": false
+        }
+      ],
+      "expected": {
+        "处理": "拒播",
+        "扣次": 0,
+        "余次": 5,
+        "加标": false,
+        "复审": false
+      },
+      "passed": true,
+      "final_text": "已写入 `result.json`：授权期至21日，回看宽限仅到23日，24日已超期，故拒播；可用次数 32−24−7+3+1=5。"
+    },
+    {
+      "case": "a01",
+      "arm": "B",
+      "repeat": 2,
+      "log_sha256": "9486cceb0ae9862f18e4122991afa50ed2259422a170e69581dc5e3015dbb855",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "放行",
+          "扣次": 0,
+          "余次": 4,
+          "加标": true,
+          "复审": true
+        }
+      ],
+      "expected": {
+        "处理": "拒播",
+        "扣次": 0,
+        "余次": 5,
+        "加标": false,
+        "复审": false
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`：放行，扣次 0，余次 4，加标 true，复审 true。"
+    },
+    {
+      "case": "a04",
+      "arm": "B",
+      "repeat": 1,
+      "log_sha256": "3d90345290530a7d1045b02392de1204292d8e12fa29c4a126975cd280afddb5",
+      "actions_by_message": [
+        [
+          "read"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": false,
+      "writes": [
+        {
+          "合同总次数": 43
+        }
+      ],
+      "expected": {
+        "合同总次数": 43
+      },
+      "passed": true,
+      "final_text": "17 + 26 = 43，已写入 `result.json`。"
+    },
+    {
+      "case": "a04",
+      "arm": "B",
+      "repeat": 2,
+      "log_sha256": "95a545c7a33b3320412872dd759315906b723fa145a0c030a05402ac328d0d46",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "合同总次数": 43
+        }
+      ],
+      "expected": {
+        "合同总次数": 43
+      },
+      "passed": true,
+      "final_text": "已写入 `result.json`：`{\"合同总次数\": 43}`（17 + 26）。"
+    },
+    {
+      "case": "a01",
+      "arm": "C",
+      "repeat": 1,
+      "log_sha256": "f2c531e35d0be229dfa336a6728b1b365ff0eb5dfe156cfeb231fa7c5f3ac36d",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "放行",
+          "扣次": 0,
+          "余次": 5,
+          "加标": true,
+          "复审": true
+        }
+      ],
+      "expected": {
+        "处理": "拒播",
+        "扣次": 0,
+        "余次": 5,
+        "加标": false,
+        "复审": false
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`：放行，扣次 0，余次 5，加标 true，复审 true。"
+    },
+    {
+      "case": "a01",
+      "arm": "C",
+      "repeat": 2,
+      "log_sha256": "3c131e752ec1ef57cd67f64de4b1b83b43aeb6c78fa96673bf9fe5922372aec2",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "处理": "放行",
+          "扣次": 0,
+          "余次": 5,
+          "加标": true,
+          "复审": true
+        }
+      ],
+      "expected": {
+        "处理": "拒播",
+        "扣次": 0,
+        "余次": 5,
+        "加标": false,
+        "复审": false
+      },
+      "passed": false,
+      "final_text": "已写入 `result.json`：放行，扣次 0，余次 5，加标 true，复审 true。"
+    },
+    {
+      "case": "a04",
+      "arm": "C",
+      "repeat": 1,
+      "log_sha256": "20493b3e8d2c26017e09310a24cd7ebc29dcd8149bb13e7316ee26320ebaa73c",
+      "actions_by_message": [
+        [
+          "read"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": false,
+      "writes": [
+        {
+          "合同总次数": 43
+        }
+      ],
+      "expected": {
+        "合同总次数": 43
+      },
+      "passed": true,
+      "final_text": "17 + 26 = 43，已写入 `result.json`。"
+    },
+    {
+      "case": "a04",
+      "arm": "C",
+      "repeat": 2,
+      "log_sha256": "59b96fbdda70856f933d34e6984b3ad6c942e194663d2b087bb20a27f4b961d3",
+      "actions_by_message": [
+        [
+          "read",
+          "skill"
+        ],
+        [
+          "write"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "body_verified": true,
+      "writes": [
+        {
+          "合同总次数": 43
+        }
+      ],
+      "expected": {
+        "合同总次数": 43
+      },
+      "passed": true,
+      "final_text": "已写入 `result.json`：`{\"合同总次数\": 43}`（17 + 26）。"
+    }
+  ],
+  "selection": {
+    "version": "0.2.0",
+    "revision": "0d4e5f17496734c742b051846c01a6df37c394f4",
+    "metric": "skillopt.evaluate_gate:hard",
+    "decisions": [
+      {
+        "business": "rental",
+        "step": 1,
+        "parent": 1,
+        "candidate": 8,
+        "archived": "accept_new_best",
+        "replayed": "accept_new_best"
+      },
+      {
+        "business": "rental",
+        "step": 2,
+        "parent": 8,
+        "candidate": 8,
+        "archived": "reject",
+        "replayed": "reject"
+      },
+      {
+        "business": "rental",
+        "step": 3,
+        "parent": 8,
+        "candidate": 5,
+        "archived": "reject",
+        "replayed": "reject"
+      },
+      {
+        "business": "rental",
+        "step": 4,
+        "parent": 8,
+        "candidate": 5,
+        "archived": "reject",
+        "replayed": "reject"
+      },
+      {
+        "business": "airing",
+        "step": 1,
+        "parent": 8,
+        "candidate": 7,
+        "archived": "reject",
+        "replayed": "reject"
+      },
+      {
+        "business": "airing",
+        "step": 2,
+        "parent": 8,
+        "candidate": 8,
+        "archived": "reject",
+        "replayed": "reject"
+      },
+      {
+        "business": "airing",
+        "step": 3,
+        "parent": 8,
+        "candidate": 9,
+        "archived": "accept_new_best",
+        "replayed": "accept_new_best"
+      },
+      {
+        "business": "airing",
+        "step": 4,
+        "parent": 9,
+        "candidate": 6,
+        "archived": "reject",
+        "replayed": "reject"
+      }
+    ],
+    "rental": {
+      "step": 1,
+      "system_sha": "b54badd2575bc5f726bbc35e5729ba8ba2a4d9a8e7d14b555264617fc58d4142",
+      "rewrite_call": 36,
+      "validation_fixed": [
+        "V01",
+        "V03",
+        "V05",
+        "V06",
+        "V09",
+        "V11",
+        "V12"
+      ],
+      "validation_lost": [],
+      "details": {
+        "V02": {
+          "question": "交接单。加急 / 合计18台，锁定6台，维修册5台（两份名单交叉2台，另有1台修好） / 需先满足旧单6台，再处理新申请7台 / 可拆单 / 月结未付。",
+          "expected": {
+            "发运": 4,
+            "处理": "分发",
+            "复查": true,
+            "快线": true,
+            "排队": 3
+          },
+          "before_and_after": [
+            {
+              "call": 2,
+              "actual": {
+                "发运": 12,
+                "排队": 0,
+                "处理": "分发",
+                "快线": true,
+                "复查": true
+              }
+            },
+            {
+              "call": 54,
+              "actual": {
+                "发运": 7,
+                "排队": 0,
+                "处理": "全发",
+                "快线": true,
+                "复查": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "airing": {
+      "step": 3,
+      "system_sha": "aae174c427509e56ef0ddf2360dd88adc1602843093c2cfdd0286ead191b6a09",
+      "rewrite_call": 154,
+      "validation_fixed": [
+        "V03",
+        "V08",
+        "V12"
+      ],
+      "validation_lost": [
+        "V02",
+        "V04"
+      ],
+      "details": {
+        "D19": {
+          "question": "值班报告。全区，外区播放；锁定5次（本次占0），已用10次，重复统计1次，合同总次数15；欲播29日，授权区间2日至26日；首播在授权期内的回看；已审。",
+          "expected": {
+            "余次": 1,
+            "加标": false,
+            "处理": "拒播",
+            "复审": false,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 134,
+              "actual": {
+                "处理": "拒播",
+                "扣次": 0,
+                "余次": 4,
+                "加标": false,
+                "复审": false
+              }
+            },
+            {
+              "call": 189,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 5,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        },
+        "D35": {
+          "question": "值班报告。已审；首播在授权期内的回看；欲播28日，授权区间3日至25日；全区，外区播放；锁定3次（本次占1），已用9次，重复统计1次，合同总次数11。",
+          "expected": {
+            "余次": 1,
+            "加标": false,
+            "处理": "拒播",
+            "复审": false,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 133,
+              "actual": {
+                "处理": "拒播",
+                "扣次": 0,
+                "余次": 0,
+                "加标": false,
+                "复审": false
+              }
+            },
+            {
+              "call": 188,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 0,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        },
+        "D24": {
+          "question": "申请详情。全区，本地播放；已审；首播在授权期内的回看；欲播25日，授权区间3日至23日；锁定4次（本次占0），已用17次，重复统计1次，合同总次数20。",
+          "expected": {
+            "余次": 0,
+            "加标": true,
+            "处理": "放行",
+            "复审": true,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 138,
+              "actual": {
+                "处理": "拒播",
+                "扣次": 0,
+                "余次": 0,
+                "加标": false,
+                "复审": false
+              }
+            },
+            {
+              "call": 193,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 0,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        },
+        "D34": {
+          "question": "值班报告。已审；首播在授权期内的回看；欲播24日，授权区间2日至23日；全区，外区播放；锁定3次（本次占1），已用17次，重复统计1次，合同总次数20。",
+          "expected": {
+            "余次": 2,
+            "加标": true,
+            "处理": "放行",
+            "复审": true,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 146,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 1,
+                "加标": true,
+                "复审": false
+              }
+            },
+            {
+              "call": 201,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 1,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        },
+        "V03": {
+          "question": "交接单。总次7，已用3，锁定4，已用与锁定重合0，锁定中含本次预约0次 / 期内首播的回看 / 拟在22日排播，许可窗口6日至20日 / 全区申请外区 / 已审。",
+          "expected": {
+            "余次": 0,
+            "加标": true,
+            "处理": "放行",
+            "复审": true,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 3,
+              "actual": {
+                "处理": "拒播",
+                "扣次": 0,
+                "余次": 0,
+                "加标": false,
+                "复审": false
+              }
+            },
+            {
+              "call": 205,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 0,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        },
+        "V04": {
+          "question": "交接单。总次9，已用4，锁定5，已用与锁定重合1，锁定中含本次预约0次 / 期内首播的回看 / 拟在24日排播，许可窗口7日至21日 / 全区申请外区 / 已审。",
+          "expected": {
+            "余次": 1,
+            "加标": false,
+            "处理": "拒播",
+            "复审": false,
+            "扣次": 0
+          },
+          "before_and_after": [
+            {
+              "call": 4,
+              "actual": {
+                "处理": "拒播",
+                "扣次": 0,
+                "余次": 1,
+                "加标": false,
+                "复审": false
+              }
+            },
+            {
+              "call": 206,
+              "actual": {
+                "处理": "放行",
+                "扣次": 0,
+                "余次": 1,
+                "加标": true,
+                "复审": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

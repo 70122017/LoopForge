@@ -1,0 +1,5396 @@
+{
+  "total": {
+    "requests": 3263,
+    "micro": 7156952,
+    "tokens": 2786293,
+    "cached": 754816,
+    "retries": 0,
+    "target": 3016,
+    "optimizer": 247
+  },
+  "elapsed_seconds": 474.76,
+  "businesses": {
+    "rental": {
+      "test_usage": {
+        "logical": 128,
+        "requests": 128,
+        "micro": 160432,
+        "cap_micro": 160432,
+        "target": 128,
+        "optimizer": 0,
+        "retries": 0,
+        "tokens": 71090,
+        "cached": 36992,
+        "call_ms": 71385
+      },
+      "arms": {
+        "A": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 144,
+            "requests": 116,
+            "micro": 249842,
+            "cap_micro": 274398,
+            "target": 112,
+            "optimizer": 4,
+            "retries": 0,
+            "tokens": 106765,
+            "cached": 50048,
+            "call_ms": 89262
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "accept_new_best",
+              "parent": null,
+              "candidate": {
+                "D": 5,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [
+                    "D07",
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D02": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 3,
+                  "net": 2,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V05",
+                    "V06",
+                    "V07",
+                    "V09"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查",
+                      "快线"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 1,
+                  "net": 4,
+                  "field_correct": 40,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [
+                    "D07",
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D02": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 3,
+                  "net": 2,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V05",
+                    "V06",
+                    "V07",
+                    "V09"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查",
+                      "快线"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 1,
+                  "net": 4,
+                  "field_correct": 40,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 5
+              }
+            },
+            {
+              "step": 2,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 5,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 12,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 5,
+                  "net": 0,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 5,
+                  "net": 0,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [
+                    "D07",
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D02": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 3,
+                  "net": 2,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V05",
+                    "V06",
+                    "V07",
+                    "V09"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 1,
+                  "net": 4,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 5
+              }
+            },
+            {
+              "step": 3,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 8,
+                "V": 4
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": [
+                    "D03/复查"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 12,
+                  "relapsed": [
+                    "V06/发运",
+                    "V06/排队"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D01",
+                    "D13",
+                    "D15"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D03": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 51,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D03/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 4,
+                  "fixed": [],
+                  "regressed": [
+                    "V06"
+                  ],
+                  "lost": {
+                    "V06": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 38,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V06/发运",
+                    "V06/处理",
+                    "V06/排队"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D07",
+                    "D09",
+                    "D13",
+                    "D15",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D14": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 3,
+                  "net": 5,
+                  "field_correct": 51,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 4,
+                  "fixed": [
+                    "V05",
+                    "V07",
+                    "V09"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V06": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 1,
+                  "net": 3,
+                  "field_correct": 38,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V06/处理"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 5
+              }
+            },
+            {
+              "step": 4,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 10,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 12,
+                  "relapsed": [
+                    "V06/发运",
+                    "V06/排队"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 10,
+                  "fixed": [
+                    "D01",
+                    "D03",
+                    "D13",
+                    "D14",
+                    "D15"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D12": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 5,
+                  "net": 5,
+                  "field_correct": 57,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D12/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V03"
+                  ],
+                  "regressed": [
+                    "V06"
+                  ],
+                  "lost": {
+                    "V06": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 5,
+                  "net": 0,
+                  "field_correct": 42,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V06/发运",
+                    "V06/处理",
+                    "V06/排队"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 10,
+                  "fixed": [
+                    "D03",
+                    "D07",
+                    "D09",
+                    "D13",
+                    "D14",
+                    "D15",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D06": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "复查",
+                      "快线"
+                    ]
+                  },
+                  "fields": 5,
+                  "before": 3,
+                  "net": 7,
+                  "field_correct": 57,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D12/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V07",
+                    "V09"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理"
+                    ],
+                    "V06": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 1,
+                  "net": 4,
+                  "field_correct": 42,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V06/处理"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 5
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 12,
+            "fixed": [
+              "T03",
+              "T04",
+              "T07",
+              "T11",
+              "T13",
+              "T18",
+              "T27"
+            ],
+            "regressed": [
+              "T05",
+              "T23"
+            ],
+            "lost": {
+              "T05": [
+                "复查"
+              ],
+              "T10": [
+                "处理",
+                "复查",
+                "快线"
+              ],
+              "T14": [
+                "排队"
+              ],
+              "T16": [
+                "处理"
+              ],
+              "T19": [
+                "发运",
+                "快线"
+              ],
+              "T20": [
+                "发运",
+                "快线",
+                "排队"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "快线",
+                "排队"
+              ]
+            },
+            "fields": 15,
+            "before": 7,
+            "net": 5,
+            "field_correct": 102,
+            "pass": false
+          },
+          "first": {
+            "correct": 12,
+            "fixed": [
+              "T03",
+              "T04",
+              "T07",
+              "T11",
+              "T13",
+              "T18",
+              "T27"
+            ],
+            "regressed": [
+              "T05",
+              "T23"
+            ],
+            "lost": {
+              "T05": [
+                "复查"
+              ],
+              "T10": [
+                "处理",
+                "复查",
+                "快线"
+              ],
+              "T14": [
+                "排队"
+              ],
+              "T16": [
+                "处理"
+              ],
+              "T19": [
+                "发运",
+                "快线"
+              ],
+              "T20": [
+                "发运",
+                "快线",
+                "排队"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "快线",
+                "排队"
+              ]
+            },
+            "fields": 15,
+            "before": 7,
+            "net": 5,
+            "field_correct": 102,
+            "pass": false
+          },
+          "later": {
+            "correct": 12,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 12,
+            "net": 0,
+            "field_correct": 102,
+            "pass": false
+          },
+          "distinct": false
+        },
+        "B": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 188,
+            "requests": 188,
+            "micro": 611272,
+            "cap_micro": 611272,
+            "target": 156,
+            "optimizer": 32,
+            "retries": 0,
+            "tokens": 219737,
+            "cached": 83328,
+            "call_ms": 194540
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "accepted",
+              "parent": null,
+              "candidate": {
+                "D": 4,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "排队"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 3,
+                  "net": 1,
+                  "field_correct": 46,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V11",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "处理",
+                      "复查",
+                      "快线",
+                      "排队"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 43,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "排队"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 3,
+                  "net": 1,
+                  "field_correct": 46,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V11",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "处理",
+                      "复查",
+                      "快线",
+                      "排队"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 43,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 4,
+                "V": 7
+              }
+            },
+            {
+              "step": 2,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 7,
+                "V": 6
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": [
+                    "D02/处理",
+                    "D11/复查",
+                    "D13/发运"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 14,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D01",
+                    "D03",
+                    "D15"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D02": [
+                      "处理"
+                    ],
+                    "D11": [
+                      "处理",
+                      "复查"
+                    ],
+                    "D13": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 4,
+                  "net": 3,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/处理",
+                    "D11/处理",
+                    "D11/复查",
+                    "D13/发运",
+                    "D13/处理",
+                    "D13/排队"
+                  ]
+                },
+                "V": {
+                  "correct": 6,
+                  "fixed": [],
+                  "regressed": [
+                    "V12"
+                  ],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 7,
+                  "net": -1,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D03",
+                    "D09",
+                    "D15",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "排队"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "处理",
+                      "复查",
+                      "排队"
+                    ],
+                    "D14": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 3,
+                  "net": 4,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D11/处理",
+                    "D13/处理",
+                    "D13/排队"
+                  ]
+                },
+                "V": {
+                  "correct": 6,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V11"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 5,
+                  "before": 1,
+                  "net": 5,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 4,
+                "V": 7
+              }
+            },
+            {
+              "step": 3,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 8,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 14,
+                  "relapsed": [
+                    "V11/发运",
+                    "V11/处理",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D07",
+                    "D11",
+                    "D12"
+                  ],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 4,
+                  "net": 4,
+                  "field_correct": 59,
+                  "pass": true,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V08"
+                  ],
+                  "regressed": [
+                    "V11"
+                  ],
+                  "lost": {
+                    "V11": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 7,
+                  "net": 0,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V11/发运",
+                    "V11/处理",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D07",
+                    "D09",
+                    "D11",
+                    "D12",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复查"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 5,
+                  "before": 3,
+                  "net": 5,
+                  "field_correct": 59,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V08",
+                    "V09",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V10": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 4,
+                "V": 7
+              }
+            },
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 8,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 8,
+                  "relapsed": [
+                    "D11/复查"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 14,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D07",
+                    "D14",
+                    "D15"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D01": [
+                      "发运",
+                      "处理",
+                      "快线",
+                      "排队"
+                    ],
+                    "D11": [
+                      "处理",
+                      "复查"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 4,
+                  "net": 4,
+                  "field_correct": 53,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/发运",
+                    "D01/处理",
+                    "D01/快线",
+                    "D01/排队",
+                    "D11/处理",
+                    "D11/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 7,
+                  "net": 0,
+                  "field_correct": 47,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D07",
+                    "D09",
+                    "D14",
+                    "D15",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D01"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "发运",
+                      "处理",
+                      "复查",
+                      "快线",
+                      "排队"
+                    ],
+                    "D06": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 3,
+                  "net": 5,
+                  "field_correct": 53,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/发运",
+                    "D01/处理",
+                    "D01/快线",
+                    "D01/排队",
+                    "D11/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V11",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 47,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 4,
+                "V": 7
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 7,
+            "fixed": [
+              "T03",
+              "T16",
+              "T20",
+              "T32"
+            ],
+            "regressed": [
+              "T02",
+              "T05",
+              "T08",
+              "T23"
+            ],
+            "lost": {
+              "T02": [
+                "排队"
+              ],
+              "T05": [
+                "复查"
+              ],
+              "T08": [
+                "排队"
+              ],
+              "T10": [
+                "处理",
+                "复查",
+                "快线"
+              ],
+              "T11": [
+                "排队"
+              ],
+              "T13": [
+                "复查",
+                "排队"
+              ],
+              "T14": [
+                "排队"
+              ],
+              "T15": [
+                "处理",
+                "快线"
+              ],
+              "T18": [
+                "排队"
+              ],
+              "T19": [
+                "发运",
+                "快线"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "快线",
+                "排队"
+              ],
+              "T29": [
+                "排队"
+              ]
+            },
+            "fields": 20,
+            "before": 7,
+            "net": 0,
+            "field_correct": 87,
+            "pass": false
+          },
+          "first": {
+            "correct": 7,
+            "fixed": [
+              "T03",
+              "T16",
+              "T20",
+              "T32"
+            ],
+            "regressed": [
+              "T02",
+              "T05",
+              "T08",
+              "T23"
+            ],
+            "lost": {
+              "T02": [
+                "排队"
+              ],
+              "T05": [
+                "复查"
+              ],
+              "T08": [
+                "排队"
+              ],
+              "T10": [
+                "处理",
+                "复查",
+                "快线"
+              ],
+              "T11": [
+                "排队"
+              ],
+              "T13": [
+                "复查",
+                "排队"
+              ],
+              "T14": [
+                "排队"
+              ],
+              "T15": [
+                "处理",
+                "快线"
+              ],
+              "T18": [
+                "排队"
+              ],
+              "T19": [
+                "发运",
+                "快线"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "快线",
+                "排队"
+              ],
+              "T29": [
+                "排队"
+              ]
+            },
+            "fields": 20,
+            "before": 7,
+            "net": 0,
+            "field_correct": 87,
+            "pass": false
+          },
+          "later": {
+            "correct": 7,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 7,
+            "net": 0,
+            "field_correct": 87,
+            "pass": false
+          },
+          "distinct": false
+        },
+        "C": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 1272,
+            "requests": 1244,
+            "micro": 3091794,
+            "cap_micro": 3116350,
+            "target": 1152,
+            "optimizer": 92,
+            "retries": 0,
+            "tokens": 1221111,
+            "cached": 320640,
+            "call_ms": 963454
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "accepted",
+              "parent": null,
+              "candidate": {
+                "D": 5,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 3,
+                  "net": 2,
+                  "field_correct": 43,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V01",
+                    "V05",
+                    "V07",
+                    "V09",
+                    "V10",
+                    "V11"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V06": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 5,
+                  "fixed": [
+                    "D09",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D13": [
+                      "复查"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 3,
+                  "net": 2,
+                  "field_correct": 43,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V01",
+                    "V05",
+                    "V07",
+                    "V09",
+                    "V10",
+                    "V11"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V06": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 7
+              }
+            },
+            {
+              "step": 2,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 8,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 11,
+                  "relapsed": [
+                    "V07/发运",
+                    "V07/处理",
+                    "V07/排队",
+                    "V11/发运",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D10",
+                    "D13"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D12": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D12/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V03",
+                    "V06",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V07",
+                    "V10",
+                    "V11"
+                  ],
+                  "lost": {
+                    "V07": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ],
+                    "V11": [
+                      "发运",
+                      "排队"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 7,
+                  "net": 0,
+                  "field_correct": 46,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V07/发运",
+                    "V07/处理",
+                    "V07/排队",
+                    "V10/复查",
+                    "V11/发运",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D03",
+                    "D09",
+                    "D10",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D07": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "复查",
+                      "快线"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 7,
+                  "before": 3,
+                  "net": 5,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D12/复查"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V01",
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 5,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 46,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V10/复查"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 7
+              }
+            },
+            {
+              "step": 3,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 7,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 11,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D13",
+                    "D14"
+                  ],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 5,
+                  "net": 2,
+                  "field_correct": 53,
+                  "pass": true,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V06"
+                  ],
+                  "regressed": [
+                    "V01"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 7,
+                  "net": 0,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/复查"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D09",
+                    "D13",
+                    "D14",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D07": [
+                      "复查"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 3,
+                  "net": 4,
+                  "field_correct": 53,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V05",
+                    "V06",
+                    "V07",
+                    "V09",
+                    "V10",
+                    "V11"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V03": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V12": [
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 1,
+                  "net": 6,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/复查"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 7
+              }
+            },
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": 1,
+              "candidate": {
+                "D": 6,
+                "V": 6
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 11,
+                  "relapsed": [
+                    "V07/发运",
+                    "V07/处理",
+                    "V07/排队",
+                    "V10/发运",
+                    "V11/发运",
+                    "V11/处理",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D13"
+                  ],
+                  "regressed": [],
+                  "lost": {},
+                  "fields": 0,
+                  "before": 5,
+                  "net": 1,
+                  "field_correct": 46,
+                  "pass": true,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 6,
+                  "fixed": [
+                    "V03",
+                    "V06",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V07",
+                    "V10",
+                    "V11"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V07": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ],
+                    "V10": [
+                      "发运",
+                      "处理",
+                      "复查",
+                      "快线",
+                      "排队"
+                    ],
+                    "V11": [
+                      "发运",
+                      "处理",
+                      "排队"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 7,
+                  "net": -1,
+                  "field_correct": 40,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/复查",
+                    "V07/发运",
+                    "V07/处理",
+                    "V07/排队",
+                    "V10/发运",
+                    "V10/处理",
+                    "V10/复查",
+                    "V10/快线",
+                    "V10/排队",
+                    "V11/发运",
+                    "V11/处理",
+                    "V11/排队"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D09",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "D06": [
+                      "复查"
+                    ],
+                    "D07": [
+                      "复查"
+                    ],
+                    "D11": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "发运",
+                      "快线"
+                    ],
+                    "D14": [
+                      "快线"
+                    ],
+                    "D15": [
+                      "快线"
+                    ]
+                  },
+                  "fields": 7,
+                  "before": 3,
+                  "net": 3,
+                  "field_correct": 46,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 6,
+                  "fixed": [
+                    "V03",
+                    "V05",
+                    "V06",
+                    "V09",
+                    "V12"
+                  ],
+                  "regressed": [],
+                  "lost": {
+                    "V01": [
+                      "复查"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复查"
+                    ],
+                    "V08": [
+                      "快线",
+                      "排队"
+                    ],
+                    "V10": [
+                      "处理",
+                      "复查",
+                      "快线",
+                      "排队"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 1,
+                  "net": 5,
+                  "field_correct": 40,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/复查",
+                    "V10/处理",
+                    "V10/复查",
+                    "V10/快线",
+                    "V10/排队"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 5,
+                "V": 7
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 15,
+            "fixed": [
+              "T03",
+              "T04",
+              "T07",
+              "T13",
+              "T14",
+              "T16",
+              "T20",
+              "T21",
+              "T32"
+            ],
+            "regressed": [
+              "T23"
+            ],
+            "lost": {
+              "T10": [
+                "处理",
+                "快线"
+              ],
+              "T11": [
+                "排队"
+              ],
+              "T15": [
+                "处理",
+                "快线"
+              ],
+              "T17": [
+                "发运",
+                "处理",
+                "排队"
+              ],
+              "T18": [
+                "排队"
+              ],
+              "T19": [
+                "排队"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ],
+              "T26": [
+                "快线"
+              ],
+              "T27": [
+                "复查"
+              ],
+              "T29": [
+                "排队"
+              ]
+            },
+            "fields": 18,
+            "before": 7,
+            "net": 8,
+            "field_correct": 107,
+            "pass": false
+          },
+          "first": {
+            "correct": 15,
+            "fixed": [
+              "T03",
+              "T04",
+              "T07",
+              "T13",
+              "T14",
+              "T16",
+              "T20",
+              "T21",
+              "T32"
+            ],
+            "regressed": [
+              "T23"
+            ],
+            "lost": {
+              "T10": [
+                "处理",
+                "快线"
+              ],
+              "T11": [
+                "排队"
+              ],
+              "T15": [
+                "处理",
+                "快线"
+              ],
+              "T17": [
+                "发运",
+                "处理",
+                "排队"
+              ],
+              "T18": [
+                "排队"
+              ],
+              "T19": [
+                "排队"
+              ],
+              "T23": [
+                "发运",
+                "处理",
+                "复查",
+                "快线",
+                "排队"
+              ],
+              "T26": [
+                "快线"
+              ],
+              "T27": [
+                "复查"
+              ],
+              "T29": [
+                "排队"
+              ]
+            },
+            "fields": 18,
+            "before": 7,
+            "net": 8,
+            "field_correct": 107,
+            "pass": false
+          },
+          "later": {
+            "correct": 15,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 15,
+            "net": 0,
+            "field_correct": 107,
+            "pass": false
+          },
+          "distinct": false,
+          "probes": [
+            {
+              "raw": 11,
+              "merged_new": 5,
+              "measured": 16,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "analyst",
+                "merge",
+                "merge",
+                "lr_autonomous",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 12,
+              "merged_new": 6,
+              "measured": 18,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "analyst",
+                "merge",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 12,
+              "merged_new": 4,
+              "measured": 16,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "analyst",
+                "merge",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 8,
+              "merged_new": 5,
+              "measured": 13,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            }
+          ]
+        }
+      },
+      "C_vs_B": {
+        "correct": 15,
+        "fixed": [
+          "T02",
+          "T04",
+          "T05",
+          "T07",
+          "T08",
+          "T13",
+          "T14",
+          "T21"
+        ],
+        "regressed": [],
+        "lost": {
+          "T17": [
+            "发运",
+            "处理",
+            "排队"
+          ],
+          "T19": [
+            "排队"
+          ],
+          "T22": [
+            "处理"
+          ],
+          "T23": [
+            "复查"
+          ],
+          "T26": [
+            "快线"
+          ],
+          "T27": [
+            "复查"
+          ]
+        },
+        "fields": 8,
+        "before": 7,
+        "net": 8,
+        "field_correct": 107,
+        "pass": false
+      },
+      "C_vs_A": {
+        "correct": 15,
+        "fixed": [
+          "T05",
+          "T14",
+          "T16",
+          "T20",
+          "T21",
+          "T32"
+        ],
+        "regressed": [
+          "T11",
+          "T18",
+          "T27"
+        ],
+        "lost": {
+          "T11": [
+            "发运",
+            "处理",
+            "排队"
+          ],
+          "T15": [
+            "处理",
+            "复查",
+            "快线"
+          ],
+          "T17": [
+            "发运",
+            "处理",
+            "排队"
+          ],
+          "T18": [
+            "排队"
+          ],
+          "T19": [
+            "排队"
+          ],
+          "T23": [
+            "复查"
+          ],
+          "T26": [
+            "处理",
+            "复查",
+            "快线"
+          ],
+          "T27": [
+            "复查"
+          ],
+          "T29": [
+            "排队"
+          ]
+        },
+        "fields": 17,
+        "before": 12,
+        "net": 3,
+        "field_correct": 107,
+        "pass": false
+      }
+    },
+    "airing": {
+      "test_usage": {
+        "logical": 96,
+        "requests": 96,
+        "micro": 96720,
+        "cap_micro": 96720,
+        "target": 96,
+        "optimizer": 0,
+        "retries": 0,
+        "tokens": 41160,
+        "cached": 16384,
+        "call_ms": 57278
+      },
+      "arms": {
+        "A": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 144,
+            "requests": 116,
+            "micro": 155532,
+            "cap_micro": 181718,
+            "target": 112,
+            "optimizer": 4,
+            "retries": 0,
+            "tokens": 63825,
+            "cached": 15360,
+            "call_ms": 83373
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "accept_new_best",
+              "parent": null,
+              "candidate": {
+                "D": 6,
+                "V": 9
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D01",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06"
+                  ],
+                  "lost": {
+                    "D04": [
+                      "复审"
+                    ],
+                    "D05": [
+                      "余次"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 5,
+                  "net": 1,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 9,
+                  "fixed": [
+                    "V10",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 8,
+                  "net": 1,
+                  "field_correct": 53,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D01",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06"
+                  ],
+                  "lost": {
+                    "D04": [
+                      "复审"
+                    ],
+                    "D05": [
+                      "余次"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 5,
+                  "net": 1,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 9,
+                  "fixed": [
+                    "V10",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 8,
+                  "net": 1,
+                  "field_correct": 53,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 6,
+                "V": 9
+              }
+            },
+            {
+              "step": 2,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 9,
+                "V": 8
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": [
+                    "D01/余次",
+                    "D01/复审",
+                    "D03/复审"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 3,
+                  "relapsed": [
+                    "V10/余次"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 9,
+                  "fixed": [
+                    "D04",
+                    "D05",
+                    "D06",
+                    "D07",
+                    "D12",
+                    "D13"
+                  ],
+                  "regressed": [
+                    "D01",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理",
+                      "复审"
+                    ],
+                    "D10": [
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 6,
+                  "net": 3,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/余次",
+                    "D01/复审",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/处理",
+                    "D03/复审",
+                    "D10/处理",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/加标",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 8,
+                  "fixed": [
+                    "V08"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V10"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "余次",
+                      "复审"
+                    ],
+                    "V10": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 9,
+                  "net": -1,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/余次",
+                    "V01/复审",
+                    "V10/余次",
+                    "V10/处理"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 9,
+                  "fixed": [
+                    "D04",
+                    "D05",
+                    "D07",
+                    "D08",
+                    "D12",
+                    "D13"
+                  ],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D10": [
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 9,
+                  "before": 5,
+                  "net": 4,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/处理",
+                    "D10/处理",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/加标",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 8,
+                  "fixed": [
+                    "V08",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "余次",
+                      "复审"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V10": [
+                      "处理"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 8,
+                  "net": 0,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/余次",
+                    "V01/复审",
+                    "V10/处理"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 6,
+                "V": 9
+              }
+            },
+            {
+              "step": 3,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 4,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": [
+                    "D03/复审",
+                    "D05/处理"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 3,
+                  "relapsed": [
+                    "V10/余次",
+                    "V12/余次",
+                    "V12/复审"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "余次"
+                    ],
+                    "D03": [
+                      "复审"
+                    ],
+                    "D05": [
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 6,
+                  "net": -2,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/余次",
+                    "D03/复审",
+                    "D05/处理",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [],
+                  "regressed": [
+                    "V10",
+                    "V12"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "余次"
+                    ],
+                    "V10": [
+                      "余次"
+                    ],
+                    "V12": [
+                      "余次",
+                      "复审"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 9,
+                  "net": -2,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V02/余次",
+                    "V10/余次",
+                    "V12/余次",
+                    "V12/复审"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D01",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "余次"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/余次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [],
+                  "regressed": [
+                    "V02"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "余次",
+                      "处理",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 8,
+                  "net": -1,
+                  "field_correct": 50,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V02/余次"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 6,
+                "V": 9
+              }
+            },
+            {
+              "step": 4,
+              "decision": "reject",
+              "parent": 1,
+              "candidate": {
+                "D": 6,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 5,
+                  "relapsed": [
+                    "D03/复审",
+                    "D08/余次"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 3,
+                  "relapsed": [
+                    "V10/余次",
+                    "V12/余次",
+                    "V12/复审"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D05",
+                    "D06"
+                  ],
+                  "regressed": [
+                    "D08",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D08": [
+                      "余次"
+                    ],
+                    "D13": [
+                      "余次"
+                    ],
+                    "D15": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 8,
+                  "before": 6,
+                  "net": 0,
+                  "field_correct": 59,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/余次",
+                    "D03/复审",
+                    "D08/余次",
+                    "D13/余次",
+                    "D15/余次"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [
+                    "V09",
+                    "V10",
+                    "V11",
+                    "V12"
+                  ],
+                  "lost": {
+                    "V03": [
+                      "余次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ],
+                    "V10": [
+                      "余次"
+                    ],
+                    "V11": [
+                      "余次"
+                    ],
+                    "V12": [
+                      "余次",
+                      "复审"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 9,
+                  "net": -4,
+                  "field_correct": 47,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V03/余次",
+                    "V09/余次",
+                    "V10/余次",
+                    "V11/余次",
+                    "V12/余次",
+                    "V12/复审"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 6,
+                  "fixed": [
+                    "D01",
+                    "D05"
+                  ],
+                  "regressed": [
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "余次"
+                    ],
+                    "D13": [
+                      "余次"
+                    ],
+                    "D15": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 5,
+                  "net": 1,
+                  "field_correct": 59,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/余次",
+                    "D13/余次",
+                    "D15/余次"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [
+                    "V02",
+                    "V09",
+                    "V11"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V03": [
+                      "余次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ],
+                    "V11": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 47,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V03/余次",
+                    "V09/余次",
+                    "V11/余次"
+                  ]
+                }
+              },
+              "retained": 1,
+              "scores": {
+                "D": 6,
+                "V": 9
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 13,
+            "fixed": [
+              "T14"
+            ],
+            "regressed": [
+              "T03"
+            ],
+            "lost": {
+              "T03": [
+                "处理"
+              ],
+              "T10": [
+                "扣次"
+              ]
+            },
+            "fields": 2,
+            "before": 13,
+            "net": 0,
+            "field_correct": 128,
+            "pass": false
+          },
+          "first": {
+            "correct": 13,
+            "fixed": [
+              "T14"
+            ],
+            "regressed": [
+              "T03"
+            ],
+            "lost": {
+              "T03": [
+                "处理"
+              ],
+              "T10": [
+                "扣次"
+              ]
+            },
+            "fields": 2,
+            "before": 13,
+            "net": 0,
+            "field_correct": 128,
+            "pass": false
+          },
+          "later": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 13,
+            "net": 0,
+            "field_correct": 128,
+            "pass": false
+          },
+          "distinct": false
+        },
+        "B": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 201,
+            "requests": 201,
+            "micro": 532174,
+            "cap_micro": 532174,
+            "target": 172,
+            "optimizer": 29,
+            "retries": 0,
+            "tokens": 190322,
+            "cached": 58112,
+            "call_ms": 189615
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 4,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D05",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D12": [
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 11,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 55,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/处理",
+                    "D14/复审",
+                    "D14/扣次",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V10"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V05",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V08": [
+                      "扣次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V08/扣次",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D05",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D12": [
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 11,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 55,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/处理",
+                    "D14/复审",
+                    "D14/扣次",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V10"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V05",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V08": [
+                      "扣次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 45,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V08/扣次",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            },
+            {
+              "step": 2,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 4,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D05",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 11,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 57,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D12/加标",
+                    "D12/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V06"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 42,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V12/加标",
+                    "V12/处理",
+                    "V12/扣次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 4,
+                  "fixed": [
+                    "D05",
+                    "D08"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 11,
+                  "before": 5,
+                  "net": -1,
+                  "field_correct": 57,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D12/加标",
+                    "D12/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V06"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 42,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V12/加标",
+                    "V12/处理",
+                    "V12/扣次"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            },
+            {
+              "step": 3,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 3,
+                "V": 3
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 3,
+                  "fixed": [
+                    "D05"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D08": [
+                      "扣次"
+                    ],
+                    "D12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 5,
+                  "net": -2,
+                  "field_correct": 56,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D08/扣次",
+                    "D12/加标",
+                    "D12/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 3,
+                  "fixed": [],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V05",
+                    "V06",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ],
+                    "V12": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 13,
+                  "before": 8,
+                  "net": -5,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V09/余次",
+                    "V12/加标",
+                    "V12/处理"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 3,
+                  "fixed": [
+                    "D05"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "D08": [
+                      "扣次"
+                    ],
+                    "D12": [
+                      "加标",
+                      "处理",
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 5,
+                  "net": -2,
+                  "field_correct": 56,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D03/处理",
+                    "D06/加标",
+                    "D06/处理",
+                    "D08/扣次",
+                    "D12/加标",
+                    "D12/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 3,
+                  "fixed": [],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V05",
+                    "V06",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "加标",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ],
+                    "V12": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 13,
+                  "before": 8,
+                  "net": -5,
+                  "field_correct": 41,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/加标",
+                    "V01/处理",
+                    "V01/复审",
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V09/余次",
+                    "V12/加标",
+                    "V12/处理"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            },
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 7,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D05",
+                    "D08",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 5,
+                  "net": 2,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 8,
+                  "net": -1,
+                  "field_correct": 51,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D05",
+                    "D08",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "扣次"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D12": [
+                      "扣次"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "余次",
+                      "处理"
+                    ]
+                  },
+                  "fields": 10,
+                  "before": 5,
+                  "net": 2,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/扣次",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D03/处理",
+                    "D12/扣次",
+                    "D14/余次",
+                    "D14/复审",
+                    "D15/余次",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "扣次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 4,
+                  "before": 8,
+                  "net": -1,
+                  "field_correct": 51,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/扣次",
+                    "V02/处理",
+                    "V02/复审",
+                    "V02/扣次"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 13,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 13,
+            "net": 0,
+            "field_correct": 125,
+            "pass": false
+          }
+        },
+        "C": {
+          "stop": "max_rounds_reached",
+          "usage": {
+            "logical": 1202,
+            "requests": 1174,
+            "micro": 2259186,
+            "cap_micro": 2285372,
+            "target": 1088,
+            "optimizer": 86,
+            "retries": 0,
+            "tokens": 872283,
+            "cached": 173952,
+            "call_ms": 874460
+          },
+          "training": [
+            {
+              "step": 1,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 8,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D07",
+                    "D08",
+                    "D10",
+                    "D12"
+                  ],
+                  "regressed": [
+                    "D06"
+                  ],
+                  "lost": {
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D06/加标",
+                    "D06/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02",
+                    "V05",
+                    "V06",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 7,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D07",
+                    "D08",
+                    "D10",
+                    "D12"
+                  ],
+                  "regressed": [
+                    "D06"
+                  ],
+                  "lost": {
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标",
+                      "处理"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D06/加标",
+                    "D06/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02",
+                    "V05",
+                    "V06",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V06": [
+                      "加标",
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 7,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 48,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V06/加标",
+                    "V06/处理",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            },
+            {
+              "step": 2,
+              "decision": "insufficient_gain",
+              "parent": null,
+              "candidate": {
+                "D": 8,
+                "V": 7
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D05",
+                    "D07",
+                    "D10",
+                    "D12",
+                    "D13"
+                  ],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "处理",
+                      "扣次"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D08": [
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D15": [
+                      "处理"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/处理",
+                    "D01/扣次",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D08/处理",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V10"
+                  ],
+                  "regressed": [
+                    "V02",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 8,
+                  "net": -1,
+                  "field_correct": 52,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V08/处理",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 8,
+                  "fixed": [
+                    "D05",
+                    "D07",
+                    "D10",
+                    "D12",
+                    "D13"
+                  ],
+                  "regressed": [
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "处理",
+                      "扣次"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D08": [
+                      "处理"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D15": [
+                      "处理"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 5,
+                  "net": 3,
+                  "field_correct": 61,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/处理",
+                    "D01/扣次",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D08/处理",
+                    "D15/处理"
+                  ]
+                },
+                "V": {
+                  "correct": 7,
+                  "fixed": [
+                    "V10"
+                  ],
+                  "regressed": [
+                    "V02",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理"
+                    ],
+                    "V08": [
+                      "处理"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 3,
+                  "before": 8,
+                  "net": -1,
+                  "field_correct": 52,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V08/处理",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "retained": null,
+              "scores": {
+                "D": 5,
+                "V": 8
+              }
+            },
+            {
+              "step": 3,
+              "decision": "accepted",
+              "parent": null,
+              "candidate": {
+                "D": 9,
+                "V": 9
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                },
+                "V": {
+                  "observed_repairs": 0,
+                  "relapsed": []
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 9,
+                  "fixed": [
+                    "D05",
+                    "D07",
+                    "D08",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D14"
+                  ],
+                  "lost": {
+                    "D03": [
+                      "处理"
+                    ],
+                    "D04": [
+                      "复审"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 5,
+                  "net": 4,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 9,
+                  "fixed": [
+                    "V10",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 8,
+                  "net": 1,
+                  "field_correct": 55,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 9,
+                  "fixed": [
+                    "D05",
+                    "D07",
+                    "D08",
+                    "D13",
+                    "D16"
+                  ],
+                  "regressed": [
+                    "D14"
+                  ],
+                  "lost": {
+                    "D03": [
+                      "处理"
+                    ],
+                    "D04": [
+                      "复审"
+                    ],
+                    "D14": [
+                      "余次",
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 5,
+                  "net": 4,
+                  "field_correct": 64,
+                  "pass": false,
+                  "recovered_by_final": []
+                },
+                "V": {
+                  "correct": 9,
+                  "fixed": [
+                    "V10",
+                    "V12"
+                  ],
+                  "regressed": [
+                    "V02"
+                  ],
+                  "lost": {
+                    "V02": [
+                      "处理"
+                    ]
+                  },
+                  "fields": 1,
+                  "before": 8,
+                  "net": 1,
+                  "field_correct": 55,
+                  "pass": false,
+                  "recovered_by_final": []
+                }
+              },
+              "retained": 3,
+              "scores": {
+                "D": 9,
+                "V": 9
+              }
+            },
+            {
+              "step": 4,
+              "decision": "insufficient_gain",
+              "parent": 3,
+              "candidate": {
+                "D": 7,
+                "V": 5
+              },
+              "lost_parent_repairs": {
+                "D": {
+                  "observed_repairs": 10,
+                  "relapsed": [
+                    "D01/复审",
+                    "D16/余次"
+                  ]
+                },
+                "V": {
+                  "observed_repairs": 3,
+                  "relapsed": [
+                    "V12/余次"
+                  ]
+                }
+              },
+              "vs_parent": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D10",
+                    "D12"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D11",
+                    "D15",
+                    "D16"
+                  ],
+                  "lost": {
+                    "D01": [
+                      "复审"
+                    ],
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D06": [
+                      "加标"
+                    ],
+                    "D11": [
+                      "加标",
+                      "处理",
+                      "复审"
+                    ],
+                    "D15": [
+                      "加标",
+                      "处理",
+                      "复审"
+                    ],
+                    "D16": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 12,
+                  "before": 9,
+                  "net": -2,
+                  "field_correct": 60,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D01/复审",
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D06/加标",
+                    "D11/加标",
+                    "D11/处理",
+                    "D11/复审",
+                    "D15/加标",
+                    "D15/处理",
+                    "D15/复审",
+                    "D16/余次"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [],
+                  "regressed": [
+                    "V01",
+                    "V05",
+                    "V09",
+                    "V12"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "余次"
+                    ],
+                    "V02": [
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ],
+                    "V12": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 9,
+                  "net": -4,
+                  "field_correct": 49,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/余次",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V09/余次",
+                    "V12/余次"
+                  ]
+                }
+              },
+              "vs_original": {
+                "D": {
+                  "correct": 7,
+                  "fixed": [
+                    "D05",
+                    "D07",
+                    "D08",
+                    "D10",
+                    "D12",
+                    "D13"
+                  ],
+                  "regressed": [
+                    "D06",
+                    "D11",
+                    "D14",
+                    "D15"
+                  ],
+                  "lost": {
+                    "D02": [
+                      "加标",
+                      "复审",
+                      "扣次"
+                    ],
+                    "D03": [
+                      "处理"
+                    ],
+                    "D06": [
+                      "加标"
+                    ],
+                    "D11": [
+                      "加标",
+                      "处理",
+                      "复审"
+                    ],
+                    "D14": [
+                      "余次",
+                      "复审"
+                    ],
+                    "D15": [
+                      "加标",
+                      "处理",
+                      "复审"
+                    ]
+                  },
+                  "fields": 13,
+                  "before": 5,
+                  "net": 2,
+                  "field_correct": 60,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "D02/加标",
+                    "D02/复审",
+                    "D02/扣次",
+                    "D06/加标",
+                    "D11/加标",
+                    "D11/处理",
+                    "D11/复审",
+                    "D15/加标",
+                    "D15/处理",
+                    "D15/复审"
+                  ]
+                },
+                "V": {
+                  "correct": 5,
+                  "fixed": [
+                    "V10"
+                  ],
+                  "regressed": [
+                    "V01",
+                    "V02",
+                    "V05",
+                    "V09"
+                  ],
+                  "lost": {
+                    "V01": [
+                      "余次"
+                    ],
+                    "V02": [
+                      "处理",
+                      "复审",
+                      "扣次"
+                    ],
+                    "V05": [
+                      "余次"
+                    ],
+                    "V09": [
+                      "余次"
+                    ]
+                  },
+                  "fields": 6,
+                  "before": 8,
+                  "net": -3,
+                  "field_correct": 49,
+                  "pass": false,
+                  "recovered_by_final": [
+                    "V01/余次",
+                    "V02/复审",
+                    "V02/扣次",
+                    "V05/余次",
+                    "V09/余次"
+                  ]
+                }
+              },
+              "retained": 3,
+              "scores": {
+                "D": 9,
+                "V": 9
+              }
+            }
+          ],
+          "recurrence": {
+            "D": {
+              "observed_repairs": 0,
+              "relapsed": []
+            },
+            "V": {
+              "observed_repairs": 0,
+              "relapsed": []
+            }
+          },
+          "final": {
+            "correct": 14,
+            "fixed": [
+              "T14",
+              "T20",
+              "T28"
+            ],
+            "regressed": [
+              "T18",
+              "T32"
+            ],
+            "lost": {
+              "T09": [
+                "处理"
+              ],
+              "T17": [
+                "处理"
+              ],
+              "T18": [
+                "余次",
+                "处理",
+                "复审",
+                "扣次"
+              ],
+              "T22": [
+                "加标",
+                "复审",
+                "扣次"
+              ],
+              "T32": [
+                "余次",
+                "处理",
+                "扣次"
+              ]
+            },
+            "fields": 12,
+            "before": 13,
+            "net": 1,
+            "field_correct": 119,
+            "pass": false
+          },
+          "first": {
+            "correct": 14,
+            "fixed": [
+              "T14",
+              "T20",
+              "T28"
+            ],
+            "regressed": [
+              "T18",
+              "T32"
+            ],
+            "lost": {
+              "T09": [
+                "处理"
+              ],
+              "T17": [
+                "处理"
+              ],
+              "T18": [
+                "余次",
+                "处理",
+                "复审",
+                "扣次"
+              ],
+              "T22": [
+                "加标",
+                "复审",
+                "扣次"
+              ],
+              "T32": [
+                "余次",
+                "处理",
+                "扣次"
+              ]
+            },
+            "fields": 12,
+            "before": 13,
+            "net": 1,
+            "field_correct": 119,
+            "pass": false
+          },
+          "later": {
+            "correct": 14,
+            "fixed": [],
+            "regressed": [],
+            "lost": {},
+            "fields": 0,
+            "before": 14,
+            "net": 0,
+            "field_correct": 119,
+            "pass": false
+          },
+          "distinct": false,
+          "probes": [
+            {
+              "raw": 12,
+              "merged_new": 7,
+              "measured": 19,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "analyst",
+                "merge",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 8,
+              "merged_new": 4,
+              "measured": 12,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 8,
+              "merged_new": 4,
+              "measured": 12,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            },
+            {
+              "raw": 12,
+              "merged_new": 4,
+              "measured": 16,
+              "completed": true,
+              "stages": [
+                "analyst",
+                "analyst",
+                "analyst",
+                "merge",
+                "lr_autonomous",
+                "ranking",
+                "rewrite"
+              ]
+            }
+          ]
+        }
+      },
+      "C_vs_B": {
+        "correct": 14,
+        "fixed": [
+          "T14",
+          "T20",
+          "T28"
+        ],
+        "regressed": [
+          "T18",
+          "T32"
+        ],
+        "lost": {
+          "T09": [
+            "处理"
+          ],
+          "T17": [
+            "处理"
+          ],
+          "T18": [
+            "余次",
+            "处理",
+            "复审",
+            "扣次"
+          ],
+          "T22": [
+            "加标",
+            "复审",
+            "扣次"
+          ],
+          "T32": [
+            "余次",
+            "处理",
+            "扣次"
+          ]
+        },
+        "fields": 12,
+        "before": 13,
+        "net": 1,
+        "field_correct": 119,
+        "pass": false
+      },
+      "C_vs_A": {
+        "correct": 14,
+        "fixed": [
+          "T03",
+          "T20",
+          "T28"
+        ],
+        "regressed": [
+          "T18",
+          "T32"
+        ],
+        "lost": {
+          "T09": [
+            "处理"
+          ],
+          "T10": [
+            "余次",
+            "加标",
+            "处理"
+          ],
+          "T17": [
+            "处理"
+          ],
+          "T18": [
+            "余次",
+            "处理",
+            "复审",
+            "扣次"
+          ],
+          "T22": [
+            "加标",
+            "复审",
+            "扣次"
+          ],
+          "T23": [
+            "处理"
+          ],
+          "T32": [
+            "余次",
+            "处理",
+            "扣次"
+          ]
+        },
+        "fields": 16,
+        "before": 13,
+        "net": 1,
+        "field_correct": 119,
+        "pass": false
+      }
+    }
+  }
+}

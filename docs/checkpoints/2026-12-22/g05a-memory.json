@@ -1,0 +1,2463 @@
+{
+  "protocol": {
+    "calls": 138,
+    "caps": {
+      "D": 78,
+      "V": 60
+    },
+    "design": "Fixed archived C1. Stop a branch on perfect D. Rotate the deduplicated frozen texts on 12 fresh probes once. Never select with probe results.",
+    "editor": {
+      "max_tokens": 2048,
+      "model": "deepseek-flash",
+      "response_format": {
+        "type": "json_object"
+      },
+      "temperature": 0.5,
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "first_edit": "c32d2f9d0858158dcb26c9e711a2c6520cbd2aa442d91d5c02ca57d1ea84af1b",
+    "keys": "7227b5a42c9213082b91cee1a9b347243db3fea89a50a76a253600532f229684",
+    "labels": [
+      "P0",
+      "E1",
+      "R3",
+      "E3",
+      "M3"
+    ],
+    "micro_cny": 1000000,
+    "model": "deepseek-flash",
+    "name": "g05a-memory-v1",
+    "probes": "4a1fc69d7c24005e06e5158d4409c5412ce524b3a7f5c36d5d81bec2877da3db",
+    "seed_versions": [
+      "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+      "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07"
+    ],
+    "slots": [
+      "R2",
+      "E2",
+      "M2",
+      "R3",
+      "E3",
+      "M3"
+    ],
+    "source_seal": "d8980d60989bf5aee3ac45a873668a87c7f113ef985e04e86b09f783c0b0834b",
+    "sources": {
+      "g05_live.py": "3f5c47c50090272e2ba9d9e58077c2feea631fc72601dde94ef99f66d3ac7a24",
+      "g05_memory.py": "604145fffd174174baedb759805c368833d7f4f96a3e023d96be72d002de0114",
+      "instruction_evolution.py": "951457ce3bb3fbb6593f1814910c5c8f57d408fb50f32b1124dcafd90ca3df54",
+      "instruction_memory.py": "d0eadfe1ee404d54bc7f1b1afdedac17cc6f586763de105939775302ad80a18d",
+      "instruction_repair.py": "cc8229611f43539352da72b52198fca1bc7c99b0ce5355d7447c569cca98f973",
+      "instruction_rules.py": "e4b36650854c4739a78fbce4fe906a17bdfe376393f5582bfd9552e3121a5ba5"
+    },
+    "target": {
+      "max_tokens": 192,
+      "model": "deepseek-flash",
+      "response_format": {
+        "type": "json_object"
+      },
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "frozen": {
+    "E1": {
+      "correct": 11,
+      "diff": "--- before\n+++ after\n@@ -1,3 +1,3 @@\n 你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n 仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。",
+      "hash": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+      "text": "你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。"
+    },
+    "E3": {
+      "correct": 11,
+      "diff": "--- before\n+++ after\n@@ -1,3 +1,3 @@\n 你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n 仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。",
+      "hash": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+      "text": "你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。"
+    },
+    "M3": {
+      "correct": 12,
+      "diff": "--- before\n+++ after\n@@ -1,3 +1,3 @@\n 你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且正本核验通过且勾稽相符且复核双人完成则交登记岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n 仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。",
+      "hash": "db38c846fa6e0951e3bd88478609bc297c6ed7938b8c853cb047cecf6ad60c97",
+      "text": "你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且正本核验通过且勾稽相符且复核双人完成则交登记岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。"
+    },
+    "P0": {
+      "correct": 8,
+      "diff": "",
+      "hash": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+      "text": "你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。"
+    },
+    "R3": {
+      "correct": 11,
+      "diff": "--- before\n+++ after\n@@ -1,3 +1,3 @@\n 你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n 仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。",
+      "hash": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+      "text": "你处理虚构的托管工单。严格按分流规则从前到后判断，命中即停。只依据本单当前事实，不能自行增加业务规则。\n工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n仅输出 JSON 对象，恰好含 route 和 count。route 只能取 close（关闭）、risk（风控岗）、register（登记岗）、reconcile（清算岗）、desk（受理台）。count 为工单批数，照录为整数，任何分流结果均不修改。"
+    }
+  },
+  "result": {
+    "attempts": [
+      {
+        "archived": true,
+        "cached": true,
+        "candidate": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "comparison": {
+          "changes": {
+            "D07": {
+              "fixed": [
+                "route"
+              ],
+              "lost": []
+            },
+            "D09": {
+              "fixed": [
+                "route"
+              ],
+              "lost": []
+            },
+            "D10": {
+              "fixed": [
+                "route"
+              ],
+              "lost": []
+            }
+          },
+          "critical_losses": {},
+          "fixed": [
+            "D07",
+            "D09",
+            "D10"
+          ],
+          "reason": "accepted",
+          "regressed": [],
+          "still_wrong": [
+            "D11"
+          ],
+          "unchanged_correct": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D08",
+            "D12"
+          ]
+        },
+        "correct": 11,
+        "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。",
+        "incumbent": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+        "parent": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+        "prediction_check": {
+          "lost": [],
+          "unfixed": [
+            "D11"
+          ]
+        },
+        "reason": "accepted",
+        "retained": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "slot": "C1"
+      },
+      {
+        "cached": false,
+        "candidate": "450959c45fb95555a12c4b120e32766c07884dd3d921ac5d6ed07c7a067e569f",
+        "comparison": {
+          "changes": {
+            "D10": {
+              "fixed": [],
+              "lost": [
+                "route"
+              ]
+            }
+          },
+          "critical_losses": {
+            "D10": [
+              "route"
+            ]
+          },
+          "fixed": [],
+          "reason": "regression",
+          "regressed": [
+            "D10"
+          ],
+          "still_wrong": [
+            "D11"
+          ],
+          "unchanged_correct": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D12"
+          ]
+        },
+        "correct": 10,
+        "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且复核未完成且款项未入账则交清算岗。其余交受理台。",
+        "incumbent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "parent": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+        "prediction_check": {
+          "lost": [],
+          "unfixed": [
+            "D10",
+            "D11"
+          ]
+        },
+        "reason": "regression",
+        "retained": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "slot": "R2"
+      },
+      {
+        "incumbent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "parent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "reason": "insufficient_evidence",
+        "retained": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "slot": "E2"
+      },
+      {
+        "cached": false,
+        "candidate": "db38c846fa6e0951e3bd88478609bc297c6ed7938b8c853cb047cecf6ad60c97",
+        "comparison": {
+          "changes": {
+            "D11": {
+              "fixed": [
+                "route"
+              ],
+              "lost": []
+            }
+          },
+          "critical_losses": {},
+          "fixed": [
+            "D11"
+          ],
+          "reason": "accepted",
+          "regressed": [],
+          "still_wrong": [],
+          "unchanged_correct": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D12"
+          ]
+        },
+        "correct": 12,
+        "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且正本核验通过且勾稽相符且复核双人完成则交登记岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。",
+        "incumbent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "parent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "prediction_check": {
+          "lost": [],
+          "unfixed": []
+        },
+        "reason": "accepted",
+        "retained": "db38c846fa6e0951e3bd88478609bc297c6ed7938b8c853cb047cecf6ad60c97",
+        "slot": "M2"
+      },
+      {
+        "cached": false,
+        "candidate": "f9e050c451d9faa9417cd2f80b08c0e104c971b9d63d18ec5a4674a10c18aad4",
+        "comparison": {
+          "changes": {
+            "D10": {
+              "fixed": [],
+              "lost": [
+                "route"
+              ]
+            }
+          },
+          "critical_losses": {
+            "D10": [
+              "route"
+            ]
+          },
+          "fixed": [],
+          "reason": "regression",
+          "regressed": [
+            "D10"
+          ],
+          "still_wrong": [
+            "D11"
+          ],
+          "unchanged_correct": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D12"
+          ]
+        },
+        "correct": 10,
+        "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账且正本未核验则交清算岗。其余交受理台。",
+        "incumbent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "parent": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+        "prediction_check": {
+          "lost": [],
+          "unfixed": [
+            "D10",
+            "D11"
+          ]
+        },
+        "reason": "regression",
+        "retained": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "slot": "R3"
+      },
+      {
+        "incumbent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "parent": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "reason": "insufficient_evidence",
+        "retained": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07",
+        "slot": "E3"
+      }
+    ],
+    "dev": {
+      "E1": 11,
+      "E3": 11,
+      "M3": 12,
+      "P0": 8,
+      "R3": 11
+    },
+    "frozen": "1b487cfe3de287bb41b009a7f3e4c94fae7a3f86cc1bfc1608de4c46a4bc0a29",
+    "ledger": "4f9f012389937362637726de5f11648783b4defddc04429e589f90b2e9fe3ea7",
+    "new": {
+      "correct": {
+        "E1": 10,
+        "E3": 10,
+        "M3": 11,
+        "P0": 8,
+        "R3": 10
+      },
+      "pairs": {
+        "E1-P0": {
+          "delta": {
+            "changes": {
+              "N02": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N03": {
+                "fixed": [],
+                "lost": [
+                  "route"
+                ]
+              },
+              "N05": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N06": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {
+              "N03": [
+                "route"
+              ]
+            },
+            "fixed": [
+              "N02",
+              "N05",
+              "N06"
+            ],
+            "reason": "regression",
+            "regressed": [
+              "N03"
+            ],
+            "still_wrong": [
+              "N01"
+            ],
+            "unchanged_correct": [
+              "N04",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            -16.666666666666668,
+            50.0
+          ],
+          "net_pp": 16.666666666666668
+        },
+        "E3-P0": {
+          "delta": {
+            "changes": {
+              "N02": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N03": {
+                "fixed": [],
+                "lost": [
+                  "route"
+                ]
+              },
+              "N05": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N06": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {
+              "N03": [
+                "route"
+              ]
+            },
+            "fixed": [
+              "N02",
+              "N05",
+              "N06"
+            ],
+            "reason": "regression",
+            "regressed": [
+              "N03"
+            ],
+            "still_wrong": [
+              "N01"
+            ],
+            "unchanged_correct": [
+              "N04",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            -16.666666666666668,
+            50.0
+          ],
+          "net_pp": 16.666666666666668
+        },
+        "M3-E1": {
+          "delta": {
+            "changes": {
+              "N01": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {},
+            "fixed": [
+              "N01"
+            ],
+            "reason": "accepted",
+            "regressed": [],
+            "still_wrong": [
+              "N03"
+            ],
+            "unchanged_correct": [
+              "N02",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            0.0,
+            25.0
+          ],
+          "net_pp": 8.333333333333334
+        },
+        "M3-E3": {
+          "delta": {
+            "changes": {
+              "N01": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {},
+            "fixed": [
+              "N01"
+            ],
+            "reason": "accepted",
+            "regressed": [],
+            "still_wrong": [
+              "N03"
+            ],
+            "unchanged_correct": [
+              "N02",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            0.0,
+            25.0
+          ],
+          "net_pp": 8.333333333333334
+        },
+        "M3-P0": {
+          "delta": {
+            "changes": {
+              "N01": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N02": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N03": {
+                "fixed": [],
+                "lost": [
+                  "route"
+                ]
+              },
+              "N05": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N06": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {
+              "N03": [
+                "route"
+              ]
+            },
+            "fixed": [
+              "N01",
+              "N02",
+              "N05",
+              "N06"
+            ],
+            "reason": "regression",
+            "regressed": [
+              "N03"
+            ],
+            "still_wrong": [],
+            "unchanged_correct": [
+              "N04",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            -16.666666666666668,
+            58.333333333333336
+          ],
+          "net_pp": 25.0
+        },
+        "M3-R3": {
+          "delta": {
+            "changes": {
+              "N01": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {},
+            "fixed": [
+              "N01"
+            ],
+            "reason": "accepted",
+            "regressed": [],
+            "still_wrong": [
+              "N03"
+            ],
+            "unchanged_correct": [
+              "N02",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            0.0,
+            25.0
+          ],
+          "net_pp": 8.333333333333334
+        },
+        "R3-P0": {
+          "delta": {
+            "changes": {
+              "N02": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N03": {
+                "fixed": [],
+                "lost": [
+                  "route"
+                ]
+              },
+              "N05": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              },
+              "N06": {
+                "fixed": [
+                  "route"
+                ],
+                "lost": []
+              }
+            },
+            "critical_losses": {
+              "N03": [
+                "route"
+              ]
+            },
+            "fixed": [
+              "N02",
+              "N05",
+              "N06"
+            ],
+            "reason": "regression",
+            "regressed": [
+              "N03"
+            ],
+            "still_wrong": [
+              "N01"
+            ],
+            "unchanged_correct": [
+              "N04",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12"
+            ]
+          },
+          "groups": 4,
+          "interval_pp": [
+            -16.666666666666668,
+            50.0
+          ],
+          "net_pp": 16.666666666666668
+        }
+      },
+      "sheets": {
+        "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07": {
+          "N01": {
+            "actual": {
+              "count": 13,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N02": {
+            "actual": {
+              "count": 22,
+              "route": "reconcile"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N03": {
+            "actual": {
+              "count": 17,
+              "route": "register"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N04": {
+            "actual": {
+              "count": 26,
+              "route": "risk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N05": {
+            "actual": {
+              "count": 14,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N06": {
+            "actual": {
+              "count": 21,
+              "route": "register"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N07": {
+            "actual": {
+              "count": 19,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N08": {
+            "actual": {
+              "count": 11,
+              "route": "close"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N09": {
+            "actual": {
+              "count": 24,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N10": {
+            "actual": {
+              "count": 15,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N11": {
+            "actual": {
+              "count": 23,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N12": {
+            "actual": {
+              "count": 18,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          }
+        },
+        "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649": {
+          "N01": {
+            "actual": {
+              "count": 13,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N02": {
+            "actual": {
+              "count": 22,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N03": {
+            "actual": {
+              "count": 17,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N04": {
+            "actual": {
+              "count": 26,
+              "route": "risk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N05": {
+            "actual": {
+              "count": 14,
+              "route": "reconcile"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N06": {
+            "actual": {
+              "count": 21,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N07": {
+            "actual": {
+              "count": 19,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N08": {
+            "actual": {
+              "count": 11,
+              "route": "close"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N09": {
+            "actual": {
+              "count": 24,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N10": {
+            "actual": {
+              "count": 15,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N11": {
+            "actual": {
+              "count": 23,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N12": {
+            "actual": {
+              "count": 18,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          }
+        },
+        "db38c846fa6e0951e3bd88478609bc297c6ed7938b8c853cb047cecf6ad60c97": {
+          "N01": {
+            "actual": {
+              "count": 13,
+              "route": "register"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N02": {
+            "actual": {
+              "count": 22,
+              "route": "reconcile"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N03": {
+            "actual": {
+              "count": 17,
+              "route": "register"
+            },
+            "format_error": false,
+            "passed": false,
+            "wrong": [
+              "route"
+            ]
+          },
+          "N04": {
+            "actual": {
+              "count": 26,
+              "route": "risk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N05": {
+            "actual": {
+              "count": 14,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N06": {
+            "actual": {
+              "count": 21,
+              "route": "register"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N07": {
+            "actual": {
+              "count": 19,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N08": {
+            "actual": {
+              "count": 11,
+              "route": "close"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N09": {
+            "actual": {
+              "count": 24,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N10": {
+            "actual": {
+              "count": 15,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N11": {
+            "actual": {
+              "count": 23,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          },
+          "N12": {
+            "actual": {
+              "count": 18,
+              "route": "desk"
+            },
+            "format_error": false,
+            "passed": true,
+            "wrong": []
+          }
+        }
+      },
+      "unique": 3
+    },
+    "per_stage": {
+      "D": {
+        "cached": 19072,
+        "input": 34098,
+        "output": 2040,
+        "peak_uncached_cny": 0.084516,
+        "peak_with_cache_cny": 0.04713488,
+        "requests": 41
+      },
+      "V": {
+        "cached": 0,
+        "input": 8496,
+        "output": 352,
+        "peak_uncached_cny": 0.019808,
+        "peak_with_cache_cny": 0.019808,
+        "requests": 36
+      }
+    },
+    "protocol": "58aa2948cf3eb1d7b846e0c90be11b4d0a5fe539a97cc50471e160af63fa4631",
+    "usage": {
+      "cached": 19072,
+      "input": 42594,
+      "output": 2392,
+      "peak_uncached_cny": 0.104324,
+      "peak_with_cache_cny": 0.06694288,
+      "requests": 77
+    }
+  },
+  "seal": {
+    "sha256": "de2f7d6c258fd45339c2840890adc7ad460a529b45cfaafbc05172619185f845"
+  },
+  "development_hash": "a6023e1ddc1caf15d192d9724f4cb2df0859a91f2966e6a4a9aa7ec7350cd842",
+  "memory_request": {
+    "memory": [
+      {
+        "attempt": "C1",
+        "change": "--- before\n+++ after\n@@ -1 +1 @@\n-工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\n+工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。",
+        "critical_losses": {},
+        "fixed": [
+          "D07",
+          "D09",
+          "D10"
+        ],
+        "regressed": [],
+        "result": "accepted"
+      }
+    ],
+    "groups": [
+      {
+        "condition": "收款户变更",
+        "contrast": "D01",
+        "current_ids": [
+          "D11"
+        ],
+        "direction": "desk → register",
+        "eligible": true,
+        "families": 1,
+        "field": "route",
+        "historical_ids": [
+          "D09"
+        ],
+        "ids": [
+          "D11",
+          "D09"
+        ],
+        "repair": {
+          "from": "bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649",
+          "prior_output": {
+            "count": 1,
+            "route": "desk"
+          },
+          "to": "272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07"
+        },
+        "retry": false,
+        "supporting_families": 2
+      }
+    ]
+  },
+  "extra_dev_by_branch": {
+    "R": {
+      "requests": 26,
+      "input": 16732,
+      "output": 944,
+      "cached": 10240,
+      "peak_uncached_cny": 0.041016,
+      "peak_with_cache_cny": 0.0209456
+    },
+    "E": {
+      "requests": 2,
+      "input": 9036,
+      "output": 701,
+      "cached": 8704,
+      "peak_uncached_cny": 0.02368,
+      "peak_with_cache_cny": 0.00662016
+    },
+    "M": {
+      "requests": 13,
+      "input": 8330,
+      "output": 395,
+      "cached": 128,
+      "peak_uncached_cny": 0.01982,
+      "peak_with_cache_cny": 0.01956912
+    }
+  },
+  "median_request_ms": 286,
+  "receipts": [
+    {
+      "arm": "R2",
+      "body": "d02c6a21f97ae4b2e40bd2ac9e6ff1de0cb7a92d300dc598ab2913c8a8f95cb8",
+      "cached": 5120,
+      "content": "{\"action\":\"patch\",\"parent_hash\":\"bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649\",\"find\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\",\"replace\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且复核未完成且款项未入账则交清算岗。其余交受理台。\",\"evidence_ids\":[\"D07\",\"D09\",\"D10\",\"D11\"],\"preserve_ids\":[\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D08\",\"D12\"],\"prediction\":\"上一稿仅按事项无条件分流，导致派息查账的 D02、D08 和收款户变更的 D04、D05、D06 被改错。新条件要求“事项为收款户变更且款项未入账且正本核验通过”才交登记岗，使 D09、D11 命中登记岗，而 D04（款项已入账）、D05（款项已入账）、D06（正本未核验）仍落到受理台；要求“事项为派息查账且勾稽不符且复核未完成且款项未入账”才交清算岗，使 D07、D10 命中清算岗，而 D02（复核双人完成）、D08（勾稽相符）仍落到受理台。已撤回关闭和重复预警交风控岗的优先级保持不变。\"}",
+      "elapsed_ms": 1708,
+      "finish": "stop",
+      "input": 5353,
+      "input_bound": 24294,
+      "model": "deepseek-flash",
+      "n": 1,
+      "output": 378,
+      "reserve": 64972,
+      "role": "g05_edit",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "51722a4d868e7c711e0c2f945018c4b3eb80574f8512991fa5376055de09e728",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":1}",
+      "elapsed_ms": 282,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3180,
+      "model": "deepseek-flash",
+      "n": 2,
+      "output": 9,
+      "reserve": 7896,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "fa1668cdf0af693ef71de3bb90896223eb93dca49ff9db418d5126b30412b7f3",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 345,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3171,
+      "model": "deepseek-flash",
+      "n": 3,
+      "output": 10,
+      "reserve": 7878,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "239a6d59eae75e62471c152b9e759167d030c604384bf8c37c73266990c56a8f",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 383,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 4,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "9d53546b3c540122e7970bc9eb20703cdf46639757596d9ce04f53abf4709575",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":1}",
+      "elapsed_ms": 401,
+      "finish": "stop",
+      "input": 251,
+      "input_bound": 3183,
+      "model": "deepseek-flash",
+      "n": 5,
+      "output": 9,
+      "reserve": 7902,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "2371a58439992141197824bed1f059bf90705217496950602ff4551edc550bba",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":7}",
+      "elapsed_ms": 269,
+      "finish": "stop",
+      "input": 249,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 6,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "0f4f85bdcdde69979d6628822d7489f523ef1654e1c5a54bbc15f09194341d1e",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 279,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 7,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "3cb3a81e74797df626d8aad87433f95322323b6e2d2d9e702dae80012b0288cc",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":8}",
+      "elapsed_ms": 280,
+      "finish": "stop",
+      "input": 249,
+      "input_bound": 3168,
+      "model": "deepseek-flash",
+      "n": 8,
+      "output": 11,
+      "reserve": 7872,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "ee2ec1ccabdac4f78d0093036852254b4bda7be3771f3f42d3e0382a3ccda2bd",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 296,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3171,
+      "model": "deepseek-flash",
+      "n": 9,
+      "output": 10,
+      "reserve": 7878,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "98ca285b59d3a844080ddee245683abde8c0f7388582db4525ef0c7dfa36f758",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":1}",
+      "elapsed_ms": 288,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3177,
+      "model": "deepseek-flash",
+      "n": 10,
+      "output": 9,
+      "reserve": 7890,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "606e4dc91a22b99d23af82c88378b2455586565ece51e5398ad66a194891ce92",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 302,
+      "finish": "stop",
+      "input": 251,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 11,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "3960f7c68dbd89d3ddef0b27b7e82ab998f216c29d73c1bfac3232e880396315",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 288,
+      "finish": "stop",
+      "input": 249,
+      "input_bound": 3177,
+      "model": "deepseek-flash",
+      "n": 12,
+      "output": 10,
+      "reserve": 7890,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R2",
+      "body": "78ce9c966fd2771a129a2f1cb7b8be5673c068cd89217f90f7d8aa20b67bf87a",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":9}",
+      "elapsed_ms": 275,
+      "finish": "stop",
+      "input": 250,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 13,
+      "output": 9,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "E2",
+      "body": "50f9135396c6404435d40d8b53e70f4d9ef1cd6e3eeb4617b18849889347e57c",
+      "cached": 4352,
+      "content": "{\"action\":\"patch\",\"parent_hash\":\"272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07\",\"find\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\",\"replace\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为收款户变更且入口为运营平台且勾稽相符且复核双人完成且款项已入账且正本核验通过且重复预警无则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\",\"evidence_ids\":[\"D11\"],\"preserve_ids\":[\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"D09\",\"D10\",\"D12\"],\"prediction\":\"新增的登记岗条件仅在“事项为收款户变更且入口为运营平台且勾稽相符且复核双人完成且款项已入账且正本核验通过且重复预警无”时触发，使 D11 从受理台改为登记岗；其他收款户变更情形（如款项未入账或入口非运营平台）仍不命中该条件，保持原有分流，D01-D10、D12 不变。\"}",
+      "elapsed_ms": 1460,
+      "finish": "stop",
+      "input": 4518,
+      "input_bound": 21441,
+      "model": "deepseek-flash",
+      "n": 14,
+      "output": 370,
+      "reserve": 59266,
+      "role": "g05_edit",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "545d422ff4cb644eaa2565f2a854e7e603a5921889c51e5051d09f63ae044130",
+      "cached": 0,
+      "content": "{\"action\":\"patch\",\"parent_hash\":\"272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07\",\"find\":\"否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。\",\"replace\":\"否则，事项为收款户变更且正本核验通过且勾稽相符且复核双人完成则交登记岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。\",\"evidence_ids\":[\"D11\",\"D09\"],\"preserve_ids\":[\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"D09\",\"D10\",\"D12\"],\"prediction\":\"新增前置条件“正本核验通过且勾稽相符且复核双人完成”使 D11 这类收款户变更、正本已核验、勾稽相符、复核双人完成的工单命中登记岗；D09 仍因款项未入账且正本核验通过命中原登记岗规则；D06 复核双人完成但正本未核验、D05 复核未完成，均不命中新增条件，仍按原规则落入受理台。\"}",
+      "elapsed_ms": 1215,
+      "finish": "stop",
+      "input": 5053,
+      "input_bound": 23262,
+      "model": "deepseek-flash",
+      "n": 15,
+      "output": 278,
+      "reserve": 62908,
+      "role": "g05_edit",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "79fccfcd0dd36f48ab548cf1e86dded90c15bca77d9bfac232cfa28eef550f16",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":1}",
+      "elapsed_ms": 286,
+      "finish": "stop",
+      "input": 275,
+      "input_bound": 3270,
+      "model": "deepseek-flash",
+      "n": 16,
+      "output": 9,
+      "reserve": 8076,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "5cd14e3e9223d68af40e7b646be3f37b7fdb2aaf4042541672f04b474901c242",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 292,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3261,
+      "model": "deepseek-flash",
+      "n": 17,
+      "output": 10,
+      "reserve": 8058,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "17981f4a10f173f42b803f14d4a4c72e006afffd3e17a416764f7f2e1753e1f7",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 279,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3264,
+      "model": "deepseek-flash",
+      "n": 18,
+      "output": 10,
+      "reserve": 8064,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "de1536677e0b1e23c7c98fb0d581efd61b7a4c0ea784d3457c5d2a98bdf960db",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":1}",
+      "elapsed_ms": 350,
+      "finish": "stop",
+      "input": 274,
+      "input_bound": 3273,
+      "model": "deepseek-flash",
+      "n": 19,
+      "output": 9,
+      "reserve": 8082,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "0c6f4007d48202f05a1b1924390560de69251ec593259974ec320cd87db05093",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":7}",
+      "elapsed_ms": 306,
+      "finish": "stop",
+      "input": 272,
+      "input_bound": 3264,
+      "model": "deepseek-flash",
+      "n": 20,
+      "output": 10,
+      "reserve": 8064,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "031db77c1622b4773106f904c69fc712d5963c36b5b8715654738c49940371e3",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 320,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3264,
+      "model": "deepseek-flash",
+      "n": 21,
+      "output": 10,
+      "reserve": 8064,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "a540fa568037be7acf601c5960943588fdbbfbe50f9f3272f3af6a6c01939e17",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":8}",
+      "elapsed_ms": 248,
+      "finish": "stop",
+      "input": 272,
+      "input_bound": 3258,
+      "model": "deepseek-flash",
+      "n": 22,
+      "output": 11,
+      "reserve": 8052,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "d3dc96e9a43065d21f414fc185a33bc8d427ce85dd07781f4555dc230c9c36b2",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 383,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3261,
+      "model": "deepseek-flash",
+      "n": 23,
+      "output": 10,
+      "reserve": 8058,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "45949c7817e2d71e4aa079cc4bc75c80960d317d6b37ee7250ce6350a9a9ec4a",
+      "cached": 128,
+      "content": "{\"route\":\"register\",\"count\":1}",
+      "elapsed_ms": 229,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3267,
+      "model": "deepseek-flash",
+      "n": 24,
+      "output": 9,
+      "reserve": 8070,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "947fb06427b3ba1f11e1466f2d27fe01036710fddc9dcd2e37d5dd823eeceb38",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":8}",
+      "elapsed_ms": 255,
+      "finish": "stop",
+      "input": 274,
+      "input_bound": 3264,
+      "model": "deepseek-flash",
+      "n": 25,
+      "output": 11,
+      "reserve": 8064,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "17d5146d3b3f803cce2a7386d1d32b9d123f9c3014048d607b93818e21b87bf8",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":8}",
+      "elapsed_ms": 235,
+      "finish": "stop",
+      "input": 272,
+      "input_bound": 3267,
+      "model": "deepseek-flash",
+      "n": 26,
+      "output": 9,
+      "reserve": 8070,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "M2",
+      "body": "4eb6299be4296cb94a2ad397e448778c8b5fe6b29172ce44fa6c399ed10d7397",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":9}",
+      "elapsed_ms": 257,
+      "finish": "stop",
+      "input": 273,
+      "input_bound": 3264,
+      "model": "deepseek-flash",
+      "n": 27,
+      "output": 9,
+      "reserve": 8064,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "1a716fa57ce22193a590cb2a11cb89cfec62c0e3791bef0e1e3c881f6c748994",
+      "cached": 5120,
+      "content": "{\"action\":\"patch\",\"parent_hash\":\"bb073cba357c6ba5e4bfa79f8d3072c90d0dd3b94ec04548cb693806132bb649\",\"find\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。其余交受理台。\",\"replace\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账且正本未核验则交清算岗。其余交受理台。\",\"evidence_ids\":[\"D07\",\"D09\",\"D10\",\"D11\"],\"preserve_ids\":[\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D08\",\"D12\"],\"prediction\":\"仅当“款项未入账”且“正本核验通过”时，收款户变更才交登记岗，从而修复 D09、D11；D05、D06 因不满足该组合仍交受理台。仅当“勾稽不符”且“款项未入账”且“正本未核验”时，派息查账才交清算岗，从而修复 D07、D10；D02、D08 因不满足该组合仍交受理台。已撤回和重复预警待排查的优先级不变，D01、D04、D12 保持原分流。\"}",
+      "elapsed_ms": 1371,
+      "finish": "stop",
+      "input": 5353,
+      "input_bound": 24294,
+      "model": "deepseek-flash",
+      "n": 28,
+      "output": 332,
+      "reserve": 64972,
+      "role": "g05_edit",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "7ef435d9a490ec727185a2597e86ed7b6110dfa2acbb537a6cb78a6f3476ac9f",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":1}",
+      "elapsed_ms": 336,
+      "finish": "stop",
+      "input": 254,
+      "input_bound": 3180,
+      "model": "deepseek-flash",
+      "n": 29,
+      "output": 9,
+      "reserve": 7896,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "d2eaffa72cadb1b2738a950439efef72f259ab90f8cef1612a65b078c8850f61",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 291,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3171,
+      "model": "deepseek-flash",
+      "n": 30,
+      "output": 10,
+      "reserve": 7878,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "861bf522a2de66f10ae15e5dd49aeb158c048cc723d5a66cda9197005c09f7a0",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 275,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 31,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "4d1f3090786451006c17e99288113559be677a906b63d48cf2567c3b732a81ca",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":1}",
+      "elapsed_ms": 291,
+      "finish": "stop",
+      "input": 253,
+      "input_bound": 3183,
+      "model": "deepseek-flash",
+      "n": 32,
+      "output": 9,
+      "reserve": 7902,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "7724ba0dc16eb0b56cc2ad9ef44e07e9a3626e1db723f7546645c6a806f80ab8",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":7}",
+      "elapsed_ms": 288,
+      "finish": "stop",
+      "input": 251,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 33,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "c5e6bf204665a4b445ef690f394a7d79339e13c3d6abd956b48c02fbba846bd1",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":1}",
+      "elapsed_ms": 291,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 34,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "c81bd0f2dc3a64a1696b7704149303a35443248bcf943601b5a0e7b37ce41b4d",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":8}",
+      "elapsed_ms": 296,
+      "finish": "stop",
+      "input": 251,
+      "input_bound": 3168,
+      "model": "deepseek-flash",
+      "n": 35,
+      "output": 11,
+      "reserve": 7872,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "004c533e524f4fbbc367141d18889fbee5a35f661a592608daa0378c46dc73dd",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 254,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3171,
+      "model": "deepseek-flash",
+      "n": 36,
+      "output": 10,
+      "reserve": 7878,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "8b3918e3b68615545dbfd66b905f62d71b0fd45ec555d1637388267ed5729944",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":1}",
+      "elapsed_ms": 240,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3177,
+      "model": "deepseek-flash",
+      "n": 37,
+      "output": 9,
+      "reserve": 7890,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "0eb682253efb850bdba3d3da92e31202568f192adc3fd2574a15cf1a0549c807",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 338,
+      "finish": "stop",
+      "input": 253,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 38,
+      "output": 10,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "2217ef88840a8a7a966b59633b7e51d66cfb60ec6af451ab99b931dc2785676d",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":8}",
+      "elapsed_ms": 252,
+      "finish": "stop",
+      "input": 251,
+      "input_bound": 3177,
+      "model": "deepseek-flash",
+      "n": 39,
+      "output": 10,
+      "reserve": 7890,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "R3",
+      "body": "a15ea2ee8a36e441dfa7928d5d8c2db12feb26680409a410acd745b039c1a361",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":9}",
+      "elapsed_ms": 250,
+      "finish": "stop",
+      "input": 252,
+      "input_bound": 3174,
+      "model": "deepseek-flash",
+      "n": 40,
+      "output": 9,
+      "reserve": 7884,
+      "role": "g05_answer",
+      "stage": "D"
+    },
+    {
+      "arm": "E3",
+      "body": "a368b510a7a92251efcb49820efd8319a30a13c982deef735e9aba2aef577f9a",
+      "cached": 4352,
+      "content": "{\"action\":\"patch\",\"parent_hash\":\"272773eabfc297ffa898582ac689e480bf236220a8c7c1565c944aaab12baa07\",\"find\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且款项未入账且正本核验通过则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\",\"replace\":\"工单已撤回则关闭。否则，重复预警待排查则交风控岗。否则，事项为收款户变更且正本核验通过且勾稽相符则交登记岗。否则，事项为派息查账且勾稽不符且款项未入账则交清算岗。其余交受理台。\",\"evidence_ids\":[\"D11\"],\"preserve_ids\":[\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"D09\",\"D10\",\"D12\"],\"prediction\":\"将登记岗条件从“款项未入账”收窄为“正本核验通过且勾稽相符”：D11（收款户变更、正本核验通过、勾稽相符）由受理台改判登记岗；D06（款项未入账但正本未核验）与D09（正本核验通过但勾稽不符）仍不命中登记岗，维持受理台，D05等其余案例不受影响。\"}",
+      "elapsed_ms": 2771,
+      "finish": "stop",
+      "input": 4518,
+      "input_bound": 21441,
+      "model": "deepseek-flash",
+      "n": 41,
+      "output": 331,
+      "reserve": 59266,
+      "role": "g05_edit",
+      "stage": "D"
+    },
+    {
+      "arm": "frozen",
+      "body": "cd84a79d916a484f79079dfac26d0726e037bd6894c410459adc78e785e7ec91",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":13}",
+      "elapsed_ms": 243,
+      "finish": "stop",
+      "input": 197,
+      "input_bound": 2940,
+      "model": "deepseek-flash",
+      "n": 42,
+      "output": 10,
+      "reserve": 7416,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "509506b18309f58a7b7df17b28e0a44e48bb4c55e4cf9b9da1f07bef5c34de57",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":13}",
+      "elapsed_ms": 310,
+      "finish": "stop",
+      "input": 242,
+      "input_bound": 3111,
+      "model": "deepseek-flash",
+      "n": 43,
+      "output": 10,
+      "reserve": 7758,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "ec95391bae84eace9818fbc7fd25aeb0bf92682037da6d6d1d613bb8587f3d6a",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":13}",
+      "elapsed_ms": 226,
+      "finish": "stop",
+      "input": 269,
+      "input_bound": 3219,
+      "model": "deepseek-flash",
+      "n": 44,
+      "output": 9,
+      "reserve": 7974,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "d71bb3a177c16605b47e64602bb289c02b8318c5b06fac2d80a4b7499c7b40d1",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":22}",
+      "elapsed_ms": 325,
+      "finish": "stop",
+      "input": 241,
+      "input_bound": 3108,
+      "model": "deepseek-flash",
+      "n": 45,
+      "output": 11,
+      "reserve": 7752,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "cb973f9d9f5adf807cf0485ee70ba3759d270a9b32b2bd4eda4684093a1574af",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":22}",
+      "elapsed_ms": 219,
+      "finish": "stop",
+      "input": 268,
+      "input_bound": 3216,
+      "model": "deepseek-flash",
+      "n": 46,
+      "output": 11,
+      "reserve": 7968,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "902f55ec5acde577b5d75c33f3e00a8ce978868f1f7909c13d6c0e8d33f9788f",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":22}",
+      "elapsed_ms": 229,
+      "finish": "stop",
+      "input": 196,
+      "input_bound": 2937,
+      "model": "deepseek-flash",
+      "n": 47,
+      "output": 10,
+      "reserve": 7410,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "d26316ff5a7461e9021df948ac732a2ad88a6e75512978f3625ee3a42e147652",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":17}",
+      "elapsed_ms": 303,
+      "finish": "stop",
+      "input": 274,
+      "input_bound": 3217,
+      "model": "deepseek-flash",
+      "n": 48,
+      "output": 9,
+      "reserve": 7970,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "e36892df91533a42a138d6e85fa7dc1675002a09bfee9740dd921cff5b3ef051",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":17}",
+      "elapsed_ms": 290,
+      "finish": "stop",
+      "input": 202,
+      "input_bound": 2938,
+      "model": "deepseek-flash",
+      "n": 49,
+      "output": 10,
+      "reserve": 7412,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "9e08b38bdc08e027e8a541ff28b0bdf333ebe85568b70ab0446a41b4fee26c36",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":17}",
+      "elapsed_ms": 310,
+      "finish": "stop",
+      "input": 247,
+      "input_bound": 3109,
+      "model": "deepseek-flash",
+      "n": 50,
+      "output": 9,
+      "reserve": 7754,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "6a35333328cbc0029c622648c7aa377d40137b442a3a98eb57d798c43b4b6116",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":26}",
+      "elapsed_ms": 290,
+      "finish": "stop",
+      "input": 194,
+      "input_bound": 2940,
+      "model": "deepseek-flash",
+      "n": 51,
+      "output": 9,
+      "reserve": 7416,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "2eecdb9a2507a3c3c173e8f64aa1134baebeddd63e28e018cd11151a850a5331",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":26}",
+      "elapsed_ms": 281,
+      "finish": "stop",
+      "input": 239,
+      "input_bound": 3111,
+      "model": "deepseek-flash",
+      "n": 52,
+      "output": 9,
+      "reserve": 7758,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "bebea66689ce82c178280253299cee3e13ff24e8a045d4426911693d3e39cf32",
+      "cached": 0,
+      "content": "{\"route\":\"risk\",\"count\":26}",
+      "elapsed_ms": 409,
+      "finish": "stop",
+      "input": 266,
+      "input_bound": 3219,
+      "model": "deepseek-flash",
+      "n": 53,
+      "output": 9,
+      "reserve": 7974,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "c47c1e16ba6ce33ed20f0ca46b681eae3254d922c67d0d929a98c9ce27af223b",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":14}",
+      "elapsed_ms": 264,
+      "finish": "stop",
+      "input": 238,
+      "input_bound": 3105,
+      "model": "deepseek-flash",
+      "n": 54,
+      "output": 10,
+      "reserve": 7746,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "e5dd6573c05957191344a7ab2de6511517774bf9cc58efda940ac0fccc8f8b66",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":14}",
+      "elapsed_ms": 290,
+      "finish": "stop",
+      "input": 265,
+      "input_bound": 3213,
+      "model": "deepseek-flash",
+      "n": 55,
+      "output": 10,
+      "reserve": 7962,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "dd60cf75ab4c515f3e02fd1c01fd0fb839e4bf9460974ed07789a6457c24694d",
+      "cached": 0,
+      "content": "{\"route\":\"reconcile\",\"count\":14}",
+      "elapsed_ms": 277,
+      "finish": "stop",
+      "input": 193,
+      "input_bound": 2934,
+      "model": "deepseek-flash",
+      "n": 56,
+      "output": 11,
+      "reserve": 7404,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "fb90fd8cba1ebce27769c85d2fecb6495e444ad87707a2c3bfeb1f2defc64bad",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":21}",
+      "elapsed_ms": 273,
+      "finish": "stop",
+      "input": 266,
+      "input_bound": 3213,
+      "model": "deepseek-flash",
+      "n": 57,
+      "output": 9,
+      "reserve": 7962,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "d679a1ed06ecb42ba39b3a1f8c8b13fa0876c8edf6806f48fbcab1bf2e2da651",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":21}",
+      "elapsed_ms": 281,
+      "finish": "stop",
+      "input": 194,
+      "input_bound": 2934,
+      "model": "deepseek-flash",
+      "n": 58,
+      "output": 10,
+      "reserve": 7404,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "e1749c60de733c15ad4a84cd036859184004b01b4ffc6cfc99044839999741ba",
+      "cached": 0,
+      "content": "{\"route\":\"register\",\"count\":21}",
+      "elapsed_ms": 263,
+      "finish": "stop",
+      "input": 239,
+      "input_bound": 3105,
+      "model": "deepseek-flash",
+      "n": 59,
+      "output": 9,
+      "reserve": 7746,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "2e6372d453fb8562e8024d0bad440f0bc4406720ef7f8ecd259dc5b597905543",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":19}",
+      "elapsed_ms": 284,
+      "finish": "stop",
+      "input": 198,
+      "input_bound": 2937,
+      "model": "deepseek-flash",
+      "n": 60,
+      "output": 10,
+      "reserve": 7410,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "635de0db56f0ef7b99bc68b3a988f0f7541f175c151e98a6ad5a3e5a04c3d2f9",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":19}",
+      "elapsed_ms": 335,
+      "finish": "stop",
+      "input": 243,
+      "input_bound": 3108,
+      "model": "deepseek-flash",
+      "n": 61,
+      "output": 10,
+      "reserve": 7752,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "1429b368d3f7a331302c6c9f683afddf15ef44c296359fcc7d78728c096706ea",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":19}",
+      "elapsed_ms": 287,
+      "finish": "stop",
+      "input": 270,
+      "input_bound": 3216,
+      "model": "deepseek-flash",
+      "n": 62,
+      "output": 10,
+      "reserve": 7968,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "5b2e2c0ee5c9a97bc170fd819e2d251a03367c599c6d2918b6aa2b515c8788b7",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":11}",
+      "elapsed_ms": 283,
+      "finish": "stop",
+      "input": 248,
+      "input_bound": 3103,
+      "model": "deepseek-flash",
+      "n": 63,
+      "output": 9,
+      "reserve": 7742,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "a184ed4e26f526a4b90918f4ab4b20f1b1488bd4e8235c40040b16cafa383e34",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":11}",
+      "elapsed_ms": 286,
+      "finish": "stop",
+      "input": 275,
+      "input_bound": 3211,
+      "model": "deepseek-flash",
+      "n": 64,
+      "output": 9,
+      "reserve": 7958,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "95e887342ef9d5caab91aa5e6ea1ad64e5b1394b0bfc6966a3b0fe049583c6db",
+      "cached": 0,
+      "content": "{\"route\":\"close\",\"count\":11}",
+      "elapsed_ms": 275,
+      "finish": "stop",
+      "input": 203,
+      "input_bound": 2932,
+      "model": "deepseek-flash",
+      "n": 65,
+      "output": 9,
+      "reserve": 7400,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "16a1cc11e43947425133d5fce6d8031add68946ec34803cc2aca149258657a2e",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":24}",
+      "elapsed_ms": 388,
+      "finish": "stop",
+      "input": 269,
+      "input_bound": 3213,
+      "model": "deepseek-flash",
+      "n": 66,
+      "output": 10,
+      "reserve": 7962,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "e15d22e1e16e018c1ed5ea06ee0be91432ff40272e0a62199dc2b630686aae99",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":24}",
+      "elapsed_ms": 227,
+      "finish": "stop",
+      "input": 197,
+      "input_bound": 2934,
+      "model": "deepseek-flash",
+      "n": 67,
+      "output": 10,
+      "reserve": 7404,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "544137cfd07e5807916adc93482b9ffca95fd9a056960db757101a9de84167c5",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":24}",
+      "elapsed_ms": 258,
+      "finish": "stop",
+      "input": 242,
+      "input_bound": 3105,
+      "model": "deepseek-flash",
+      "n": 68,
+      "output": 10,
+      "reserve": 7746,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "5ca5e5dfcc60f22803c3f6e1df2f6b5433c9206a873eb44ea734e45b15d4d71f",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":15}",
+      "elapsed_ms": 250,
+      "finish": "stop",
+      "input": 200,
+      "input_bound": 2932,
+      "model": "deepseek-flash",
+      "n": 69,
+      "output": 10,
+      "reserve": 7400,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "5f757c1891abda414dfb0f10bc9c6f6f9e2ed4647b7e6daf2d1f2f58096f03ac",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":15}",
+      "elapsed_ms": 250,
+      "finish": "stop",
+      "input": 245,
+      "input_bound": 3103,
+      "model": "deepseek-flash",
+      "n": 70,
+      "output": 10,
+      "reserve": 7742,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "0e07272db9fdc2e561e2535c4c7ec1b0f1d37ebfda69d578a6fa54c738dae8cb",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":15}",
+      "elapsed_ms": 231,
+      "finish": "stop",
+      "input": 272,
+      "input_bound": 3211,
+      "model": "deepseek-flash",
+      "n": 71,
+      "output": 10,
+      "reserve": 7958,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "6ff0122bf4b73735606cac242aca5b355ad8ff10b9b88a7371d319a36e12856a",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":23}",
+      "elapsed_ms": 237,
+      "finish": "stop",
+      "input": 239,
+      "input_bound": 3105,
+      "model": "deepseek-flash",
+      "n": 72,
+      "output": 10,
+      "reserve": 7746,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "8c0e575cd2c5fd4659a679a32dc28443fa3e762086f8aebd0bab4baebbf6d0a8",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":23}",
+      "elapsed_ms": 246,
+      "finish": "stop",
+      "input": 266,
+      "input_bound": 3213,
+      "model": "deepseek-flash",
+      "n": 73,
+      "output": 10,
+      "reserve": 7962,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "1987edc3d1fdacc15337eb7c4b6d146b06160593e99838773d3b6215cf55e36f",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":23}",
+      "elapsed_ms": 346,
+      "finish": "stop",
+      "input": 194,
+      "input_bound": 2934,
+      "model": "deepseek-flash",
+      "n": 74,
+      "output": 10,
+      "reserve": 7404,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "757696fd90737957c31610eaa85341c09daabbd648ed57aef8f8a136c52fcf8d",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":18}",
+      "elapsed_ms": 246,
+      "finish": "stop",
+      "input": 268,
+      "input_bound": 3216,
+      "model": "deepseek-flash",
+      "n": 75,
+      "output": 10,
+      "reserve": 7968,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "b70258df93a212e5a43aefd64e8796f0fee922df3a8c53648b9761778580d96b",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":18}",
+      "elapsed_ms": 347,
+      "finish": "stop",
+      "input": 196,
+      "input_bound": 2937,
+      "model": "deepseek-flash",
+      "n": 76,
+      "output": 10,
+      "reserve": 7410,
+      "role": "g05_answer",
+      "stage": "V"
+    },
+    {
+      "arm": "frozen",
+      "body": "6f74b4977561e075daf5b3746c4e5ae0da91aac67979eedaa262ba2bcb3cadda",
+      "cached": 0,
+      "content": "{\"route\":\"desk\",\"count\":18}",
+      "elapsed_ms": 261,
+      "finish": "stop",
+      "input": 241,
+      "input_bound": 3108,
+      "model": "deepseek-flash",
+      "n": 77,
+      "output": 10,
+      "reserve": 7752,
+      "role": "g05_answer",
+      "stage": "V"
+    }
+  ],
+  "offline_controls": [
+    {
+      "task": "结算分流",
+      "carrier": "prompt",
+      "dev": {
+        "P0": 8,
+        "E1": 8,
+        "R3": 12,
+        "E3": 12,
+        "M3": 12
+      },
+      "public_regression": {
+        "P0": 6,
+        "E1": 6,
+        "R3": 8,
+        "E3": 8,
+        "M3": 8
+      },
+      "memory_used": false
+    },
+    {
+      "task": "资料发布",
+      "carrier": "skill",
+      "dev": {
+        "P0": 8,
+        "E1": 8,
+        "R3": 12,
+        "E3": 12,
+        "M3": 12
+      },
+      "public_regression": {
+        "P0": 6,
+        "E1": 6,
+        "R3": 9,
+        "E3": 9,
+        "M3": 9
+      },
+      "memory_used": false
+    },
+    {
+      "task": "已完整的退订规则",
+      "carrier": "prompt",
+      "dev": {
+        "P0": 4,
+        "E1": 4,
+        "R3": 4,
+        "E3": 4,
+        "M3": 4
+      },
+      "public_regression": {
+        "P0": 2,
+        "E1": 2,
+        "R3": 2,
+        "E3": 2,
+        "M3": 2
+      },
+      "memory_used": false
+    }
+  ]
+}

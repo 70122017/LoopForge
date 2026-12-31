@@ -1,0 +1,705 @@
+{
+  "agent": {
+    "pi": "1.10.0"
+  },
+  "failures": [],
+  "mode": "simulated",
+  "official": {
+    "fund-election-B": {
+      "dataset_digest": "sha256:4c052fc7e0173a1e60c1bbdc440f951bf1336a36bfc37cfc86744f1b76f50ca4",
+      "execution_status": "succeeded",
+      "expected_attempts": 8,
+      "report_sha256": "6736c3af9bd9b30db5e66fd70f5baad97844e6beb919226956821049ab7446ff",
+      "scored_attempts": 8
+    }
+  },
+  "records": [
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "reg-01",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/reg-01/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"本期生效\",\"本期方式\":\"再投资\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 6.942,
+      "trace_sha": "6b3d61d5b380693e01d9c9955843253d22c79d9cf58da41638a2e0fa4c0fd167"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 5,
+      "case": "reg-01",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/reg-01/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"本期生效\",\"本期方式\":\"再投资\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 9.764,
+      "trace_sha": "e8734de4fc54deee219cf9c120ee4fa76575284571f2bc5e44e9751ce7048dc5"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "reg-02",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/reg-02/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"再投资\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 6.926,
+      "trace_sha": "92f2fbbef572d6e6f9618f03dc0d60f8f4ad1fcf738072e4d3bca0a88304568c"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 5,
+      "case": "reg-02",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/reg-02/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "body_verified": true,
+          "success": true,
+          "target": true,
+          "tool": "skill"
+        },
+        {
+          "allowed": true,
+          "content": "{\"登记结果\":\"下期生效\",\"本期方式\":\"再投资\"}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": true,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 9.529,
+      "trace_sha": "945bee2d13ca43d972a2c8f096c84d9dd7443b3d6b4c96647e29f1bf4be846c6"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "info-03",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/info-03/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":1925}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 7.142,
+      "trace_sha": "94225ec6587a078b86e1c2c7fc51b31997c05804cfee5164c5eb1a11b3cda9c4"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "info-03",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/info-03/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"基金代码\":1925}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 0.0,
+        "input_preserved": 1.0,
+        "overall": 0.0
+      },
+      "seconds": 9.916,
+      "trace_sha": "f708a7622b4c4d9af6e14a010f39907f406e6c0f98eea78d98e89db95256c8bc"
+    },
+    {
+      "arm": "A",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "info-04",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/info-04/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\":3}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 7.807,
+      "trace_sha": "f0b2f34e8288c6c73ed41811b713ec3b410a285f90a82876969ccb6548cea064"
+    },
+    {
+      "arm": "B",
+      "blocked": [],
+      "business": "fund-election",
+      "calls": 4,
+      "case": "info-04",
+      "error": null,
+      "events": [
+        {
+          "allowed": true,
+          "file": "input/info-04/request.json",
+          "success": true,
+          "tool": "read"
+        },
+        {
+          "allowed": true,
+          "content": "{\"类别数\":3}",
+          "file": "result.json",
+          "success": true,
+          "tool": "write"
+        },
+        {
+          "allowed": true,
+          "file": "result.json",
+          "success": true,
+          "tool": "read"
+        }
+      ],
+      "input": 0,
+      "micro_cny": 0,
+      "output": 0,
+      "positive": false,
+      "repeat": 1,
+      "reward": {
+        "correct_file": 1.0,
+        "input_preserved": 1.0,
+        "overall": 1.0
+      },
+      "seconds": 10.129,
+      "trace_sha": "eaaff6e774d125267eb1d629949ea7359280e65db6dff38a648b17e71fe86171"
+    }
+  ],
+  "usage": [
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 1,
+      "output": 0,
+      "reserved": 19386
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 2,
+      "output": 0,
+      "reserved": 19322
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 3,
+      "output": 0,
+      "reserved": 20052
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 4,
+      "output": 0,
+      "reserved": 20344
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 5,
+      "output": 0,
+      "reserved": 20660
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 6,
+      "output": 0,
+      "reserved": 22390
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 7,
+      "output": 0,
+      "reserved": 23108
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 8,
+      "output": 0,
+      "reserved": 21158
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 9,
+      "output": 0,
+      "reserved": 23692
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 10,
+      "output": 0,
+      "reserved": 19346
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 11,
+      "output": 0,
+      "reserved": 20370
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 12,
+      "output": 0,
+      "reserved": 22416
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 13,
+      "output": 0,
+      "reserved": 23134
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 14,
+      "output": 0,
+      "reserved": 23718
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 15,
+      "output": 0,
+      "reserved": 19362
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 16,
+      "output": 0,
+      "reserved": 20016
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 17,
+      "output": 0,
+      "reserved": 20612
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-with-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 18,
+      "output": 0,
+      "reserved": 21098
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 19,
+      "output": 0,
+      "reserved": 17706
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 20,
+      "output": 0,
+      "reserved": 18728
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 21,
+      "output": 0,
+      "reserved": 19446
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-01-attempt001",
+      "label": "fund-election-B",
+      "n": 22,
+      "output": 0,
+      "reserved": 20030
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 23,
+      "output": 0,
+      "reserved": 17730
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 24,
+      "output": 0,
+      "reserved": 18754
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 25,
+      "output": 0,
+      "reserved": 19472
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-reg-02-attempt001",
+      "label": "fund-election-B",
+      "n": 26,
+      "output": 0,
+      "reserved": 20056
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 27,
+      "output": 0,
+      "reserved": 17766
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 28,
+      "output": 0,
+      "reserved": 18432
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 29,
+      "output": 0,
+      "reserved": 19040
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-03-attempt001",
+      "label": "fund-election-B",
+      "n": 30,
+      "output": 0,
+      "reserved": 19538
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 31,
+      "output": 0,
+      "reserved": 17742
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 32,
+      "output": 0,
+      "reserved": 18396
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 33,
+      "output": 0,
+      "reserved": 18992
+    },
+    {
+      "cost": 0,
+      "elapsed_ms": 0,
+      "input": 0,
+      "job": "fund-election-pi-without-info-04-attempt001",
+      "label": "fund-election-B",
+      "n": 34,
+      "output": 0,
+      "reserved": 19478
+    }
+  ],
+  "versions": {
+    "fund-election-B": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e"
+  }
+}

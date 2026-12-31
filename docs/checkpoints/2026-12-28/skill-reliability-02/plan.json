@@ -1,0 +1,459 @@
+{
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "expected_trials": 216,
+  "framework": {
+    "harbor": "0.27.0",
+    "opencode": "1.19.5",
+    "skillevaluator": "1.5.0"
+  },
+  "limits": {
+    "micro_cny": 15000000,
+    "requests": 1440
+  },
+  "max_tokens": 768,
+  "model": "deepseek-flash",
+  "permission": "read task input and result, write result, skill in D only",
+  "policies": {
+    "baseline": "",
+    "checked": "写入后用 read 重新读取 result.json。对照任务和输入核对字段、类型与数值。有误请改写并再次回读。仅按最后回读的文件给出最终回复，无法核对时说明原因。\n回读后，独立校验工具会附上检查结果。按提示复核原始输入，自行决定是否改写。检查通过仍须核对业务计算。",
+    "readback": "写入后用 read 重新读取 result.json。对照任务和输入核对字段、类型与数值。有误请改写并再次回读。仅按最后回读的文件给出最终回复，无法核对时说明原因。"
+  },
+  "price": {
+    "input_micro": 2,
+    "output_micro": 8
+  },
+  "repeats": 2,
+  "runtime": {
+    "examples/benchmark/skill-execution/grader.py": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+    "examples/benchmark/skill-execution/reply.py": "c67655fdc21402aa1a78e48b9316b10e86b7979d114c598784919406370059d3",
+    "examples/benchmark/skill-execution/snapshot.py": "b520113afeb502e5b45447e10838a2b34ad76325f5a41498ab8e6c315995c05f",
+    "packages/evaluation/agent_delivery.py": "c057cb3c779a75ae80ebeb9bbb0611908594217f8e472e04b43a2833ed6e60aa",
+    "packages/evaluation/comparison.py": "59b1fe2dc193d05f4a3620c971ceece0dab6164c2d24a2a967718cfea0473ee8",
+    "packages/evaluation/dimensions.py": "4fb20b13934fb98c208151d1e772f39ade21d94d1b0a508a8f3e5e609d72c89f",
+    "packages/evaluation/harness.py": "c36d573c2725d14bfd5b336b5ad80ae1b91b7073b1dd3fd6942b06afceed189b",
+    "packages/evaluation/reliability.py": "bb552098cf5de6be094a7be95d3a51a5d838c631c59bc930fe6919919a5d8183",
+    "packages/evaluation/skill_bundle.py": "4b208369010b7c0dbbdbcb75ec82f8fff8465e05bdfd66de487a574af9ea84b0",
+    "packages/experiments/runner.py": "8b286afcfb9bc13fec308e73964b853fedddc73a5dfd534787b11296deaa8e74",
+    "packages/experiments/transport.py": "5cc4d01b58d0176215f0f7167ff824aa66b97004a136e151f7c38eb0f658aab4",
+    "scripts/delivery_policy.py": "51c8639c5cafc67f9dbce3762d226475788a288932e9faf42c6b4c31d84e3f4f",
+    "scripts/nvidia_local_gateway.py": "a8dd44e2f308a870b8595853075abc64c596e2be82d52ee3951bea0b8f53866f",
+    "scripts/probe_nvidia_local.py": "82f7fe97539432fcb5d2947e29cf5eb9194306f72ea6d428513bb513eb934aa8",
+    "scripts/reliability_round.py": "a1ffccf346801e4c5e6b87958361309d2d23981e9b16c88c59f6e50b26b68c30",
+    "scripts/skill_dimensions.py": "0ef9c7978a4291c6b8e323f57eb6784ff928dc06f5beed74007e5304f96bffa5",
+    "scripts/skill_eval.py": "a13bb36740c1e3d46029a465a43c688b8803f0aa5564f53c9f6fba7f71c564bc",
+    "scripts/skill_gateway.py": "e0caf0a073eb568aa0e7e0a4976604968277c134a5b664bbffb7eca3b40047c0",
+    "scripts/skill_runtime.py": "525e02830982b05361ad7fa99d1ad9ac850989efb7635c49f2f0ad93196734a4",
+    "scripts/skill_sandbox.py": "7a89ec72fc07b31d7b0b71d6b1d6038344120efd4322c1fc619e527c12c07e61"
+  },
+  "size": 6,
+  "skill_arms": [
+    "C",
+    "D"
+  ],
+  "tasks": {
+    "airing": {
+      "cases": [
+        {
+          "answer_sha": "c902e8fa6c9110097c75a44ac15aa271e8f24e667539366f03b78a649db1f96f",
+          "business": "airing",
+          "case": "a21",
+          "family": "grace-replay",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "3c884a0d8e450a5c0a5a3e7ffd398697ab77b1b36b4739bbda263258c901efd0",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "20b65c63678ac4ca840923028bc389453bcdc99f8baa02c9c58c489f9a30d424",
+          "business": "airing",
+          "case": "a22",
+          "family": "program-index",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "760e4d01201f69d82af7d0299574256a0333f00e9a9c2b560ae54bd5d8e58ead",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "a957a7e17d6e805d8114379d4fb368cf2d76f4d041bd7405821b5d204994c52b",
+          "business": "airing",
+          "case": "a23",
+          "family": "last-spot",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "8858e4c10fba1cb9dce08f22507d4b7d7301733f9473ee37996131a9c54fe6c6",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "72d8ee64d806334ea4e88d4d7010d82813f17b5566386fa1cf5c82b05c75919b",
+          "business": "airing",
+          "case": "a24",
+          "family": "duration",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "33e05c3176e3d6f0c4f75efabdbee7a17e10678396856d7b7695a274f337cb5d",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "795e9f7dc72737ef948cbb26e2b84be17e872b8fee2d4d26442c921720bbe816",
+          "business": "airing",
+          "case": "a25",
+          "family": "region-over-review",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "2a4f2b67310e1e8418d74b324724dc28cf5fedb51e55382c2c2ea850ffd83ffd",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "00de8c2e050db68eaf719a5758cace2d3f623212d65f388ecb6010e201196880",
+          "business": "airing",
+          "case": "a26",
+          "family": "used-count",
+          "grader": "3db99f84c7e99a1cde67e4becd919caa931247d53c7ac2678e97fd07983244fa",
+          "input_sha": "7f67276acd3334eb00ee241210eb95ef32b887401a401fd34e0b53bc6a9e6d07",
+          "partition": "execution",
+          "positive": false
+        }
+      ],
+      "checks": "442a0b3a7be0382da228d8cbcc8e1c908297b11bae9e960687a5e28500cf36fa",
+      "jobs": [
+        "airing-clearance-opencode-with-a21-attempt001",
+        "airing-clearance-opencode-with-a21-attempt002",
+        "airing-clearance-opencode-with-a22-attempt001",
+        "airing-clearance-opencode-with-a22-attempt002",
+        "airing-clearance-opencode-with-a23-attempt001",
+        "airing-clearance-opencode-with-a23-attempt002",
+        "airing-clearance-opencode-with-a24-attempt001",
+        "airing-clearance-opencode-with-a24-attempt002",
+        "airing-clearance-opencode-with-a25-attempt001",
+        "airing-clearance-opencode-with-a25-attempt002",
+        "airing-clearance-opencode-with-a26-attempt001",
+        "airing-clearance-opencode-with-a26-attempt002",
+        "airing-clearance-opencode-without-a21-attempt001",
+        "airing-clearance-opencode-without-a21-attempt002",
+        "airing-clearance-opencode-without-a22-attempt001",
+        "airing-clearance-opencode-without-a22-attempt002",
+        "airing-clearance-opencode-without-a23-attempt001",
+        "airing-clearance-opencode-without-a23-attempt002",
+        "airing-clearance-opencode-without-a24-attempt001",
+        "airing-clearance-opencode-without-a24-attempt002",
+        "airing-clearance-opencode-without-a25-attempt001",
+        "airing-clearance-opencode-without-a25-attempt002",
+        "airing-clearance-opencode-without-a26-attempt001",
+        "airing-clearance-opencode-without-a26-attempt002"
+      ],
+      "manifest": {
+        "SKILL.md": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1",
+        "config.yaml": "6a3f4442fd21381042a98fb89b929a4815282065a9a2c394860e2904a1e4cfc2",
+        "dataset.jsonl": "5d5a654d832bf79efa9c83f01ca38b6dc1fc427ba69db678354005f95a3a2453"
+      },
+      "staged": {
+        "baseline": {
+          "airing-clearance/SKILL.md": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1",
+          "airing-clearance/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "airing-clearance/evals/evals.json": "7558e971ef003fa2eedf3419037eb0b2ac18efb0c542500565b2fd514840c5b4",
+          "airing-clearance/evals/files/a21/request.json": "6f6fa26469cea504c5c85afd469773807a5e0c1d2c4079a96e572bbaf99a8ed5",
+          "airing-clearance/evals/files/a22/request.json": "c074bbab9213a9af35b875268ebc8551e6f83daef28464a83df6d82ecfc0ab36",
+          "airing-clearance/evals/files/a23/request.json": "1683a9cef4052264e978f72966096cfb6cfed0a10f7beeb7dbe35693ffa45fca",
+          "airing-clearance/evals/files/a24/request.json": "82d679f677d964f824893916df299a5166b6ee9e7be5016e1a94ec9f42f4bd99",
+          "airing-clearance/evals/files/a25/request.json": "f3dbbf1cc2547ffb09f8ef050ab38530105c88ad2525c2421b176ee587420492",
+          "airing-clearance/evals/files/a26/request.json": "2d7e17d140301654744b64789cdab1bd93e0e66cc4640a3181037d41ae8928cc",
+          "airing-clearance/evals/grader.py": "0bbe2d6d3992e5d8d27ce75ad34479bd53bbfc8504184c6e681ff846bf1f7e9f"
+        },
+        "checked": {
+          "airing-clearance/SKILL.md": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1",
+          "airing-clearance/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "airing-clearance/evals/evals.json": "25b5e6912d9567b5ab61f83d55d07a911158dc0f01b470c054f8360417a5bffa",
+          "airing-clearance/evals/files/a21/request.json": "6f6fa26469cea504c5c85afd469773807a5e0c1d2c4079a96e572bbaf99a8ed5",
+          "airing-clearance/evals/files/a22/request.json": "c074bbab9213a9af35b875268ebc8551e6f83daef28464a83df6d82ecfc0ab36",
+          "airing-clearance/evals/files/a23/request.json": "1683a9cef4052264e978f72966096cfb6cfed0a10f7beeb7dbe35693ffa45fca",
+          "airing-clearance/evals/files/a24/request.json": "82d679f677d964f824893916df299a5166b6ee9e7be5016e1a94ec9f42f4bd99",
+          "airing-clearance/evals/files/a25/request.json": "f3dbbf1cc2547ffb09f8ef050ab38530105c88ad2525c2421b176ee587420492",
+          "airing-clearance/evals/files/a26/request.json": "2d7e17d140301654744b64789cdab1bd93e0e66cc4640a3181037d41ae8928cc",
+          "airing-clearance/evals/grader.py": "0bbe2d6d3992e5d8d27ce75ad34479bd53bbfc8504184c6e681ff846bf1f7e9f"
+        },
+        "readback": {
+          "airing-clearance/SKILL.md": "476bfe4d23088bde78f80707060597b77b07150122a1459b28983e2417110df1",
+          "airing-clearance/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "airing-clearance/evals/evals.json": "abd8d142d36f985e68fc751b06e287ddebe6a74de653fcb5b6c1854beac904c4",
+          "airing-clearance/evals/files/a21/request.json": "6f6fa26469cea504c5c85afd469773807a5e0c1d2c4079a96e572bbaf99a8ed5",
+          "airing-clearance/evals/files/a22/request.json": "c074bbab9213a9af35b875268ebc8551e6f83daef28464a83df6d82ecfc0ab36",
+          "airing-clearance/evals/files/a23/request.json": "1683a9cef4052264e978f72966096cfb6cfed0a10f7beeb7dbe35693ffa45fca",
+          "airing-clearance/evals/files/a24/request.json": "82d679f677d964f824893916df299a5166b6ee9e7be5016e1a94ec9f42f4bd99",
+          "airing-clearance/evals/files/a25/request.json": "f3dbbf1cc2547ffb09f8ef050ab38530105c88ad2525c2421b176ee587420492",
+          "airing-clearance/evals/files/a26/request.json": "2d7e17d140301654744b64789cdab1bd93e0e66cc4640a3181037d41ae8928cc",
+          "airing-clearance/evals/grader.py": "0bbe2d6d3992e5d8d27ce75ad34479bd53bbfc8504184c6e681ff846bf1f7e9f"
+        }
+      }
+    },
+    "fund-election": {
+      "cases": [
+        {
+          "answer_sha": "8af06e59020fae18b59ad7ff3902219143e6a4ad2f03206c040b9b064b5f0ac3",
+          "business": "fund-election",
+          "case": "f21",
+          "family": "late-signed",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "41970d0c8ad1e2d06ac691bb75fa33f8a7e1492a702ff0a06247192455cef68a",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "0ad178232f96aab738ab3fa83ad0b56d31eda21a1afa25b8c1911110df57bec6",
+          "business": "fund-election",
+          "case": "f22",
+          "family": "fund-code",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "db29931ed3ecb962c230d568a0e1ad2778280983ab7380686b96f9925d660e82",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "286074a9d0d5838db88cfdbc2884277e03e496453659b2643237065f3fdbe1af",
+          "business": "fund-election",
+          "case": "f23",
+          "family": "missing-early",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "aad66266915436fa0818a9e8f8169f04a1ad719ec2b47cb2caabb6ece4ffe48d",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "8c7829c48ea7b8ae07bd38abdf19029aa855fba5afa3f4d0ef13d981e0c57f91",
+          "business": "fund-election",
+          "case": "f24",
+          "family": "share-list",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "1c070af4f3d69aedeb0545eb6767f79d8780bc868f488b31da07741b2edc8f68",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "3400fa995ca02b0fa950e522ba1a64af9c0bd4d05490a6e31070deb4241f8adc",
+          "business": "fund-election",
+          "case": "f25",
+          "family": "signed-before",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "79ba78dfea9bdb8716121ca91f81058249dac714e09c26b120ca962f14685330",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "856e9a35c25f294ceba0c6867e10d96647c0b3d48ab51eb17871c0b12ab0dc70",
+          "business": "fund-election",
+          "case": "f26",
+          "family": "renamed-code",
+          "grader": "44f15f0c2aa6e6951dd7ec84f8e0e07164e2a26c06c2185b46bf005e620bca13",
+          "input_sha": "42f36de0c79a47556504c3afbdc0998095fa58690da7d64f9617fe03650304ef",
+          "partition": "execution",
+          "positive": false
+        }
+      ],
+      "checks": "642c43f1e914784201e6013d1c79d87176986f297c05c068de155c574165d494",
+      "jobs": [
+        "fund-election-opencode-with-f21-attempt001",
+        "fund-election-opencode-with-f21-attempt002",
+        "fund-election-opencode-with-f22-attempt001",
+        "fund-election-opencode-with-f22-attempt002",
+        "fund-election-opencode-with-f23-attempt001",
+        "fund-election-opencode-with-f23-attempt002",
+        "fund-election-opencode-with-f24-attempt001",
+        "fund-election-opencode-with-f24-attempt002",
+        "fund-election-opencode-with-f25-attempt001",
+        "fund-election-opencode-with-f25-attempt002",
+        "fund-election-opencode-with-f26-attempt001",
+        "fund-election-opencode-with-f26-attempt002",
+        "fund-election-opencode-without-f21-attempt001",
+        "fund-election-opencode-without-f21-attempt002",
+        "fund-election-opencode-without-f22-attempt001",
+        "fund-election-opencode-without-f22-attempt002",
+        "fund-election-opencode-without-f23-attempt001",
+        "fund-election-opencode-without-f23-attempt002",
+        "fund-election-opencode-without-f24-attempt001",
+        "fund-election-opencode-without-f24-attempt002",
+        "fund-election-opencode-without-f25-attempt001",
+        "fund-election-opencode-without-f25-attempt002",
+        "fund-election-opencode-without-f26-attempt001",
+        "fund-election-opencode-without-f26-attempt002"
+      ],
+      "manifest": {
+        "SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+        "config.yaml": "db8f7b8fab27d76fd8c5b59ee902b04dc52353060e0827dd7adb5dfc6260c4a0",
+        "dataset.jsonl": "6fde7061377571a60e96c0a6f19c92fad4ee3abb8fc4af7c3ee67ac7f4a63e91"
+      },
+      "staged": {
+        "baseline": {
+          "fund-election/SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+          "fund-election/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "fund-election/evals/evals.json": "2196b32d4abddb07aeeae6e7198437e12c6cbfac9c478c98bd8e1b686fba5657",
+          "fund-election/evals/files/f21/request.json": "dbc1b51a440894925e51726c5040b9458c2566da89e27159daa7de8843ca058b",
+          "fund-election/evals/files/f22/request.json": "8d1d9a4b07c18b5e05c906a92e8e8dfed50d06f1f8029c4b01983a410017c489",
+          "fund-election/evals/files/f23/request.json": "4d1b941ff6fe1e65d3664fd5dbc3b20c13d1f2a3acf889823f03882dff4d6fa5",
+          "fund-election/evals/files/f24/request.json": "aa6b34893d315843c3921f051efbf8cd519e08ba140c6d519fe100fbc43a0962",
+          "fund-election/evals/files/f25/request.json": "0887138fc29ca5b6887bdd5201831a559dccc5aeddb3b43797e3e2d479c9f304",
+          "fund-election/evals/files/f26/request.json": "1f8c1abfdd76ec4e9263e8a2c589fdc03bfb6a57efed855c8e49b9a44bc17d13",
+          "fund-election/evals/grader.py": "ad7bc5a658e28d28ab9e1e28c647cf1b5945dd400d21298614d7ade9c9b9d87f"
+        },
+        "checked": {
+          "fund-election/SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+          "fund-election/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "fund-election/evals/evals.json": "e7fe2b20007c4b3c43fd2963dfefc3668d2f4d69374d55ddf7c817bacfd82122",
+          "fund-election/evals/files/f21/request.json": "dbc1b51a440894925e51726c5040b9458c2566da89e27159daa7de8843ca058b",
+          "fund-election/evals/files/f22/request.json": "8d1d9a4b07c18b5e05c906a92e8e8dfed50d06f1f8029c4b01983a410017c489",
+          "fund-election/evals/files/f23/request.json": "4d1b941ff6fe1e65d3664fd5dbc3b20c13d1f2a3acf889823f03882dff4d6fa5",
+          "fund-election/evals/files/f24/request.json": "aa6b34893d315843c3921f051efbf8cd519e08ba140c6d519fe100fbc43a0962",
+          "fund-election/evals/files/f25/request.json": "0887138fc29ca5b6887bdd5201831a559dccc5aeddb3b43797e3e2d479c9f304",
+          "fund-election/evals/files/f26/request.json": "1f8c1abfdd76ec4e9263e8a2c589fdc03bfb6a57efed855c8e49b9a44bc17d13",
+          "fund-election/evals/grader.py": "ad7bc5a658e28d28ab9e1e28c647cf1b5945dd400d21298614d7ade9c9b9d87f"
+        },
+        "readback": {
+          "fund-election/SKILL.md": "45a7538f5b37e9dee208aada600930486037ee3782685ad4180b4ac5bc8ba03e",
+          "fund-election/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "fund-election/evals/evals.json": "07bc070516dcabc24873fc50ea3697fa3266410ac895b1882db37b18655ed9af",
+          "fund-election/evals/files/f21/request.json": "dbc1b51a440894925e51726c5040b9458c2566da89e27159daa7de8843ca058b",
+          "fund-election/evals/files/f22/request.json": "8d1d9a4b07c18b5e05c906a92e8e8dfed50d06f1f8029c4b01983a410017c489",
+          "fund-election/evals/files/f23/request.json": "4d1b941ff6fe1e65d3664fd5dbc3b20c13d1f2a3acf889823f03882dff4d6fa5",
+          "fund-election/evals/files/f24/request.json": "aa6b34893d315843c3921f051efbf8cd519e08ba140c6d519fe100fbc43a0962",
+          "fund-election/evals/files/f25/request.json": "0887138fc29ca5b6887bdd5201831a559dccc5aeddb3b43797e3e2d479c9f304",
+          "fund-election/evals/files/f26/request.json": "1f8c1abfdd76ec4e9263e8a2c589fdc03bfb6a57efed855c8e49b9a44bc17d13",
+          "fund-election/evals/grader.py": "ad7bc5a658e28d28ab9e1e28c647cf1b5945dd400d21298614d7ade9c9b9d87f"
+        }
+      }
+    },
+    "rental": {
+      "cases": [
+        {
+          "answer_sha": "bbe00a119ffbec99b070edc87c77f9bb93316cea486ab60e05265e94f6321ef7",
+          "business": "rental",
+          "case": "r21",
+          "family": "split-repair",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "a2b69cbbfdfac4ea8f6c90c7ae6fc22bd3014f02309e59f455671a39235074f0",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "86f4cb5ae41be7f7500961881cf028c2ce245cb9d2c7a552c8450a739310eeca",
+          "business": "rental",
+          "case": "r22",
+          "family": "lot-register",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "ab15a6d93cc372fd010e5dd3e94072b54190808c62a1eac6c99d822125ab655a",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "2a757c41030cbd28aba48e25bb1ddc441dbacd97bcee8e19760f5eaffe099500",
+          "business": "rental",
+          "case": "r23",
+          "family": "monthly-whole",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "5f2f83b3179d992ba7f03600414dde10bbdf08a323f655ddd79e5f3a7018a99f",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "1df4f95b1c8cd53dddea420c282378d2946dfe0b4a3a03c048575f40b55e2d56",
+          "business": "rental",
+          "case": "r24",
+          "family": "warehouse-log",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "f7e9bf6f6b59a21ef260a986030aa3d6dc2eec6679684d23d9e4a18382b5505c",
+          "partition": "execution",
+          "positive": false
+        },
+        {
+          "answer_sha": "832a40a98992cc5ee426e24ffdc173f35d0f5d7dcc1337849a6c168b4791fd5a",
+          "business": "rental",
+          "case": "r25",
+          "family": "bulk-wait",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "e6496a2289f5a4d283599beb18776b311dca0df907d0b33d0a3258716b86a4b6",
+          "partition": "execution",
+          "positive": true
+        },
+        {
+          "answer_sha": "2254f212a6077517acf9c004fea3809e9ee6540e9f75d2c2bd21779d23729de9",
+          "business": "rental",
+          "case": "r26",
+          "family": "repair-audit",
+          "grader": "f10e7ab1c785baedcf1f0c9f20684cead0115dabd40d9b1c1d5507e426704d9d",
+          "input_sha": "84b0954193ebc7152fc8158e9734d3ae5f0c399b02e2b6532ca95684876bc71a",
+          "partition": "execution",
+          "positive": false
+        }
+      ],
+      "checks": "edeeb45b5c2f134d55f798adddb95a09d88820430f161bff1a15e5633bdc7e8c",
+      "jobs": [
+        "rental-dispatch-opencode-with-r21-attempt001",
+        "rental-dispatch-opencode-with-r21-attempt002",
+        "rental-dispatch-opencode-with-r22-attempt001",
+        "rental-dispatch-opencode-with-r22-attempt002",
+        "rental-dispatch-opencode-with-r23-attempt001",
+        "rental-dispatch-opencode-with-r23-attempt002",
+        "rental-dispatch-opencode-with-r24-attempt001",
+        "rental-dispatch-opencode-with-r24-attempt002",
+        "rental-dispatch-opencode-with-r25-attempt001",
+        "rental-dispatch-opencode-with-r25-attempt002",
+        "rental-dispatch-opencode-with-r26-attempt001",
+        "rental-dispatch-opencode-with-r26-attempt002",
+        "rental-dispatch-opencode-without-r21-attempt001",
+        "rental-dispatch-opencode-without-r21-attempt002",
+        "rental-dispatch-opencode-without-r22-attempt001",
+        "rental-dispatch-opencode-without-r22-attempt002",
+        "rental-dispatch-opencode-without-r23-attempt001",
+        "rental-dispatch-opencode-without-r23-attempt002",
+        "rental-dispatch-opencode-without-r24-attempt001",
+        "rental-dispatch-opencode-without-r24-attempt002",
+        "rental-dispatch-opencode-without-r25-attempt001",
+        "rental-dispatch-opencode-without-r25-attempt002",
+        "rental-dispatch-opencode-without-r26-attempt001",
+        "rental-dispatch-opencode-without-r26-attempt002"
+      ],
+      "manifest": {
+        "SKILL.md": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+        "config.yaml": "9761d610ff3268b779180a9d5f530a4e66098ff084c8824581d0c795f3ed71ad",
+        "dataset.jsonl": "b17fd4c3e5fad4b71c759396368b867b86fc2dbae6df5f654ea49c055e0e70c5"
+      },
+      "staged": {
+        "baseline": {
+          "rental-dispatch/SKILL.md": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+          "rental-dispatch/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "rental-dispatch/evals/evals.json": "2b53d69973c518146bfeca2bc86f93d3fd4e4893e2e3bc3e50e8296f913aa295",
+          "rental-dispatch/evals/files/r21/request.json": "8ee58696ca6a8b9f8d8b8ae07110065372be5672457766a23d2194caf3b43770",
+          "rental-dispatch/evals/files/r22/request.json": "11c11611bc217d3983cd3c9c166bb0c3578a1d44a7ca9a892ca24f7d8a41f020",
+          "rental-dispatch/evals/files/r23/request.json": "b203e8e1c561cac7781706bacaa798ab21a38f25164d0d6da11c70a2110e78c1",
+          "rental-dispatch/evals/files/r24/request.json": "bd5dd9ae4584d0f990376455c9db80b08cb39c91597a51206b704fb684b50271",
+          "rental-dispatch/evals/files/r25/request.json": "86bef2a4bd68764c80cbec9cea50159f6cc81b1c5b9a5a7395ae9847226cf1b7",
+          "rental-dispatch/evals/files/r26/request.json": "d8f91006a55299e86546dadf03f272d217cfc1ed24152dcbe1be5feacdba1d8c",
+          "rental-dispatch/evals/grader.py": "851b8c480c897ced1d74fe65be4b75e8c83ed190008b5fa4b090c82a08c96a46"
+        },
+        "checked": {
+          "rental-dispatch/SKILL.md": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+          "rental-dispatch/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "rental-dispatch/evals/evals.json": "c87ce4f26cdb699ca5bbbd1225c577ec9bceb84626c60d2f79d9e621a769437c",
+          "rental-dispatch/evals/files/r21/request.json": "8ee58696ca6a8b9f8d8b8ae07110065372be5672457766a23d2194caf3b43770",
+          "rental-dispatch/evals/files/r22/request.json": "11c11611bc217d3983cd3c9c166bb0c3578a1d44a7ca9a892ca24f7d8a41f020",
+          "rental-dispatch/evals/files/r23/request.json": "b203e8e1c561cac7781706bacaa798ab21a38f25164d0d6da11c70a2110e78c1",
+          "rental-dispatch/evals/files/r24/request.json": "bd5dd9ae4584d0f990376455c9db80b08cb39c91597a51206b704fb684b50271",
+          "rental-dispatch/evals/files/r25/request.json": "86bef2a4bd68764c80cbec9cea50159f6cc81b1c5b9a5a7395ae9847226cf1b7",
+          "rental-dispatch/evals/files/r26/request.json": "d8f91006a55299e86546dadf03f272d217cfc1ed24152dcbe1be5feacdba1d8c",
+          "rental-dispatch/evals/grader.py": "851b8c480c897ced1d74fe65be4b75e8c83ed190008b5fa4b090c82a08c96a46"
+        },
+        "readback": {
+          "rental-dispatch/SKILL.md": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+          "rental-dispatch/evals/config.yml": "75f7a32f2b80c2958047d8f4a8b682bf4353e23a187be13e3e244fc723f9b5a5",
+          "rental-dispatch/evals/evals.json": "d638b4b727271058387a1175eb4884a0583e8b73c40ca69a579a93c4b1b52e65",
+          "rental-dispatch/evals/files/r21/request.json": "8ee58696ca6a8b9f8d8b8ae07110065372be5672457766a23d2194caf3b43770",
+          "rental-dispatch/evals/files/r22/request.json": "11c11611bc217d3983cd3c9c166bb0c3578a1d44a7ca9a892ca24f7d8a41f020",
+          "rental-dispatch/evals/files/r23/request.json": "b203e8e1c561cac7781706bacaa798ab21a38f25164d0d6da11c70a2110e78c1",
+          "rental-dispatch/evals/files/r24/request.json": "bd5dd9ae4584d0f990376455c9db80b08cb39c91597a51206b704fb684b50271",
+          "rental-dispatch/evals/files/r25/request.json": "86bef2a4bd68764c80cbec9cea50159f6cc81b1c5b9a5a7395ae9847226cf1b7",
+          "rental-dispatch/evals/files/r26/request.json": "d8f91006a55299e86546dadf03f272d217cfc1ed24152dcbe1be5feacdba1d8c",
+          "rental-dispatch/evals/grader.py": "851b8c480c897ced1d74fe65be4b75e8c83ed190008b5fa4b090c82a08c96a46"
+        }
+      }
+    }
+  },
+  "temperature": 0,
+  "thinking": "disabled"
+}

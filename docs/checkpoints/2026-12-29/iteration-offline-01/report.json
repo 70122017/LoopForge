@@ -1,0 +1,2706 @@
+{
+  "mode": "simulation",
+  "external_calls": 0,
+  "micro_cny": 0,
+  "acceptance_calls": 72,
+  "frozen_sha": "e8b7df30433c2c9b1aeab95ba33309f93cb74e8f2bd8cdc07efe12d275a31384",
+  "targets_sha": "1662ee4e5b5c4ad638d8060349da746b215d24d0ab5026d522ddc2a4b63aff17",
+  "targets": {
+    "prompt": {
+      "vs_direct": {
+        "gepa": {
+          "comparable": 12,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 12,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "unique_bodies": 3,
+      "questions": 6,
+      "repeats": 2,
+      "site_reports": [
+        {
+          "plan_id": "6b5e24db-94d7-d88c-cc32-e706eff2c6b4",
+          "run_id": 3,
+          "source_iteration": 1,
+          "seal": "ed461af2515b4e55c68be09c91186d8ed13392b1cb2b7797258a7a11e9024d31",
+          "result_sha": "bc2bb95de3b933a4685e43875ffa9f1a3595e0b7239da29cee6abedc97f6a21f",
+          "bodies": {
+            "V1": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "V2": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+          }
+        },
+        {
+          "plan_id": "9502086a-aa6f-3a3a-b077-42f658f18b38",
+          "run_id": 4,
+          "source_iteration": 1,
+          "seal": "e0ee86d60647e59061041c30d318a432b40d29bb52d255f5eaba9f93b2ce9d9a",
+          "result_sha": "ed1827a47b1f558ce5e08ac250abfb92047fbe621085aaad21384a837fbb3650",
+          "bodies": {
+            "V1": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "V2": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "request_sha": "ffca8695dd8d135282a24d92cfb64b5f19efe3ebade7721c2d3ec6f4f3153f1e",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "21639398f17d14f64d7370b61978e1db148f0b51d003002bd1c92780d455bd4b",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7633f7040da5ee2ecc9f5e470a9ab718208ef8a9c605a99727141e84867b045a",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "afd02387f8c3d29e48147a8514aba93fbeac281778ef22388d21cfd9032810fa",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "1787f010bbb3faa6f14eee4362e86aa111375dae2281ae171c555bbe804e8bda",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2b6ae21a8b01a39f4857c356f9db358307db3ebc4067eaa2a691ee7c491b718b",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "ffca8695dd8d135282a24d92cfb64b5f19efe3ebade7721c2d3ec6f4f3153f1e",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "158a68da4ed52455553091afc858366158f57972c071b40f46ad48593503fc5d",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7633f7040da5ee2ecc9f5e470a9ab718208ef8a9c605a99727141e84867b045a",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "bcad0333a2a3a6d85230ba55b748922ba58e7fb7d3d9cc082990fbc43678d30f",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "1787f010bbb3faa6f14eee4362e86aa111375dae2281ae171c555bbe804e8bda",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "9fec12d2aad7b9579a95d7f57c9870b3d8185afacb7fa464373401c5998f014b",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "80922edf98ffca994411e524e8e4b25e69e6d38fbe8f8c64e40547088a908482",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "ec6358b85a4c2599e7f91345f709961055ceee679a3e00ac227ab52ad3bd9093",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "345081df7ae3c98840e1f5e0a96727a01ed8d47c52e2935201ffb5048b2fc25f",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "8991d44183302712c61cd651a321c68c1e23c61e2ade53dce9acde07247e1ea5",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "cd3ebc49201cfc3ef0ffdb0606b8986648e28944cd7fefcdff32e1ddbc3b1cb8",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2f6ac529f19c376d74bb7bbbf6101314fcc5103cb4980c626080a4eaac731609",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "80922edf98ffca994411e524e8e4b25e69e6d38fbe8f8c64e40547088a908482",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "a926cc9c7262cea253ade420ae81c6591ec0875a871f9cd5839f28e102e68803",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "345081df7ae3c98840e1f5e0a96727a01ed8d47c52e2935201ffb5048b2fc25f",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "6a6d04e1d1d917d4fdfe27e34f954e53fdb5e46c48256c1796c4b697ed3d34c6",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "cd3ebc49201cfc3ef0ffdb0606b8986648e28944cd7fefcdff32e1ddbc3b1cb8",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "b2abd6e585e14d05259ea16ba13ea96a05495d7499f4b6a1db2513e711af1928",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d0a1f5ea25fada165569b596b32832556882796a317f04c273dd3abff4095c27",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "285a6e638c2c25d4897e0a995bc91b98656d50128892ed1d086b861d2a4ae4bb",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b751b33da8000757f4f7ee21ecd8300356a576f52fdc77ab1ff96c9b46f15174",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "7087bd0cbbc1b4f5e8eefc1a1a523552ed58528a30b4599f3a2c0acbe75fda5f",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "6dc0c77b8b5d5b9800beb25ee43312a29b3570ab05fce22a9c7d1fb3ce25f612",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "e2d7d383be7c86016461c65fff2768735a416a93c5355ae10eaa12006e924372",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d0a1f5ea25fada165569b596b32832556882796a317f04c273dd3abff4095c27",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "f61a15decd88dc53ee4557b2ce33502325070b310daacbdea19a51c9824092da",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b751b33da8000757f4f7ee21ecd8300356a576f52fdc77ab1ff96c9b46f15174",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "da79fb11b747908330964a59feb9ea014a21902739234083e08afcf8b409590a",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "6dc0c77b8b5d5b9800beb25ee43312a29b3570ab05fce22a9c7d1fb3ce25f612",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "8ecbd77ff4663b24648253f958a9b2584dfd358afa69abb50288aaf853d5b2b3",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d1d69e4c47d0c18657108577bcb609fcd625687a2b85def50f3540b40f683272",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "1d082e024ecbe9ed6470720e491195344ee46b7815faf0c689bd1532eb392869",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bfe5f8318d2e131237cd97dd891b00fe0519eab3eea9bed26da845bc053c11f2",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "150b6f901a6ed5aaff6ae104bc192303679ac70d987eb0da75a8b9b55f5eea5f",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d535c6373018460ed2315745e62b2b220e7bc92f3a6856d61a084a9829581994",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "164d5b8a8b23175e050db82e086a544dacfb57690122674bc36a99d143f9d8d6",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d1d69e4c47d0c18657108577bcb609fcd625687a2b85def50f3540b40f683272",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "0171914d0fb865f26390d19698e4e42dc84062c8bae3a4c99bf848833b0a9ad7",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bfe5f8318d2e131237cd97dd891b00fe0519eab3eea9bed26da845bc053c11f2",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "b22d0f87621e4129d34c7738f5433ce80b1fe1010b4677be341c11a14c68272b",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d535c6373018460ed2315745e62b2b220e7bc92f3a6856d61a084a9829581994",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "cba868d334f9d5fec2f3a99956f800ce19ebfc0d7120de0e4644f622a9578a2f",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "996945beed904e326bd43f953ec1e5bd2419af3f43b1fd86a2a9af4c6ee48a55",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "0db407963b1c605ebb45f177ecc6623e4a44787c7e9dbfdc788de068a0519eb1",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5c695ec7978eb448551ad49a1d0580b52ffd39dda690d35e88513a600471de4a",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "68eefd553dc78e83d2417aea5c6d1b591dc8e3e011a7383d361c92383448af66",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "995c3e09dd0d8e0b6c9b0eb8afff4e3994f94a5fd11c23218ce0fd7aa78465a4",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "da6a3f833eb62e596b06c50ae068a24a609e4d6fea701fa963a4978b28f60f46",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "996945beed904e326bd43f953ec1e5bd2419af3f43b1fd86a2a9af4c6ee48a55",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "c7a6a87ab0302a8ef385cc3de69708a6367f8c457a60faf697f43b3e1090df6f",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5c695ec7978eb448551ad49a1d0580b52ffd39dda690d35e88513a600471de4a",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "ccd4b02e212ea9fa573d8c4b2101f0e27197893971929b42c8407bf46c8f56a9",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "995c3e09dd0d8e0b6c9b0eb8afff4e3994f94a5fd11c23218ce0fd7aa78465a4",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2d3ffbbb116a567e492c0789fe8f333fc5a0647d2fdaa112b69443a91b629dfe",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fb1c6f0ceb584aae0a9be3b5f7da54e779fb71e1405d1dab231de35f71a1df96",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "c8cff7e9ad19f0ae5fd4eb67d76a1e9ff00da47b8e64ed450dbe1ecc83e37ba4",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c9eb9b2f8866d1d15a63cb80fe07de92ce758180aa34955b505bc6d914c6002d",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "eacce7626534cc7a1b078c617cf04162551a714aae56fc35b10345807cb9cfc2",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b178d2d11379a67bd4d021f2bb474a7bb9afb1c4c3575958aad97c95b29064b8",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2522ab01ee09ed4055de5c7eea04f1d3b24a88fb52999616dd581c19ab4a4398",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fb1c6f0ceb584aae0a9be3b5f7da54e779fb71e1405d1dab231de35f71a1df96",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "cb4d35bbed57c76cc87969b7a4736362d9f6709802f82e4e4c537ddfc67003f5",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c9eb9b2f8866d1d15a63cb80fe07de92ce758180aa34955b505bc6d914c6002d",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "c11760a74ef9bd054d7ce21c1f4ed5f1b79e0c364a1830f4a9ed074ff49d37ec",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b178d2d11379a67bd4d021f2bb474a7bb9afb1c4c3575958aad97c95b29064b8",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "62a4e55b9493ba0dc61979e1f9428dc764cd839e450ccf06be969bc8a4c94fd7",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        }
+      ],
+      "plan_sha": "36b60c603509078d5a9ebe65a24c2bc7f6a58dfaa64a2e12784af43bd18a0caf",
+      "scores": {
+        "direct": {
+          "all_repeats_correct": {
+            "original": 2,
+            "first": 4,
+            "second": 4,
+            "final": 6
+          },
+          "snapshots": {
+            "original": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "first": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "second": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "final": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          },
+          "scores": {
+            "original": {
+              "valid": 12,
+              "passed": 4,
+              "correct_fields": 8,
+              "fields": 24,
+              "field_micro": 0.3333333333333333,
+              "field_macro": 0.3333333333333333
+            },
+            "first": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "second": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "final": {
+              "valid": 12,
+              "passed": 12,
+              "correct_fields": 24,
+              "fields": 24,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 12,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 4,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164",
+          "delivery": null,
+          "approval": "not_reviewed"
+        },
+        "gepa": {
+          "all_repeats_correct": {
+            "original": 2,
+            "first": 4,
+            "second": 4,
+            "final": 6
+          },
+          "snapshots": {
+            "original": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "first": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "second": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "final": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          },
+          "scores": {
+            "original": {
+              "valid": 12,
+              "passed": 4,
+              "correct_fields": 8,
+              "fields": 24,
+              "field_micro": 0.3333333333333333,
+              "field_macro": 0.3333333333333333
+            },
+            "first": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "second": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "final": {
+              "valid": 12,
+              "passed": 12,
+              "correct_fields": 24,
+              "fields": 24,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 12,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 4,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164",
+          "delivery": null,
+          "approval": "not_reviewed"
+        }
+      }
+    },
+    "skill": {
+      "vs_direct": {
+        "skillopt": {
+          "comparable": 12,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 12,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "unique_bodies": 3,
+      "questions": 6,
+      "repeats": 2,
+      "site_reports": [
+        {
+          "plan_id": "f293bb71-2502-3ff5-aff2-66d2f8e58c2c",
+          "run_id": 5,
+          "source_iteration": 2,
+          "seal": "10cc4c70e7687771dd663b529864e0c0432d1532a8804f0d138de3ced3f68204",
+          "result_sha": "f9bde0137d6cfe9a0d5aab1cf929162d4c0b8e0299b44a150290cc4008ee6cde",
+          "bodies": {
+            "V1": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "V2": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+          }
+        },
+        {
+          "plan_id": "dbef79f9-f7e8-a0f2-590e-37b3e17daf05",
+          "run_id": 6,
+          "source_iteration": 2,
+          "seal": "53fb131fdf0862497df26a1b01a0560e21e45d4fd03ad8d8d945bf09039d5214",
+          "result_sha": "64cb99540ef14bdedfd944eb709d8d9a7e9dbc353895776bd8fdff5465612df4",
+          "bodies": {
+            "V1": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "V2": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "request_sha": "ffca8695dd8d135282a24d92cfb64b5f19efe3ebade7721c2d3ec6f4f3153f1e",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "90d9c049220045e879f677abb9930aab1c8307463091e11dfda265fc38896132",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7633f7040da5ee2ecc9f5e470a9ab718208ef8a9c605a99727141e84867b045a",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "7c74a8fb829745ee7739baf5c5b5dc4bdd316c3efc8dba608ce0c2b4335a7fb7",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "1787f010bbb3faa6f14eee4362e86aa111375dae2281ae171c555bbe804e8bda",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "9d7f8e5f50ee266e23b751ff8dad539bacda13a5edf7ff06e5da2aff6442c360",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "ffca8695dd8d135282a24d92cfb64b5f19efe3ebade7721c2d3ec6f4f3153f1e",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "9ab9674b330904c1318d5dd0a7e6b40c19db66bf7b8ae57aaa694d714e0faf50",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7633f7040da5ee2ecc9f5e470a9ab718208ef8a9c605a99727141e84867b045a",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "9272cc112c5a63bdfb9ca6759992e1008b85ab9edad7ca4b4aa3357a0b7f2c52",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "1787f010bbb3faa6f14eee4362e86aa111375dae2281ae171c555bbe804e8bda",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q08",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "3f08db92b0c1e00d3259c9bdc7df651509384673cc1124009e7f0a583b0fff04",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "80922edf98ffca994411e524e8e4b25e69e6d38fbe8f8c64e40547088a908482",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "a56ed1693b3049ec0c8f5bf1a14aa172c256129887375bb2f33273daa2df9c53",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "345081df7ae3c98840e1f5e0a96727a01ed8d47c52e2935201ffb5048b2fc25f",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "d7c7cc6844fa187c4b2e27fe8c8320c3221f7e7b8a86d869f2ed3a6ca91388ca",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "cd3ebc49201cfc3ef0ffdb0606b8986648e28944cd7fefcdff32e1ddbc3b1cb8",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "4377103f27acd7d9c8cefd235e689aab72edb096214bb319d28d6e2f7454314f",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "80922edf98ffca994411e524e8e4b25e69e6d38fbe8f8c64e40547088a908482",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "4faaeee1a01492d7eca6e8120a14faa468738c68d7a4a7c88914e56b21388b53",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "345081df7ae3c98840e1f5e0a96727a01ed8d47c52e2935201ffb5048b2fc25f",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "73edbe1e85bcf75277f8519b30daeeb83c9f292e635b356c07b851628e0a35ac",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "cd3ebc49201cfc3ef0ffdb0606b8986648e28944cd7fefcdff32e1ddbc3b1cb8",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q09",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2ef76ad48fe9722c748ed11032d9915fb6a2d117cbe6399ce186719a9cc4fc7a",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d0a1f5ea25fada165569b596b32832556882796a317f04c273dd3abff4095c27",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "c99cc6bf73df5ab897b9044b543c85d9c4dd3f86ad2fdee5bc53b49a359c4715",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b751b33da8000757f4f7ee21ecd8300356a576f52fdc77ab1ff96c9b46f15174",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "5bdf5b66994ea66cca75ff1c2da4a7308d1b37056773ee97496dc47b4aa95e26",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "6dc0c77b8b5d5b9800beb25ee43312a29b3570ab05fce22a9c7d1fb3ce25f612",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "0b435690029cde01a7c74b8787e1bfaf81162c19acbd432ee52543d466f30a70",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d0a1f5ea25fada165569b596b32832556882796a317f04c273dd3abff4095c27",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "9806c2e768c8917cf93b0b1c4fc9acc62654849a5d9fdb40e167941504b4b94f",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b751b33da8000757f4f7ee21ecd8300356a576f52fdc77ab1ff96c9b46f15174",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "17fcf4ae1249329382513926b8f24626b8f9a53010967362c00d1071e0ea2485",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "6dc0c77b8b5d5b9800beb25ee43312a29b3570ab05fce22a9c7d1fb3ce25f612",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q10",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "9511e0b82230d343ca6bde59e23dbea7a40ff3c9792e455e3f3cb881f5e5415a",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d1d69e4c47d0c18657108577bcb609fcd625687a2b85def50f3540b40f683272",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "ea723f8ac4b522d76c47e0deaede0b51329d966bc4b9eec523dc5d450fb99e99",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bfe5f8318d2e131237cd97dd891b00fe0519eab3eea9bed26da845bc053c11f2",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "53aec3c13307fc6eecd77bf3c79199c2df735f0b3ef749e58f575554cbb97f98",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d535c6373018460ed2315745e62b2b220e7bc92f3a6856d61a084a9829581994",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "4af2f0c70f33b5cad08231c430af464a09dc05e73f3752971a5ea95d33c26f87",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d1d69e4c47d0c18657108577bcb609fcd625687a2b85def50f3540b40f683272",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "03bbcf575ac888314b83b2a919282fb21a46b867c37cb3347c837a56f356f027",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bfe5f8318d2e131237cd97dd891b00fe0519eab3eea9bed26da845bc053c11f2",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "343dab7d7685135d833e41a4f4fa5d39aaa9205d73fa5b9e8e4e7498ae1c00d8",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "d535c6373018460ed2315745e62b2b220e7bc92f3a6856d61a084a9829581994",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q11",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "9bb9258b0ebfaf066d6ed965b73594d5e8602ed90036ab8cf18db642d3586240",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "57e4d6436de1093c23b6d6aa6e54debc3cc94abbbc0da1322866197c4f6ce38b",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "996945beed904e326bd43f953ec1e5bd2419af3f43b1fd86a2a9af4c6ee48a55",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "8bf222b80d2ee299c149424ff2264a2fb4af2b155e83cdeb1dcc1657e27eca34",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5c695ec7978eb448551ad49a1d0580b52ffd39dda690d35e88513a600471de4a",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "56adabe06e2df734e1bef75a4e5b7e9efb582059b52d1fe7c2fef8e7a705e6a1",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "995c3e09dd0d8e0b6c9b0eb8afff4e3994f94a5fd11c23218ce0fd7aa78465a4",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "2361ff591d4eee4b2a4a2bcc61bbc546f533797b5acf6e50f094d33b7b82d891",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "996945beed904e326bd43f953ec1e5bd2419af3f43b1fd86a2a9af4c6ee48a55",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "6612208af6e1b5bac9bcedfb7bac6b580c8b1bb67365c4d201d784a9eef30204",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5c695ec7978eb448551ad49a1d0580b52ffd39dda690d35e88513a600471de4a",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "8c53a909cfe83bf8938942acf6aeaf43234a82795ec081e925bd4761e75fcf04",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "995c3e09dd0d8e0b6c9b0eb8afff4e3994f94a5fd11c23218ce0fd7aa78465a4",
+          "answer": "{\"办理方式\": \"释放\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q12",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "372a401c502352135a9022a002d817f633cca5babe8ba89e2586ca2f8c6e3469",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "fca2689af701a167e8cfe0c8c33b6f28c5c068a30c255d48af997805a549d68d",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fb1c6f0ceb584aae0a9be3b5f7da54e779fb71e1405d1dab231de35f71a1df96",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "358e15efecf24d4273f04c1f821d8c7c006b4e203567689223983a9eba018f8c",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c9eb9b2f8866d1d15a63cb80fe07de92ce758180aa34955b505bc6d914c6002d",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "77f1043160a343d09108d7d9d08a7875714af5dccdca621ca513d8c3cbd74c5f",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b178d2d11379a67bd4d021f2bb474a7bb9afb1c4c3575958aad97c95b29064b8",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 1,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "3b2e9f0b7fc81d70c1bbb44111d5913915b9a8d5edc1ac8465f2fdcfb38a5f99",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fb1c6f0ceb584aae0a9be3b5f7da54e779fb71e1405d1dab231de35f71a1df96",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21"
+            },
+            "contract": "ab84b009c7e1971aa98e9161dafcf66f604d0c3c1981784b088d7872aee7c4df",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c9eb9b2f8866d1d15a63cb80fe07de92ce758180aa34955b505bc6d914c6002d",
+          "answer": "{\"办理方式\": \"领取\", \"通知\": true}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23"
+            },
+            "contract": "d79329e96d75ec1b4c3d079d8e8df5b90ff9a2a38266eeed600d3428949bdbd2",
+            "passed": false,
+            "fields": {
+              "办理方式": "wrong_value",
+              "通知": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "b178d2d11379a67bd4d021f2bb474a7bb9afb1c4c3575958aad97c95b29064b8",
+          "answer": "{\"办理方式\": \"等待\", \"通知\": false}",
+          "grade": {
+            "key": {
+              "business": "library",
+              "partition": "locked_test",
+              "case": "q13",
+              "repeat": 2,
+              "candidate": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+            },
+            "contract": "d2c105b283e6572ba8fc7bffb35eb7d47b99ac4ebde2dbbc05c3c726859a4959",
+            "passed": true,
+            "fields": {
+              "办理方式": "correct",
+              "通知": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "c8b348237eecf5f2a033f7102a5f0831b9a4848250cd5dc0f8735091a8c0fdee",
+            "grader_sha": "0588cb755ac9776651882a4d1f999761f1702c26748c456437fca100bb7f2cfa",
+            "official": null
+          }
+        }
+      ],
+      "plan_sha": "7b9544cb97fda90c3fa24584ea7c8df6b56bc082cf76334b8be8c83aad354d1b",
+      "scores": {
+        "direct": {
+          "all_repeats_correct": {
+            "original": 2,
+            "first": 4,
+            "second": 4,
+            "final": 6
+          },
+          "snapshots": {
+            "original": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "first": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "second": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "final": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          },
+          "scores": {
+            "original": {
+              "valid": 12,
+              "passed": 4,
+              "correct_fields": 8,
+              "fields": 24,
+              "field_micro": 0.3333333333333333,
+              "field_macro": 0.3333333333333333
+            },
+            "first": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "second": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "final": {
+              "valid": 12,
+              "passed": 12,
+              "correct_fields": 24,
+              "fields": 24,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 12,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 4,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164",
+          "delivery": null,
+          "approval": "not_reviewed"
+        },
+        "skillopt": {
+          "all_repeats_correct": {
+            "original": 2,
+            "first": 4,
+            "second": 4,
+            "final": 6
+          },
+          "snapshots": {
+            "original": "7965ff4b45fefa3b3599d624f93ca7a0314effee22d8aaf89307123b69137a21",
+            "first": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "second": "b1c5f1587b2fd59a8f87101c6fa06382af9cd1e37709ad86d2aff23a111f0e23",
+            "final": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164"
+          },
+          "scores": {
+            "original": {
+              "valid": 12,
+              "passed": 4,
+              "correct_fields": 8,
+              "fields": 24,
+              "field_micro": 0.3333333333333333,
+              "field_macro": 0.3333333333333333
+            },
+            "first": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "second": {
+              "valid": 12,
+              "passed": 8,
+              "correct_fields": 16,
+              "fields": 24,
+              "field_micro": 0.6666666666666666,
+              "field_macro": 0.6666666666666666
+            },
+            "final": {
+              "valid": 12,
+              "passed": 12,
+              "correct_fields": 24,
+              "fields": 24,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 12,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 4,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 12,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 12,
+              "fixed_fields": 8,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 8,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "64f15a085608be7f1eb78701d357ef8440bfbd1c996d1e82b72223a5aebb4164",
+          "delivery": null,
+          "approval": "not_reviewed"
+        }
+      }
+    }
+  }
+}

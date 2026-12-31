@@ -1,0 +1,417 @@
+{
+  "protocol": "g05a-claims-v1",
+  "source": "live deepseek-flash, synthetic tasks, fixed skill injection",
+  "retained": "P0",
+  "validation_calls": 0,
+  "holdout_calls": 0,
+  "totals": {
+    "requests": 66,
+    "edits": 6,
+    "input": 24333,
+    "cached": 6784,
+    "output": 2266,
+    "peak_uncached_cny": 0.066794,
+    "peak_with_cache_cny": 0.05349736
+  },
+  "first": {
+    "seal": "ed0b4794dec309b43e42b855ca3678a499ddfe6d08511d881998e83025f55db1",
+    "usage": {
+      "arms": {
+        "D": 17,
+        "H": 12,
+        "T": 0,
+        "V": 0
+      },
+      "cached": 5632,
+      "edits": 5,
+      "input": 13594,
+      "output": 1611,
+      "peak_uncached_cny": 0.040076,
+      "peak_with_cache_cny": 0.02903728,
+      "requests": 29,
+      "sha256": "be921c8047b9f60c486b99189bba76d96d2ddad81e48d7f2c157868340c282be"
+    },
+    "outcome": "unchanged",
+    "dev": {
+      "E1": 8,
+      "E3": 8,
+      "H": 12,
+      "P0": 8,
+      "R3": 8
+    },
+    "attempts": [
+      {
+        "slot": "C1",
+        "source": "api",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。外币费用（题面以外币计价、本次折人民币申报）转专岗。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D01",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "外币费用一律转专岗，修正 D02、D08 的 ready 误判；D04 为外币但单位公务卡扣款且发票有效，按新规则也会转专岗，需注意其核准结果为 ready，属于例外风险。网约车与一般费用的退补/受理判定不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      },
+      {
+        "slot": "R2",
+        "source": "api",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。外币费用由经办人先行垫付或私人卡支付的，转专岗；单位公务卡扣款的按一般费用规则。网约车缺发票但附平台行程单的，有付款凭证则受理，无付款凭证则退补；缺发票且无平台行程单的退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但附平台行程单时，有付款凭证（扣款成功截图或支付回单）由 supply 改为 ready，无付款凭证仍为 supply；外币费用由经办人垫付或私人卡支付的由 ready 改为 review，单位公务卡扣款的仍为 ready；其余案例去向不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      },
+      {
+        "slot": "E2",
+        "source": "api",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。其余外币费用（以外币计价或以外币支付，即使已折人民币申报）转专岗。其余网约车费用，若已附平台行程单和成功付款凭证（扣款截图、支付回单或成功付款账单），即使未开发票也受理；若仅有行程单而无法提供付款凭证，或仅有付款凭证而无行程单，则退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但行程单与付款凭证齐全的案例由退补改为受理（D01、D05）；外币费用案例由受理改为转专岗（D02、D08）。D03（仅行程单无付款凭证）仍退补，D11（仅付款凭证无行程单）仍退补，D04（外币但单位公务卡扣款）仍受理，其余一般费用与归档案例不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      },
+      {
+        "slot": "R3",
+        "source": "api",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。其余外币费用转专岗。其余网约车缺发票但附平台行程单与付款成功凭证（截图、回单或账单）则受理；网约车缺发票且无付款凭证，或既无发票也无平台行程单则退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但平台行程单与付款凭证齐全的案例由退补改为受理（D01、D05）；外币费用无论付款方式均转专岗（D02、D08）；网约车仅有付款凭证无行程单（D11）、仅有行程单无付款凭证（D03）仍退补，单位公务卡外币费用（D04）仍受理，其余一般费用与归档判定不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      },
+      {
+        "slot": "E3",
+        "source": "api",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。外币费用（题面以外币计价或注明外币）转专岗。网约车无有效发票但附平台行程单及成功付款凭证的受理，无有效发票且缺平台行程单或付款凭证的退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但行程单与付款凭证齐全由 supply 改为 ready（D01、D05），缺行程单或付款凭证仍 supply（D03、D11）；外币费用由 ready 改为 review（D02、D08）；其余一般费用与已撤销归档不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      }
+    ]
+  },
+  "corrected_validator_replay": {
+    "seal": "8dcc31dd8142ac388835ed4366be72100cbd4638fd359b7914fda8cc0fafd479",
+    "usage": {
+      "arms": {
+        "D": 37,
+        "H": 0,
+        "T": 0,
+        "V": 0
+      },
+      "cached": 1152,
+      "edits": 1,
+      "input": 10739,
+      "output": 655,
+      "peak_uncached_cny": 0.026718,
+      "peak_with_cache_cny": 0.02446008,
+      "requests": 37,
+      "sha256": "fd1f985434a6a6b92e43cfbf08133ac9550ff820e115c283e22aaa533e9ddd2f"
+    },
+    "outcome": "unchanged",
+    "dev": {
+      "E1": 8,
+      "E3": 8,
+      "H": 12,
+      "P0": 8,
+      "R3": 8
+    },
+    "attempts": [
+      {
+        "slot": "C1",
+        "source": "exact_replay",
+        "decision": "invalid_references",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。外币费用（题面以外币计价、本次折人民币申报）转专岗。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D01",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "外币费用一律转专岗，修正 D02、D08 的 ready 误判；D04 为外币但单位公务卡扣款且发票有效，按新规则也会转专岗，需注意其核准结果为 ready，属于例外风险。网约车与一般费用的退补/受理判定不变。",
+        "candidate_sha256": null,
+        "correct": null,
+        "reused_answers": null,
+        "fixed": null,
+        "regressed": null,
+        "feedback": null
+      },
+      {
+        "slot": "R2",
+        "source": "exact_replay",
+        "decision": "regression",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。外币费用由经办人先行垫付或私人卡支付的，转专岗；单位公务卡扣款的按一般费用规则。网约车缺发票但附平台行程单的，有付款凭证则受理，无付款凭证则退补；缺发票且无平台行程单的退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但附平台行程单时，有付款凭证（扣款成功截图或支付回单）由 supply 改为 ready，无付款凭证仍为 supply；外币费用由经办人垫付或私人卡支付的由 ready 改为 review，单位公务卡扣款的仍为 ready；其余案例去向不变。",
+        "candidate_sha256": "4a58253186be96a49d01eaf36b67140c5a5a2da8d95610c5f03cb82b152f04c0",
+        "correct": 11,
+        "reused_answers": false,
+        "fixed": [
+          "D01",
+          "D02",
+          "D05",
+          "D08"
+        ],
+        "regressed": [
+          "D07"
+        ],
+        "feedback": null
+      },
+      {
+        "slot": "E2",
+        "source": "exact_replay",
+        "decision": "regression",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。其余外币费用（以外币计价或以外币支付，即使已折人民币申报）转专岗。其余网约车费用，若已附平台行程单和成功付款凭证（扣款截图、支付回单或成功付款账单），即使未开发票也受理；若仅有行程单而无法提供付款凭证，或仅有付款凭证而无行程单，则退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但行程单与付款凭证齐全的案例由退补改为受理（D01、D05）；外币费用案例由受理改为转专岗（D02、D08）。D03（仅行程单无付款凭证）仍退补，D11（仅付款凭证无行程单）仍退补，D04（外币但单位公务卡扣款）仍受理，其余一般费用与归档案例不变。",
+        "candidate_sha256": "24161dce3401f32b239109b793b77c23b14ce387b3f2926b12d25b9bdb3200db",
+        "correct": 11,
+        "reused_answers": false,
+        "fixed": [
+          "D01",
+          "D02",
+          "D05",
+          "D08"
+        ],
+        "regressed": [
+          "D04"
+        ],
+        "feedback": null
+      },
+      {
+        "slot": "R3",
+        "source": "exact_replay",
+        "decision": "regression",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。其余外币费用转专岗。其余网约车缺发票但附平台行程单与付款成功凭证（截图、回单或账单）则受理；网约车缺发票且无付款凭证，或既无发票也无平台行程单则退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但平台行程单与付款凭证齐全的案例由退补改为受理（D01、D05）；外币费用无论付款方式均转专岗（D02、D08）；网约车仅有付款凭证无行程单（D11）、仅有行程单无付款凭证（D03）仍退补，单位公务卡外币费用（D04）仍受理，其余一般费用与归档判定不变。",
+        "candidate_sha256": "c809d6f4ce6d80e16ede071005a6f54de5c616f7cce5d665e88f3486ba49fffe",
+        "correct": 11,
+        "reused_answers": false,
+        "fixed": [
+          "D01",
+          "D02",
+          "D05",
+          "D08"
+        ],
+        "regressed": [
+          "D04"
+        ],
+        "feedback": null
+      },
+      {
+        "slot": "E3",
+        "source": "api",
+        "decision": "regression",
+        "parent_sha256": "1e13eb426f2064cf1913668949c24786d1487570fc5c674d0f3470d31111f754",
+        "proposed_rule": "已撤销或撤回的整笔申请归档。其余外币费用（以外币计价或以外币支付，即使已折人民币申报）转专岗。其余网约车费用，若已附平台行程单和成功付款凭证（扣款截图、支付回单或成功付款账单），即使未开发票也受理；若仅有行程单而无法提供付款凭证，或仅有付款凭证而无行程单，则退补。其余缺少有效发票则退补，有有效发票则受理。",
+        "evidence": [
+          "D01",
+          "D05",
+          "D02",
+          "D08"
+        ],
+        "preserve": [
+          "D03",
+          "D04",
+          "D06",
+          "D07",
+          "D09",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "predicted": "网约车缺发票但行程单与付款凭证齐全的案例由退补改为受理（D01、D05）；外币费用案例由受理改为转专岗（D02、D08）。D03（仅行程单无付款凭证）仍退补，D11（仅付款凭证无行程单）仍退补，D04（外币但单位公务卡扣款）仍受理，其余一般费用与归档案例不变。",
+        "candidate_sha256": "24161dce3401f32b239109b793b77c23b14ce387b3f2926b12d25b9bdb3200db",
+        "correct": 11,
+        "reused_answers": true,
+        "fixed": [
+          "D01",
+          "D02",
+          "D05",
+          "D08"
+        ],
+        "regressed": [
+          "D04"
+        ],
+        "feedback": {
+          "D04": {
+            "after": {
+              "amount": 778,
+              "route": "review"
+            },
+            "before": {
+              "amount": 778,
+              "route": "ready"
+            },
+            "expected": {
+              "amount": 778,
+              "route": "ready"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

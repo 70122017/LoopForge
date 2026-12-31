@@ -1,0 +1,13 @@
+{
+  "source": "NVIDIA HelpSteer2 train 990b2711a36180dd19d9c94b8627844866f8982a",
+  "threshold": 3,
+  "rubrics": {
+    "helpfulness": "How well does this response help with the requested writing task? 0 unhelpful, 1 slightly helpful, 2 partially helpful, 3 mostly helpful, 4 fully helpful.",
+    "coherence": "How clear, organized and internally consistent is the writing? 0 incoherent, 1 difficult to follow, 2 partly clear, 3 mostly clear, 4 fully clear."
+  },
+  "rules": {
+    "haiku": {"contains": ["Christopher"]},
+    "consultancy": {"contains": ["ISO"]},
+    "paris": {"contains": ["Eiffel", "Louvre", "Notre"]}
+  }
+}

@@ -1,0 +1,4386 @@
+{
+  "mode": "simulation",
+  "external_calls": 0,
+  "micro_cny": 0,
+  "acceptance_calls": 120,
+  "frozen_sha": "9ea4b1c5f16a318b988ece3fea4132724b4f571a119c6dd0134915ca3d464e5f",
+  "targets_sha": "a3c088d55e8c52a95b773f117fd0f5604b47178b680ffe1d628b4e0fdb5945fe",
+  "targets": {
+    "prompt": {
+      "vs_direct": {
+        "gepa": {
+          "comparable": 20,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 20,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "unique_bodies": 3,
+      "questions": 10,
+      "repeats": 2,
+      "site_reports": [
+        {
+          "plan_id": "d5f109d7-5d47-9627-f69f-006ceed50dae",
+          "run_id": 3,
+          "source_iteration": 1,
+          "seal": "74a2233df52e020dfa42fa6e2ffe0249ccff8f8d8e52fd9c4412f281caae241a",
+          "result_sha": "4f2949dd2104605528e26f053a763bdbc06f38195b8a41ef0c376056650a5903",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+          }
+        },
+        {
+          "plan_id": "da32c973-2939-d13e-a815-1b393e089269",
+          "run_id": 4,
+          "source_iteration": 1,
+          "seal": "84b44113b58f522f1e424da27d91cae32c61d8b32e86b416f5a2b57e6a6f9d38",
+          "result_sha": "39c350ccd4759c784cb365f37b77bf1ac79380e08e17a4917f7ebdbf13d3d4b3",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "request_sha": "0348f10ba038a79abb0474a8de9742712c2fb6f5a8c448b2808e61f508236195",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 6, \"开顶\": true, \"拍摄分钟\": 60}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "276437b0ad668d3d1673c922aad78392c11508114108e905e53f8cdcddab01ab",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "000667cfbf442311479d4e297ece7af529ceeef3426ad6df660e1e0111ecce09",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "b47d7302eb64bbb8f401b38348ab4af3e5a1b26ba82f9626452cef7f7176913b",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e40d59f84bc15dc8f6213de4e7b36f05d12e8711e0a5dc9dbb42bb1564c83d1c",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "148a02fcbf5c8ff9a8f70f9ab29111549f5753e430e68d294f007c97e96d8048",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0348f10ba038a79abb0474a8de9742712c2fb6f5a8c448b2808e61f508236195",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 6, \"开顶\": true, \"拍摄分钟\": 60}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "4834154a58592c56ede7aa9e93841d98f9f0a1b41d097f86f60f10b88e5212c5",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "000667cfbf442311479d4e297ece7af529ceeef3426ad6df660e1e0111ecce09",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "96f4117d5c1f14be9743d1d26474d067be69941d0fba5bdd6c830bc411e56f0c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e40d59f84bc15dc8f6213de4e7b36f05d12e8711e0a5dc9dbb42bb1564c83d1c",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "6f5b38a94a9da795828fdd9c28755e0968a99f47f9ce42ec5f05f9af6895bf36",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c72f53e360c70a248f30a4c8a8cb583c4447f0181101711a8accef2c89eb5112",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "a48417f81a430362e0c383377f5f475b1a96535b05eb12a99a49a3501934cc88",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "87fc0fe0ca91d330d0d998a69a380b082134e7807e24b8e2c11a1a29e74e11c0",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "9d241a0ce23d5637572d30f668a4b8358a5181aa0727ad7e0a667ee8dc55b5e8",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0b03b7c33cbc2945f83ed8833453f20ca7e775c403ba119b84ee546f35691460",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "f5816938dad713928120f06a7718b627be77b65d82c020769a46bd34b863fab1",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c72f53e360c70a248f30a4c8a8cb583c4447f0181101711a8accef2c89eb5112",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "1a3143c9c802dee5550c3a32a13f7efb0adbdca6b023d5061492d027e8cd8a02",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "87fc0fe0ca91d330d0d998a69a380b082134e7807e24b8e2c11a1a29e74e11c0",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "c833cff5b6863c0f085e6414a3a55189d605291da84486fafcd94eb56efdcea9",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0b03b7c33cbc2945f83ed8833453f20ca7e775c403ba119b84ee546f35691460",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "d5ccae717e60f1889ec279253780d2d0940223f84b88c5b8a126d1a878f8c8bb",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61426796d7a49db9ef7141d07b72d21a341d410106cc1f7798562a72e06911ac",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "1aa8d63a31cb426cc2f8f783c89e8224eb2fa9e903515341eddbd2510babbc84",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "788e9d75304c4cc8dafbcd1ec77507d742478d678ea84a5e0c38ee50c83094b3",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "eb628c418642a95b0625b2a1c7320aae9521f36a78fb35d7b65c8d2469286959",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "016b580b8458cf5d17f3ad41fdc996cfad5f2444270b83b140884e3ddde7a838",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "158d300709a6829da0d95285d43754d9da2298b27951432f24150a4edabcce2d",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61426796d7a49db9ef7141d07b72d21a341d410106cc1f7798562a72e06911ac",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "cc7e390dd14c837a62ad6eceed6e3cdce5bcaedf203283ce7ade19a14bf2a973",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "788e9d75304c4cc8dafbcd1ec77507d742478d678ea84a5e0c38ee50c83094b3",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "35f23b04354363f641a57216d7ca9b08a49049d1923aa2a7441012192ee240fe",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "016b580b8458cf5d17f3ad41fdc996cfad5f2444270b83b140884e3ddde7a838",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "f2d86c82a875514bd8de3f47e63451fe2e27e713014f53cefd5c6a304dafeba4",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "faeb90c49ed11da6d8cb9ac49e7bfe54ed1b58fb99b068ceacd7720ca9d61e62",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "65165ba08565358f6930360b1938213454ed304c2833dbeb084bdb298375794c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "9b6fbb0e8c1967b0dfe1540f3288c1ffbeca7cbfc8742396e1997441b0cdc80a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "cd91c4930ba65d481139d112f0a70546b3ee6fb373b4ae61662e7ced17856fd9",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "da35b9b591d665ed0e2cccb10d7833d097fba94148b5cc3024b291ef968558ba",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "c0e712ac3a5d952cb0e1a3e8a839bc551a00afff2da9b1dab5c09fd03be1e3e2",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "faeb90c49ed11da6d8cb9ac49e7bfe54ed1b58fb99b068ceacd7720ca9d61e62",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "0ed5913a23212b12e24bc01ba63724956f4fe9b628a7bf4d9cff392a599ea43c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "9b6fbb0e8c1967b0dfe1540f3288c1ffbeca7cbfc8742396e1997441b0cdc80a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "efaed85671a099987f6e49361632935466d0a1faff0b2c02825069881227cc84",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "da35b9b591d665ed0e2cccb10d7833d097fba94148b5cc3024b291ef968558ba",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "0ba3de776ab4dd879ec8f54cf985e8e5fcf49d5a192fd42c4460660c5cceb232",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "2aadead7c2f97e8187b985106f44dae57bbf030663fa3b60979a1b2ce52b48c6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "81937125a0a11611baaabcb28b7d6882e09c0f1a19be6cb46b7a726f18211a69",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3d2f645ae41032b23a9e0df0724be8e24689f2047170d3f0a1ff65e44e216e43",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "b900fa4721b37434e31cefe316260cc552bef4862774970a87a361b2f145e0a4",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a2393c2bbd4231d89586ecc71fa7fc0a1ceb78c4b4d78f63e8c6f97f16040381",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "0ec8eb908bc8cd68b53f7d1c073cc62f13578fbffede614af7baf8061b8806f6",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "2aadead7c2f97e8187b985106f44dae57bbf030663fa3b60979a1b2ce52b48c6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "8eb5eadcdc5e454035060e2112d3d57e4f8a664be0f491099d6c00f590a396d3",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3d2f645ae41032b23a9e0df0724be8e24689f2047170d3f0a1ff65e44e216e43",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "a64e79d4e3fb99bba111d35a2a401411b58577ff5667a80e7746b6d9d2caf1e5",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a2393c2bbd4231d89586ecc71fa7fc0a1ceb78c4b4d78f63e8c6f97f16040381",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "afc0972c39fa95bba85668f0c9ef656bc60c3d52c6ef6cd60f8da8f4818efd9d",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7dc343e0da2a0fc01652a404515f97da213c18d437a844e5cc4e46a557cc377c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "ad471182745ad94bb83a0d8989b2688110641576221c4c4674dcb628e3c8b67e",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a598fb6d9d33d03525699d9b47884018f318ae1372e2a1504b8e1d8ae050d089",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "a0d4571ac96620edc785654dee7bda774dd0811865883a2c0ce8eb237dbe0e8a",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0afa31eea01ae79a113e179dab80df11386a770a6cf0a5d9aa62fe0e97d89d1e",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "bdd0dfa3ffc17623c884102e6c88c36a8212baddae817066c14fc237b33f7721",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7dc343e0da2a0fc01652a404515f97da213c18d437a844e5cc4e46a557cc377c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "be7a96474f6b59040de54702729bc6a1995036e35be21432f52e6e6d5e2f78a6",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a598fb6d9d33d03525699d9b47884018f318ae1372e2a1504b8e1d8ae050d089",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "b2c6833da91532c57808d16291a5b16b5296ade7d5658bd696c9d4549611fb49",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0afa31eea01ae79a113e179dab80df11386a770a6cf0a5d9aa62fe0e97d89d1e",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "0405872423fb1582f45742dfcaf292e030a33910e11c3eb0593435909a6d31a7",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e630410c35f3dc07d77035eb6abc8435b8b5f5a854eafc932fa939de11bf6903",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "e93eec3e7720846838aed8dd6575af8691c16aa97bc8c69d2b1fef7b8391f833",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fc37b9f8561a9f6e0b4c77dd9cbbe0687f0fa47998cf6c96c3105069cc4978a6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "9b20b83b8fddf4a08fd08056c2cf9e1d903ecce0c251efb966d928b204145468",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bc3795428e84f3ecb492ce43021df98a67336f558b378da9a4dfc560b9ab8b34",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "04a15f4fbbc7163f0c20f8fb8092b9a5fcee841c2f6b29993574eb076af09975",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e630410c35f3dc07d77035eb6abc8435b8b5f5a854eafc932fa939de11bf6903",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "bc478b77b68c169d4739ad7170e7f1eae4c903cdfbabcebf6c41531c2c87c6b2",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fc37b9f8561a9f6e0b4c77dd9cbbe0687f0fa47998cf6c96c3105069cc4978a6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "e1c6fcd383d12de0b170e54d938a747ce1077e2dcf76e050b51148250f5f71ee",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bc3795428e84f3ecb492ce43021df98a67336f558b378da9a4dfc560b9ab8b34",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "9de9442e6d5e3c2c9fbcb138df305436f0be5551c5d2c2c9b4e172a06fdc373a",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c87383bb852fff19f828bb3995042bbf99b027c6335772a71e7026c941762c93",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "0c6371e32e3480a446316427131592a15230170450ce01b78f943db8574ec359",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0734819315100047b32e48d6983baa5479ce674f12eb9476380081dc9ea1de2c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "3cd285be1133a10ac8b9ac4d8d477d3e6f7c23a53bbbe1a3ce3102e4e9f9d2bf",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "dd3d1233ac0a6ed98303f7a27fe56a43840ca27da85fc1bd9386c25777798ce1",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "19937ef67b639274bc4267049f736c6b9278e1136d66e5c6afad062dbb2eed4a",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c87383bb852fff19f828bb3995042bbf99b027c6335772a71e7026c941762c93",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "54d9c8899054a6170b3831745595d5e03650be740eb1a9233dee9397524d520a",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0734819315100047b32e48d6983baa5479ce674f12eb9476380081dc9ea1de2c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "5faedbf93f888423c3b82679840ce1addac390ee97e7e3ec4164fd10da3f1a14",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "dd3d1233ac0a6ed98303f7a27fe56a43840ca27da85fc1bd9386c25777798ce1",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "b33c7e8920ac0312ca8c416ea389fad1cc4fb9925934656206a248bf0143d76e",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3bc8726077e61487b943505b133b46e93cbdf96c01550ac1cca6652e529ac408",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "88ec7df421ffd18c7a320ccd8819c864ec087be273f0aafa03f01302520b71ab",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "70d54afdf6531f43da084211762fb5472e7894dc455500a1cd74e21fa0bf8f15",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "d672a80c6f67307da6cc0187431942d63004b2c33a611ecdd986a99f331448f2",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3e646bc0dc6f581c427f6e3ed7616e848576bdf96d8efffac3b489276d4a9456",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "11cdad9f47214be6a95000a06bfb24efee08cb7d915fc76ffba5806831743313",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3bc8726077e61487b943505b133b46e93cbdf96c01550ac1cca6652e529ac408",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "44746aa9077ff4d30a9e8a4af2751209d305bfbd6e02d2348e349c20bf27da5b",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "70d54afdf6531f43da084211762fb5472e7894dc455500a1cd74e21fa0bf8f15",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "1296eb6cccaf11ffe2e018210ae1edbc5748f783aeb797fdfb16b248322446ac",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3e646bc0dc6f581c427f6e3ed7616e848576bdf96d8efffac3b489276d4a9456",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "32ee08278c98311b58acc634169e3a9a8bd97d603a4e8f3ab5019ae6e26313ec",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61dd8aa39d5d9d32865f8c6e522bb7d15a1b5fd7bc656ddb1368ed59e9019c2a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "3970778465c02063fc4c403f055068c6b813e88d85f0b42ea280a76c71dce5ba",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e4f96f277807b09b75adeafad5fe3eb1ac9ca2618f308dfdc4d5664ea72f67e8",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "b8f549d5f6a2ec8f5d5b066d66c9cbda673b723f59fa6523775f618dabb4ed53",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5b632f7704bea1da9b2b2b5225229e9fe04f7bfc342172b65dc9983ebcd67e1f",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "d7f4597bd4d76c84c9abc13c75202c341d72df1b5aa3eec4f0b2f1fd47e8e47b",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61dd8aa39d5d9d32865f8c6e522bb7d15a1b5fd7bc656ddb1368ed59e9019c2a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "7a7fcceb11db82647943a8a85e73cc19c323e06c2cd5f53e2803fa1978c889fb",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e4f96f277807b09b75adeafad5fe3eb1ac9ca2618f308dfdc4d5664ea72f67e8",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "f5fa3af2d9d3b7a553a37d9083dcb27cc0382b3e0407d1c4b3c8283353bf20b3",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5b632f7704bea1da9b2b2b5225229e9fe04f7bfc342172b65dc9983ebcd67e1f",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "13951d5c1d481a5160b94b5e97d929ad5e02fed1e726bdd1ee8eddee23e1f3b8",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        }
+      ],
+      "plan_sha": "57a58c3ab8fdc6f80f59d864b65cd0055fadc7a55e598795dcad77ce6e333f15",
+      "scores": {
+        "direct": {
+          "all_repeats_correct": {
+            "original": 6,
+            "first": 8,
+            "second": 8,
+            "final": 10
+          },
+          "snapshots": {
+            "original": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "first": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "second": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "final": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          },
+          "scores": {
+            "original": {
+              "valid": 20,
+              "passed": 12,
+              "correct_fields": 48,
+              "fields": 80,
+              "field_micro": 0.6,
+              "field_macro": 0.6
+            },
+            "first": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "second": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "final": {
+              "valid": 20,
+              "passed": 20,
+              "correct_fields": 80,
+              "fields": 80,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 20,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 32,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 12,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+          "delivery": null,
+          "approval": "not_reviewed"
+        },
+        "gepa": {
+          "all_repeats_correct": {
+            "original": 6,
+            "first": 8,
+            "second": 8,
+            "final": 10
+          },
+          "snapshots": {
+            "original": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "first": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "second": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "final": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          },
+          "scores": {
+            "original": {
+              "valid": 20,
+              "passed": 12,
+              "correct_fields": 48,
+              "fields": 80,
+              "field_micro": 0.6,
+              "field_macro": 0.6
+            },
+            "first": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "second": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "final": {
+              "valid": 20,
+              "passed": 20,
+              "correct_fields": 80,
+              "fields": 80,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 20,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 32,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 12,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+          "delivery": null,
+          "approval": "not_reviewed"
+        }
+      }
+    },
+    "skill": {
+      "vs_direct": {
+        "skillopt": {
+          "comparable": 20,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 20,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "unique_bodies": 3,
+      "questions": 10,
+      "repeats": 2,
+      "site_reports": [
+        {
+          "plan_id": "28cce215-e353-be5a-b126-ccfbda19d967",
+          "run_id": 5,
+          "source_iteration": 2,
+          "seal": "e30ae6a3066e9bd1144873556a86265d3632e8478c95a90ed1508e8c955d6bd6",
+          "result_sha": "99ce52212cd3a6f080aa6bf6045ab795e594513eb5cd0b01a6bc29d60a57682c",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+          }
+        },
+        {
+          "plan_id": "99a1b117-31f1-ae26-9ff8-03d8cd45f12a",
+          "run_id": 6,
+          "source_iteration": 2,
+          "seal": "b13ea2d1b2cd7f0806df0604672891c8c9f162c5e986e78f51ca782d49bfeef9",
+          "result_sha": "3222b2ecca9ebe275c50b38d4e978f717b2f1232e8904d197705703708d57214",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "request_sha": "0348f10ba038a79abb0474a8de9742712c2fb6f5a8c448b2808e61f508236195",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 6, \"开顶\": true, \"拍摄分钟\": 60}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "d15b24089fb34ece4de32d420ec7ef2273f5f8c40b94e3f9f4a4b5d90ef938ba",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "000667cfbf442311479d4e297ece7af529ceeef3426ad6df660e1e0111ecce09",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "46c1befb109128239c92d5abd83a55c97b0c29f31ae4789df5818ccaabff32b6",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e40d59f84bc15dc8f6213de4e7b36f05d12e8711e0a5dc9dbb42bb1564c83d1c",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "c5d7fabb67f54c05a990054f864a0bbac4524b52334da83e13c6dd5cb9124bdc",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0348f10ba038a79abb0474a8de9742712c2fb6f5a8c448b2808e61f508236195",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 6, \"开顶\": true, \"拍摄分钟\": 60}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "5dbcd589b7cd49ba3347d7bb40370f3a1c5a4a4d87a975dd8c04b614d7336006",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "000667cfbf442311479d4e297ece7af529ceeef3426ad6df660e1e0111ecce09",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "42f83c384a4c2d4dbc847429af9659a9f6254de1052912dde6f68a87048030d8",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e40d59f84bc15dc8f6213de4e7b36f05d12e8711e0a5dc9dbb42bb1564c83d1c",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n13",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "88e643f47fce7bbd6cccda44378b0da5a27926dffe3ebe901dc6b7f306b6c848",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c72f53e360c70a248f30a4c8a8cb583c4447f0181101711a8accef2c89eb5112",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "5be3338cb485199d0463daf6e6c596f5dc34f96da8d1ae67de234cb81ae69150",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "87fc0fe0ca91d330d0d998a69a380b082134e7807e24b8e2c11a1a29e74e11c0",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "d1c58dccb161e749e42b750524c86000df3e7e5f153940e35efe7717684d6b29",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0b03b7c33cbc2945f83ed8833453f20ca7e775c403ba119b84ee546f35691460",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "a36594e59d61c829453a01aaa83ce7f39c6c90905d93ab8ccbf9d53c8d5628c2",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c72f53e360c70a248f30a4c8a8cb583c4447f0181101711a8accef2c89eb5112",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "9dda66885d34017847ecb32af45bb215b452eb964d08dcf6b095244799d17c44",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "87fc0fe0ca91d330d0d998a69a380b082134e7807e24b8e2c11a1a29e74e11c0",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "331dd1fb53f184adfc0acbd07b692263a57fdccc2a81a80c21a5f4583d1f0981",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0b03b7c33cbc2945f83ed8833453f20ca7e775c403ba119b84ee546f35691460",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n14",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "8c58e1c4fab8169e4235a408f001348c653978a7e354e42c0e26aaf8c3aff67c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61426796d7a49db9ef7141d07b72d21a341d410106cc1f7798562a72e06911ac",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "6dff5cedb01c8f487468c34331b17610bdde7570b1e9bd15fc8cad0429d540f2",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "788e9d75304c4cc8dafbcd1ec77507d742478d678ea84a5e0c38ee50c83094b3",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "7688be46fb24f09dfa36c4f7cd0f611e1af7705a5e6194f77c0926c72e98dae4",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "016b580b8458cf5d17f3ad41fdc996cfad5f2444270b83b140884e3ddde7a838",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "a4273c757808b0de18aba1f59e3e9da42ce252ad0d1ee8368adeff3c549ca40c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61426796d7a49db9ef7141d07b72d21a341d410106cc1f7798562a72e06911ac",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "dcf50c7be24aa655a57b15b6d73ba211afb625ce18587787ff6c2fa0f90fdfa9",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "788e9d75304c4cc8dafbcd1ec77507d742478d678ea84a5e0c38ee50c83094b3",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "e82e209f8bb8d290c52d755b51ce9c57262d836ebb5ed01c288e0259e5ed44ba",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "016b580b8458cf5d17f3ad41fdc996cfad5f2444270b83b140884e3ddde7a838",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n15",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "3b70937ad40ac24f3693395dc71b526cccf2f3b7081e33871a8acbd6a54fa01c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "faeb90c49ed11da6d8cb9ac49e7bfe54ed1b58fb99b068ceacd7720ca9d61e62",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "7736fc85bc5ecf0259f35bfdc23fb637dd51ebc9bfdb8393faba8f9d4f591618",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "9b6fbb0e8c1967b0dfe1540f3288c1ffbeca7cbfc8742396e1997441b0cdc80a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "94f1ad0989140388a79ea31640e18648fa51ac755552dc249de71f2293c22d20",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "da35b9b591d665ed0e2cccb10d7833d097fba94148b5cc3024b291ef968558ba",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "eed720f36575e0ce7716a771de09794bbdf66aa03c76708366bf889a00f30705",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "faeb90c49ed11da6d8cb9ac49e7bfe54ed1b58fb99b068ceacd7720ca9d61e62",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "aa2cbefa855dd3299c05984439154e3edc02cd459ef605c1b1ca0d3591ab8aa7",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "9b6fbb0e8c1967b0dfe1540f3288c1ffbeca7cbfc8742396e1997441b0cdc80a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "00be3b720f787a521263201eb90b6e56ebbdb010238d05ccd45c41def2f5a52c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "da35b9b591d665ed0e2cccb10d7833d097fba94148b5cc3024b291ef968558ba",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n16",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "cf827ef705c2f95f8a5507668a23f92464cc61aa071556ee7c0bcc2352be8f83",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "2aadead7c2f97e8187b985106f44dae57bbf030663fa3b60979a1b2ce52b48c6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "fe9741d8593216c16dc3ca4b9f82dd69318eff62a637005a349e1189aabdb7c6",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3d2f645ae41032b23a9e0df0724be8e24689f2047170d3f0a1ff65e44e216e43",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "937999be746bc17b86cc8bc9bc65c247c86371a36e5f7d77e486dcc8d3915eee",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a2393c2bbd4231d89586ecc71fa7fc0a1ceb78c4b4d78f63e8c6f97f16040381",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "395737444ea9a98adede1e798cc4cae82eeef83276d783dcf799e88d2f79babd",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "2aadead7c2f97e8187b985106f44dae57bbf030663fa3b60979a1b2ce52b48c6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "3354d3405375208d45671fbafc65ee96e2468aecd86210900a96c4709dcbed29",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3d2f645ae41032b23a9e0df0724be8e24689f2047170d3f0a1ff65e44e216e43",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "d134a0b3e6ea26063adb7dc5ae70c2157c793eab91c1332f3f2c4b796bbe5395",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a2393c2bbd4231d89586ecc71fa7fc0a1ceb78c4b4d78f63e8c6f97f16040381",
+          "answer": "{\"处置\": \"封闭\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n17",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "74c392348025d6a97dca1b8feb9b9aa8ddbed5ae63d529b011851062cb94e443",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "2eab2a4a383f24df35d175007e9f068156bd80c5b89ccf1b0f99cd1c90bbd7c3",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7dc343e0da2a0fc01652a404515f97da213c18d437a844e5cc4e46a557cc377c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "084d97d85826a738bcd727e24abba2d548c6e5b9607c290c2cc778b21693d8ec",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a598fb6d9d33d03525699d9b47884018f318ae1372e2a1504b8e1d8ae050d089",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "eed4a7fd997fc08561dbae250f9caea36305ad3665cdb7f72bc2d41b6a714246",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0afa31eea01ae79a113e179dab80df11386a770a6cf0a5d9aa62fe0e97d89d1e",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "49644474b0b50ff8a35d4522e0529bb8b879fc5216c6c3fd6b8178c7eb00b828",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "7dc343e0da2a0fc01652a404515f97da213c18d437a844e5cc4e46a557cc377c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "f592a09da9cb8f3e164ac7d25e79366a32d0878a17c29787e59ae0b690f0f2e3",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "a598fb6d9d33d03525699d9b47884018f318ae1372e2a1504b8e1d8ae050d089",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "29ae6b4cd2e4fbd7e93ea22c459b3aafc9377f3d42ddfdeeff8c482a91ca241c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0afa31eea01ae79a113e179dab80df11386a770a6cf0a5d9aa62fe0e97d89d1e",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 1, \"开顶\": true, \"拍摄分钟\": 10}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n18",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "37d8560b80137481174a6051dcfe68daaa93af8239f90d84e5b84196bb92de34",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "206e16a16ad7d4d45b014552216edfda5102db2cd329cfe68d9536dcd5b5de00",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e630410c35f3dc07d77035eb6abc8435b8b5f5a854eafc932fa939de11bf6903",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "2c01a8973f94321d0e86f0e14b82c50f1d7ac21ef370bc6a7ebb34097e485265",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fc37b9f8561a9f6e0b4c77dd9cbbe0687f0fa47998cf6c96c3105069cc4978a6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "bb393b346167582f75fbd9515e82e4c548d3d870723a74cb176d8e29eccc5889",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bc3795428e84f3ecb492ce43021df98a67336f558b378da9a4dfc560b9ab8b34",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "b62dc61dd704c29be1d2a6bbf31a57774741347c02848e3db0f64de77cd5628d",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e630410c35f3dc07d77035eb6abc8435b8b5f5a854eafc932fa939de11bf6903",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "b8a202f804957cf18ee9bf8200fa52f1b572963a09096ea29fb89781647dd558",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "fc37b9f8561a9f6e0b4c77dd9cbbe0687f0fa47998cf6c96c3105069cc4978a6",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "999d4819938bb4ac2b2e0f0442ef7b9cd0bad3c373eb5a047722a711dd889cee",
+            "passed": false,
+            "fields": {
+              "处置": "wrong_value",
+              "曝光帧": "wrong_value",
+              "开顶": "wrong_value",
+              "拍摄分钟": "wrong_value"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "json_mismatch",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "bc3795428e84f3ecb492ce43021df98a67336f558b378da9a4dfc560b9ab8b34",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n19",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "1a101e35d32ffc0c783cb589006c7b3549a2bc8b26fc84979c2f98fdf5b54fc5",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c87383bb852fff19f828bb3995042bbf99b027c6335772a71e7026c941762c93",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "3372ae44fefe1e49c67891299b39f59b1604bc37fff26b6c0cd9735402d6eb18",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0734819315100047b32e48d6983baa5479ce674f12eb9476380081dc9ea1de2c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "91c909ef88d9253e2f95dee4922458fcf7b35f9fc138d78c442838463d787d77",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "dd3d1233ac0a6ed98303f7a27fe56a43840ca27da85fc1bd9386c25777798ce1",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "1a32b1c5ff03900cc4a723ebea6dbc66704000e1e22e0db7eeb0c1c951833839",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "c87383bb852fff19f828bb3995042bbf99b027c6335772a71e7026c941762c93",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "bce01d74e9da8a8ab2c83d69e8ce39c603794c3011aef5faf85dcb886e686356",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "0734819315100047b32e48d6983baa5479ce674f12eb9476380081dc9ea1de2c",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "2816c021137abf61950b69401759c7892c6f89a522339f579f8d08543f80e790",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "dd3d1233ac0a6ed98303f7a27fe56a43840ca27da85fc1bd9386c25777798ce1",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 3, \"开顶\": true, \"拍摄分钟\": 30}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n20",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "aca9868eaf42339a038eb974d0ed3e7319bea8993ae6b6d8985f235d21d6aa23",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "6f4d6db6ea1dc1565bc729c4544603cf975fac3936b946e785d273094733f2e4",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3bc8726077e61487b943505b133b46e93cbdf96c01550ac1cca6652e529ac408",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "a86a4202ad08b8759fe614143bbcf12200e6da8e3a0f068205ebe911a6352858",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "70d54afdf6531f43da084211762fb5472e7894dc455500a1cd74e21fa0bf8f15",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "e77d00dc932a7dfdf679714f6cb36dfba448319c957da78d5ad1b3878fa54a64",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3e646bc0dc6f581c427f6e3ed7616e848576bdf96d8efffac3b489276d4a9456",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "ae7f9cbe69d1e50d9808fc1f63e953cd6233e02c45de783578ea4ef3a49cbc36",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3bc8726077e61487b943505b133b46e93cbdf96c01550ac1cca6652e529ac408",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "5a3b3fd48c7983be85491ee0ece0ab27bded59ebb67a53b1144d7e17916d6f51",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "70d54afdf6531f43da084211762fb5472e7894dc455500a1cd74e21fa0bf8f15",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "6edf7e62d73976cfc54260351e94a555d30ae6ec509eca536390d46264143059",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "3e646bc0dc6f581c427f6e3ed7616e848576bdf96d8efffac3b489276d4a9456",
+          "answer": "{\"处置\": \"暂缓\", \"曝光帧\": 0, \"开顶\": false, \"拍摄分钟\": 0}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n21",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "e3afdc0fa161ebad08b2e092adf63a6cd6def859bd2394cd6ab61aa51735600c",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "5ba961e2fb257932c86ab0ddb30facaa472052fef105b51e3fdb9f5594d3603f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61dd8aa39d5d9d32865f8c6e522bb7d15a1b5fd7bc656ddb1368ed59e9019c2a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "e8e4eb447a3362183ced13ad964a5f5472badd85d124ef45d6d5169723bf1677",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e4f96f277807b09b75adeafad5fe3eb1ac9ca2618f308dfdc4d5664ea72f67e8",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "a6b8ca4b83e60c6b6e17bac85c3132e6cfaf939762f54f63b966922a607e5636",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5b632f7704bea1da9b2b2b5225229e9fe04f7bfc342172b65dc9983ebcd67e1f",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 1,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "09f92d50b3e1b5b98caabc8337ff7420c6306ff3b34449bcbafc853f770e1667",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "61dd8aa39d5d9d32865f8c6e522bb7d15a1b5fd7bc656ddb1368ed59e9019c2a",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64"
+            },
+            "contract": "4632d0739b87e97e297161b2bae1bf61d04bd92759807554ef0e59d393a07114",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "e4f96f277807b09b75adeafad5fe3eb1ac9ca2618f308dfdc4d5664ea72f67e8",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+            },
+            "contract": "9c2a4fd4dd2ad497c3afc1eede920ba3ceb68520ca521d88bbd7a8063b97ff55",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        },
+        {
+          "request_sha": "5b632f7704bea1da9b2b2b5225229e9fe04f7bfc342172b65dc9983ebcd67e1f",
+          "answer": "{\"处置\": \"执行\", \"曝光帧\": 5, \"开顶\": true, \"拍摄分钟\": 50}",
+          "grade": {
+            "key": {
+              "business": "observatory",
+              "partition": "locked_test",
+              "case": "n22",
+              "repeat": 2,
+              "candidate": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+            },
+            "contract": "a09d8b6365fc96449462387a8c61e6109e48edea0812f7aad8a26ef14a6f2f94",
+            "passed": true,
+            "fields": {
+              "处置": "correct",
+              "曝光帧": "correct",
+              "开顶": "correct",
+              "拍摄分钟": "correct"
+            },
+            "extra": [],
+            "status": "scored",
+            "reason": "ok",
+            "source": "text",
+            "trace": null,
+            "routing": null,
+            "reply": null,
+            "usage": {},
+            "answer_sha": "baa11598be58f214a46f35310b221cd35db29e36495480d1de7b64ad771f000f",
+            "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+            "official": null
+          }
+        }
+      ],
+      "plan_sha": "315fe994b81056f9c5ea15d7ef188db052ba8e86f40ac683a4ffe608bb61e5e7",
+      "scores": {
+        "direct": {
+          "all_repeats_correct": {
+            "original": 6,
+            "first": 8,
+            "second": 8,
+            "final": 10
+          },
+          "snapshots": {
+            "original": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "first": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "second": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "final": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          },
+          "scores": {
+            "original": {
+              "valid": 20,
+              "passed": 12,
+              "correct_fields": 48,
+              "fields": 80,
+              "field_micro": 0.6,
+              "field_macro": 0.6
+            },
+            "first": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "second": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "final": {
+              "valid": 20,
+              "passed": 20,
+              "correct_fields": 80,
+              "fields": 80,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 20,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 32,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 12,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+          "delivery": null,
+          "approval": "not_reviewed"
+        },
+        "skillopt": {
+          "all_repeats_correct": {
+            "original": 6,
+            "first": 8,
+            "second": 8,
+            "final": 10
+          },
+          "snapshots": {
+            "original": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "first": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "second": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "final": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          },
+          "scores": {
+            "original": {
+              "valid": 20,
+              "passed": 12,
+              "correct_fields": 48,
+              "fields": 80,
+              "field_micro": 0.6,
+              "field_macro": 0.6
+            },
+            "first": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "second": {
+              "valid": 20,
+              "passed": 16,
+              "correct_fields": 64,
+              "fields": 80,
+              "field_micro": 0.8,
+              "field_macro": 0.8
+            },
+            "final": {
+              "valid": 20,
+              "passed": 20,
+              "correct_fields": 80,
+              "fields": 80,
+              "field_micro": 1.0,
+              "field_macro": 1.0
+            }
+          },
+          "vs_final": {
+            "original": {
+              "comparable": 20,
+              "fixed": 8,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 32,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 12,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 8,
+              "net": 8
+            },
+            "first": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            },
+            "second": {
+              "comparable": 20,
+              "fixed": 4,
+              "harmed": 0,
+              "field_pairs": 20,
+              "fixed_fields": 16,
+              "fixed_both_failed": 0,
+              "harmed_fields": 0,
+              "harmed_both_failed": 0,
+              "critical_losses": [],
+              "original_correct": 16,
+              "repair_rate": 1.0,
+              "harm_rate": 0.0,
+              "original_wrong": 4,
+              "net": 4
+            }
+          },
+          "first_repairs": {
+            "fixed": 4,
+            "relapsed": 0,
+            "relapse_rate": 0.0
+          },
+          "after_second": 4,
+          "decision": "eligible_for_review",
+          "recommended": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+          "delivery": null,
+          "approval": "not_reviewed"
+        }
+      }
+    }
+  }
+}

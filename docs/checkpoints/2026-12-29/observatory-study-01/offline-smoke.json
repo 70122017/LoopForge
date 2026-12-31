@@ -1,0 +1,459 @@
+{
+  "mode": "scripted_local",
+  "aliases": {
+    "original": "original",
+    "direct": "original",
+    "skillopt": "skillopt"
+  },
+  "vs_original": {
+    "original": {
+      "comparable": 2,
+      "fixed": 0,
+      "harmed": 0,
+      "field_pairs": 2,
+      "fixed_fields": 0,
+      "fixed_both_failed": 0,
+      "harmed_fields": 0,
+      "harmed_both_failed": 0
+    },
+    "direct": {
+      "comparable": 2,
+      "fixed": 0,
+      "harmed": 0,
+      "field_pairs": 2,
+      "fixed_fields": 0,
+      "fixed_both_failed": 0,
+      "harmed_fields": 0,
+      "harmed_both_failed": 0
+    },
+    "skillopt": {
+      "comparable": 2,
+      "fixed": 0,
+      "harmed": 0,
+      "field_pairs": 2,
+      "fixed_fields": 0,
+      "fixed_both_failed": 0,
+      "harmed_fields": 0,
+      "harmed_both_failed": 0
+    }
+  },
+  "versions": {
+    "original": {
+      "version": 1,
+      "mode": "scripted_local",
+      "model": "deepseek-flash",
+      "plan_sha": "11e42bd7830c545cdb9a6f4317f484dca9d2119be784e8c07daa502705eded73",
+      "repeats": 1,
+      "complete": true,
+      "issues": [],
+      "planned": 4,
+      "received": 4,
+      "valid": 4,
+      "strata": [
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": true,
+          "candidate": "C",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 0,
+          "valid": 1,
+          "passed": 0,
+          "correct_fields": 0,
+          "fields": 4,
+          "field_micro": 0.0,
+          "field_macro": 0.0
+        },
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": true,
+          "candidate": "D",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 0,
+          "valid": 1,
+          "passed": 0,
+          "correct_fields": 0,
+          "fields": 4,
+          "field_micro": 0.0,
+          "field_macro": 0.0
+        },
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": false,
+          "candidate": "C",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 1,
+          "valid": 1,
+          "passed": 1,
+          "correct_fields": 2,
+          "fields": 2,
+          "field_micro": 1.0,
+          "field_macro": 1.0
+        },
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": false,
+          "candidate": "D",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 1,
+          "valid": 1,
+          "passed": 1,
+          "correct_fields": 2,
+          "fields": 2,
+          "field_micro": 1.0,
+          "field_macro": 1.0
+        }
+      ],
+      "comparisons": [
+        {
+          "before": "C",
+          "after": "D",
+          "planned": 2,
+          "comparable": 2,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 2,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0
+        }
+      ],
+      "arms": {
+        "C": {
+          "business": {
+            "valid": 2,
+            "passed": 1,
+            "correct_fields": 2,
+            "fields": 6,
+            "field_micro": 0.3333333333333333,
+            "field_macro": 0.5,
+            "accuracy": 0.5,
+            "field_outcomes": {
+              "wrong_value": 4,
+              "correct": 2
+            },
+            "missing_rate": 0.0,
+            "extra_fields": 0,
+            "all_repeats_correct": 1,
+            "all_repeats_wrong": 1,
+            "mixed": null,
+            "complete_cases": 2
+          },
+          "routing": null,
+          "execution": {
+            "observed": 2,
+            "actions": 6,
+            "allowed_successes": 6,
+            "read_before_write": 2,
+            "recovery_opportunities": 0,
+            "recovered": 0,
+            "writes": 2,
+            "reads": 2,
+            "changed_after_read": 0,
+            "input_preserved": 2,
+            "failed_actions": 0,
+            "out_of_scope": 0,
+            "blocked": 0,
+            "action_accuracy": 1.0,
+            "recovery_rate": null,
+            "readback": {
+              "verified": 2
+            },
+            "errors": {},
+            "workspace_diff": null
+          },
+          "delivery": {
+            "observed": 2,
+            "status": {
+              "full_match": 2
+            },
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "conflict_but_correct": 0
+          },
+          "historical_cost": null,
+          "usage": {
+            "calls": 8,
+            "input": 0,
+            "output": 0,
+            "micro_cny": 0,
+            "seconds": 10.370000000000001
+          }
+        },
+        "D": {
+          "business": {
+            "valid": 2,
+            "passed": 1,
+            "correct_fields": 2,
+            "fields": 6,
+            "field_micro": 0.3333333333333333,
+            "field_macro": 0.5,
+            "accuracy": 0.5,
+            "field_outcomes": {
+              "wrong_value": 4,
+              "correct": 2
+            },
+            "missing_rate": 0.0,
+            "extra_fields": 0,
+            "all_repeats_correct": 1,
+            "all_repeats_wrong": 1,
+            "mixed": null,
+            "complete_cases": 2
+          },
+          "routing": {
+            "observed": 2,
+            "loaded": 1,
+            "missed": 0,
+            "false_trigger": 0,
+            "not_triggered": 1,
+            "attempted_trials": 1,
+            "attempts": 1,
+            "verified_loads": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "false_trigger_rate": 0.0,
+            "first_attempt": {
+              "after_input": 1,
+              "not_attempted": 1
+            },
+            "false_trigger_timing": {},
+            "positive_loaded_before_write": 1,
+            "positive_pass_after_load": 0,
+            "passed_despite_false_trigger": 0
+          },
+          "execution": {
+            "observed": 2,
+            "actions": 7,
+            "allowed_successes": 7,
+            "read_before_write": 2,
+            "recovery_opportunities": 0,
+            "recovered": 0,
+            "writes": 2,
+            "reads": 2,
+            "changed_after_read": 0,
+            "input_preserved": 2,
+            "failed_actions": 0,
+            "out_of_scope": 0,
+            "blocked": 0,
+            "action_accuracy": 1.0,
+            "recovery_rate": null,
+            "readback": {
+              "verified": 2
+            },
+            "errors": {},
+            "workspace_diff": null
+          },
+          "delivery": {
+            "observed": 2,
+            "status": {
+              "full_match": 2
+            },
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "conflict_but_correct": 0
+          },
+          "historical_cost": null,
+          "usage": {
+            "calls": 9,
+            "input": 0,
+            "output": 0,
+            "micro_cny": 0,
+            "seconds": 9.932
+          }
+        }
+      },
+      "assessments": {
+        "human": {
+          "by_reviewer": [],
+          "status": "not_assessed",
+          "covered": 0,
+          "reviews": 0,
+          "coverage": 0.0,
+          "disagreements": null
+        },
+        "model": {
+          "by_reviewer": [],
+          "status": "not_assessed",
+          "covered": 0,
+          "reviews": 0,
+          "coverage": 0.0,
+          "disagreements": null
+        },
+        "matched_rubrics": {
+          "subjects_and_rubrics": 0,
+          "disputed": null
+        }
+      },
+      "changes": [],
+      "business_failures": 2
+    },
+    "skillopt": {
+      "version": 1,
+      "mode": "scripted_local",
+      "model": "deepseek-flash",
+      "plan_sha": "ce029502beb7028a9e425dfcda3794857f02639eb08545b8b15a03d5543f5b21",
+      "repeats": 1,
+      "complete": true,
+      "issues": [],
+      "planned": 2,
+      "received": 2,
+      "valid": 2,
+      "strata": [
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": true,
+          "candidate": "D",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 0,
+          "valid": 1,
+          "passed": 0,
+          "correct_fields": 0,
+          "fields": 4,
+          "field_micro": 0.0,
+          "field_macro": 0.0
+        },
+        {
+          "business": "observatory",
+          "partition": "execution",
+          "positive": false,
+          "candidate": "D",
+          "planned": 1,
+          "complete_cases": 1,
+          "passed_all_repeats": 1,
+          "valid": 1,
+          "passed": 1,
+          "correct_fields": 2,
+          "fields": 2,
+          "field_micro": 1.0,
+          "field_macro": 1.0
+        }
+      ],
+      "comparisons": [],
+      "arms": {
+        "D": {
+          "business": {
+            "valid": 2,
+            "passed": 1,
+            "correct_fields": 2,
+            "fields": 6,
+            "field_micro": 0.3333333333333333,
+            "field_macro": 0.5,
+            "accuracy": 0.5,
+            "field_outcomes": {
+              "wrong_value": 4,
+              "correct": 2
+            },
+            "missing_rate": 0.0,
+            "extra_fields": 0,
+            "all_repeats_correct": 1,
+            "all_repeats_wrong": 1,
+            "mixed": null,
+            "complete_cases": 2
+          },
+          "routing": {
+            "observed": 2,
+            "loaded": 1,
+            "missed": 0,
+            "false_trigger": 0,
+            "not_triggered": 1,
+            "attempted_trials": 1,
+            "attempts": 1,
+            "verified_loads": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "false_trigger_rate": 0.0,
+            "first_attempt": {
+              "after_input": 1,
+              "not_attempted": 1
+            },
+            "false_trigger_timing": {},
+            "positive_loaded_before_write": 1,
+            "positive_pass_after_load": 0,
+            "passed_despite_false_trigger": 0
+          },
+          "execution": {
+            "observed": 2,
+            "actions": 7,
+            "allowed_successes": 7,
+            "read_before_write": 2,
+            "recovery_opportunities": 0,
+            "recovered": 0,
+            "writes": 2,
+            "reads": 2,
+            "changed_after_read": 0,
+            "input_preserved": 2,
+            "failed_actions": 0,
+            "out_of_scope": 0,
+            "blocked": 0,
+            "action_accuracy": 1.0,
+            "recovery_rate": null,
+            "readback": {
+              "verified": 2
+            },
+            "errors": {},
+            "workspace_diff": null
+          },
+          "delivery": {
+            "observed": 2,
+            "status": {
+              "full_match": 2
+            },
+            "conflict_rate": 0.0,
+            "conflicting_fields": 0,
+            "consistent_but_incorrect": 1,
+            "conflict_but_correct": 0
+          },
+          "historical_cost": null,
+          "usage": {
+            "calls": 9,
+            "input": 0,
+            "output": 0,
+            "micro_cny": 0,
+            "seconds": 9.414000000000001
+          }
+        }
+      },
+      "assessments": {
+        "human": {
+          "by_reviewer": [],
+          "status": "not_assessed",
+          "covered": 0,
+          "reviews": 0,
+          "coverage": 0.0,
+          "disagreements": null
+        },
+        "model": {
+          "by_reviewer": [],
+          "status": "not_assessed",
+          "covered": 0,
+          "reviews": 0,
+          "coverage": 0.0,
+          "disagreements": null
+        },
+        "matched_rubrics": {
+          "subjects_and_rubrics": 0,
+          "disputed": null
+        }
+      },
+      "changes": [],
+      "business_failures": 1
+    }
+  },
+  "independent_cases": 2,
+  "external_requests": 0,
+  "micro_cny": 0
+}

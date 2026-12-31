@@ -1,0 +1,795 @@
+{
+  "network_requests": 0,
+  "paths": {
+    "rentalA": {
+      "old_matches": 1123,
+      "first_changed": 325,
+      "snapshots": [
+        {
+          "round": 1,
+          "decision": "accepted",
+          "selected": [
+            1,
+            0
+          ],
+          "rewrite_extra_chars": 3621,
+          "history_examples": [],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D03$",
+            "D03/发运",
+            "D03/处理",
+            "D03/复查",
+            "D03/快线",
+            "D03/排队",
+            "D08/复查",
+            "D14/复查"
+          ],
+          "new_losses": [],
+          "conflicts": [
+            "D02",
+            "D03",
+            "D07",
+            "D08",
+            "D10",
+            "D12",
+            "D13",
+            "D15",
+            "D16"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 2,
+          "decision": "insufficient_gain",
+          "selected": [
+            0
+          ],
+          "rewrite_extra_chars": 506,
+          "history_examples": [
+            "D03",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D12/复查",
+            "D12/快线"
+          ],
+          "new_losses": [
+            "D01$",
+            "D01/复查",
+            "D10$",
+            "D10/复查",
+            "D13$",
+            "D13/复查"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 3,
+          "decision": "insufficient_gain",
+          "selected": [
+            0
+          ],
+          "rewrite_extra_chars": 1025,
+          "history_examples": [
+            "D01",
+            "D07",
+            "D09",
+            "D10",
+            "D12",
+            "D13",
+            "D15",
+            "D16"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [],
+          "new_losses": [
+            "D01$",
+            "D01/复查",
+            "D02/快线"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 4,
+          "decision": "insufficient_gain",
+          "selected": [
+            0
+          ],
+          "rewrite_extra_chars": 627,
+          "history_examples": [
+            "D01",
+            "D02",
+            "D07",
+            "D09",
+            "D10",
+            "D15",
+            "D16"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D03$",
+            "D03/发运",
+            "D03/处理",
+            "D03/快线",
+            "D03/排队"
+          ],
+          "new_losses": [
+            "D03/复查"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        }
+      ]
+    },
+    "rentalB": {
+      "old_matches": 1413,
+      "first_changed": 308,
+      "snapshots": [
+        {
+          "round": 1,
+          "decision": "accepted",
+          "selected": [
+            2,
+            3
+          ],
+          "rewrite_extra_chars": 3092,
+          "history_examples": [],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D03/发运",
+            "D03/处理",
+            "D03/快线",
+            "D15$",
+            "D15/发运",
+            "D15/处理"
+          ],
+          "new_losses": [
+            "D01$",
+            "D01/复查",
+            "D02/复查",
+            "D06/复查",
+            "D13$",
+            "D13/复查",
+            "D14/快线"
+          ],
+          "conflicts": [
+            "D03",
+            "D07",
+            "D12",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 2,
+          "decision": "accepted",
+          "selected": [
+            0,
+            1
+          ],
+          "rewrite_extra_chars": 3331,
+          "history_examples": [
+            "D01",
+            "D02",
+            "D03",
+            "D06",
+            "D07",
+            "D09",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D36$",
+            "D36/发运",
+            "D36/处理",
+            "D36/复查",
+            "D36/排队",
+            "D56$",
+            "D56/发运",
+            "D56/处理",
+            "D56/排队"
+          ],
+          "new_losses": [
+            "D30$",
+            "D30/处理",
+            "D30/排队"
+          ],
+          "conflicts": [
+            "D23",
+            "D32",
+            "D36",
+            "D40",
+            "D45",
+            "D50",
+            "D56"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 3,
+          "decision": "insufficient_gain",
+          "selected": [
+            0
+          ],
+          "rewrite_extra_chars": 1175,
+          "history_examples": [
+            "D03",
+            "D07",
+            "D09",
+            "D14",
+            "D15",
+            "D16",
+            "D23",
+            "D30",
+            "D32",
+            "D36",
+            "D42",
+            "D45",
+            "D50",
+            "D54",
+            "D56",
+            "D57",
+            "D63"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D38/发运",
+            "D38/处理",
+            "D38/排队"
+          ],
+          "new_losses": [
+            "D34$",
+            "D34/发运",
+            "D34/处理",
+            "D34/复查",
+            "D34/排队",
+            "D35/复查"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 4,
+          "decision": "insufficient_gain",
+          "selected": [
+            2,
+            0
+          ],
+          "rewrite_extra_chars": 2511,
+          "history_examples": [
+            "D03",
+            "D07",
+            "D09",
+            "D12",
+            "D14",
+            "D15",
+            "D16",
+            "D23",
+            "D32",
+            "D34",
+            "D35",
+            "D38",
+            "D40",
+            "D42",
+            "D50",
+            "D54",
+            "D57",
+            "D63",
+            "D64"
+          ],
+          "unobserved": [
+            "D17",
+            "D20",
+            "D22",
+            "D25",
+            "D26",
+            "D27",
+            "D29",
+            "D31",
+            "D44",
+            "D46",
+            "D51",
+            "D52",
+            "D53",
+            "D58",
+            "D59",
+            "D62"
+          ],
+          "entry_missing": [
+            "D23$",
+            "D23/处理",
+            "D63$",
+            "D63/排队"
+          ],
+          "lost_on_entry": [
+            "D23$",
+            "D23/发运",
+            "D23/处理",
+            "D23/排队",
+            "D38/复查",
+            "D38/快线",
+            "D40$",
+            "D40/发运",
+            "D40/处理",
+            "D40/复查",
+            "D40/快线",
+            "D40/排队",
+            "D63$",
+            "D63/发运",
+            "D63/处理",
+            "D63/复查",
+            "D63/排队",
+            "D64/复查"
+          ],
+          "not_preserved": [
+            "D20$",
+            "D20/发运",
+            "D20/处理",
+            "D20/复查",
+            "D20/排队",
+            "D44$",
+            "D44/发运",
+            "D44/处理",
+            "D44/排队"
+          ],
+          "new_losses": [],
+          "conflicts": [
+            "D20",
+            "D44",
+            "D46",
+            "D52"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        }
+      ]
+    },
+    "airingA": {
+      "old_matches": 1155,
+      "first_changed": 274,
+      "snapshots": [
+        {
+          "round": 1,
+          "decision": "insufficient_gain",
+          "selected": [
+            0,
+            3
+          ],
+          "rewrite_extra_chars": 2918,
+          "history_examples": [],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D03/复审",
+            "D07$",
+            "D07/余次"
+          ],
+          "new_losses": [
+            "D14$",
+            "D14/余次",
+            "D14/处理",
+            "D14/复审",
+            "D14/扣次"
+          ],
+          "conflicts": [
+            "D01",
+            "D03",
+            "D04",
+            "D05",
+            "D07",
+            "D15"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 2,
+          "decision": "insufficient_gain",
+          "selected": [
+            0,
+            1
+          ],
+          "rewrite_extra_chars": 2905,
+          "history_examples": [
+            "D03",
+            "D06",
+            "D07",
+            "D14",
+            "D15"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D07$",
+            "D07/余次"
+          ],
+          "new_losses": [
+            "D12/加标",
+            "D12/处理",
+            "D12/扣次",
+            "D14$",
+            "D14/余次",
+            "D14/处理",
+            "D14/复审",
+            "D14/扣次",
+            "D15$",
+            "D15/余次",
+            "D15/处理"
+          ],
+          "conflicts": [
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 3,
+          "decision": "insufficient_gain",
+          "selected": [
+            1
+          ],
+          "rewrite_extra_chars": 562,
+          "history_examples": [
+            "D02",
+            "D03",
+            "D06",
+            "D07",
+            "D12",
+            "D14",
+            "D15"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D05$",
+            "D05/余次"
+          ],
+          "new_losses": [
+            "D14$",
+            "D14/余次",
+            "D14/处理",
+            "D14/复审",
+            "D14/扣次"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 4,
+          "decision": "insufficient_gain",
+          "selected": [
+            1
+          ],
+          "rewrite_extra_chars": 615,
+          "history_examples": [
+            "D05",
+            "D14",
+            "D15"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [],
+          "new_losses": [
+            "D02/余次",
+            "D12$",
+            "D12/余次",
+            "D12/复审",
+            "D15/余次"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        }
+      ]
+    },
+    "airingB": {
+      "old_matches": 1519,
+      "first_changed": 308,
+      "snapshots": [
+        {
+          "round": 1,
+          "decision": "insufficient_gain",
+          "selected": [
+            1
+          ],
+          "rewrite_extra_chars": 1163,
+          "history_examples": [],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D03$",
+            "D03/加标",
+            "D03/复审",
+            "D07$",
+            "D07/余次",
+            "D12$",
+            "D12/复审",
+            "D13$",
+            "D13/加标",
+            "D13/处理",
+            "D16/加标",
+            "D16/处理",
+            "D16/扣次"
+          ],
+          "new_losses": [
+            "D03/处理",
+            "D14/处理",
+            "D14/扣次",
+            "D15/余次"
+          ],
+          "conflicts": [],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 2,
+          "decision": "insufficient_gain",
+          "selected": [
+            0,
+            1
+          ],
+          "rewrite_extra_chars": 4364,
+          "history_examples": [
+            "D03",
+            "D07",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D36$",
+            "D36/余次",
+            "D45$",
+            "D45/余次",
+            "D48/加标",
+            "D48/处理",
+            "D54/余次"
+          ],
+          "new_losses": [],
+          "conflicts": [
+            "D21",
+            "D23",
+            "D32",
+            "D36",
+            "D45",
+            "D48",
+            "D54",
+            "D56",
+            "D57",
+            "D60",
+            "D63"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 3,
+          "decision": "insufficient_gain",
+          "selected": [
+            2,
+            1
+          ],
+          "rewrite_extra_chars": 3798,
+          "history_examples": [
+            "D03",
+            "D05",
+            "D06",
+            "D14",
+            "D15",
+            "D30",
+            "D32",
+            "D36",
+            "D45",
+            "D48",
+            "D54"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D34/加标",
+            "D34/处理"
+          ],
+          "new_losses": [
+            "D33$",
+            "D33/余次"
+          ],
+          "conflicts": [
+            "D19",
+            "D24",
+            "D34",
+            "D35",
+            "D37",
+            "D41",
+            "D47",
+            "D49",
+            "D55",
+            "D61"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        },
+        {
+          "round": 4,
+          "decision": "insufficient_gain",
+          "selected": [
+            0,
+            1
+          ],
+          "rewrite_extra_chars": 2752,
+          "history_examples": [
+            "D02",
+            "D03",
+            "D14",
+            "D15",
+            "D24",
+            "D30",
+            "D32",
+            "D33",
+            "D34",
+            "D49",
+            "D56"
+          ],
+          "unobserved": [],
+          "entry_missing": [],
+          "lost_on_entry": [],
+          "not_preserved": [
+            "D58/余次",
+            "D62/处理",
+            "D62/扣次"
+          ],
+          "new_losses": [
+            "D52$",
+            "D52/余次"
+          ],
+          "conflicts": [
+            "D20",
+            "D26",
+            "D27",
+            "D31",
+            "D53",
+            "D58",
+            "D62"
+          ],
+          "stages": [
+            "analyst",
+            "lr_autonomous",
+            "merge",
+            "ranking",
+            "rewrite"
+          ]
+        }
+      ]
+    }
+  }
+}

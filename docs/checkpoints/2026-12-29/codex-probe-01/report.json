@@ -1,0 +1,60 @@
+[
+  {
+    "case": "d01",
+    "prompt_sha256": "f77e74a1de8fbce6a3bb0aa3c7de01a3bfd87c3327e531b01b0193be2e283720",
+    "status": "completed",
+    "thread_sha256": "2a145c7f81257cef0df903419c1eee0d54b1c3b61d8b3c7299c9ed41b6b6b663",
+    "usage": {
+      "input_tokens": 10185,
+      "cached_input_tokens": 6656,
+      "output_tokens": 39
+    },
+    "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+    "score": 1.0,
+    "reason": "ok",
+    "wrong": [],
+    "seconds": 27.31
+  },
+  {
+    "case": "d02",
+    "prompt_sha256": "ad16398d977dcdef7c1f469342f2a275e1b8bbe964e678c60ca95cf567a9136d",
+    "status": "completed",
+    "thread_sha256": "64709a07f920e99864bcab2af5e9a3cc85b1202cdc10fa5192bd23859f5abfcf",
+    "usage": {
+      "input_tokens": 10185,
+      "cached_input_tokens": 6656,
+      "output_tokens": 39
+    },
+    "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+    "score": 0.0,
+    "reason": "json_mismatch",
+    "wrong": [
+      "处置",
+      "开顶",
+      "拍摄分钟",
+      "曝光帧"
+    ],
+    "seconds": 23.45
+  },
+  {
+    "case": "d02",
+    "prompt_sha256": "ad16398d977dcdef7c1f469342f2a275e1b8bbe964e678c60ca95cf567a9136d",
+    "status": "completed",
+    "thread_sha256": "2b34dfdfb7a698bde8671d00e4d0d6d6d33b02b039bf12d656604aba1a51eeee",
+    "usage": {
+      "input_tokens": 10181,
+      "cached_input_tokens": 6656,
+      "output_tokens": 39
+    },
+    "answer": "{\n  \"处置\": \"执行\",\n  \"曝光帧\": 3,\n  \"拍摄分钟\": 30,\n  \"开顶\": true\n}",
+    "score": 0.0,
+    "reason": "json_mismatch",
+    "wrong": [
+      "处置",
+      "开顶",
+      "拍摄分钟",
+      "曝光帧"
+    ],
+    "seconds": 31.61
+  }
+]

@@ -1,0 +1,17 @@
+﻿business	case	repeat	A	B	C	A->B	B->C	A->C
+airing	a01	1	fail	fail	fail	unchanged	unchanged	unchanged
+airing	a01	2	NonZeroAgentExitCodeError	fail	fail	unpaired	unchanged	unpaired
+airing	a02	1	pass	pass	pass	unchanged	unchanged	unchanged
+airing	a02	2	fail	pass	pass	fixed	unchanged	fixed
+airing	a03	1	pass	pass	pass	unchanged	unchanged	unchanged
+airing	a03	2	pass	pass	pass	unchanged	unchanged	unchanged
+airing	a04	1	pass	pass	pass	unchanged	unchanged	unchanged
+airing	a04	2	pass	pass	pass	unchanged	unchanged	unchanged
+rental	r01	1	NonZeroAgentExitCodeError	fail	fail	unpaired	unchanged	unpaired
+rental	r01	2	fail	NonZeroAgentExitCodeError	fail	unpaired	unpaired	unchanged
+rental	r02	1	fail	pass	pass	fixed	unchanged	fixed
+rental	r02	2	fail	pass	pass	fixed	unchanged	fixed
+rental	r03	1	pass	pass	pass	unchanged	unchanged	unchanged
+rental	r03	2	pass	pass	pass	unchanged	unchanged	unchanged
+rental	r04	1	pass	pass	pass	unchanged	unchanged	unchanged
+rental	r04	2	pass	pass	pass	unchanged	unchanged	unchanged

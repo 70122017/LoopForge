@@ -1,0 +1,255 @@
+{
+  "rental": {
+    "A": {
+      "total": 8,
+      "files": 4,
+      "passed": 4,
+      "positive_pass": 0,
+      "negative_pass": 4,
+      "positive_loads": 0,
+      "negative_attempts": 0,
+      "negative_loads": 0,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 2,
+      "calls": 24,
+      "input": 74333,
+      "output": 1071,
+      "micro_cny": 157234,
+      "seconds": 65.277,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "B": {
+      "total": 8,
+      "files": 6,
+      "passed": 6,
+      "positive_pass": 2,
+      "negative_pass": 4,
+      "positive_loads": 4,
+      "negative_attempts": 0,
+      "negative_loads": 0,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 3,
+      "calls": 24,
+      "input": 83274,
+      "output": 1212,
+      "micro_cny": 176244,
+      "seconds": 84.94200000000001,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "C": {
+      "total": 8,
+      "files": 7,
+      "passed": 7,
+      "positive_pass": 3,
+      "negative_pass": 4,
+      "positive_loads": 4,
+      "negative_attempts": 0,
+      "negative_loads": 0,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 3,
+      "calls": 25,
+      "input": 88664,
+      "output": 1547,
+      "micro_cny": 189704,
+      "seconds": 72.29,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "A->B": {
+      "unchanged": 6,
+      "fixed": 2
+    },
+    "B->C": {
+      "unchanged": 7,
+      "fixed": 1
+    },
+    "A->C": {
+      "unchanged": 5,
+      "fixed": 3
+    }
+  },
+  "airing": {
+    "A": {
+      "total": 8,
+      "files": 5,
+      "passed": 5,
+      "positive_pass": 1,
+      "negative_pass": 4,
+      "positive_loads": 0,
+      "negative_attempts": 0,
+      "negative_loads": 0,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 2,
+      "calls": 24,
+      "input": 74426,
+      "output": 1090,
+      "micro_cny": 157572,
+      "seconds": 67.1,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "B": {
+      "total": 8,
+      "files": 7,
+      "passed": 7,
+      "positive_pass": 3,
+      "negative_pass": 4,
+      "positive_loads": 4,
+      "negative_attempts": 1,
+      "negative_loads": 1,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 3,
+      "calls": 24,
+      "input": 84571,
+      "output": 1265,
+      "micro_cny": 179262,
+      "seconds": 67.447,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "C": {
+      "total": 8,
+      "files": 6,
+      "passed": 6,
+      "positive_pass": 2,
+      "negative_pass": 4,
+      "positive_loads": 4,
+      "negative_attempts": 1,
+      "negative_loads": 1,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 3,
+      "calls": 24,
+      "input": 88261,
+      "output": 1245,
+      "micro_cny": 186482,
+      "seconds": 69.188,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "A->B": {
+      "fixed": 2,
+      "unchanged": 6
+    },
+    "B->C": {
+      "harmed": 1,
+      "unchanged": 7
+    },
+    "A->C": {
+      "unchanged": 7,
+      "fixed": 1
+    }
+  },
+  "all": {
+    "A": {
+      "total": 16,
+      "files": 9,
+      "passed": 9,
+      "positive_pass": 1,
+      "negative_pass": 8,
+      "positive_loads": 0,
+      "negative_attempts": 0,
+      "negative_loads": 0,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 4,
+      "calls": 48,
+      "input": 148759,
+      "output": 2161,
+      "micro_cny": 314806,
+      "seconds": 132.377,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "B": {
+      "total": 16,
+      "files": 13,
+      "passed": 13,
+      "positive_pass": 5,
+      "negative_pass": 8,
+      "positive_loads": 8,
+      "negative_attempts": 1,
+      "negative_loads": 1,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 6,
+      "calls": 48,
+      "input": 167845,
+      "output": 2477,
+      "micro_cny": 355506,
+      "seconds": 152.389,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "C": {
+      "total": 16,
+      "files": 13,
+      "passed": 13,
+      "positive_pass": 5,
+      "negative_pass": 8,
+      "positive_loads": 8,
+      "negative_attempts": 1,
+      "negative_loads": 1,
+      "missing_trace": 0,
+      "errors": 0,
+      "both_pass": 6,
+      "calls": 49,
+      "input": 176925,
+      "output": 2792,
+      "micro_cny": 376186,
+      "seconds": 141.478,
+      "unexpected": 0,
+      "tool_failures": 0
+    },
+    "A->B": {
+      "unchanged": 12,
+      "fixed": 4
+    },
+    "B->C": {
+      "unchanged": 14,
+      "fixed": 1,
+      "harmed": 1
+    },
+    "A->C": {
+      "unchanged": 12,
+      "fixed": 4
+    }
+  },
+  "official": {
+    "rental-B": {
+      "execution_status": "succeeded",
+      "scored_attempts": 16,
+      "expected_attempts": 16,
+      "dataset_digest": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+      "report_sha256": "5c4058f8ae53174da4809d375b229d60767efb5abf246d83d94f56e8477c1a5f"
+    },
+    "rental-C": {
+      "execution_status": "succeeded",
+      "scored_attempts": 8,
+      "expected_attempts": 8,
+      "dataset_digest": "sha256:8ec750ef897c26bd3de3477fe8e033a4ab2112e7047b4c10d4cf598e147e65e2",
+      "report_sha256": "e1e22710cea039a2f54f83c3df4283839ad7a276f976fc5e807ff4697bcb0e38"
+    },
+    "airing-B": {
+      "execution_status": "succeeded",
+      "scored_attempts": 16,
+      "expected_attempts": 16,
+      "dataset_digest": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11",
+      "report_sha256": "a7dfd8295f3694bb36aa8f782fbdb638da0d4a85202587b8c777a3af276099d2"
+    },
+    "airing-C": {
+      "execution_status": "succeeded",
+      "scored_attempts": 8,
+      "expected_attempts": 8,
+      "dataset_digest": "sha256:885623365297b17831d7a8458df6aaa706ffa00f2ca653b6f844371e93905b11",
+      "report_sha256": "f406760befb0214c6d4d7f9458fbc97418ab501e3f0029b253a4f857bcf03e98"
+    }
+  }
+}

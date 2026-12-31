@@ -1,0 +1,750 @@
+{
+  "arms": {
+    "A": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 4,
+        "all_repeats_wrong": 4,
+        "complete_cases": 8,
+        "correct_fields": 29,
+        "extra_fields": 0,
+        "field_macro": 0.7375,
+        "field_micro": 0.58,
+        "field_outcomes": {
+          "correct": 29,
+          "wrong_type": 6,
+          "wrong_value": 15
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 0,
+        "passed": 8,
+        "valid": 16
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": {
+        "calls": 16,
+        "input": 2560,
+        "latency_scope": "model_request",
+        "mean_seconds": 0.566375,
+        "micro_cny": 8096,
+        "micro_cny_per_success": 1012.0,
+        "output": 372,
+        "p95_seconds": 0.881,
+        "seconds": 9.062
+      },
+      "routing": null
+    },
+    "B": {
+      "business": {
+        "accuracy": 0.625,
+        "all_repeats_correct": 5,
+        "all_repeats_wrong": 3,
+        "complete_cases": 8,
+        "correct_fields": 38,
+        "extra_fields": 0,
+        "field_macro": 0.85,
+        "field_micro": 0.76,
+        "field_outcomes": {
+          "correct": 38,
+          "wrong_value": 12
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 0,
+        "passed": 10,
+        "valid": 16
+      },
+      "delivery": null,
+      "execution": null,
+      "historical_cost": {
+        "calls": 16,
+        "input": 7392,
+        "latency_scope": "model_request",
+        "mean_seconds": 0.6355,
+        "micro_cny": 16992,
+        "micro_cny_per_success": 1699.2,
+        "output": 276,
+        "p95_seconds": 0.929,
+        "seconds": 10.168
+      },
+      "routing": null
+    },
+    "C": {
+      "business": {
+        "accuracy": 0.5,
+        "all_repeats_correct": 4,
+        "all_repeats_wrong": 4,
+        "complete_cases": 8,
+        "correct_fields": 29,
+        "extra_fields": 0,
+        "field_macro": 0.7375,
+        "field_micro": 0.58,
+        "field_outcomes": {
+          "correct": 29,
+          "wrong_type": 4,
+          "wrong_value": 17
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 0,
+        "passed": 8,
+        "valid": 16
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.125,
+        "conflicting_fields": 4,
+        "consistent_but_incorrect": 2,
+        "observed": 16,
+        "status": {
+          "conflict": 2,
+          "full_match": 9,
+          "no_claim": 3,
+          "partial_match": 2
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 32,
+        "allowed_successes": 32,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 16,
+        "observed": 16,
+        "out_of_scope": 0,
+        "read_before_write": 16,
+        "readback": {
+          "not_read": 16
+        },
+        "reads": 0,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 16
+      },
+      "historical_cost": {
+        "calls": 48,
+        "input": 149012,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 8.846875,
+        "micro_cny": 315672,
+        "micro_cny_per_success": 39459.0,
+        "output": 2206,
+        "p95_seconds": 10.585,
+        "seconds": 141.55
+      },
+      "routing": null
+    },
+    "D": {
+      "business": {
+        "accuracy": 0.5625,
+        "all_repeats_correct": 4,
+        "all_repeats_wrong": 3,
+        "complete_cases": 8,
+        "correct_fields": 33,
+        "extra_fields": 0,
+        "field_macro": 0.7875,
+        "field_micro": 0.66,
+        "field_outcomes": {
+          "correct": 33,
+          "wrong_value": 17
+        },
+        "fields": 50,
+        "missing_rate": 0.0,
+        "mixed": 1,
+        "passed": 9,
+        "valid": 16
+      },
+      "delivery": {
+        "conflict_but_correct": 0,
+        "conflict_rate": 0.0625,
+        "conflicting_fields": 3,
+        "consistent_but_incorrect": 5,
+        "observed": 16,
+        "status": {
+          "conflict": 1,
+          "full_match": 13,
+          "no_claim": 1,
+          "partial_match": 1
+        }
+      },
+      "execution": {
+        "action_accuracy": 1.0,
+        "actions": 44,
+        "allowed_successes": 44,
+        "blocked": 0,
+        "changed_after_read": 0,
+        "errors": {},
+        "failed_actions": 0,
+        "input_preserved": 16,
+        "observed": 16,
+        "out_of_scope": 0,
+        "read_before_write": 16,
+        "readback": {
+          "not_read": 16
+        },
+        "reads": 0,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "workspace_diff": null,
+        "writes": 16
+      },
+      "historical_cost": {
+        "calls": 48,
+        "input": 169915,
+        "latency_scope": "sandbox_task",
+        "mean_seconds": 9.1896875,
+        "micro_cny": 360686,
+        "micro_cny_per_success": 40076.22222222222,
+        "output": 2607,
+        "p95_seconds": 9.741,
+        "seconds": 147.035
+      },
+      "routing": {
+        "attempted_trials": 12,
+        "attempts": 12,
+        "false_trigger": 4,
+        "false_trigger_rate": 0.5,
+        "false_trigger_timing": {
+          "same_message": 4
+        },
+        "first_attempt": {
+          "not_attempted": 4,
+          "same_message": 12
+        },
+        "loaded": 8,
+        "miss_rate": 0.0,
+        "missed": 0,
+        "not_triggered": 4,
+        "observed": 16,
+        "passed_despite_false_trigger": 4,
+        "positive_loaded_before_write": 8,
+        "positive_pass_after_load": 1,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "verified_loads": 12
+      }
+    }
+  },
+  "assessments": {
+    "human": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    },
+    "matched_rubrics": {
+      "disputed": null,
+      "subjects_and_rubrics": 0
+    },
+    "model": {
+      "by_reviewer": [],
+      "coverage": 0.0,
+      "covered": 0,
+      "disagreements": null,
+      "reviews": 0,
+      "status": "not_assessed"
+    }
+  },
+  "assessments_sha": null,
+  "business": "rental",
+  "business_failures": 29,
+  "changes": [
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "复查"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r13",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "发运",
+        "排队",
+        "复查"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "B",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "发运",
+        "排队"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理"
+      ],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "C",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "C",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": true,
+      "before_pass": false,
+      "fixed_fields": [
+        "处理",
+        "发运",
+        "排队"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "C",
+        "case": "r14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r11",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r11",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "复查"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "C",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "复查"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "A",
+        "case": "r14",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "B",
+        "case": "r11",
+        "partition": "execution",
+        "repeat": 1
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "B",
+        "case": "r11",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "复查"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "B",
+        "case": "r12",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": false,
+      "fixed_fields": [
+        "复查"
+      ],
+      "harmed_fields": [],
+      "key": {
+        "business": "rental",
+        "candidate": "B",
+        "case": "r13",
+        "partition": "execution",
+        "repeat": 2
+      }
+    },
+    {
+      "after": "D",
+      "after_pass": false,
+      "before_pass": true,
+      "fixed_fields": [],
+      "harmed_fields": [
+        "处理",
+        "发运",
+        "排队"
+      ],
+      "key": {
+        "business": "rental",
+        "candidate": "B",
+        "case": "r14",
+        "partition": "execution",
+        "repeat": 2
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "after": "B",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 2,
+      "fixed_both_failed": 3,
+      "fixed_fields": 10,
+      "harmed": 0,
+      "harmed_both_failed": 1,
+      "harmed_fields": 1,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "C",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 1,
+      "fixed_both_failed": 2,
+      "fixed_fields": 5,
+      "harmed": 0,
+      "harmed_both_failed": 1,
+      "harmed_fields": 1,
+      "planned": 16
+    },
+    {
+      "after": "C",
+      "before": "A",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 0,
+      "fixed_both_failed": 2,
+      "fixed_fields": 2,
+      "harmed": 0,
+      "harmed_both_failed": 2,
+      "harmed_fields": 2,
+      "planned": 16
+    },
+    {
+      "after": "D",
+      "before": "B",
+      "comparable": 16,
+      "field_pairs": 16,
+      "fixed": 0,
+      "fixed_both_failed": 1,
+      "fixed_fields": 1,
+      "harmed": 1,
+      "harmed_both_failed": 3,
+      "harmed_fields": 6,
+      "planned": 16
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "mode": "replay",
+  "model": "deepseek-flash",
+  "offline": {
+    "external_calls": 0,
+    "micro_cny": 0
+  },
+  "plan_sha": "f75096b442d24da08d8a85cfa2230792b7a2cadf29bf89e0ae13b43017294b45",
+  "planned": 64,
+  "received": 64,
+  "repeats": 2,
+  "shared_historical_budget": {
+    "cache_discount_applied": false,
+    "cached_input_tokens": 573930,
+    "micro_cny": 1404930,
+    "micro_cny_limit": 5000000,
+    "price_micro": {
+      "input_micro": 2,
+      "output_micro": 8
+    },
+    "request_limit": 480,
+    "requests": 256,
+    "scope": "shared_archive_do_not_sum_across_packs"
+  },
+  "source_sha": "db447389f353f36f99d81f5c7b565dcc7ba625a1255a270de0a1a1e9ab449d72",
+  "strata": [
+    {
+      "business": "rental",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 19,
+      "field_macro": 0.47500000000000003,
+      "field_micro": 0.475,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 0,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 28,
+      "field_macro": 0.7000000000000001,
+      "field_micro": 0.7,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 2,
+      "passed_all_repeats": 1,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 19,
+      "field_macro": 0.47500000000000003,
+      "field_micro": 0.475,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 0,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 23,
+      "field_macro": 0.575,
+      "field_micro": 0.575,
+      "fields": 40,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 0,
+      "planned": 8,
+      "positive": true,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "A",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "B",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "C",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    },
+    {
+      "business": "rental",
+      "candidate": "D",
+      "complete_cases": 4,
+      "correct_fields": 10,
+      "field_macro": 1.0,
+      "field_micro": 1.0,
+      "fields": 10,
+      "partition": "execution",
+      "passed": 8,
+      "passed_all_repeats": 4,
+      "planned": 8,
+      "positive": false,
+      "valid": 8
+    }
+  ],
+  "valid": 64,
+  "version": 1
+}

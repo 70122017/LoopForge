@@ -1,0 +1,486 @@
+{
+  "arms": {
+    "A": {
+      "airing": 8,
+      "calls": 32,
+      "cny_per_success": 0.0010135,
+      "fields": 55,
+      "input": 5084,
+      "mean_seconds": 0.56959375,
+      "micro_cny": 16216,
+      "negative": 16,
+      "output": 756,
+      "passed": 16,
+      "positive": 0,
+      "rental": 8,
+      "split": 0,
+      "stable_fail": 8,
+      "stable_pass": 8
+    },
+    "B": {
+      "airing": 9,
+      "calls": 32,
+      "cny_per_success": 0.0018446315789473686,
+      "fields": 78,
+      "input": 15244,
+      "mean_seconds": 0.60390625,
+      "micro_cny": 35048,
+      "negative": 14,
+      "output": 570,
+      "passed": 19,
+      "positive": 5,
+      "rental": 10,
+      "split": 1,
+      "stable_fail": 6,
+      "stable_pass": 9
+    },
+    "C": {
+      "airing": 8,
+      "calls": 96,
+      "cny_per_success": 0.0394305,
+      "fields": 62,
+      "input": 297904,
+      "mean_seconds": 8.40046875,
+      "micro_cny": 630888,
+      "negative": 15,
+      "output": 4385,
+      "passed": 16,
+      "positive": 1,
+      "rental": 8,
+      "split": 2,
+      "stable_fail": 7,
+      "stable_pass": 7
+    },
+    "D": {
+      "airing": 14,
+      "calls": 96,
+      "cny_per_success": 0.03142513043478261,
+      "fields": 81,
+      "input": 340713,
+      "mean_seconds": 8.88378125,
+      "micro_cny": 722778,
+      "negative": 16,
+      "output": 5169,
+      "passed": 23,
+      "positive": 7,
+      "rental": 9,
+      "split": 1,
+      "stable_fail": 4,
+      "stable_pass": 11
+    }
+  },
+  "cached_input_tokens": 573930,
+  "cases": {
+    "a11": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": true
+    },
+    "a12": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "positive": true
+    },
+    "a13": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": true
+    },
+    "a14": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": true
+    },
+    "a15": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "a16": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "a17": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "a18": {
+      "business": "airing",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "r11": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "positive": true
+    },
+    "r12": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "positive": true
+    },
+    "r13": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "positive": true
+    },
+    "r14": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          false
+        ]
+      },
+      "positive": true
+    },
+    "r15": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "r16": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "r17": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    },
+    "r18": {
+      "business": "rental",
+      "by_arm": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "positive": false
+    }
+  },
+  "micro_cny": 1404930,
+  "model": "deepseek-flash",
+  "pairs": {
+    "A->B": {
+      "cases_better": 3,
+      "cases_tied": 12,
+      "cases_worse": 1,
+      "delta_pp": 9.375,
+      "extra_cny": 0.018832,
+      "fixed": 5,
+      "fixed_fields": 29,
+      "harmed": 2,
+      "harmed_fields": 6,
+      "relative_cost": 2.161322150962013
+    },
+    "A->C": {
+      "cases_better": 1,
+      "cases_tied": 14,
+      "cases_worse": 1,
+      "delta_pp": 0.0,
+      "extra_cny": 0.614672,
+      "fixed": 1,
+      "fixed_fields": 15,
+      "harmed": 1,
+      "harmed_fields": 8,
+      "relative_cost": 38.90527873704983
+    },
+    "B->D": {
+      "cases_better": 3,
+      "cases_tied": 12,
+      "cases_worse": 1,
+      "delta_pp": 12.5,
+      "extra_cny": 0.68773,
+      "fixed": 5,
+      "fixed_fields": 9,
+      "harmed": 1,
+      "harmed_fields": 6,
+      "relative_cost": 20.62251769002511
+    },
+    "C->D": {
+      "cases_better": 5,
+      "cases_tied": 11,
+      "cases_worse": 0,
+      "delta_pp": 21.875,
+      "extra_cny": 0.09189,
+      "fixed": 7,
+      "fixed_fields": 20,
+      "harmed": 0,
+      "harmed_fields": 1,
+      "relative_cost": 1.1456518431163694
+    }
+  },
+  "provider_sha": "2ad08fd7eb1df867f056fb55a3eaee6d22d745ab901a8a201152677a324a72e9",
+  "requests": 256,
+  "routing": {
+    "negative_loaded": 8,
+    "negative_skipped": 8,
+    "positive_loaded": 16
+  }
+}

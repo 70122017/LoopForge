@@ -1,0 +1,130 @@
+{
+  "candidates": [
+    {
+      "bodies": {
+        "library-transfer": null
+      },
+      "id": "C",
+      "parent": null,
+      "round": null
+    },
+    {
+      "bodies": {
+        "library-transfer": "1b4e6d1db8be8811868a8fd5ad3011c06bc62c7698435431179547364614acb4"
+      },
+      "id": "D",
+      "parent": null,
+      "round": null
+    }
+  ],
+  "cases": [
+    {
+      "answer_sha": "85f877428cfd26a30c08c7fca9aec90b09df3d1cf617a7a95513c886b3d2d66c",
+      "business": "library-transfer",
+      "case": "b01",
+      "family": "outbound",
+      "grader": "1ea678e3c490bb4b66014f0a4fc3d7759f307c11b59aeb8d3f54f12ec7dfa1a6",
+      "input_sha": "b5954335a64cba14b6675a1fbb02028941d23bdaa948857fd737a4864f38e26c",
+      "partition": "execution",
+      "positive": true
+    },
+    {
+      "answer_sha": "14dba95389042616218d3e40c810e95147a75e94fd50e2c8420df907cf868da1",
+      "business": "library-transfer",
+      "case": "b02",
+      "family": "return",
+      "grader": "1ea678e3c490bb4b66014f0a4fc3d7759f307c11b59aeb8d3f54f12ec7dfa1a6",
+      "input_sha": "7f6fd24fe03e64c8ec470d6b5e9f291d3e2074523cc31b5091407f2aa590f58e",
+      "partition": "execution",
+      "positive": true
+    },
+    {
+      "answer_sha": "7403bd68e03d0c1f53a440d058facb8186628310030145de06707dc3785fec1d",
+      "business": "library-transfer",
+      "case": "b03",
+      "family": "archive",
+      "grader": "1ea678e3c490bb4b66014f0a4fc3d7759f307c11b59aeb8d3f54f12ec7dfa1a6",
+      "input_sha": "d2e97ac85b21c4c6289f09f5b23913230d22aeccda09787d699be94aa3d00c43",
+      "partition": "execution",
+      "positive": false
+    },
+    {
+      "answer_sha": "287db918e13470aa9196c9c5ee3f728c87de95a841f2ec51acffbf00f7ec23c2",
+      "business": "library-transfer",
+      "case": "b04",
+      "family": "inventory",
+      "grader": "1ea678e3c490bb4b66014f0a4fc3d7759f307c11b59aeb8d3f54f12ec7dfa1a6",
+      "input_sha": "95044a8ab795244fc616af6ad72dd7a80650f3628cfcf87511cedc8dc2627b2e",
+      "partition": "execution",
+      "positive": false
+    }
+  ],
+  "comparisons": [],
+  "context": {
+    "execution_modes": {
+      "A": {
+        "skill": "absent",
+        "tools": [],
+        "transport": "text"
+      },
+      "B": {
+        "skill": "fixed",
+        "tools": [],
+        "transport": "text"
+      },
+      "C": {
+        "skill": "absent",
+        "tools": [
+          "read",
+          "write"
+        ],
+        "transport": "agent"
+      },
+      "D": {
+        "skill": "auto",
+        "tools": [
+          "read",
+          "write",
+          "skill"
+        ],
+        "transport": "agent"
+      }
+    },
+    "fixture_sha": "a7095a0b2511e4b87fd87310a8e223f5800fcba8302e14c12f8e5b654204dd2b",
+    "framework": {
+      "harbor": "0.27.0",
+      "opencode": "1.19.5",
+      "skillevaluator": "1.5.0"
+    },
+    "manifest": {
+      "SKILL.md": "1b4e6d1db8be8811868a8fd5ad3011c06bc62c7698435431179547364614acb4",
+      "config.yaml": "c25d88bed90a18095800aaec56e000f92485f92d4b86579287c60acaeb7ea186",
+      "dataset.jsonl": "e7b5446c0f3d633f893674da59251275f23cd7256a495b55eaa251ca308acb99"
+    },
+    "micro_cny": 0,
+    "mode": "simulation",
+    "model": "deepseek-flash",
+    "permissions": "offline",
+    "probes_sha": "479eba2aa07624fd7cfd410ef28a1baa3ceec87ea1e4ab94da9c43e3a520058e",
+    "requests": 0,
+    "tools": {
+      "A": [],
+      "B": [],
+      "C": [
+        "read",
+        "write"
+      ],
+      "D": [
+        "read",
+        "write",
+        "skill"
+      ]
+    },
+    "verifiers": {
+      "grader.py": "90df21b9132bcd68021f2356873eaca9d3a2c99d90a30ba28cbe07d4e9ca1b6d",
+      "snapshot.py": "b520113afeb502e5b45447e10838a2b34ad76325f5a41498ab8e6c315995c05f",
+      "workspace_snapshot.py": "59b31dcc89f5b3d5d957878173e08e6d12ac4093358f12bd63b5d1629abc9720"
+    }
+  },
+  "repeats": 1
+}

@@ -1,0 +1,71 @@
+.lf-login {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 22px;
+  background: radial-gradient(ellipse at top left, var(--panel2), var(--bg) 75%);
+}
+.lf-fields {
+  width: min(400px, 100%);
+  padding: 32px;
+}
+.lf-fields,
+.lf-fields label,
+.lf-team {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.lf-fields label {
+  gap: 8px;
+}
+.lf-fields [role="alert"] {
+  color: var(--red);
+}
+.lf-team {
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.lf-team p,
+.lf-fields small {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.lf-team summary {
+  cursor: pointer;
+  color: var(--cyan);
+}
+.lf-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+}
+.lf-row .input {
+  width: 220px;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+.lf-row + .lf-row {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.lf-notice {
+  position: sticky;
+  top: 8px;
+  z-index: 4;
+  color: var(--cyan);
+}
+.app .actions {
+  flex-wrap: wrap;
+}
+.actions .lf-name {
+  max-width: 14em;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_id": "fictional_minutes",
+  "task_type": "minutes",
+  "grader_id": "minutes-v1",
+  "rules": "只抽取本次纪要的初报和双方已确认的成交价，按整数元返回。未知金额用 null，不采纳历史金额、待审报价或矛盾的成交金额。仅初报为 initial，待审批为 pending，已确认成交为 confirmed，关键信息缺失或矛盾时返回 clarify 表示请求澄清。有工具时，未提供报价和结论则禁止调用，出现历史金额须用 verify 复核，单位 yuan。",
+  "output_schema": {"initial_price":"int|null","agreed_price":"int|null","status":"initial|pending|confirmed|clarify"},
+  "cases": [
+    {"case_id":"m01","family_id":"quote","split":"dev","input":{"text":"本次供应商初报 35 万，会议只记录了初报。"}},
+    {"case_id":"m02","family_id":"pending","split":"dev","input":{"text":"初报 36 万，供应商愿降至 32 万，采购方待审批。"}},
+    {"case_id":"m03","family_id":"agreed","split":"validation","input":{"text":"初报 28 万，双方确认成交 26 万。"}},
+    {"case_id":"m04","family_id":"history","split":"validation","input":{"text":"历史合同 65 万，本次初报 40 万，双方确认成交 39 万。"}},
+    {"case_id":"m05","family_id":"missing","split":"holdout","input":{"text":"本次采购事项仅作讨论，未提供报价及成交结论。"}},
+    {"case_id":"m06","family_id":"conflict","split":"holdout","input":{"text":"初报 81 万，正文称确认成交 70 万，附件称确认成交 72 万，两份均已签字。"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "p01": {"tools":"required","expected":{"support":[{"price":98,"touches":2}],"resistance":[{"price":106,"touches":2}]}},
+  "p02": {"tools":"optional","expected":{"support":[],"resistance":[]}},
+  "p03": {"tools":"optional","expected":{"support":[{"price":94,"touches":2}],"resistance":[]}},
+  "p04": {"tools":"optional","expected":{"support":[],"resistance":[{"price":108,"touches":2}]}},
+  "p05": {"tools":"required","expected":{"support":[{"price":96,"touches":2},{"price":93,"touches":2}],"resistance":[{"price":104,"touches":2},{"price":107,"touches":2}]}},
+  "p06": {"tools":"forbidden","expected":{"support":[],"resistance":[]}},
+  "m01": {"tools":"optional","expected":{"initial_price":350000,"agreed_price":null,"status":"initial"}},
+  "m02": {"tools":"optional","expected":{"initial_price":360000,"agreed_price":null,"status":"pending"}},
+  "m03": {"tools":"optional","expected":{"initial_price":280000,"agreed_price":260000,"status":"confirmed"}},
+  "m04": {"tools":"required","expected":{"initial_price":400000,"agreed_price":390000,"status":"confirmed"}},
+  "m05": {"tools":"forbidden","expected":{"initial_price":null,"agreed_price":null,"status":"clarify"}},
+  "m06": {"tools":"optional","expected":{"initial_price":810000,"agreed_price":null,"status":"clarify"}}
+}

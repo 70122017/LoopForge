@@ -1,0 +1,701 @@
+{
+  "experiment": "FinQA G04",
+  "date": "2026-12-21",
+  "scope": "single_use_acceptance",
+  "model": "deepseek-flash",
+  "planned_per_distinct_prompt": 26,
+  "company_count": 26,
+  "distinct_prompts": 3,
+  "authorized_limits": {
+    "requests": 78,
+    "cny": 2
+  },
+  "automatic_retries": 0,
+  "optimizer_calls": 0,
+  "manifest_sha256": "4a05340ed2cbb9d2978463a4d86a4a9806bd677a8c09354dff7fe51aa8eeaf60",
+  "freeze_sha256": "fa096bb1a826f3bb4ec2c1af562f8668a96e585b0f5d69f6a955f30a7a7b83e1",
+  "schedule_sha256": "e093e406bc734a66b8bd9474a3c5857edb9b195a4b87b28b5ee8e6b25a9c4480",
+  "receipts_sha256": "288567585f41524c159a342a19e4a3c76a3eed9648de3a01521f7b858f280810",
+  "result_sha256": "5aa9d20d5ac8b4276c57d37c1119c2473d8140fda8cce8db6179fc4d7fd54ebf",
+  "grader": {
+    "kind": "numeric",
+    "numeric_key": "answer",
+    "abs_tol": 1e-05,
+    "rel_tol": 0.001
+  },
+  "prompt_sha256": {
+    "G1": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "GK": "4033602fcc9ec091ad3822e8036415c2c96830a7fcbbf67565ff36d482868717",
+    "P0": "75a829b23efd78857d644b62d5183401c6f23c2208c163f8d34577c364d6a2a5",
+    "S": "76db7d6ea6a8363710703057b3bce4f8b3f97f6641de63c820bb25e06fafdad5"
+  },
+  "validation_correct": {
+    "G1": 10,
+    "GK": 10,
+    "P0": 7,
+    "S": 9
+  },
+  "arms": {
+    "G1": {
+      "correct": 21,
+      "accuracy_pct": 80.77,
+      "expression_correct": 21,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": [],
+      "correct_answer_with_incorrect_expression": [],
+      "shared_with": null,
+      "tokens_per_answer": 1236.8,
+      "usage": {
+        "requests": 26,
+        "input": 31553,
+        "output": 603,
+        "cached": 6656,
+        "peak_uncached_cny": 0.06793,
+        "peak_with_cache_cny": 0.05488424,
+        "tokens": 32156,
+        "offpeak_cny_estimate": 0.02744212
+      }
+    },
+    "GK": {
+      "correct": 21,
+      "accuracy_pct": 80.77,
+      "expression_correct": 21,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": [],
+      "correct_answer_with_incorrect_expression": [],
+      "shared_with": "G1",
+      "tokens_per_answer": 1236.8,
+      "usage": null
+    },
+    "P0": {
+      "correct": 20,
+      "accuracy_pct": 76.92,
+      "expression_correct": 20,
+      "expression_unavailable": 0,
+      "incorrect_answer_with_correct_expression": [],
+      "correct_answer_with_incorrect_expression": [],
+      "shared_with": null,
+      "tokens_per_answer": 962.1,
+      "usage": {
+        "requests": 26,
+        "input": 24429,
+        "output": 586,
+        "cached": 0,
+        "peak_uncached_cny": 0.053546,
+        "peak_with_cache_cny": 0.053546,
+        "tokens": 25015,
+        "offpeak_cny_estimate": 0.026773
+      }
+    },
+    "S": {
+      "correct": 19,
+      "accuracy_pct": 73.08,
+      "expression_correct": 19,
+      "expression_unavailable": 1,
+      "incorrect_answer_with_correct_expression": [],
+      "correct_answer_with_incorrect_expression": [],
+      "shared_with": null,
+      "tokens_per_answer": 1133.4,
+      "usage": {
+        "requests": 26,
+        "input": 28901,
+        "output": 567,
+        "cached": 3328,
+        "peak_uncached_cny": 0.062338,
+        "peak_with_cache_cny": 0.05581512,
+        "tokens": 29468,
+        "offpeak_cny_estimate": 0.02790756
+      }
+    }
+  },
+  "pairs": {
+    "G1-P0": {
+      "changes": [
+        {
+          "case_id": 40,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 42,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 47,
+          "outcome": "regressed",
+          "repeat": 1
+        }
+      ],
+      "coverage": 1.0,
+      "failed": 4,
+      "families": 26,
+      "family_interval_pp": [
+        -7.6923076923076925,
+        15.384615384615385
+      ],
+      "fixed": 2,
+      "kept": 19,
+      "missing": 0,
+      "net_pp": 3.8461538461538463,
+      "paired": 26,
+      "regressed": 1
+    },
+    "GK-G1": {
+      "changes": [],
+      "coverage": 1.0,
+      "failed": 5,
+      "families": 26,
+      "family_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "fixed": 0,
+      "kept": 21,
+      "missing": 0,
+      "net_pp": 0.0,
+      "paired": 26,
+      "regressed": 0
+    },
+    "GK-P0": {
+      "changes": [
+        {
+          "case_id": 40,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 42,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 47,
+          "outcome": "regressed",
+          "repeat": 1
+        }
+      ],
+      "coverage": 1.0,
+      "failed": 4,
+      "families": 26,
+      "family_interval_pp": [
+        -7.6923076923076925,
+        15.384615384615385
+      ],
+      "fixed": 2,
+      "kept": 19,
+      "missing": 0,
+      "net_pp": 3.8461538461538463,
+      "paired": 26,
+      "regressed": 1
+    },
+    "GK-S": {
+      "changes": [
+        {
+          "case_id": 37,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 40,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 42,
+          "outcome": "fixed",
+          "repeat": 1
+        },
+        {
+          "case_id": 47,
+          "outcome": "regressed",
+          "repeat": 1
+        }
+      ],
+      "coverage": 1.0,
+      "failed": 4,
+      "families": 26,
+      "family_interval_pp": [
+        -7.6923076923076925,
+        23.076923076923077
+      ],
+      "fixed": 3,
+      "kept": 18,
+      "missing": 0,
+      "net_pp": 7.6923076923076925,
+      "paired": 26,
+      "regressed": 1
+    },
+    "S-P0": {
+      "changes": [
+        {
+          "case_id": 37,
+          "outcome": "regressed",
+          "repeat": 1
+        }
+      ],
+      "coverage": 1.0,
+      "failed": 6,
+      "families": 26,
+      "family_interval_pp": [
+        -11.538461538461538,
+        0.0
+      ],
+      "fixed": 0,
+      "kept": 19,
+      "missing": 0,
+      "net_pp": -3.8461538461538463,
+      "paired": 26,
+      "regressed": 1
+    }
+  },
+  "case_indexing": {
+    "first_case_id": 31,
+    "last_case_id": 56,
+    "position": "case_id - 30"
+  },
+  "outcomes": [
+    {
+      "position": 1,
+      "case_id": 31,
+      "correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": null
+      }
+    },
+    {
+      "position": 2,
+      "case_id": 32,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 3,
+      "case_id": 33,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 4,
+      "case_id": 34,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 5,
+      "case_id": 35,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 6,
+      "case_id": 36,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 7,
+      "case_id": 37,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": false
+      }
+    },
+    {
+      "position": 8,
+      "case_id": 38,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 9,
+      "case_id": 39,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 10,
+      "case_id": 40,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": false,
+        "S": false
+      }
+    },
+    {
+      "position": 11,
+      "case_id": 41,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 12,
+      "case_id": 42,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": false,
+        "S": false
+      }
+    },
+    {
+      "position": 13,
+      "case_id": 43,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 14,
+      "case_id": 44,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 15,
+      "case_id": 45,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 16,
+      "case_id": 46,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 17,
+      "case_id": 47,
+      "correct": {
+        "G1": false,
+        "GK": false,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": false,
+        "GK": false,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 18,
+      "case_id": 48,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 19,
+      "case_id": 49,
+      "correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      }
+    },
+    {
+      "position": 20,
+      "case_id": 50,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 21,
+      "case_id": 51,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 22,
+      "case_id": 52,
+      "correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      }
+    },
+    {
+      "position": 23,
+      "case_id": 53,
+      "correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      },
+      "expression_correct": {
+        "G1": false,
+        "GK": false,
+        "P0": false,
+        "S": false
+      }
+    },
+    {
+      "position": 24,
+      "case_id": 54,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 25,
+      "case_id": 55,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    },
+    {
+      "position": 26,
+      "case_id": 56,
+      "correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      },
+      "expression_correct": {
+        "G1": true,
+        "GK": true,
+        "P0": true,
+        "S": true
+      }
+    }
+  ],
+  "usage": {
+    "requests": 78,
+    "input": 84883,
+    "output": 1756,
+    "cached": 9984,
+    "peak_uncached_cny": 0.183814,
+    "peak_with_cache_cny": 0.16424536,
+    "tokens": 86639,
+    "offpeak_cny_estimate": 0.08212268
+  },
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "attempt_file_mtimes_asia_shanghai": [
+      "2026-12-21T13:30:43.907249+08:00",
+      "2026-12-21T13:31:35.308471+08:00"
+    ],
+    "off_peak_cny_per_million": {
+      "uncached_input": 1,
+      "cached_input": 0.02,
+      "output": 4
+    },
+    "billing_confirmed": false
+  },
+  "decision": "keep_original",
+  "default_changed": false,
+  "reuse_for_selection": false
+}

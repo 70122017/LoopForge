@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopForge · 评测与验收</title>
+<style>
+:root{--navy:#162938;--ink:#1b3041;--muted:#5d7181;--line:#dce4e8;--teal:#007667;--tint:#e5f5ef;--soft:#f4f7f8;--orange:#92530a;--red:#b03649}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--soft);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white}main,.head{max-width:1190px;margin:auto;padding:0 32px}.head,.flex,.actions,.tabs,.scope,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.head,.flex{justify-content:space-between}.head{min-height:62px;padding-block:10px}.logo{display:inline-flex;align-items:center;gap:11px;font-size:18px;letter-spacing:-.5px}.logo svg{width:30px;height:30px}.head span,.head a{color:#c3d3dd;font-size:13px;letter-spacing:0}.head a{text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.6px}h2{font-size:20px}h3{font-size:16px}p,small,.sub{color:var(--muted)}small{font-size:12px}main{padding-block:27px 56px}button,select,input{font:inherit;color:inherit;background:white;padding:8px 13px;border:1px solid #d3dee4;border-radius:8px}button,select,summary{cursor:pointer}button{font-weight:550}button:hover,select:hover{border-color:var(--teal);color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #57c6b9;outline-offset:1px}.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover{background:#005e53;color:white}button:disabled{opacity:.5;cursor:wait}.tabs{gap:8px;margin:21px 0 16px;align-items:stretch}.tabs button{flex:1 1 195px;min-width:0;text-align:left;padding:12px 16px;font-size:14px;line-height:1.6;display:grid;gap:4px;overflow-wrap:anywhere}.tabs .label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;color:var(--muted);font-size:12px}.tabs button.active{box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal);background:#f2fcf8;color:#005c51}.tabs button.active .label{color:#096c60}.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:#eef2f6;color:#526779;font-weight:500}.live,.fixed,.review{color:var(--teal);background:var(--tint)}.simulation,.demo,.diagnostic{color:#4d579b;background:#eff0ff}.keep,.missing{color:var(--orange);background:#fff1ce}.regressed,.failed{color:var(--red);background:#ffedf0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}.pad{padding:19px 22px}.verdict{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.verdict b{font-size:17px;padding:12px 17px;white-space:nowrap;border-radius:8px}.verdict strong{display:block;font-size:15px}.verdict p{font-size:13px;margin-top:4px}.scope{gap:4px}.scope button{border:none;font-size:13px;padding:6px 13px;color:var(--muted);background:var(--soft)}.scope .active{background:var(--navy);color:white}.stats{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr;gap:20px;padding:21px 0 19px}.metric{min-width:0;border-right:1px solid var(--line);padding-right:16px}.metric:last-child{border-right:0;padding:0}.metric b{font-weight:650;font-size:30px;letter-spacing:-1px;line-height:1.6;display:block}.metric span{font-size:13px;overflow-wrap:anywhere;color:#425c6b}.metric .accent{color:var(--teal)}.bar{height:5px;background:#e7edf0;border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#69859e}.bar i.accent{background:#09927e}.breakdown{border-top:1px solid var(--line);padding-top:14px;gap:7px;display:flex;flex-wrap:wrap}.breakdown button{font-size:13px;padding:5px 11px;border:1px solid transparent}.breakdown button:hover,.breakdown .selected{border-color:currentColor}.breakdown b{margin-left:6px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left}th,td{padding:11px 18px;border-top:1px solid #e4eaed}th{color:var(--muted);font-size:12px;font-weight:550;background:#f8fafb}td:first-child,th:first-child{padding-left:22px}td:first-child{font-weight:550}.num{text-align:right}.rowbutton{background:none;border:0;color:var(--teal);padding:3px 0}.rowbutton:hover{text-decoration:underline}.note{font-size:12px;padding:11px 22px;color:var(--muted);border-top:1px solid #e4eaed}.filters>*{padding:6px 10px;font-size:13px}.filters input{max-width:172px}.choice{margin-right:6px}.case{cursor:pointer}.case:hover{background:#f3fbf9}.case td:nth-child(2){max-width:290px;white-space:normal;overflow-wrap:anywhere}.case .badge{font-size:12px}.detail td{white-space:normal;background:#f6f9fa;padding-block:18px}.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.answers>div{background:white;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}.detail p,pre,code,.wrap{overflow-wrap:anywhere;white-space:pre-wrap}pre,code{font:12px/1.65 ui-monospace,Menlo,monospace}pre{margin:6px 0}.empty{padding:25px;text-align:center}.foot{padding:12px 22px;border-top:1px solid var(--line)}.foot button{font-size:12px;padding:5px 11px}summary{font-weight:600}details p{margin-top:9px;font-size:13px}#alert{color:var(--red);margin-top:8px}#alert:empty,[hidden]{display:none!important}.stamp{font:12px ui-monospace,monospace}.muted{color:var(--muted)}.hint{margin-top:6px;font-size:12px}.topline{gap:15px}.cap{color:#647e8f;font-size:12px;font-weight:500}#cases{table-layout:auto}
+@media(max-width:810px){main,.head{padding-inline:16px}.pad{padding:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(2){border:none}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:10px;font-size:13px}.answers{grid-template-columns:1fr}.verdict{display:block}.verdict b{display:inline-block;margin-bottom:8px;font-size:14px;padding:5px 10px}.actions,.filters{gap:6px}.actions button{font-size:13px;padding:7px 10px}.metric b{font-size:26px}.head span{font-size:12px}.tabs .label{font-size:11px}.tabs .badge{padding-inline:5px}.detail td{max-width:calc(100vw - 36px)}.scope button{padding:5px 9px}}
+</style>
+</head>
+<body>
+<header><div class="head"><b class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#56dfbd"/><path d="M8 8v16h9M14 17l4-5 4 3 4-7" stroke="#162938" stroke-width="3" fill="none"/></svg>LoopForge <span> / 离线报告</span></b><span id="offline">本地报告 · 无需联网</span></div></header>
+<main>
+<div class="flex topline"><div><h1>评测与验收</h1><p>对照同一批题的两版结果，按独立验收表现决定是否推荐复核。</p></div>
+<div class="actions"><button id="template">下载示例</button><button id="export">导出 JSON</button><button id="savePage">保存离线报告 ↓</button></div></div>
+<p class="hint" id="hint"></p><p id="alert" role="alert"></p>
+<div id="tabs" class="tabs" aria-label="选择评测"></div>
+<section class="panel pad verdict" id="decision" aria-live="polite"></section>
+<section class="panel pad"><div class="flex"><h3>同题对比 <span class="cap" id="scopeText"></span></h3><div class="scope" id="splits"></div></div><div class="stats" id="stats"></div><div class="breakdown" id="outcomes"></div></section>
+<section class="panel"><div class="flex pad"><h3>执行与资源</h3><span class="sub" id="model"></span></div><div class="scroll"><table>
+<thead><tr><th>版本</th><th>完成评分 / 计划</th><th>输入 / 输出 Token</th><th>费用（元）</th><th>P50 / P95（毫秒）</th><th>通过状态翻转率</th></tr></thead><tbody id="usage"></tbody></table></div><div id="usageNote" class="note"></div></section>
+<section class="panel" id="evidence"><div class="flex pad"><h3>逐题复查 <small id="count"></small></h3><div class="filters"><input id="query" type="search" placeholder="搜索题号或题目" aria-label="搜索题号或题目"><select id="filter" aria-label="筛选结果"></select></div></div>
+<div class="scroll"><table id="cases"><thead><tr><th>题号 / 次序</th><th>题目或场景</th><th>数据划分</th><th>原版</th><th>对照版</th><th>结果</th><th>明细</th></tr></thead><tbody id="list"></tbody></table></div><div class="flex foot" id="pages"></div></section>
+<details class="panel pad"><summary>验收规则与版本记录</summary><div class="wrap" id="rules"></div></details>
+</main>
+<script id="payload" type="application/json">/*__DATA__*/</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {reports,online,template}=JSON.parse(el('payload').textContent);
+const names={dev:'开发集',validation:'验证集',regression:'回归集',holdout:'独立验收',all:'全部'};
+const types={live:'真实实验',simulation:'离线模拟',import:'用户导入',diagnostic:'离线诊断'};
+const verdicts={keep:'保留原版',review:'建议复核',demo:'仅作演示',diagnostic:'诊断结果'};
+const labels={all:'全部结果',fixed:'修复',regressed:'退化',missing:'缺失',failed:'均未通过',kept:'均通过'};
+const why={ok:'通过',timeout:'超时',error:'执行异常',unavailable:'不可用',missing:'未提供',missing_check:'过程证据缺失',check_failed:'过程检查失败',wrong_answer:'答案不符'};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>x==null?'—':x.toLocaleString('zh-CN',{maximumFractionDigits:8});
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%';
+const options=Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+let current=0,split='all',page=0;
+const size=12;
+el('hint').textContent='离线文件仅用于查阅。新数据可在 LoopForge 的优化报告中导入。';
+el('filter').innerHTML=options;
+function choose(index){
+ current=index;
+ const r=reports[index];
+ el('tabs').innerHTML=reports.map((item,i)=>'<button class="'+(i===index?'active':'')+'" aria-pressed="'+(i===index)+'" data-index="'+i+'"><span class="label">'+esc(item.kind)+'<span class="badge '+item.source+'">'+types[item.source]+'</span></span>'+esc(item.title)+'</button>').join('');
+ el('decision').innerHTML='<b class="'+r.verdict+'">'+verdicts[r.verdict]+'</b><div><strong>'+esc(r.reasons.join(' '))+'</strong><p>'+esc(r.note)+'</p></div>';
+ el('model').textContent=r.model+' · 每题 '+r.repeats+' 次';
+ const policy=r.policy,extra=r.extra;
+ el('rules').innerHTML='<p>推荐复核需要独立验收净提升为正且至少达到 '+num(policy.min_gain_pp)+' 个百分点，验收题族不少于 '+num(policy.min_holdout_families)+' 个，覆盖至少 '+num(policy.min_fixed_families)+' 个修复题族。所有划分都须配对完整、无逐次退化，候选须通过全部关键题。规则仅决定复核建议，不自动发布。</p>'+
+ '<p>候选作答总费用上限 '+num(policy.max_candidate_cny)+' 元 · P95 上限 '+num(policy.max_p95_ms)+' 毫秒 · 翻转率上限 '+pct(policy.max_flip_rate)+'。未设置的上限显示为 —。启用上限后，缺少相应数据会阻止推荐。</p>'+
+ '<p>'+(r.grader==='numeric'?'允许绝对误差取 '+r.abs_tol+' 与参考值绝对值 × '+r.rel_tol+' 的较大者。':'按 JSON 精确比对答案，忽略对象键顺序。')+' 存在必需过程检查时，缺失记为证据不全，未通过记为失败。重复作答不增加独立题目数。</p>'+
+ (extra.candidate_text?'<p>候选 Skill 正文</p><pre>'+esc(extra.candidate_text)+'</pre>':'')+
+ (extra.versions?'<p>版本摘要</p><pre>'+esc(JSON.stringify(extra.versions,null,2))+'</pre>':'')+
+ '<p>规则 '+esc(r.policy_version)+' · 计划摘要</p><code>'+esc(r.plan_sha256)+'</code><p>评测输入摘要</p><code>'+esc(r.sha256)+'</code>';
+ scope(r.splits.holdout?'holdout':'all');
+}
+function metric(title,value,caption,highlight=false,rate=null){
+ return '<div class="metric"><span>'+esc(title)+'</span><b class="'+(highlight?'accent':'')+'">'+value+'</b><small>'+caption+'</small>'+(rate==null?'':'<div class="bar"><i class="'+(highlight?'accent':'')+'" style="width:'+(rate*100)+'%"></i></div>')+'</div>';
+}
+function scope(key){
+ split=key;page=0;el('filter').value='all';el('query').value='';
+ const r=reports[current],m=r.splits[split];
+ el('splits').innerHTML=Object.keys(r.splits).map(k=>'<button class="'+(k===split?'active':'')+'" data-key="'+k+'" aria-pressed="'+(k===split)+'">'+names[k]+'</button>').join('');
+ el('scopeText').textContent=' · '+m.cases+' 题 / '+m.families+' 题族';
+ const rates=['baseline','candidate'].map(k=>m.paired?m[k].paired_correct/m.paired:null);
+ el('stats').innerHTML=['baseline','candidate'].map((k,i)=>metric(r[k],pct(rates[i]),m[k].paired_correct+' / '+m.paired+' 个有效配对通过',i===1,rates[i])).join('')+
+ metric('净变化',m.net_pp==null?'—':(m.net_pp>0?'+':'')+m.net_pp.toFixed(1)+'<small> 个百分点</small>','修复 '+m.fixed+' 次 · 退化 '+m.regressed+' 次')+
+ metric('配对覆盖率',pct(m.coverage),m.paired+' / '+m.planned+' 对可比较');
+ el('usage').innerHTML=['baseline','candidate'].map(k=>{
+  const a=m[k];
+  return '<tr><td>'+esc(r[k])+'</td><td>'+a.scored+' / '+m.planned+'</td><td>'+num(a.input_tokens)+' / '+num(a.output_tokens)+'</td><td>'+(a.cost_cny==null&&a.known_cny!=null?'已知 '+num(a.known_cny):num(a.cost_cny))+'</td><td>'+num(a.p50_ms)+' / '+num(a.p95_ms)+'</td><td>'+pct(a.flip_rate)+'</td></tr>';
+ }).join('');
+ el('usageNote').textContent='— 表示数据不全或无法计算。翻转率只统计完整重复的题。'+(r.extra.rewrite?' 本轮改写另用 '+r.extra.rewrite.prompt_tokens+' 输入及 '+r.extra.rewrite.completion_tokens+' 输出 Token，约 ¥'+num(r.extra.rewrite.peak_estimate_cny)+'。':'')+(r.extra.strict!=null?' 更严格的绝对误差 0.00001 下，直答通过 '+r.extra.strict+'/30。':'');
+ drawRows();
+}
+function drawRows(){
+ const r=reports[current],m=r.splits[split],filter=el('filter').value,q=el('query').value.trim().toLowerCase();
+ el('outcomes').innerHTML=Object.keys(labels).map(k=>'<button class="badge '+k+(k===filter?' selected':'')+'" data-filter="'+k+'">'+labels[k]+'<b>'+(k==='all'?m.planned:m[k])+'</b></button>').join('');
+ const entries=r.rows.filter(x=>(split==='all'||split===x.split)&&(filter==='all'||filter===x.outcome)&&[x.id,x.title,x.family].join(' ').toLowerCase().includes(q));
+ const n=Math.max(1,Math.ceil(entries.length/size));
+ el('count').textContent=' · '+entries.length+' 条';
+ el('list').innerHTML=entries.slice(page*size,(page+1)*size).map(x=>{
+  const detail=['baseline','candidate'].map(k=>'<div><b>'+esc(r[k])+'</b><pre>'+esc(JSON.stringify(x[k].answer,null,2)??'—')+'</pre><p>'+why[x[k].reason]+' · '+num(x[k].elapsed_ms)+' ms</p>'+(Object.keys(x[k].checks||{}).length?'<pre>'+esc(JSON.stringify(x[k].checks,null,2))+'</pre>':'')+'</div>').join('');
+  return '<tr class="case"><td>'+esc(x.id)+(r.repeats>1?' · '+x.repeat:'')+'</td><td>'+esc(x.title||x.family)+(x.critical?' <span class="badge keep">关键</span>':'')+'</td><td>'+names[x.split]+'</td><td>'+why[x.baseline.reason]+'</td><td>'+why[x.candidate.reason]+'</td><td><span class="badge '+x.outcome+'">'+labels[x.outcome]+'</span></td><td><button class="rowbutton" aria-expanded="false">展开</button></td></tr>'+
+  '<tr class="detail" hidden><td colspan="7"><p>题族 · '+esc(x.family)+(x.required_checks?.length?'　必需检查 · '+esc(x.required_checks.join('、')):'')+'</p><div class="answers">'+detail+'<div><b>参考答案</b><pre>'+esc(JSON.stringify(x.expected,null,2))+'</pre></div></div></td></tr>';
+ }).join('')||'<tr><td colspan="7" class="empty">没有符合筛选条件的记录</td></tr>';
+ el('pages').innerHTML='<small>点击行查看答案和过程检查</small><div class="actions"><button data-move="-1" '+(!page?'disabled':'')+'>上一页</button><small>'+(page+1)+' / '+n+'</small><button data-move="1" '+(page>=n-1?'disabled':'')+'>下一页</button></div>';
+}
+el('tabs').onclick=e=>{const b=e.target.closest('button');if(b)choose(Number(b.dataset.index))};
+el('splits').onclick=e=>{const b=e.target.closest('button');if(b)scope(b.dataset.key)};
+el('filter').onchange=el('query').oninput=()=>{page=0;drawRows()};
+el('outcomes').onclick=e=>{const b=e.target.closest('button');if(b){el('filter').value=b.dataset.filter;page=0;drawRows()}};
+el('pages').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){page+=Number(b.dataset.move);drawRows();el('evidence').scrollIntoView()}};
+el('list').onclick=e=>{const row=e.target.closest('.case');if(!row)return;const detail=row.nextElementSibling,btn=row.querySelector('button');detail.hidden=!detail.hidden;btn.textContent=detail.hidden?'展开':'收起';btn.setAttribute('aria-expanded',String(!detail.hidden))};
+const cleanDocument=document.documentElement.cloneNode(true);
+cleanDocument.querySelector('#payload').textContent='';
+function save(name,data,html=false){
+ const url=URL.createObjectURL(new Blob([html?data:JSON.stringify(data,null,2)],{type:html?'text/html;charset=utf-8':'application/json'})),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el('savePage').onclick=()=>{
+ const doc=cleanDocument.cloneNode(true);
+ doc.querySelector('#payload').textContent=JSON.stringify({reports:[reports[current]],online:false,template}).replace(/</g,'\\u003c');
+ save('review-'+reports[current].sha256.slice(0,10)+'.html','<!doctype html>'+doc.outerHTML,true);
+};
+el('template').onclick=()=>save('review_template.json',template);
+el('export').onclick=()=>save('review-'+reports[current].sha256.slice(0,10)+'.json',reports[current]);
+choose(0);
+</script>
+</body></html>

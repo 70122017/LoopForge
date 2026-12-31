@@ -1,0 +1,4147 @@
+{
+  "epoch-repeat": {
+    "blocks": {
+      "course-17-A-1-ordinary": {
+        "parent": "e987629c881c9c4cfc90a70e61c7b62fcfa1530a5be548c8cc7c5ba6ff297196",
+        "proposal": "1346269c167c55e1fda7932d6dcd69e4c0318deeb6c9aeb6897e6c2b9767cdeb",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "protected_text_changed"
+      },
+      "print-17-C-4-slow": {
+        "parent": "409203bd624be5518b4a701cc362d3ff2a545e56e139331e64b17a4a48fcb42d",
+        "proposal": "379d590b41a6e2a8eee277296e2c0bf65d942bb6a865fc9c01b56cea5973bf25",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "checklist_restatement",
+        "extra_contract_lines": [
+          "每次作答前，先按下面顺序自检，再输出 JSON："
+        ]
+      },
+      "print-41-C-5-ordinary": {
+        "parent": "ab1307781805bcd8c80033e2eb7435691fa24baf49dafb746ec01b0412d907df",
+        "proposal": "4c1acdc11e39706b78784697a1a720c42b352d98d63d6db78563e8563dc45b0a",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "checklist_restatement",
+        "extra_contract_lines": [
+          "⑦ 仅输出 JSON 对象，键名恰为合格、补印、动作、优先、复核，类型正确。"
+        ]
+      }
+    },
+    "proposals": {
+      "course-17-B-1-ordinary": {
+        "before": [
+          4,
+          45
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          10
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "7": [
+            "通知"
+          ],
+          "10": [
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "通知"
+          ]
+        }
+      },
+      "course-17-B-2-ordinary": {
+        "before": [
+          7,
+          54
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {
+          "10": [
+            "复核"
+          ],
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-17-B-3-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-B-4-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-B-5-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-B-6-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "31": [
+            "复核"
+          ]
+        }
+      },
+      "course-17-C-1-ordinary": {
+        "before": [
+          5,
+          44
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-C-2-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-C-3-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          27
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "27": [
+            "复核"
+          ]
+        }
+      },
+      "course-17-C-4-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          8
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "8": [
+            "催缴",
+            "占席",
+            "处理",
+            "复核"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-17-C-4-slow": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          11,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ]
+        },
+        "stable_success_lost": {}
+      },
+      "course-17-C-5-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-17-C-6-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          25
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "25": [
+            "处理"
+          ]
+        }
+      },
+      "course-17-C-6-slow": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          12,
+          60
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {},
+        "stable_success_lost": {}
+      },
+      "course-41-A-1-ordinary": {
+        "before": [
+          4,
+          43
+        ],
+        "after": [
+          6,
+          51
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          2,
+          10
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "2": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "10": [
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-41-A-2-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          6,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-A-3-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          6,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-A-4-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          6,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-A-5-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          8,
+          53
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-A-6-ordinary": {
+        "before": [
+          8,
+          53
+        ],
+        "after": [
+          8,
+          53
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-B-1-ordinary": {
+        "before": [
+          4,
+          43
+        ],
+        "after": [
+          7,
+          53
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3,
+          9
+        ],
+        "validation_wrong_again": [
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "9": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "30": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-B-2-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          8,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          6
+        ],
+        "validation_wrong_again": [
+          28,
+          32
+        ],
+        "dev_lost": {
+          "6": [
+            "复核"
+          ],
+          "8": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-B-3-ordinary": {
+        "before": [
+          8,
+          56
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-B-4-ordinary": {
+        "before": [
+          8,
+          56
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          10
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "10": [
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-41-B-5-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {
+          "31": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-B-6-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-41-C-1-ordinary": {
+        "before": [
+          4,
+          43
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "17": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "30": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-C-2-ordinary": {
+        "before": [
+          7,
+          54
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-C-3-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          8,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          2,
+          3,
+          18,
+          19
+        ],
+        "validation_wrong_again": [
+          21,
+          22,
+          23
+        ],
+        "dev_lost": {
+          "2": [
+            "复核"
+          ],
+          "3": [
+            "复核"
+          ],
+          "18": [
+            "复核"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "复核"
+          ],
+          "22": [
+            "复核"
+          ],
+          "23": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-C-4-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          9,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          2,
+          3,
+          18,
+          19
+        ],
+        "validation_wrong_again": [
+          21,
+          22,
+          23
+        ],
+        "dev_lost": {
+          "2": [
+            "复核"
+          ],
+          "3": [
+            "复核"
+          ],
+          "18": [
+            "复核"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "复核"
+          ],
+          "22": [
+            "复核"
+          ],
+          "23": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-C-4-slow": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {},
+        "stable_success_lost": {}
+      },
+      "course-41-C-5-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          8,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          3,
+          19
+        ],
+        "validation_wrong_again": [
+          23,
+          27,
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "复核"
+          ],
+          "27": [
+            "复核"
+          ],
+          "30": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-C-6-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          29
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "29": [
+            "处理",
+            "通知"
+          ]
+        }
+      },
+      "course-41-C-6-slow": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          10,
+          19
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "10": [
+            "占席",
+            "处理"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {},
+        "stable_success_lost": {
+          "10": [
+            "占席",
+            "处理"
+          ],
+          "19": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-1-ordinary": {
+        "before": [
+          0,
+          31
+        ],
+        "after": [
+          5,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-2-ordinary": {
+        "before": [
+          5,
+          52
+        ],
+        "after": [
+          8,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          9
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-3-ordinary": {
+        "before": [
+          8,
+          56
+        ],
+        "after": [
+          9,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          28
+        ],
+        "dev_lost": {
+          "9": [
+            "合格"
+          ],
+          "12": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "动作"
+          ]
+        }
+      },
+      "print-17-B-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          6,
+          46
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "4": [
+            "复核"
+          ],
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "26": [
+            "动作",
+            "合格",
+            "补印"
+          ]
+        }
+      },
+      "print-17-B-2-ordinary": {
+        "before": [
+          6,
+          46
+        ],
+        "after": [
+          6,
+          49
+        ],
+        "gates": {
+          "hard": false,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          11,
+          14
+        ],
+        "validation_wrong_again": [
+          29
+        ],
+        "dev_lost": {
+          "7": [
+            "动作",
+            "补印"
+          ],
+          "11": [
+            "合格"
+          ],
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-B-3-ordinary": {
+        "before": [
+          6,
+          46
+        ],
+        "after": [
+          4,
+          43
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          14
+        ],
+        "validation_wrong_again": [
+          28,
+          29
+        ],
+        "dev_lost": {
+          "7": [
+            "动作",
+            "补印"
+          ],
+          "9": [
+            "合格"
+          ],
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "复核"
+          ],
+          "28": [
+            "合格"
+          ],
+          "29": [
+            "动作",
+            "复核",
+            "补印"
+          ]
+        }
+      },
+      "print-17-B-5-ordinary": {
+        "before": [
+          6,
+          46
+        ],
+        "after": [
+          3,
+          41
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          29,
+          32
+        ],
+        "dev_lost": {
+          "7": [
+            "动作",
+            "补印"
+          ],
+          "9": [
+            "合格"
+          ],
+          "11": [
+            "复核"
+          ],
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "合格"
+          ],
+          "29": [
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-B-6-ordinary": {
+        "before": [
+          6,
+          46
+        ],
+        "after": [
+          5,
+          44
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          14
+        ],
+        "validation_wrong_again": [
+          29
+        ],
+        "dev_lost": {
+          "7": [
+            "动作",
+            "补印"
+          ],
+          "9": [
+            "合格"
+          ],
+          "11": [
+            "合格"
+          ],
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "动作",
+            "复核",
+            "补印"
+          ]
+        }
+      },
+      "print-17-C-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          7,
+          51
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "动作",
+            "复核"
+          ]
+        }
+      },
+      "print-17-C-2-ordinary": {
+        "before": [
+          7,
+          51
+        ],
+        "after": [
+          5,
+          49
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          28,
+          31,
+          32
+        ],
+        "dev_lost": {
+          "11": [
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ],
+          "31": [
+            "合格"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-C-3-ordinary": {
+        "before": [
+          7,
+          51
+        ],
+        "after": [
+          5,
+          52
+        ],
+        "gates": {
+          "hard": false,
+          "soft": true,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          3,
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          28,
+          31,
+          32
+        ],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ],
+          "31": [
+            "合格"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-C-4-ordinary": {
+        "before": [
+          7,
+          51
+        ],
+        "after": [
+          7,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          3,
+          13
+        ],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-A-1-ordinary": {
+        "before": [
+          0,
+          31
+        ],
+        "after": [
+          6,
+          51
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-A-2-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          3,
+          42
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          1,
+          5,
+          8
+        ],
+        "validation_wrong_again": [
+          23,
+          26,
+          31,
+          32
+        ],
+        "dev_lost": {
+          "1": [
+            "合格",
+            "补印"
+          ],
+          "5": [
+            "补印"
+          ],
+          "7": [
+            "动作",
+            "补印"
+          ],
+          "8": [
+            "补印"
+          ],
+          "9": [
+            "补印"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "补印"
+          ],
+          "23": [
+            "优先",
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "26": [
+            "合格"
+          ],
+          "31": [
+            "合格"
+          ],
+          "32": [
+            "优先",
+            "动作",
+            "复核"
+          ]
+        }
+      },
+      "print-41-A-3-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          6,
+          49
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "24": [
+            "优先",
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-A-4-ordinary": {
+        "before": [
+          6,
+          51
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          16
+        ],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {
+          "16": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-A-5-ordinary": {
+        "before": [
+          7,
+          54
+        ],
+        "after": [
+          5,
+          47
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          23,
+          32
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "23": [
+            "优先",
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "32": [
+            "优先",
+            "动作",
+            "复核"
+          ]
+        }
+      },
+      "print-41-A-6-ordinary": {
+        "before": [
+          7,
+          54
+        ],
+        "after": [
+          5,
+          47
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          23,
+          25
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "23": [
+            "优先",
+            "动作",
+            "复核",
+            "补印"
+          ],
+          "25": [
+            "动作",
+            "合格",
+            "补印"
+          ]
+        }
+      },
+      "print-41-B-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          4,
+          48
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "动作",
+            "复核"
+          ],
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-B-2-ordinary": {
+        "before": [
+          4,
+          48
+        ],
+        "after": [
+          8,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "print-41-B-3-ordinary": {
+        "before": [
+          8,
+          52
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "print-41-B-4-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "print-41-B-5-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          21
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "21": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-B-6-ordinary": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          9,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          21,
+          31
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "21": [
+            "合格"
+          ],
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-C-1-ordinary": {
+        "before": [
+          0,
+          32
+        ],
+        "after": [
+          6,
+          53
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "26": [
+            "合格"
+          ],
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-2-ordinary": {
+        "before": [
+          6,
+          53
+        ],
+        "after": [
+          7,
+          53
+        ],
+        "gates": {
+          "hard": true,
+          "soft": false,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          25,
+          29
+        ],
+        "dev_lost": {
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ],
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "合格"
+          ],
+          "25": [
+            "动作",
+            "合格",
+            "补印"
+          ],
+          "27": [
+            "复核"
+          ],
+          "29": [
+            "补印"
+          ]
+        }
+      },
+      "print-41-C-3-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          6,
+          49
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          26,
+          28
+        ],
+        "dev_lost": {
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "26": [
+            "复核"
+          ],
+          "28": [
+            "合格",
+            "复核"
+          ],
+          "29": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-4-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          8,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          14
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "14": [
+            "合格"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "print-41-C-4-slow": {
+        "before": [
+          8,
+          56
+        ],
+        "after": [
+          9,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          13
+        ],
+        "validation_wrong_again": [
+          28
+        ],
+        "dev_lost": {
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ]
+        },
+        "stable_success_lost": {
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        }
+      }
+    },
+    "projection": {
+      "hard": {
+        "selected": 27,
+        "validation_new_errors": 8,
+        "validation_field_loss": 16,
+        "development_field_loss": 19
+      },
+      "soft": {
+        "selected": 28,
+        "validation_new_errors": 9,
+        "validation_field_loss": 17,
+        "development_field_loss": 20
+      },
+      "mixed": {
+        "selected": 28,
+        "validation_new_errors": 9,
+        "validation_field_loss": 17,
+        "development_field_loss": 20
+      }
+    }
+  },
+  "epoch-pairs": {
+    "blocks": {
+      "course-17-B-1-ordinary": {
+        "parent": "e987629c881c9c4cfc90a70e61c7b62fcfa1530a5be548c8cc7c5ba6ff297196",
+        "proposal": "37e4dcfe0fffd4c8967299e612b0c682a34b70244120e289b4f91c75abb5e34a",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "protected_text_changed"
+      },
+      "course-17-C-1-ordinary": {
+        "parent": "e987629c881c9c4cfc90a70e61c7b62fcfa1530a5be548c8cc7c5ba6ff297196",
+        "proposal": "411a182255d2effedfd15e9338576c99bd661a269a56de424df85801b4fb5fa4",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "protected_text_changed"
+      },
+      "print-41-B-1-ordinary": {
+        "parent": "cfa13dcf275dd43eb3518079768ade2f6f59e06becf6526c3676ad4253c1f1ff",
+        "proposal": "699150d0a178602ce26b5687fc08407515f6bf32a2a0536932d6c6f2f7fed784",
+        "gap": "输出约定或权限声明被改动",
+        "kind": "protected_text_changed"
+      }
+    },
+    "proposals": {
+      "course-17-A-1-ordinary": {
+        "before": [
+          4,
+          45
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          2,
+          10
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "2": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "10": [
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-17-A-2-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "10": [
+            "复核"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-17-A-3-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-A-4-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-17-A-5-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-A-1-ordinary": {
+        "before": [
+          5,
+          44
+        ],
+        "after": [
+          8,
+          55
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "催缴",
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "6": [
+            "处理"
+          ],
+          "17": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "30": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-A-2-ordinary": {
+        "before": [
+          8,
+          55
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "11": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "25": [
+            "处理"
+          ]
+        }
+      },
+      "course-41-A-3-ordinary": {
+        "before": [
+          9,
+          56
+        ],
+        "after": [
+          12,
+          60
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          10,
+          18,
+          20
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "10": [
+            "占席",
+            "处理"
+          ],
+          "17": [
+            "复核"
+          ],
+          "18": [
+            "复核"
+          ],
+          "20": [
+            "复核"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-41-A-4-ordinary": {
+        "before": [
+          12,
+          60
+        ],
+        "after": [
+          6,
+          53
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          21,
+          22,
+          23,
+          24,
+          28,
+          31
+        ],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "复核"
+          ],
+          "22": [
+            "复核"
+          ],
+          "23": [
+            "复核"
+          ],
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ],
+          "31": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-A-5-ordinary": {
+        "before": [
+          12,
+          60
+        ],
+        "after": [
+          12,
+          60
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          2,
+          19
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "2": [
+            "复核"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "course-41-A-6-ordinary": {
+        "before": [
+          12,
+          60
+        ],
+        "after": [
+          11,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-B-1-ordinary": {
+        "before": [
+          4,
+          45
+        ],
+        "after": [
+          6,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          2,
+          3,
+          4,
+          10
+        ],
+        "validation_wrong_again": [
+          30
+        ],
+        "dev_lost": {
+          "2": [
+            "占席"
+          ],
+          "3": [
+            "催缴",
+            "处理",
+            "复核"
+          ],
+          "4": [
+            "占席"
+          ],
+          "10": [
+            "占席"
+          ],
+          "17": [
+            "催缴",
+            "处理"
+          ],
+          "20": [
+            "占席"
+          ]
+        },
+        "validation_lost": {
+          "30": [
+            "处理"
+          ],
+          "31": [
+            "占席"
+          ]
+        }
+      },
+      "course-41-B-2-ordinary": {
+        "before": [
+          6,
+          54
+        ],
+        "after": [
+          7,
+          55
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          5
+        ],
+        "validation_wrong_again": [
+          28
+        ],
+        "dev_lost": {
+          "5": [
+            "通知"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "通知"
+          ]
+        }
+      },
+      "course-41-B-3-ordinary": {
+        "before": [
+          7,
+          55
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          27
+        ],
+        "dev_lost": {
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "复核"
+          ],
+          "30": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-B-4-ordinary": {
+        "before": [
+          7,
+          55
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          27
+        ],
+        "dev_lost": {
+          "3": [
+            "占席"
+          ],
+          "12": [
+            "占席"
+          ],
+          "19": [
+            "占席"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "复核"
+          ],
+          "30": [
+            "占席"
+          ]
+        }
+      },
+      "course-41-B-5-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          17
+        ],
+        "validation_wrong_again": [
+          24,
+          31
+        ],
+        "dev_lost": {
+          "17": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "31": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-B-6-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-C-1-ordinary": {
+        "before": [
+          4,
+          45
+        ],
+        "after": [
+          6,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [
+          29,
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "催缴",
+            "占席",
+            "处理"
+          ],
+          "17": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "处理",
+            "通知"
+          ],
+          "30": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-C-2-ordinary": {
+        "before": [
+          6,
+          52
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-C-3-ordinary": {
+        "before": [
+          9,
+          56
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {}
+      },
+      "course-41-C-4-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {
+          "31": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-C-4-slow": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          9,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [
+          23
+        ],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "占席",
+            "处理"
+          ],
+          "31": [
+            "占席",
+            "处理"
+          ]
+        },
+        "stable_success_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-C-5-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          3,
+          9,
+          10,
+          12,
+          19
+        ],
+        "validation_wrong_again": [
+          27,
+          30
+        ],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "9": [
+            "复核"
+          ],
+          "10": [
+            "占席",
+            "处理",
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ],
+          "19": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "复核"
+          ],
+          "30": [
+            "复核"
+          ]
+        }
+      },
+      "course-41-C-6-ordinary": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          18
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "18": [
+            "催缴",
+            "占席",
+            "处理"
+          ]
+        },
+        "validation_lost": {
+          "31": [
+            "占席",
+            "处理"
+          ]
+        }
+      },
+      "course-41-C-6-slow": {
+        "before": [
+          10,
+          58
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {},
+        "stable_success_lost": {}
+      },
+      "print-17-A-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          7,
+          55
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-2-ordinary": {
+        "before": [
+          7,
+          55
+        ],
+        "after": [
+          8,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": false,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          29
+        ],
+        "dev_lost": {
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "复核"
+          ],
+          "24": [
+            "复核"
+          ],
+          "29": [
+            "复核",
+            "补印"
+          ]
+        }
+      },
+      "print-17-A-3-ordinary": {
+        "before": [
+          8,
+          54
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          26
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "26": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-4-ordinary": {
+        "before": [
+          8,
+          54
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-A-5-ordinary": {
+        "before": [
+          8,
+          54
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          26
+        ],
+        "dev_lost": {
+          "14": [
+            "合格"
+          ],
+          "18": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "26": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-A-6-ordinary": {
+        "before": [
+          9,
+          56
+        ],
+        "after": [
+          8,
+          55
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          24
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "24": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-B-1-ordinary": {
+        "before": [
+          0,
+          31
+        ],
+        "after": [
+          6,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-B-2-ordinary": {
+        "before": [
+          6,
+          52
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          9
+        ],
+        "validation_wrong_again": [
+          29
+        ],
+        "dev_lost": {
+          "9": [
+            "复核",
+            "补印"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-B-3-ordinary": {
+        "before": [
+          7,
+          54
+        ],
+        "after": [
+          8,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": false,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          5
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "5": [
+            "补印"
+          ],
+          "9": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "补印"
+          ]
+        }
+      },
+      "print-17-B-4-ordinary": {
+        "before": [
+          8,
+          54
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {
+          "27": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-B-5-ordinary": {
+        "before": [
+          9,
+          56
+        ],
+        "after": [
+          7,
+          53
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          7,
+          16
+        ],
+        "validation_wrong_again": [
+          25,
+          31
+        ],
+        "dev_lost": {
+          "4": [
+            "合格"
+          ],
+          "7": [
+            "合格"
+          ],
+          "12": [
+            "补印"
+          ],
+          "16": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "25": [
+            "合格",
+            "补印"
+          ],
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-B-6-ordinary": {
+        "before": [
+          9,
+          56
+        ],
+        "after": [
+          8,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          16
+        ],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {
+          "9": [
+            "合格"
+          ],
+          "16": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "27": [
+            "动作",
+            "补印"
+          ],
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-C-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          6,
+          54
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "5": [
+            "补印"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "28": [
+            "复核"
+          ]
+        }
+      },
+      "print-17-C-2-ordinary": {
+        "before": [
+          6,
+          54
+        ],
+        "after": [
+          6,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          8,
+          19
+        ],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {
+          "8": [
+            "补印"
+          ],
+          "19": [
+            "合格",
+            "补印"
+          ]
+        },
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-C-3-ordinary": {
+        "before": [
+          6,
+          54
+        ],
+        "after": [
+          7,
+          55
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          27
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "27": [
+            "补印"
+          ]
+        }
+      },
+      "print-17-C-4-ordinary": {
+        "before": [
+          7,
+          55
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {
+          "27": [
+            "动作"
+          ]
+        }
+      },
+      "print-17-C-4-slow": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          8,
+          55
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          19
+        ],
+        "validation_wrong_again": [
+          29,
+          31
+        ],
+        "dev_lost": {
+          "19": [
+            "合格",
+            "补印"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "复核"
+          ],
+          "31": [
+            "合格"
+          ]
+        },
+        "stable_success_lost": {
+          "19": [
+            "合格",
+            "补印"
+          ]
+        }
+      },
+      "print-17-C-5-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          9,
+          57
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-C-6-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          9,
+          56
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          19
+        ],
+        "validation_wrong_again": [
+          31
+        ],
+        "dev_lost": {
+          "19": [
+            "合格",
+            "补印"
+          ]
+        },
+        "validation_lost": {
+          "31": [
+            "合格"
+          ]
+        }
+      },
+      "print-17-C-6-slow": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          8,
+          55
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          12
+        ],
+        "validation_wrong_again": [
+          21,
+          29
+        ],
+        "dev_lost": {
+          "12": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "合格"
+          ],
+          "29": [
+            "复核"
+          ]
+        },
+        "stable_success_lost": {
+          "12": [
+            "合格"
+          ]
+        }
+      },
+      "print-41-A-1-ordinary": {
+        "before": [
+          0,
+          31
+        ],
+        "after": [
+          7,
+          53
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "4": [
+            "复核"
+          ],
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {}
+      },
+      "print-41-A-2-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          5,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          28,
+          32
+        ],
+        "dev_lost": {
+          "11": [
+            "复核"
+          ],
+          "12": [
+            "优先",
+            "动作"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-A-3-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          5,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          28,
+          32
+        ],
+        "dev_lost": {
+          "9": [
+            "合格",
+            "补印"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-A-4-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          4,
+          50
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          28,
+          32
+        ],
+        "dev_lost": {
+          "9": [
+            "合格"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-A-6-ordinary": {
+        "before": [
+          7,
+          53
+        ],
+        "after": [
+          4,
+          51
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          11,
+          13,
+          14
+        ],
+        "validation_wrong_again": [
+          24,
+          28,
+          32
+        ],
+        "dev_lost": {
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "24": [
+            "复核"
+          ],
+          "28": [
+            "复核"
+          ],
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-1-ordinary": {
+        "before": [
+          0,
+          30
+        ],
+        "after": [
+          2,
+          45
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ],
+          "4": [
+            "复核"
+          ],
+          "11": [
+            "复核"
+          ],
+          "13": [
+            "复核"
+          ],
+          "14": [
+            "复核"
+          ],
+          "16": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "23": [
+            "复核"
+          ],
+          "28": [
+            "动作",
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-2-ordinary": {
+        "before": [
+          2,
+          45
+        ],
+        "after": [
+          7,
+          52
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "9": [
+            "复核"
+          ],
+          "12": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "29": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-3-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          53
+        ],
+        "gates": {
+          "hard": false,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          11
+        ],
+        "validation_wrong_again": [
+          32
+        ],
+        "dev_lost": {
+          "9": [
+            "合格"
+          ],
+          "11": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-4-ordinary": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          7,
+          54
+        ],
+        "gates": {
+          "hard": false,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          11
+        ],
+        "validation_wrong_again": [
+          32
+        ],
+        "dev_lost": {
+          "9": [
+            "合格"
+          ],
+          "11": [
+            "复核"
+          ]
+        },
+        "validation_lost": {
+          "32": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-4-slow": {
+        "before": [
+          7,
+          52
+        ],
+        "after": [
+          10,
+          57
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [
+          3
+        ],
+        "validation_wrong_again": [],
+        "dev_lost": {
+          "3": [
+            "复核"
+          ]
+        },
+        "validation_lost": {},
+        "stable_success_lost": {
+          "3": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-5-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          9,
+          55
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [
+          32
+        ],
+        "dev_lost": {},
+        "validation_lost": {
+          "32": [
+            "动作",
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-6-ordinary": {
+        "before": [
+          10,
+          57
+        ],
+        "after": [
+          11,
+          59
+        ],
+        "gates": {
+          "hard": true,
+          "soft": true,
+          "mixed": true
+        },
+        "dev_wrong_again": [],
+        "validation_wrong_again": [],
+        "dev_lost": {},
+        "validation_lost": {
+          "27": [
+            "复核"
+          ]
+        }
+      },
+      "print-41-C-6-slow": {
+        "before": [
+          11,
+          59
+        ],
+        "after": [
+          10,
+          58
+        ],
+        "gates": {
+          "hard": false,
+          "soft": false,
+          "mixed": false
+        },
+        "dev_wrong_again": [
+          16,
+          18
+        ],
+        "validation_wrong_again": [
+          21
+        ],
+        "dev_lost": {
+          "4": [
+            "合格"
+          ],
+          "16": [
+            "合格"
+          ],
+          "18": [
+            "合格"
+          ]
+        },
+        "validation_lost": {
+          "21": [
+            "合格"
+          ]
+        },
+        "stable_success_lost": {
+          "16": [
+            "合格"
+          ],
+          "18": [
+            "合格"
+          ]
+        }
+      }
+    },
+    "projection": {
+      "hard": {
+        "selected": 25,
+        "validation_new_errors": 9,
+        "validation_field_loss": 19,
+        "development_field_loss": 19
+      },
+      "soft": {
+        "selected": 25,
+        "validation_new_errors": 10,
+        "validation_field_loss": 19,
+        "development_field_loss": 19
+      },
+      "mixed": {
+        "selected": 27,
+        "validation_new_errors": 11,
+        "validation_field_loss": 21,
+        "development_field_loss": 21
+      }
+    }
+  }
+}

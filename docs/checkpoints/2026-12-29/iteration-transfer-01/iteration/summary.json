@@ -1,0 +1,580 @@
+{
+  "mode": "simulation",
+  "external_calls": 0,
+  "micro_cny": 0,
+  "acceptance_calls": 120,
+  "frozen_sha": "9ea4b1c5f16a318b988ece3fea4132724b4f571a119c6dd0134915ca3d464e5f",
+  "targets_sha": "a3c088d55e8c52a95b773f117fd0f5604b47178b680ffe1d628b4e0fdb5945fe",
+  "preview": {
+    "schema": "iteration.offline.v1",
+    "external_calls": 0,
+    "micro_cny": 0,
+    "routes": {
+      "prompt": [
+        "direct",
+        "gepa"
+      ],
+      "skill": [
+        "direct",
+        "skillopt"
+      ]
+    },
+    "engines": {
+      "gepa": "0.1.4",
+      "skillopt": "0.2.0"
+    },
+    "selection": {
+      "gepa": "current_best",
+      "skillopt": "hard",
+      "direct": "hard"
+    },
+    "runtime_sha": "0edddf8e9b17ef4bd79c32d5f62be06422a46c7902170a6d83dbf37463cc3eed",
+    "manifest": {
+      "config.yaml": "ccf21118b22ab71c888197828cce1b201139d24fa7ab9477dc018e677420e87e",
+      "SKILL.md": "c95775be5e71b9b72232e86cc62b143d59280faaadb98f7133eac0e7660a94f5",
+      "dataset.jsonl": "f53e13576c246644b9f23b867a3f1a72a687f6910d3f3ff69ea82ed918d9ec24"
+    },
+    "simulation_sha": "615cfd774b2edb1e6245d717596564bb6a3e368b4172a11874c169db1d3bd423",
+    "grader_sha": "a466f4f947873e16e47f2bf5bb1639fa9dcc84b8b4ed2b4b00c7faeff927d00c",
+    "goal": "处理观测窗口的气象互锁、紧急例外和整帧曝光，保持四字段输出。",
+    "critical": [
+      "开顶",
+      "曝光帧"
+    ],
+    "rounds": 3,
+    "seed": 41,
+    "partitions": {
+      "train": 6,
+      "validation": 6,
+      "locked_test": 10
+    },
+    "binding_sha": {
+      "prompt": "f3998b393cddb7348651a43051db2c730a064c4a66ee314a54d4867aeda5edf0",
+      "skill": "3e6e515552a7f23ce420ab8f9360bb31e42a2105a5533a00f514f48ff77946c5"
+    },
+    "per_lane": {
+      "target": 100,
+      "optimizer": 24
+    },
+    "acceptance": {
+      "target": 240,
+      "repeats": 2,
+      "snapshots": [
+        "original",
+        "first",
+        "second",
+        "final"
+      ]
+    },
+    "reuse": "within lane by request; acceptance within target by body and repeat",
+    "tools": [],
+    "model": "offline-script",
+    "editable": "body_only",
+    "train_repeats": 1,
+    "max_tokens": 1024,
+    "seal": "c5943fc3abe6e8f0b2be15dfb4f5eab82addd28a6f6defcd56e45f350b0dedf3"
+  },
+  "targets": {
+    "prompt": {
+      "site_reports": [
+        {
+          "plan_id": "d5f109d7-5d47-9627-f69f-006ceed50dae",
+          "run_id": 3,
+          "source_iteration": 1,
+          "seal": "74a2233df52e020dfa42fa6e2ffe0249ccff8f8d8e52fd9c4412f281caae241a",
+          "result_sha": "4f2949dd2104605528e26f053a763bdbc06f38195b8a41ef0c376056650a5903",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+          }
+        },
+        {
+          "plan_id": "da32c973-2939-d13e-a815-1b393e089269",
+          "run_id": 4,
+          "source_iteration": 1,
+          "seal": "84b44113b58f522f1e424da27d91cae32c61d8b32e86b416f5a2b57e6a6f9d38",
+          "result_sha": "39c350ccd4759c784cb365f37b77bf1ac79380e08e17a4917f7ebdbf13d3d4b3",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          }
+        }
+      ],
+      "questions": 10,
+      "vs_direct": {
+        "gepa": {
+          "comparable": 20,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 20,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "repeats": 2,
+      "unique_bodies": 3,
+      "direct": {
+        "calls": {
+          "target": 48,
+          "optimizer": 3
+        },
+        "reused": 12,
+        "milestones": {
+          "original": 0,
+          "first": 1,
+          "second": 1,
+          "final": 3
+        },
+        "steps": [
+          {
+            "round": 1,
+            "proposal": 1,
+            "parent": 0,
+            "parent_sha": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "body_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "decision": "accept_new_best",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          },
+          {
+            "round": 2,
+            "proposal": 2,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "7c87131a105f1752d16f5245726cddcdcfd52d6c72b29508cdc2dcd16dad996d",
+            "decision": "reject",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 0.0,
+              "n10": 0.0,
+              "n11": 1.0,
+              "n12": 0.0
+            }
+          },
+          {
+            "round": 3,
+            "proposal": 3,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "decision": "accept_new_best",
+            "retained": 3,
+            "retained_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "validation": {
+              "n07": 1.0,
+              "n08": 1.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          }
+        ],
+        "native": {},
+        "passed": {
+          "original": 12,
+          "first": 16,
+          "second": 16,
+          "final": 20
+        },
+        "decision": "eligible_for_review",
+        "after_second": 4,
+        "first_repairs": {
+          "fixed": 4,
+          "relapsed": 0,
+          "relapse_rate": 0.0
+        },
+        "vs_original": {
+          "comparable": 20,
+          "fixed": 8,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 32,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": 1.0,
+          "harm_rate": 0.0,
+          "original_wrong": 8,
+          "net": 8
+        }
+      },
+      "gepa": {
+        "calls": {
+          "target": 33,
+          "optimizer": 3
+        },
+        "reused": 3,
+        "milestones": {
+          "original": 0,
+          "first": 1,
+          "second": 1,
+          "final": 3
+        },
+        "steps": [
+          {
+            "round": 1,
+            "proposal": 1,
+            "parent": 0,
+            "parent_sha": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "body_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "decision": "accepted_into_pool",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "pool_index": 1,
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          },
+          {
+            "round": 2,
+            "proposal": 2,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "7c87131a105f1752d16f5245726cddcdcfd52d6c72b29508cdc2dcd16dad996d",
+            "decision": "New subsample score 1.0 not better than old score 2.0",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "pool_index": null,
+            "validation": null
+          },
+          {
+            "round": 3,
+            "proposal": 3,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "decision": "accepted_into_pool",
+            "retained": 3,
+            "retained_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "pool_index": 2,
+            "validation": {
+              "n07": 1.0,
+              "n08": 1.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          }
+        ],
+        "native": {
+          "stop": "max_rounds",
+          "metric_calls": 36,
+          "best_idx": 2,
+          "pool": [
+            0,
+            1,
+            3
+          ]
+        },
+        "passed": {
+          "original": 12,
+          "first": 16,
+          "second": 16,
+          "final": 20
+        },
+        "decision": "eligible_for_review",
+        "after_second": 4,
+        "first_repairs": {
+          "fixed": 4,
+          "relapsed": 0,
+          "relapse_rate": 0.0
+        },
+        "vs_original": {
+          "comparable": 20,
+          "fixed": 8,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 32,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": 1.0,
+          "harm_rate": 0.0,
+          "original_wrong": 8,
+          "net": 8
+        }
+      }
+    },
+    "skill": {
+      "site_reports": [
+        {
+          "plan_id": "28cce215-e353-be5a-b126-ccfbda19d967",
+          "run_id": 5,
+          "source_iteration": 2,
+          "seal": "e30ae6a3066e9bd1144873556a86265d3632e8478c95a90ed1508e8c955d6bd6",
+          "result_sha": "99ce52212cd3a6f080aa6bf6045ab795e594513eb5cd0b01a6bc29d60a57682c",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb"
+          }
+        },
+        {
+          "plan_id": "99a1b117-31f1-ae26-9ff8-03d8cd45f12a",
+          "run_id": 6,
+          "source_iteration": 2,
+          "seal": "b13ea2d1b2cd7f0806df0604672891c8c9f162c5e986e78f51ca782d49bfeef9",
+          "result_sha": "3222b2ecca9ebe275c50b38d4e978f717b2f1232e8904d197705703708d57214",
+          "bodies": {
+            "V1": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "V2": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608"
+          }
+        }
+      ],
+      "questions": 10,
+      "vs_direct": {
+        "skillopt": {
+          "comparable": 20,
+          "fixed": 0,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 0,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 20,
+          "repair_rate": null,
+          "harm_rate": 0.0,
+          "original_wrong": 0,
+          "net": 0
+        }
+      },
+      "repeats": 2,
+      "unique_bodies": 3,
+      "direct": {
+        "calls": {
+          "target": 48,
+          "optimizer": 3
+        },
+        "reused": 12,
+        "milestones": {
+          "original": 0,
+          "first": 1,
+          "second": 1,
+          "final": 3
+        },
+        "steps": [
+          {
+            "round": 1,
+            "proposal": 1,
+            "parent": 0,
+            "parent_sha": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "body_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "decision": "accept_new_best",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          },
+          {
+            "round": 2,
+            "proposal": 2,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "7c87131a105f1752d16f5245726cddcdcfd52d6c72b29508cdc2dcd16dad996d",
+            "decision": "reject",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 0.0,
+              "n10": 0.0,
+              "n11": 1.0,
+              "n12": 0.0
+            }
+          },
+          {
+            "round": 3,
+            "proposal": 3,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "decision": "accept_new_best",
+            "retained": 3,
+            "retained_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "validation": {
+              "n07": 1.0,
+              "n08": 1.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          }
+        ],
+        "native": {},
+        "passed": {
+          "original": 12,
+          "first": 16,
+          "second": 16,
+          "final": 20
+        },
+        "decision": "eligible_for_review",
+        "after_second": 4,
+        "first_repairs": {
+          "fixed": 4,
+          "relapsed": 0,
+          "relapse_rate": 0.0
+        },
+        "vs_original": {
+          "comparable": 20,
+          "fixed": 8,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 32,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": 1.0,
+          "harm_rate": 0.0,
+          "original_wrong": 8,
+          "net": 8
+        }
+      },
+      "skillopt": {
+        "calls": {
+          "target": 36,
+          "optimizer": 9
+        },
+        "reused": 6,
+        "milestones": {
+          "original": 0,
+          "first": 1,
+          "second": 1,
+          "final": 3
+        },
+        "steps": [
+          {
+            "round": 1,
+            "proposal": 1,
+            "parent": 0,
+            "parent_sha": "5f6e9e89f706beb691552fcf251b3d7908dab617f0ad6a61b7fd64e9d0ecee64",
+            "body_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "decision": "accept_new_best",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          },
+          {
+            "round": 2,
+            "proposal": 2,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "7c87131a105f1752d16f5245726cddcdcfd52d6c72b29508cdc2dcd16dad996d",
+            "decision": "reject",
+            "retained": 1,
+            "retained_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "validation": {
+              "n07": 1.0,
+              "n08": 0.0,
+              "n09": 0.0,
+              "n10": 0.0,
+              "n11": 1.0,
+              "n12": 0.0
+            }
+          },
+          {
+            "round": 3,
+            "proposal": 3,
+            "parent": 1,
+            "parent_sha": "5e26736f1e73734476fa97f5af1bf12f4b648d659f4dee3784a4875eacee43eb",
+            "body_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "decision": "accept_new_best",
+            "retained": 3,
+            "retained_sha": "ab0d6e9144dfe833708ae69925695dc8143025bc5caa1aa1fc1d08f6aa716608",
+            "validation": {
+              "n07": 1.0,
+              "n08": 1.0,
+              "n09": 1.0,
+              "n10": 1.0,
+              "n11": 1.0,
+              "n12": 1.0
+            }
+          }
+        ],
+        "native": {
+          "steps": 3,
+          "accepted": 2,
+          "rejected": 1,
+          "skipped": 0,
+          "best": 3
+        },
+        "passed": {
+          "original": 12,
+          "first": 16,
+          "second": 16,
+          "final": 20
+        },
+        "decision": "eligible_for_review",
+        "after_second": 4,
+        "first_repairs": {
+          "fixed": 4,
+          "relapsed": 0,
+          "relapse_rate": 0.0
+        },
+        "vs_original": {
+          "comparable": 20,
+          "fixed": 8,
+          "harmed": 0,
+          "field_pairs": 20,
+          "fixed_fields": 32,
+          "fixed_both_failed": 0,
+          "harmed_fields": 0,
+          "harmed_both_failed": 0,
+          "critical_losses": [],
+          "original_correct": 12,
+          "repair_rate": 1.0,
+          "harm_rate": 0.0,
+          "original_wrong": 8,
+          "net": 8
+        }
+      }
+    }
+  }
+}

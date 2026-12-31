@@ -1,0 +1,104 @@
+{
+  "scope": "P2 offline scripted responses, simulated receipts only",
+  "external_calls": 0,
+  "actual_cny": 0,
+  "verified_repeat_sha256": {
+    "acceptance.json": "361212b8b428b3a759724a2a881cf057d248dceab7ed1421a380016ca7ac8161",
+    "direct.json": "3c6d5f71a16617bd7fba8bfeb364627179dfafa64a1f6ba16bdf5113e78a25e4",
+    "frozen.json": "81645cd5c879ee9670f87dea045465fb150c185c340f742fcf910cd8d7652ad0",
+    "meter.json": "464a881b83cca80306b2ad0970fa75c52c863f82334b7c76ada425fa9583f697",
+    "off.json": "1533afae348a2b598662505e34403564d471ac4d3c3aaf96b7646a9cf18746a1",
+    "on.json": "94f37cb733194e1aff1b92cdb03ac6924569d9c97d7462030e4c0f7bdb229127",
+    "opened.json": "4673d4378072a17a343a38c468728c6d1763a7bf4a9daaf4b6d006a37d41c278",
+    "plan.json": "d8d975a4a1dcd68bbb3afa4a53a3b76662a062d45864d429a62a131332aa3fb5",
+    "report.json": "be8501dc8f5bc39ffab619a7e1a07673b14fb4c2dbf1f4792ee6114bd5bfe91d",
+    "shared.json": "f404d35dae049aff5957b2737afb64da1e8fbf2dd1a8791cbf0a08c432b866f2",
+    "training.json": "14b7d1986f55b8e848aef5848675b3d7f6aa66df63a60d55ea0bd5d36556aca4"
+  },
+  "cases": {
+    "mock": {
+      "simulated_attempts": 497,
+      "seed_attempts": 28,
+      "shared_through_first": 61,
+      "training": 337,
+      "per_lane_including_shared": {
+        "direct": 144,
+        "off": 141,
+        "on": 141
+      },
+      "feedback_rounds": {
+        "off": [],
+        "on": [
+          2,
+          3,
+          4
+        ]
+      },
+      "distinct_snapshots": 5,
+      "acceptance": 160,
+      "favorable_signal": false
+    },
+    "maximum": {
+      "simulated_attempts": 721,
+      "seed_attempts": 28,
+      "shared_through_first": 61,
+      "training": 337,
+      "per_lane_including_shared": {
+        "direct": 144,
+        "off": 141,
+        "on": 141
+      },
+      "feedback_rounds": {
+        "off": [],
+        "on": [
+          2,
+          3,
+          4
+        ]
+      },
+      "distinct_snapshots": 12,
+      "acceptance": 384,
+      "favorable_signal": false
+    },
+    "retry": {
+      "simulated_attempts": 498,
+      "seed_attempts": 29,
+      "shared_through_first": 62,
+      "training": 338,
+      "per_lane_including_shared": {
+        "direct": 145,
+        "off": 142,
+        "on": 142
+      },
+      "feedback_rounds": {
+        "off": [],
+        "on": [
+          2,
+          3,
+          4
+        ]
+      },
+      "distinct_snapshots": 5,
+      "acceptance": 160,
+      "favorable_signal": false
+    },
+    "reject": {
+      "simulated_attempts": 132,
+      "seed_attempts": 28,
+      "shared_through_first": 44,
+      "training": 100,
+      "per_lane_including_shared": {
+        "direct": 60,
+        "off": 56,
+        "on": 56
+      },
+      "feedback_rounds": {
+        "off": [],
+        "on": []
+      },
+      "distinct_snapshots": 1,
+      "acceptance": 32,
+      "favorable_signal": null
+    }
+  }
+}

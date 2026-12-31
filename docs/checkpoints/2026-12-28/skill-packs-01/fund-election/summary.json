@@ -1,0 +1,319 @@
+{
+  "candidates": {
+    "A": {
+      "both_or_all_correct": 2,
+      "correct_fields": 4,
+      "field_macro": 0.625,
+      "field_micro": 0.6666666666666666,
+      "fields": 6,
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 2,
+      "planned": 4,
+      "success_rate": 0.5,
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 4
+    },
+    "B": {
+      "both_or_all_correct": 2,
+      "correct_fields": 4,
+      "field_macro": 0.625,
+      "field_micro": 0.6666666666666666,
+      "fields": 6,
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 2,
+      "planned": 4,
+      "success_rate": 0.5,
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 4
+    },
+    "C": {
+      "both_or_all_correct": 2,
+      "correct_fields": 4,
+      "field_macro": 0.625,
+      "field_micro": 0.6666666666666666,
+      "fields": 6,
+      "file": {
+        "verified_write": 4
+      },
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 2,
+      "planned": 4,
+      "reply": {
+        "unavailable": 4
+      },
+      "success_rate": 0.5,
+      "tools": {
+        "action_accuracy": 1.0,
+        "actions": 12,
+        "allowed_successes": 12,
+        "read_before_write": 4,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "verified_readback": 4
+      },
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 4
+    },
+    "D": {
+      "both_or_all_correct": 2,
+      "correct_fields": 4,
+      "field_macro": 0.625,
+      "field_micro": 0.6666666666666666,
+      "fields": 6,
+      "file": {
+        "verified_write": 4
+      },
+      "mean_seconds": null,
+      "micro_cny_per_success": null,
+      "passed": 2,
+      "planned": 4,
+      "reply": {
+        "unavailable": 4
+      },
+      "routing": {
+        "accuracy": 1.0,
+        "attempted": 2,
+        "loaded": 2,
+        "not_triggered": 2
+      },
+      "success_rate": 0.5,
+      "tools": {
+        "action_accuracy": 1.0,
+        "actions": 14,
+        "allowed_successes": 14,
+        "read_before_write": 4,
+        "recovered": 0,
+        "recovery_opportunities": 0,
+        "recovery_rate": null,
+        "verified_readback": 4
+      },
+      "usage": {
+        "calls": null,
+        "input": null,
+        "micro_cny": null,
+        "output": null,
+        "seconds": null
+      },
+      "valid": 4
+    }
+  },
+  "comparisons": [
+    {
+      "after": "B",
+      "before": "A",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "D",
+      "before": "C",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "C",
+      "before": "A",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    },
+    {
+      "after": "D",
+      "before": "B",
+      "comparable": 4,
+      "field_pairs": 4,
+      "fixed": 0,
+      "fixed_both_failed": 0,
+      "fixed_fields": 0,
+      "harmed": 0,
+      "harmed_both_failed": 0,
+      "harmed_fields": 0,
+      "planned": 4
+    }
+  ],
+  "complete": true,
+  "complete_live_comparison": false,
+  "correct_fields": 16,
+  "external_calls_this_run": 0,
+  "field_macro": 0.625,
+  "field_micro": 0.6666666666666666,
+  "fields": 24,
+  "issues": [],
+  "mode": "simulation",
+  "passed": 8,
+  "plan_sha": "322d2bafb5feedaa34ebb2617e5f1baf182e79d5cfb0cbfad2b6142b917f12a3",
+  "planned": 16,
+  "received": 16,
+  "strata": [
+    {
+      "business": "fund-election",
+      "candidate": "A",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "B",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "C",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "D",
+      "complete_cases": 2,
+      "correct_fields": 3,
+      "field_macro": 0.75,
+      "field_micro": 0.75,
+      "fields": 4,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": true,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "A",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "B",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "C",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    },
+    {
+      "business": "fund-election",
+      "candidate": "D",
+      "complete_cases": 2,
+      "correct_fields": 1,
+      "field_macro": 0.5,
+      "field_micro": 0.5,
+      "fields": 2,
+      "partition": "execution",
+      "passed": 1,
+      "passed_all_repeats": 1,
+      "planned": 2,
+      "positive": false,
+      "valid": 2
+    }
+  ],
+  "usage": {
+    "calls": null,
+    "input": null,
+    "micro_cny": null,
+    "output": null,
+    "seconds": null
+  },
+  "valid": 16
+}

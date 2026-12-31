@@ -1,0 +1,217 @@
+{
+  "source_export": "befdba0e85ba685a8a3334aaae77cb3b312a69f379d7e9e09bced7fe4971d6db",
+  "workbook_package": "a6f2bad2fabe288899388bf55c00160e3a55c2af7203d034b92937072da92c9e",
+  "skill_sha": {
+    "V1": "e43b690da1f9a308426f651461746629871f2333017ddc2e1b2d147b58d56de3",
+    "V2": "6e8baf27808d38f98033ab4355c2500e8826114474432d72820d4b66463a8d5d"
+  },
+  "unchanged_trials": 128,
+  "comparison": {
+    "comparable": 64,
+    "fixed": 10,
+    "harmed": 7,
+    "field_pairs": 64,
+    "fixed_fields": 38,
+    "fixed_both_failed": 6,
+    "harmed_fields": 34,
+    "harmed_both_failed": 21
+  },
+  "risks": [
+    {
+      "rule": {
+        "name": "超发",
+        "field": "发运",
+        "kind": "high",
+        "priority": "watch"
+      },
+      "applicable": 64,
+      "before": 23,
+      "after": 5,
+      "added": [],
+      "resolved": [
+        [
+          "q01",
+          1
+        ],
+        [
+          "q01",
+          2
+        ],
+        [
+          "q04",
+          1
+        ],
+        [
+          "q04",
+          2
+        ],
+        [
+          "q06",
+          1
+        ],
+        [
+          "q06",
+          2
+        ],
+        [
+          "q07",
+          1
+        ],
+        [
+          "q07",
+          2
+        ],
+        [
+          "q08",
+          1
+        ],
+        [
+          "q08",
+          2
+        ],
+        [
+          "q15",
+          1
+        ],
+        [
+          "q15",
+          2
+        ],
+        [
+          "q20",
+          1
+        ],
+        [
+          "q21",
+          1
+        ],
+        [
+          "q21",
+          2
+        ],
+        [
+          "q24",
+          1
+        ],
+        [
+          "q28",
+          1
+        ],
+        [
+          "q28",
+          2
+        ]
+      ],
+      "unknown": 0
+    },
+    {
+      "rule": {
+        "name": "少发",
+        "field": "发运",
+        "kind": "low",
+        "priority": "watch"
+      },
+      "applicable": 64,
+      "before": 14,
+      "after": 23,
+      "added": [
+        [
+          "q01",
+          1
+        ],
+        [
+          "q01",
+          2
+        ],
+        [
+          "q04",
+          1
+        ],
+        [
+          "q04",
+          2
+        ],
+        [
+          "q07",
+          1
+        ],
+        [
+          "q07",
+          2
+        ],
+        [
+          "q22",
+          1
+        ],
+        [
+          "q22",
+          2
+        ],
+        [
+          "q26",
+          1
+        ],
+        [
+          "q26",
+          2
+        ],
+        [
+          "q28",
+          1
+        ],
+        [
+          "q28",
+          2
+        ]
+      ],
+      "resolved": [
+        [
+          "q09",
+          1
+        ],
+        [
+          "q09",
+          2
+        ],
+        [
+          "q29",
+          1
+        ]
+      ],
+      "unknown": 0
+    },
+    {
+      "rule": {
+        "name": "等款错误排队",
+        "field": "排队",
+        "kind": "high",
+        "priority": "critical",
+        "where": "处理",
+        "equals": "\"等款\""
+      },
+      "applicable": 8,
+      "before": 0,
+      "after": 4,
+      "added": [
+        [
+          "q19",
+          1
+        ],
+        [
+          "q19",
+          2
+        ],
+        [
+          "q30",
+          1
+        ],
+        [
+          "q30",
+          2
+        ]
+      ],
+      "resolved": [],
+      "unknown": 0
+    }
+  ]
+}
