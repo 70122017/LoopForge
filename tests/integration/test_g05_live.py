@@ -11,9 +11,8 @@ from packages.benchmark.materials import canonical, digest, load
 
 
 @pytest.fixture(autouse=True)
-def rehearsal(tmp_path, monkeypatch):
-    folder = tmp_path / "fixtures"
-    folder.mkdir()
+def rehearsal(tmp_path_factory, monkeypatch):
+    folder = tmp_path_factory.mktemp("g05-inputs")
     for name in ("D.json", "D-keys.json", "V.json", "V-keys.json"):
         copyfile(trial.DATA / name, folder / name)
     rows = [
