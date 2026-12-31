@@ -369,11 +369,9 @@ cmp "$src/trials.json" "$out/replay/trials.json"
 
 [NVIDIA HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/blob/990b2711a36180dd19d9c94b8627844866f8982a/README.md) 由 [Wang 等](https://arxiv.org/abs/2406.08673)发布，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按题面固定 train 中六对英文样例，含俳句、道歉信、咨询介绍、表情故事、生日祝福和巴黎书信。[提取脚本](scripts/prepare_helpsteer_writing.py)校验两个压缩包的 SHA-256，按题面和答卷原文匹配不同排序的文件。保留[原文](examples/open-writing/helpsteer2.jsonl)、[已发布的聚合分](examples/open-writing/human.jsonl)和[匿名逐人分](examples/open-writing/individual.jsonl)，另编题号和答卷位置。a、b 仅代表题内位置。聚合分每个维度 12 条，逐人分各 34 条，只统计分散程度，不作为额外答卷或第二批独立复核。所用评分字段没有逐篇文字评语，引用处仅记来源和原分。
 
-按 [CI](.github/workflows/ci.yml) 在隔离环境安装 OpenEvals 0.2.6。前两条命令只需准备一次。后续使用 Bash 或 zsh 运行，模拟客户端不联网。
+按[开发回归](#ci-setup)准备 OpenEvals 0.2.6 后，使用 Bash 或 zsh 运行。模拟客户端不联网。
 
 ```bash
-.venv/bin/python -m venv vendor-pkgs/openevals-0.2.6/venv
-vendor-pkgs/openevals-0.2.6/venv/bin/python -m pip install 'openevals==0.2.6'
 pack=examples/open-writing
 out=$(mktemp -d)
 for mode in simulate replay; do
@@ -390,9 +388,20 @@ diff -qr "$out/simulate" "$out/replay"
 
 </details>
 
+<a id="ci-setup"></a>
+
 ### 开发回归
 
-完整后端回归依赖[锁定版 SkillOpt 源码](#skillopt-install)与上方 OpenEvals 隔离环境。浏览器联调需要 Chrome，公开工作簿和沙箱的专用测试还需要对应缓存及工具。版本与依赖以 [CI 配置](.github/workflows/ci.yml) 和 [前端锁文件](apps/web/package-lock.json) 为准。
+完整后端回归依赖[锁定版 SkillOpt 源码](#skillopt-install)和两个独立环境。OpenEvals 用于写作样例，Inspect AI 负责[历史复答的聚合](packages/benchmark/inspect_repeats.py)。首次在仓库根目录准备以下环境，已安装的可跳过。
+
+```bash
+.venv/bin/python -m venv vendor-pkgs/openevals-0.2.6/venv
+vendor-pkgs/openevals-0.2.6/venv/bin/python -m pip install 'openevals==0.2.6'
+.venv/bin/python -m venv vendor-pkgs/repeat-env
+vendor-pkgs/repeat-env/bin/python -m pip install 'inspect-ai==0.3.298'
+```
+
+浏览器联调需要 Chrome，公开工作簿和沙箱的专用测试还需要对应缓存及工具。版本与依赖以 [CI 配置](.github/workflows/ci.yml) 和 [前端锁文件](apps/web/package-lock.json) 为准。
 
 ```bash
 .venv/bin/ruff check packages apps tests scripts
@@ -416,6 +425,7 @@ npm --prefix apps/web run build
 | V1.1 评测与迭代 | 网站与研究入口以图书预约核对四轮请求、反馈、候选和决定。到货核对在 Chrome 使用 57 次本地模拟调用跑通 Prompt 和 Skill | 原评测导出不变。未测试真实供应商和计费 |
 | V1.2 工作簿 | 两次独立执行各 12 题、24 份交付。原样另存通过 0/12，固定脚本 12/12。固定脚本有 6 题缺必要公式，其中 5 题未随输入更新，1 题参考未校准 | `31011` 改 D6 后参考 R6 从 1323.8168 变为 1376.2169，交付仍为原值。独立检查不改变官方分 |
 | V1.3 执行与恢复 | 原站只读归档与新任务共用回执复算。核对误写后恢复、工具失败、回复与文件冲突、缺文件、任务中断及权限。[接口测试](tests/integration/test_evaluation_agent_execution.py) | 缺旧证据时不补推过程。没有运行新模型实验 |
+| 复答依赖核对 | 干净检出发现两项历史回放缺少独立 Inspect AI 解释器。按原版本补齐本机与 CI 安装步骤后，[历史两路及三路对照](tests/integration/test_skillopt_v1_study.py)、[复答评分](tests/integration/test_skillopt_offline.py)与[版本回放](tests/integration/test_skillopt_versions.py)共 14 项通过 | 使用本地模拟及冻结回执，未改评分或选稿 |
 | 公开交付 · 2026-12-31 | 对照公开索引验证冷链导入 32 个题次，门店与图书 52 次执行的报告和逐次证据均逐字节一致。前端 48 项测试、构建与 Ruff 通过。星台回放与 G05 分区专项合计 130 项通过。 | 本次仅整理与离线复核，未调用真实模型、未修改官方优化器或历史成绩 |
 
 <a id="archive-index"></a>

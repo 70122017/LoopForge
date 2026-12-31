@@ -20,6 +20,10 @@ jobs:
           envdir=vendor-pkgs/openevals-0.2.6/venv
           python -m venv "$envdir"
           "$envdir/bin/python" -m pip install 'openevals==0.2.6'
+      - name: Install Inspect AI for offline repeat scoring
+        run: |
+          python -m venv vendor-pkgs/repeat-env
+          vendor-pkgs/repeat-env/bin/python -m pip install 'inspect-ai==0.3.298'
       - name: Verify pinned SkillOpt source for business training
         run: |
           mkdir -p vendor-pkgs
