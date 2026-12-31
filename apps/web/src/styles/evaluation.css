@@ -545,3 +545,29 @@
   background: var(--panel);
   box-shadow: -1px 0 var(--line);
 }
+
+/* Keep each model's price and output allowance visible beside its identity. */
+@media (max-width: 640px) {
+  .ev .fee-preview, .ev .fee-preview tbody, .ev .fee-preview tr { display: block; }
+  .ev .fee-preview thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ev .fee-preview tr { padding: 8px 0; border-block-end: 1px solid var(--line); }
+  .ev .fee-preview td {
+    display: block;
+    padding: 4px 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 0;
+  }
+  .ev .fee-preview td[data-title] {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ev .fee-preview td[data-title]::before { content: attr(data-title); color: var(--muted); }
+}

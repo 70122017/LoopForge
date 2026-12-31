@@ -26,7 +26,7 @@ export type ReviewData = {
   pairs: Pair[];
 };
 
-const reasons: Record<string, string> = {
+export const reasons: Record<string, string> = {
   correct: "正确",
   missing: "缺失",
   extra: "多余",

@@ -23,7 +23,9 @@ type Identity = Omit<User, "enabled"> & {
 type Member = { username: string; enabled: boolean; role: Role };
 type Change = { actor: string; target: string; change: string; project_id: number | null; at: string };
 const api = "/api/auth";
-const Context = createContext<{ user: Identity; logout: () => Promise<void> } | null>(null);
+const Context = createContext<{
+  user: Identity; logout: () => Promise<void>; refreshProjects: () => Promise<void>;
+} | null>(null);
 export function useIdentity() {
   return useContext(Context)!;
 }
@@ -92,6 +94,11 @@ export default function AccessGate({ children }: { children: ReactNode }) {
       }
     }
   }
+  async function refreshProjects() {
+    // Never reuse a role list fetched before the new project was committed.
+    await pendingIdentity?.catch(() => undefined);
+    await refresh();
+  }
   useEffect(() => {
     const sync = (e: StorageEvent) => {
       if (e.key === "lf.identity") void refresh();
@@ -144,7 +151,7 @@ export default function AccessGate({ children }: { children: ReactNode }) {
   if (user === undefined && !error) return <main className="lf-login">正在打开工作区…</main>;
   if (user)
     return (
-      <Context.Provider key={user.scope + generation.current} value={{ user, logout }}>
+      <Context.Provider key={user.scope + generation.current} value={{ user, logout, refreshProjects }}>
         {children}
       </Context.Provider>
     );

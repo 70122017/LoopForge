@@ -1,11 +1,9 @@
 """Preflight the existing four-cycle recipe without changing any engine policy."""
 
-from math import ceil
-
 from apps.api.app.iteration_offline import answer_model, initial_body, request_body
 from packages.evaluation.comparison import fingerprint
+from packages.evaluation.iteration_budget import reference_calls
 from packages.loop_core.budget import BudgetConfig, BudgetTracker, ResourceBudgetExhausted
-from packages.optimizers import skillopt_business
 from scripts.codex_transport import skillopt_peers
 
 
@@ -32,45 +30,9 @@ def _require(tracker, detail, targets, edits=0):
 
 
 def _lane(plan, engine):
-    counts = plan["partitions"]
-    dev, valid = counts["train"], counts["validation"]
-    seed = dev + valid
-    rounds = plan["rounds"]
-    epochs = None
-    slow_answers = slow = meta = 0
-    minimum_answers = seed
-    minimum_edits = rounds if engine == "direct" else 0
-    extra_validation = rounds * valid
-    reference_answers = (rounds + 1) * seed
-    reference_edits = rounds
-    if engine == "skillopt":
-        cfg = plan["skillopt_training"]["recipe"]
-        epochs = cfg["num_epochs"]
-        rounds = skillopt_business.steps_for(dev)
-        slow = epochs - 1 if cfg["use_slow_update"] else 0
-        meta = epochs - 1 if cfg["use_meta_skill"] else 0
-        minimum_answers = skillopt_business.minimum_target_calls(cfg, valid)
-        slow_answers = minimum_answers - valid - dev * epochs
-        # Each ordinary rollout reflects in non-empty minibatches. Separating
-        # errors from successes can increase this count. Merge/rank are conditional.
-        batch, mini = cfg["batch_size"], cfg["minibatch_size"]
-        sizes = [min(batch, dev - offset) for offset in range(0, dev, batch)]
-        analysts = sum(ceil(n / mini) for n in sizes)
-        minimum_edits = (0 if cfg["failure_only"] else epochs * analysts) + slow + meta
-        # One possible non-cached path: new ordinary and slow candidates plus
-        # the trainer's final independent selection pass.
-        extra_validation = (rounds + slow + int(cfg["eval_test"])) * valid
-        reference_answers = minimum_answers + extra_validation
-        balanced = [ceil((n // 2) / mini) + ceil((n - n // 2) / mini) for n in sizes]
-        reference_edits = epochs * sum(m + int(m > 1) for m in balanced) + slow + meta
-    elif engine not in ("direct", "gepa"):
-        raise ValueError("unsupported budget engine")
-    # The GEPA stop callback requires a full batch of headroom after the
-    # initial validation and again after observing its first parent. This is
-    # capacity, not a forecast of how many calls GEPA will actually make.
-    target_capacity = minimum_answers
-    if engine == "gepa":
-        target_capacity = 2 * seed + (dev if rounds > 1 else 0)
+    lane = reference_calls(plan["partitions"], engine, plan["rounds"], plan.get("skillopt_training"))
+    target_capacity = lane["required_target_capacity"]
+    minimum_edits = lane["minimum"]["optimizer"]
     limits = plan["per_lane"]
     tracker = BudgetTracker(
         BudgetConfig(max_target_calls=limits["target"], max_optimizer_calls=limits["optimizer"])
@@ -81,18 +43,7 @@ def _lane(plan, engine):
         target_capacity,
         minimum_edits,
     )
-    return {
-        "engine": engine,
-        "epochs": epochs,
-        "ordinary_steps": rounds,
-        "minimum": {"target": minimum_answers, "optimizer": minimum_edits},
-        "required_target_capacity": target_capacity,
-        "slow_pair_answers": slow_answers,
-        "slow_updates": slow,
-        "meta_updates": meta,
-        "dynamic_validation_max": extra_validation,
-        "reference": {"target": reference_answers, "optimizer": reference_edits},
-    }
+    return lane
 
 
 def forecast(plan, arms):

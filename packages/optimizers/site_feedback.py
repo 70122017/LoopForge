@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 
+from packages.evaluation.business_risk import Risk, development_risks
 from packages.evaluation.comparison import TrialKey, fingerprint
 from packages.evaluation.evidence import development_errors
 from packages.evaluation.iteration import (
@@ -28,8 +29,10 @@ class SiteFeedback:
         if grader.kind != config["grader"]:
             raise ValueError("开发反馈与工作台评分方式不一致")
         self.grader = grader.kind
+        self.skillopt_grader = grader if skillopt else None
         self.grader_sha = fingerprint(grader.model_dump())
         self.critical = config["critical_fields"]
+        self.rules = [Risk.model_validate(r) for r in config.get("risk_rules", [])]
         self.history = (
             DevelopmentHistory(fingerprint(seed), self.ids.values(), self.critical)
             if skillopt
@@ -80,13 +83,17 @@ class SiteFeedback:
                 **development_text(
                     case.expected_answer,
                     execution.answer,
-                    skillopt_grader=self.grader if self.history is not None else None,
+                    skillopt_grader=self.skillopt_grader,
                 ),
                 "passed": grade.passed,
                 "reason": grade.reason,
                 "errors": development_errors(grade, self.grader, expected),
                 "correct_fields": sorted(grade.correct),
             }
+            if self.rules:
+                facts[uid]["business_risks"] = development_risks(
+                    self.rules, grade, case.expected_answer, execution.answer
+                )
         if not facts or len(facts) != len(cases):
             raise ValueError("开发反馈的批次为空或题目重复")
         if self.history is None:

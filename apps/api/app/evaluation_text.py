@@ -1,15 +1,15 @@
 """Single and paired Prompt or fixed-Skill text evaluation. Team and account-owned endpoints use separate transports."""
 
-import math
 import os
 import time
 from dataclasses import asdict, replace
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 import httpx
 from pydantic import Field, HttpUrl, TypeAdapter
+from sqlalchemy import func
 
 from apps.api.app import access
 from apps.api.app import evaluation_online as online
@@ -23,6 +23,7 @@ from packages.evaluation.dimensions import Evidence
 from packages.evaluation.skill_bundle import Strict, encode, parse
 from packages.loop_core.llm_client import LLMUsage, completion_error
 
+MaxMicroCny = Annotated[int, Field(strict=True, gt=0, le=2_147_483_647)]
 SEND = "每次只发送当前版本的指令、案例输入和输出格式要求。无指令组只发案例与格式要求。参考答案、评分规则和其他版本留在本地。"
 # Store the original text inside a validated document without adding instructions to the model.
 HEADERS = {kind: f"---\nname: {kind}\ndescription: {kind}\n---\n" for kind in ("prompt", "skill")}
@@ -79,7 +80,7 @@ class Provider(AnswerModel):
         return {**self.model_dump(exclude={"key_env"}), "ready": self.ready()}
 
     def price(self, prompt, completion):
-        return math.ceil(prompt * self.input_cny + completion * self.output_cny)
+        return personal.estimate(prompt, completion, self.input_cny, self.output_cny)
 
 
 def providers():
@@ -180,9 +181,13 @@ def provider_payload(api, payload):
     return data
 
 
-def reserve(api, data):
+def reserve_amount(messages, limit, input_cny, output_cny):
     # Budget estimate in micro-CNY. Includes a margin for message framing.
-    return api.price(len(encode(data["messages"]).encode()) + 256, api.max_tokens)
+    return personal.estimate(len(encode(messages).encode()) + 256, limit, input_cny, output_cny) or 0
+
+
+def reserve(api, data):
+    return reserve_amount(data["messages"], data[api.token_param], api.input_cny, api.output_cny)
 
 
 def freeze(ctx, spec, bundle, plan, choice):
@@ -209,6 +214,8 @@ def freeze(ctx, spec, bundle, plan, choice):
     )
     if isinstance(api, personal.Personal):
         ctx["owner"] = choice["owner"]
+    if choice.get("max_micro_cny") is not None:
+        ctx["max_micro_cny"] = choice["max_micro_cny"]
     ctx.update(
         mode="automatic",
         instruction_protocol="body_v1",
@@ -310,6 +317,23 @@ def ask(job, factory, api, key, data, n, remaining):
             current and current.snapshot == job.snapshot and access.requester_allowed(db, current),
             "permission_revoked",
         )
+        ctx = job.snapshot["context"]
+        if (cap := ctx.get("max_micro_cny")) is not None:
+            # Each route has its own preallocated share. Recheck across siblings too:
+            # a provider can report usage above its reservation after a call.
+            # Serialize group reservations on one row. On SQLite, owned() already
+            # holds the write lock. No lock is held during network I/O.
+            db.query(m.EvaluationPlan.id).filter_by(id=ctx["group"][0]).with_for_update().one()
+            charge = m.EvaluationCharge
+            spent = func.coalesce(charge.settled["cost"].as_integer(), charge.reserved)
+            charges = (
+                db.query(spent.label("cost"))
+                .filter(charge.plan_id.in_(ctx["group"]))
+                .with_for_update()
+                .subquery()
+            )
+            used = db.query(func.sum(charges.c.cost)).scalar()
+            ar.require(api.input_cny is not None and (used or 0) + amount <= cap, "budget_exhausted")
         private_key = None
         if isinstance(api, personal.Personal):
             sender = db.get(m.EvaluationRequester, job.id)

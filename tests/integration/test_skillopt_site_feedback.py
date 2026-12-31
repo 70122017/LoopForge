@@ -1,6 +1,7 @@
 """Compare the complete model messages from the two SkillOpt business adapters."""
 
 import asyncio
+import json
 import socket
 from collections import defaultdict, deque
 from types import SimpleNamespace
@@ -17,8 +18,8 @@ from packages.evaluation.iteration_grading import observation as score_observati
 from packages.evaluation.metrics import ScoredExecution
 from packages.loop_core.llm_client import LLMConfig
 from packages.loop_core.runner import LoopRunner
-from packages.optimizers import skillopt_runtime
-from packages.optimizers.iteration_search import failure_reason
+from packages.optimizers import execution, skillopt_business, skillopt_runtime
+from packages.optimizers.iteration_search import failure_reason, skillopt_trajectory
 from packages.optimizers.site_feedback import SiteFeedback
 from tests.integration.test_iteration_batch_history import lane_for
 from tests.integration.test_web_skillopt import site as site  # noqa: PLC0414
@@ -116,6 +117,18 @@ def test_same_business_target_and_editor_messages(site, tmp_path, monkeypatch):
     report = client.get(f"/api/runs/{queued[0]}/report").json()
     search = report["candidate_comparison"]["search"]
     assert search["training_complete"] and not any(editor_replies.values())
+    # In epoch 2 the queue case is wrong in both rollouts. Its expected action
+    # is absent from the question and both answers. Check the actual wire text
+    # on both paths (the website has consumed the same messages above).
+    calls = {
+        e["phase"]: e["messages"][1]
+        for e in research["native"]["cross"]
+        if e["epoch"] == 2 and "messages" in e
+    }
+    assert calls.keys() == {"slow_update", "meta_skill"}
+    for user in calls.values():
+        comparison = user.split("### Persistent Failures", 1)[1].split("### Improvements", 1)[0]
+        assert bundle.reference(bundle.items["q03"]) in comparison
     assert [
         req["messages"]
         for req in models.requests
@@ -141,6 +154,58 @@ def test_same_business_target_and_editor_messages(site, tmp_path, monkeypatch):
             assert actual[name] == expected[name]
         assert actual["development_batch"] == expected["development_batch"]
         assert actual.get("upstream_action", "skip") == expected["decision"]
+
+
+@pytest.mark.skipif(
+    not skillopt_runtime.ARCHIVE.is_file(), reason="requires pinned SkillOpt source"
+)
+@pytest.mark.asyncio
+async def test_same_failed_answer_different_exact_references_reach_epoch_comparison():
+    async def collect(reference):
+        row = {
+            "question": "Q",
+            "reference": reference,
+            "actual": "A",
+            "grader": "exact",
+            "passed": False,
+            "reason": "wrong_value",
+            "errors": [{"field": "$", "status": "wrong_answer"}],
+            "correct_fields": [],
+        }
+        calls = {}
+
+        async def rollout(event):
+            if event["partition"] == "validation":
+                return [execution.score_row(0, 0)]
+            return [skillopt_trajectory(0, row, "goal", "skill")]
+
+        async def chat(event):
+            stage = event["stage"]
+            calls.setdefault(stage, event["user"])
+            if stage == "analyst":
+                return json.dumps({"patch": {"edits": []}})
+            assert stage in {"slow_update", "meta_skill"}
+            return json.dumps({stage + "_content": "unchanged"})
+
+        async def observe(event):
+            pass
+
+        await skillopt_business.train(
+            prompt="Return text",
+            train_ids=["d"],
+            validation_ids=["v"],
+            seed=42,
+            rollout=rollout,
+            chat=chat,
+            observe=observe,
+        )
+        return calls
+
+    results = [(ref, await collect(ref)) for ref in (" B \n", "C")]
+    for stage in ("analyst", "slow_update", "meta_skill"):
+        assert results[0][1][stage] != results[1][1][stage], stage
+        for reference, calls in results:
+            assert json.dumps({"reference": reference, "answer": "A"}) in calls[stage]
 
 
 @pytest.mark.parametrize(
@@ -199,8 +264,9 @@ def test_only_scored_ordinary_executions_enter_history(kind, reference, answer, 
         return feedback.rows("seed", [case], [execution], [score], batch=batch)[2]
 
     for part in ("validation", "locked_test"):
-        with pytest.raises(ValueError, match="开发反馈"):
-            record(part, 0)
+        for batch in (0, None):  # ordinary and cross-epoch training both require development
+            with pytest.raises(ValueError, match="开发反馈"):
+                record(part, batch)
     with pytest.raises(ValueError, match="开发反馈"):
         record("development", 0, missing=True)
     with pytest.raises(ValueError, match="开发反馈"):

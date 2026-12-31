@@ -149,7 +149,7 @@ class LLMOutputError(LLMProviderError):
         self.usage = usage
 
 
-def completion_error(reason):
+def completion_error(reason, *, require_stop=False):
     """Recognize explicit non-text stops. Omitted finish reasons remain compatible."""
     if not isinstance(reason, str) or not reason:
         return "provider_failed"
@@ -157,7 +157,7 @@ def completion_error(reason):
         return "output_truncated"
     if reason == "content_filter":
         return "output_filtered"
-    if reason in ("error", "tool_calls", "function_call"):
+    if reason in ("error", "tool_calls", "function_call") or (require_stop and reason != "stop"):
         return "provider_failed"
     return None
 
@@ -168,6 +168,7 @@ class LLMResponse:
     usage: LLMUsage = field(default_factory=LLMUsage)
     finish_reason: str = "stop"
     parsed: dict | None = None
+    request_max_tokens: int | None = None
 
 
 class LLMClient:
@@ -293,6 +294,7 @@ class LLMClient:
                     logger.warning("Could not log LLM call (%s)", type(exc).__name__)
             return LLMResponse(content=content, usage=usage,
                                finish_reason=choice.get("finish_reason", "stop"),
+                               request_max_tokens=body["max_tokens"],
                                parsed=parsed)
         except Exception as e:
             logger.error("LLM client error: %s", type(e).__name__)

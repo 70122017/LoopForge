@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { arm, money, query, request, RequestError, useQuery, type Evaluation } from "../hooks/evaluation";
+import type { Risk } from "./BusinessReview";
+import type { Counts } from "./CasePartitions";
+import { RuleLabel } from "./IterationRisk";
 import { readSheet } from "./ExcelUpload";
 import {
   addPersonal, autoUrl, compatibleModels, IterationAuthorization, type Authorization, type Provider,
 } from "./PersonalModels";
+import AmountLimit, { budgetInput } from "./AmountLimit";
 import { grading, type Grader } from "./TestCases";
 
 const partitions = { validation: "验证题", locked_test: "独立验收题" };
@@ -20,10 +24,12 @@ type Draft = {
   authorization_id?: string;
   goal: string;
   critical_fields: string[];
-  validation: string;
-  locked_test: string;
-  max_target_calls: number;
-  max_optimizer_calls: number;
+  validation?: string;
+  locked_test?: string;
+  max_target_calls?: number;
+  max_optimizer_calls?: number;
+  max_optimizer_tokens?: number;
+  max_micro_cny?: number;
   rounds?: number;
 };
 type Diagnosis = {
@@ -44,6 +50,10 @@ type Diagnosis = {
   repeated_errors: number | null;
 };
 type Baseline = {
+  iteration_warning?: string;
+  common_fields?: string[];
+  reserved?: Counts | null;
+  risk_rules?: Risk[];
   development: Diagnosis;
   validation: Diagnosis;
   actual_usage: Record<"calls" | "input" | "output" | "micro_cny", number | null> | null;
@@ -57,6 +67,9 @@ type Preview = {
   counts: { train: number; validation: number; locked_test: number };
   rounds: number;
   max_target_calls: number;
+  max_micro_cny?: number | null;
+  acceptance_micro_cny?: number;
+  opening_micro_cny?: number;
   minimum_training_calls: number;
   training_target_limit: number;
   acceptance_target_calls: number;
@@ -115,13 +128,20 @@ export function Confirmation({ plan, start }: { plan: Preview; start: (token: st
         {" · "}{source.label}{!plan.requires_token && " · " + source.id.slice(-6)} · {plan.endpoint}
       </p>
       <p>{plan.disclosure}</p>
+      {plan.max_micro_cny != null && (
+        <p><strong>本次迭代金额上限 {money(plan.max_micro_cny)}</strong> · 余额不够支付下一次预留时会停止。</p>
+      )}
+      {plan.opening_micro_cny != null && (
+        <p>按原稿长度计算，首批验证和两稿验收预计预留 {money(plan.opening_micro_cny)}，其中验收 {money(plan.acceptance_micro_cny)}。
+          尚未包含开发和改稿。{plan.max_micro_cny != null && "候选冻结后核对两稿所需费用，余额不足不发验收题。"}</p>
+      )}
       <div className="iteration-budget">
         <h4>原评测实耗 · 仅 {plan.variant}，不占本次预算</h4>
         <p>
           {usage?.calls == null ? "请求次数未知" : usage.calls + " 次"} · 输入 {usage?.input ?? "未知"} Token ·
           输出 {usage?.output ?? "未知"} Token · 估算费用{usage?.micro_cny == null ? "未知" : " " + money(usage.micro_cny)}
         </p>
-        <h4>本次请求预算 · 最多 {plan.rounds} {plan.engine === "gepa" ? "轮" : "步"}</h4>
+        <h4>本次请求预算 · 最多 {plan.max_target_calls + plan.max_optimizer_calls} 次 · 最多 {plan.rounds} {plan.engine === "gepa" ? "轮" : "步"}</h4>
         <div className="ev-facts">
           <span>训练作答最低预留 {plan.minimum_training_calls} 次</span>
           <span>训练作答上限 {plan.training_target_limit} 次</span>
@@ -141,7 +161,8 @@ export function Confirmation({ plan, start }: { plan: Preview; start: (token: st
           {plan.input_cny == null || plan.output_cny == null
             ? "未提供单价，估算费用未知。"
             : "每百万 Token 输入 ¥" + plan.input_cny + "，输出 ¥" + plan.output_cny + "。实际用量未定，总费用未知。"}
-          本次按请求次数设限，未设金额上限。实际费用以服务商账单为准。
+          {plan.max_micro_cny == null ? "本次按请求次数设限，未设金额上限。" : "按配置单价逐次预留与结算。"}
+          实际费用以服务商账单为准。
         </p>
       </div>
       {plan.requires_token && (
@@ -173,6 +194,7 @@ export function Confirmation({ plan, start }: { plan: Preview; start: (token: st
 }
 
 export default function EvaluationIteration({ report, writable }: { report: Evaluation; writable: boolean }) {
+  const [amount, setAmount] = useState("");
   const [cases, setCases] = useState({ validation: "", locked_test: "" });
   const [review, setReview] = useState<{ draft: Draft; plan: Preview }>();
   const [busy, wait] = useState(false);
@@ -194,8 +216,10 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
     open && variant ? base + "baseline?variant=" + variant : null,
   );
   const source = baseline.data?.authorization;
+  const reserved = baseline.data?.reserved;
+  const iterationWarning = baseline.data?.iteration_warning;
   const canTrain = writable && report.cases <= 94;
-  const personal = source && source.scope !== "site";
+  const personal = !iterationWarning && source && source.scope !== "site";
   const catalog = useQuery<Provider[]>(
     canTrain && personal ? autoUrl + "providers" + query({ source_run_id: report.run_id }) : null,
   );
@@ -257,21 +281,26 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
     }
     const form = new FormData(event.currentTarget);
     const draft: Draft = {
-      ...cases,
+      ...(!reserved && cases),
       variant,
       ...(selected && { authorization_id: selected.id }),
       goal: String(form.get("goal")).trim(),
-      critical_fields: String(form.get("critical_fields") || "")
-        .split(/[,，]/)
-        .map((s) => s.trim())
-        .filter(Boolean),
-      max_target_calls: Number(form.get("max_target_calls")),
-      max_optimizer_calls: Number(form.get("max_optimizer_calls")),
+      critical_fields: [...new Set([
+        ...form.getAll("critical_choice").map(String),
+        ...String(form.get("critical_fields") || "").split(/[,，]/).map(s => s.trim()).filter(Boolean),
+      ])],
+      ...(form.get("max_target_calls") && { max_target_calls: Number(form.get("max_target_calls")) }),
+      ...(form.get("max_optimizer_calls") && { max_optimizer_calls: Number(form.get("max_optimizer_calls")) }),
+      ...(!prompt && form.get("max_optimizer_tokens") && { max_optimizer_tokens: Number(form.get("max_optimizer_tokens")) }),
       ...(prompt ? { rounds: Number(form.get("rounds")) } : {}),
     };
     void run(async (signal) => {
+      Object.assign(draft, budgetInput(amount));
       if (!draft.goal) throw Error("请填写迭代目标。");
-      if (![draft.max_target_calls, draft.max_optimizer_calls, draft.rounds ?? 1].every(Number.isSafeInteger))
+      if (draft.max_optimizer_tokens != null && (!Number.isSafeInteger(draft.max_optimizer_tokens) ||
+        draft.max_optimizer_tokens < 1 || draft.max_optimizer_tokens > 65536))
+        throw Error("改稿输出上限需为 1 到 65536 的整数。");
+      if (![draft.max_target_calls, draft.max_optimizer_calls, draft.rounds].every(n => n == null || (Number.isSafeInteger(n) && n > 0)))
         throw Error("请使用有效的整数填写轮数和调用上限。");
       const version = revision.current;
       const plan = await request<Preview>(base + "preview", draft, signal);
@@ -287,12 +316,18 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
         plan.requires_token !== !personal ||
         plan.engine !== (prompt ? "gepa" : "skillopt") ||
         plan.counts.train !== report.cases ||
+        (reserved && (plan.counts.validation !== reserved.validation.cases ||
+          plan.counts.locked_test !== reserved.locked_test.cases)) ||
         (prompt && plan.rounds !== draft.rounds) ||
-        plan.max_target_calls !== draft.max_target_calls ||
-        plan.max_optimizer_calls !== draft.max_optimizer_calls
+        (draft.max_optimizer_tokens != null && plan.max_optimizer_tokens !== draft.max_optimizer_tokens) ||
+        (plan.max_micro_cny ?? undefined) !== draft.max_micro_cny ||
+        ![plan.max_target_calls, plan.max_optimizer_calls].every(n => Number.isSafeInteger(n) && n > 0) ||
+        (draft.max_target_calls != null && plan.max_target_calls !== draft.max_target_calls) ||
+        (draft.max_optimizer_calls != null && plan.max_optimizer_calls !== draft.max_optimizer_calls)
       )
         throw Error("预览与本次评测或设置不一致，请刷新报告后重试。");
-      setReview({ draft, plan });
+      setReview({ draft: { ...draft, max_target_calls: plan.max_target_calls,
+        max_optimizer_calls: plan.max_optimizer_calls }, plan });
     });
   }
   function start(token: string) {
@@ -325,7 +360,25 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
           {baseline.error.message} <button type="button" className="btn" onClick={baseline.retry}>重试</button>
         </div>
       ) : baseline.data ? (
-        <IterationDiagnosis variant={variant} development={baseline.data.development} />
+        <>
+          <IterationDiagnosis variant={variant} development={baseline.data.development} />
+          {iterationWarning && <p role="alert" className="form-error">{iterationWarning}</p>}
+          {reserved && <section data-testid="iteration-reserved">
+            <h4>已预留验证题和独立验收题</h4>
+            <div className="ev-facts">
+              {(["train", "validation", "locked_test"] as const).map(k => (
+                <span key={k}>{k === "train" ? "开发题" : partitions[k]} {reserved[k].cases} 题 ·
+                  {reserved[k].families == null ? "分组未知" : reserved[k].families + " 组"}</span>
+              ))}
+            </div>
+            <p className="task-hint">沿用初评时确认的分组。验证题只用于选稿，独立验收题在选稿冻结后使用。</p>
+          </section>}
+          {!!baseline.data.risk_rules?.length && <section>
+            <h4>沿用初评的风险规则</h4>
+            {baseline.data.risk_rules.map(rule => <p key={rule.name}><RuleLabel rule={rule} /></p>)}
+            <p className="task-hint">改稿只使用开发题的反馈。验收单列风险，不改变官方选稿和评分。</p>
+          </section>}
+        </>
       ) : <p className="muted">{variant ? "核对历史答卷中…" : "选稿即可查看原稿诊断，无需补题或提供密钥。"}</p>}
     </>
   );
@@ -371,23 +424,33 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
             {catalog.error.message} <button className="btn" type="button" onClick={catalog.retry}>重新读取个人模型</button>
           </div>
         )}
-        <form onSubmit={preview} onChange={invalidate} autoComplete="off">
+        {!iterationWarning && <form onSubmit={preview} onChange={invalidate} autoComplete="off">
           <div className="job-basics">
             <label>
               迭代目标
               <input className="input" name="goal" required placeholder="说明希望改善的业务结果" />
             </label>
-            {fields && (
-              <label>
-                关键字段（可选）
-                <input className="input" name="critical_fields" placeholder="共有的顶层字段名，用逗号分隔" />
-              </label>
-            )}
+            {fields && <div key={variant}>
+              关键字段（可选）
+              {baseline.data?.common_fields?.length ? <>
+                <p className="task-hint">标记改稿后需要重点复核的字段。</p>
+                <div className="ev-actions">
+                  {baseline.data.common_fields.map(field =>
+                    <label key={field}><input type="checkbox" name="critical_choice" value={field} /> {field}</label>)}
+                </div>
+              </> : null}
+              <details>
+                <summary>手填关键字段名</summary>
+                <input className="input" name="critical_fields" aria-label="手填关键字段"
+                  placeholder="填写字段名，用逗号分隔" />
+              </details>
+            </div>}
           </div>
+          {source && !reserved && <>
           <h4>补充两组未用过的新题</h4>
           <p className="muted">
-            验证题用于选稿，独立验收题只在冻结后使用。三组共 6 至 96 题，题号、题族和输入不能跨组重复。
-            工作台手填题从 q1 编号，题族为 manual。
+            验证题用于选稿，独立验收题只在冻结后使用。三组共 6 至 96 题，题号和输入全表去重，同一题族留在同一组。
+            工作台手填题从 q1 编号，未填写业务分组时题族为 manual。
             每行一个 JSON 对象，填写 id、family、prompt、expected，可另填 input 和 should_trigger。
             {excel && <a href="/api/evaluations/excel/automatic" download>下载字段核对模板</a>}
           </p>
@@ -427,6 +490,12 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
               </div>
             ))}
           </div>
+          </>}
+          <AmountLimit value={amount} change={setAmount} iteration />
+          <details>
+            <summary>高级设置 · 轮数与请求上限（可选）</summary>
+            <p className="task-hint">次数留空时按题量和原有训练配置测算，可在预览中查看或返回修改。次数包含重试。</p>
+            {!prompt && <p className="task-hint">改稿输出上限留空时沿用 4096。每次取 SkillOpt 请求与授权上限中的较小值。提高上限可能增加单次预留金额。</p>}
           <div className="job-basics">
             {prompt && (
               <label>
@@ -436,21 +505,26 @@ export default function EvaluationIteration({ report, writable }: { report: Eval
             )}
             <label>
               作答次数上限（含验收和重试）
-              <input className="input" type="number" name="max_target_calls" min="1" required />
+              <input className="input" type="number" name="max_target_calls" min="1" placeholder="按题量测算" />
             </label>
             <label>
               分析与改稿次数上限（含重试）
-              <input className="input" type="number" name="max_optimizer_calls" min="1" required />
+              <input className="input" type="number" name="max_optimizer_calls" min="1" placeholder="按题量测算" />
             </label>
+            {!prompt && <label>
+              每次分析与改稿输出上限（Token）
+              <input className="input" type="number" name="max_optimizer_tokens" min="1" max="65536" placeholder="默认 4096" />
+            </label>}
           </div>
+          </details>
           {!review && (
             <div className="preview-action">
-              <small>预览只检查配置，不调用模型。离开页面将清空表单。</small>
+              <small>次数留空会按题量测算。预览不调用模型，确认后才会开始。</small>
               <button type="submit" disabled={!source || (personal && !selected)} className="btn primary">预览自动迭代</button>
             </div>
           )}
-        </form>
-        {review && <Confirmation plan={review.plan} start={start} />}
+        </form>}
+        {!iterationWarning && review && <Confirmation plan={review.plan} start={start} />}
         {busy && <span role="status">处理中…</span>}
         {error && <div className="form-error" role="alert">{error}</div>}
       </fieldset>

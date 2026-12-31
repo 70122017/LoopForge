@@ -64,6 +64,31 @@ def preview(c, ids):
     return {"plan_ids": p["plan_ids"], "seals": p["seals"], "approve_budget": p["budget"]}
 
 
+def test_price_required_for_capped_batch(site, offline):
+    c, factory = site
+    no_price = add(c, models=["alpha"])
+    priced = add(c, models=["beta"], input_cny=1, output_cny=2)
+    rejected = c.post(
+        AUTO + "preview",
+        json={**BODY, "apis": priced + no_price, "max_micro_cny": 1_000_000},
+    )
+    assert rejected.status_code == 422 and "单价" in rejected.text
+    with factory() as db:
+        assert not db.query(m.EvaluationPlan).count()
+    accepted = c.post(AUTO + "preview", json={**BODY, "apis": priced, "max_micro_cny": 1_000_000})
+    assert accepted.status_code == 200 and not offline
+    p = accepted.json()
+    assert p["budget"]["max_micro_cny"] == 1_000_000
+    data = {"plan_ids": p["plan_ids"], "seals": p["seals"], "approve_budget": p["budget"]}
+    # Refusing the cap cannot claim a temporary credential, or silently switch to another one.
+    higher = {**data, "approve_budget": {**p["budget"], "max_micro_cny": 2_000_000}}
+    assert c.post(AUTO + "runs", json=higher).status_code == 409
+    assert {api["id"] for api in c.get(AUTO + "providers").json()} >= set(no_price + priced)
+    assert c.post(AUTO + "runs", json=data).status_code == 202
+    assert worker.work_once(factory) == "completed" and len(offline) == 4
+    assert {payload["model"] for _, payload in offline} == {"beta"}
+
+
 def test_private_batch(team, offline, tmp_path):
     admin, user, f = team
     assert grant(admin, "editor").is_success

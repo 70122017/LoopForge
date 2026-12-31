@@ -34,6 +34,7 @@ class Gepa:
     evaluate: Callable
     reflect: Callable
     full_batch: bool = False
+    parent_cached: Callable[[str], bool] | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -163,6 +164,7 @@ async def _gepa(job):
         budget=job.budget,
         goal=job.goal,
         full_batch=job.full_batch,
+        parent_cached=job.parent_cached,
     )
     # Pool indices and round numbers diverge on rejection. Record the first
     # maximum of each prefix without overriding the official final recommendation.

@@ -4,12 +4,29 @@ from .comparison import fingerprint, pair_metrics
 from .skill_bundle import encode
 
 
-def development_goal(goal, critical):
-    return (
+def numeric_tolerance(grader):
+    if grader is not None and grader.kind == "numeric":
+        return {"abs_tol": grader.abs_tol, "rel_tol": grader.rel_tol}
+    return None
+
+
+def development_goal(goal, critical, *, grader=None, rules=()):
+    text = (
         f"{goal}\n开发目标：相对原稿提高整题正确数，保住原对题和关键字段"
         f"{encode(critical)}。保持已有修复，纠正复发和连续失败。"
         "development_progress 按开发题对照原稿，vs_previous 对照上个不同的实际父稿。"
     )
+    if tolerance := numeric_tolerance(grader):
+        text += (
+            "\n受测模型须答单个数值，判分条件为 |作答值 - 参考值| <= max(abs_tol, |参考值| * rel_tol)。"
+            + encode(tolerance)
+        )
+    if rules:
+        text += (
+            "\n按开发题参考结果判断业务风险，high 为偏高，low 为偏低，error 为字段错误。"
+            + encode(rules)
+        )
+    return text
 
 
 def measure(original, final, critical):

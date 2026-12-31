@@ -196,6 +196,7 @@ RUN_READ = {
     "evaluation_auto.models",
     "evaluation_jobs.events",
     "evaluation_reviews.evaluate_decision",
+    "evaluation_reviews.iteration_decision",
     "evaluation_reviews.evaluate_trial",
     "evaluation_reviews.export_reviews",
 }

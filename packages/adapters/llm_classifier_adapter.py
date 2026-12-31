@@ -24,6 +24,13 @@ from packages.loop_core.llm_client import (
 )
 
 
+def classifier_messages(content: str, question: str) -> list[dict[str, str]]:
+    return [
+        {"role": "system", "content": content},
+        {"role": "user", "content": question},
+    ]
+
+
 class LLMClassifierAdapter(BaseAdapter):
     """被测 AI 应用 = 一个 LLM，按 Prompt 指令对用户问题分类。
 
@@ -39,10 +46,7 @@ class LLMClassifierAdapter(BaseAdapter):
     async def execute(self, request: AdapterRequest) -> AdapterResponse:
         start = time.time()
         question = request.input.get("question", "")
-        messages = [
-            {"role": "system", "content": request.artifact_content},
-            {"role": "user", "content": question},
-        ]
+        messages = classifier_messages(request.artifact_content, question)
         try:
             full_limit = self.config.max_tokens
             if not self.config.exchange:

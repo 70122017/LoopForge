@@ -134,6 +134,9 @@ def _ordered_history(rows, is_analyst, request_key):
 class PilotTransport(study.Transport):
     """No prefetch. One request at a time, including all retries. Never cache acceptance."""
 
+    # This historical protocol consumes an ordered shared prefix.
+    parallel_analysts = False
+
     def __init__(self, folder, provider, meter, name, seed=None, prefix=None, *, parallel=False):
         self.ledger = meter
         self.provider = provider

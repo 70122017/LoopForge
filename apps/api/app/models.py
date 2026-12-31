@@ -508,17 +508,29 @@ class EvaluationCharge(Base):
     settled = Column(JSON, nullable=True)
 
 
-class EvaluationDecision(Base):
-    """Append-only review of a specific pair of evaluated Skill versions."""
-    __tablename__ = "evaluation_decisions"
+class _Decision:
+    """Append-only decisions are separate from the evidence and optimizer output."""
 
-    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
     revision = Column(Integer, primary_key=True)
     binding = Column(String(64), nullable=False)
     reviewer = Column(String(128), nullable=False)
     decision = Column(String(12), nullable=False)
     reason = Column(Text, nullable=False)
     created_at = Column(DateTime, default=datetime.now, nullable=False)
+
+
+class EvaluationDecision(_Decision, Base):
+    __tablename__ = "evaluation_decisions"
+
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), primary_key=True)
+
+
+class IterationDecision(_Decision, Base):
+    __tablename__ = "iteration_decisions"
+
+    run_id = Column(Integer, ForeignKey("runs.id"), primary_key=True)
+    plan_id = Column(String(36), ForeignKey("evaluation_plans.id"), nullable=False)
+    evidence = Column(JSON, nullable=False)
 
 
 # V4 identities live in new tables. Existing projects initially have no memberships.

@@ -76,7 +76,7 @@ function readDraft(): { current?: Draft; backup?: Draft } {
   }
 }
 export default function EvaluationForm() {
-  const { user } = useIdentity();
+  const { user, refreshProjects } = useIdentity();
   const [saved] = useState(readDraft);
   const [retryExecution] = useState(() =>
     typeof window !== "undefined" && window.location.hash === "#create/pack/agent_execution"
@@ -265,6 +265,7 @@ export default function EvaluationForm() {
         id = result.preview.project_id;
         add((prev) => [...prev, { id, name: newName.trim(), adapter_type: "offline", created_at: "" }]);
         select(String(id));
+        await refreshProjects();
       }
       freeze(result);
       requestAnimationFrame(() => document.getElementById("ev-confirm")?.scrollIntoView({ block: "start" }));

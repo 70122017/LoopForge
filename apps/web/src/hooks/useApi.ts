@@ -22,6 +22,8 @@ export interface Task {
 export interface RunInfo {
   id: number;
   source_run_id?: number | null;
+  max_micro_cny?: number | null;
+  amount?: { sent: number; spent_micro_cny: number; pending_micro_cny: number } | null;
   task_id: number;
   run_label: string;
   phase: string;
@@ -205,6 +207,7 @@ export interface ReceiptUsage {
 }
 
 export interface OptimizationReport {
+  can_review_iteration?: boolean;
   original_content?: string | null;
   receipt_audit?: {
     costs: Record<"site" | "once" | "extra" | "failed", ReceiptUsage>;

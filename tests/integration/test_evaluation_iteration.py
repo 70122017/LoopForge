@@ -57,6 +57,8 @@ def library(client, factory, monkeypatch, target="prompt", strict=None):
         "candidate": body,
         "target": target,
         "grader": bundle.config.grader,
+        "abs_tol": bundle.config.abs_tol,
+        "risks": spec.get("risk_rules", []),
         "baseline": True,
         "dataset": "\n".join(lines["train"]),
         "repeats": 1,
@@ -348,6 +350,11 @@ def test_frozen_workbench_to_research(site, fake, monkeypatch, target, engine, s
         winner = db.get(m.Candidate, report["recommended_candidate_id"]).artifact_version.content
         assert winner.endswith(reference["versions"][str(reference["milestones"]["final"])])
         assert winner.startswith("---") == (target == "skill")
+    decision = client.post(f"/api/runs/{ident}/iteration/reviews", json={})
+    assert decision.status_code == 200, decision.text
+    assert decision.json()["versions"][-1] == winner
+    assert decision.json()["evidence"]["candidate_id"] == report["recommended_candidate_id"]
+    assert decision.json()["evidence"]["acceptance_complete"]
     assert client.get(RUN + "/export").json() == before
 
 

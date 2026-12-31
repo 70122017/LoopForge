@@ -52,7 +52,19 @@ def _positions(event, size):
     return ids
 
 
-async def train(*, prompt, train_ids, validation_ids, seed, rollout, chat, observe):
+def output_limits(event, authorized):
+    """A transport without a token parameter must not claim an effective ceiling."""
+    requested = event.get("max_completion_tokens")
+    for limit in (requested, authorized):
+        if limit is not None and (type(limit) is not int or limit <= 0):
+            raise ValueError("SkillOpt 输出上限无效")
+    effective = min(requested, authorized) if requested and authorized else authorized
+    return {"requested": requested, "authorized": authorized, "effective": effective}
+
+
+async def train(
+    *, prompt, train_ids, validation_ids, seed, rollout, chat, observe, parallel_analysts=False
+):
     """Validate both sides of the private pipe before model I/O and before publishing."""
     cfg = skillopt_runtime.defaults()
     n = len(train_ids)
@@ -179,7 +191,7 @@ async def train(*, prompt, train_ids, validation_ids, seed, rollout, chat, obser
             seed=seed,
             rounds=total,
             handle=handle,
-            options={"profile": PROFILE},
+            options={"profile": PROFILE, "parallel_analysts": parallel_analysts},
         )
     )
     recipe = result["recipe"]

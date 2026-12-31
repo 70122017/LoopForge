@@ -52,6 +52,7 @@ export interface Progress {
   queued_seconds: number | null;
   last_event_at: string;
   elapsed_in_stage: number;
+  max_micro_cny?: number | null;
   billing?: { requests: number; pending: number; micro_cny: number|null; input: number; output: number } | null;
   automatic?: boolean;
   text_api?:string|null;

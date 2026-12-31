@@ -15,7 +15,7 @@ from apps.api.app.business_sheet import ARMS, BASE, RAW, comparison_sheet
 router = APIRouter(prefix="/api/evaluations/excel", tags=["evaluation jobs"])
 Kind = Literal["dataset", "answers", "review", "replies", "automatic"]
 HEADERS = {
-    "automatic": BASE[:4] + ["参考·数量", "参考·状态"],
+    "automatic": BASE[:4] + ["分区", "参考·数量", "参考·状态"],
     "review": BASE + [a + "·" + f for f in ("数量", "状态") for a in ARMS],
     "replies": BASE + RAW,
     "dataset": ["题号", "题族", "题目", "输入 JSON", "参考答案 JSON", "应加载"],
@@ -30,7 +30,7 @@ def template(kind: Kind):
     sheet.append(HEADERS[kind])
     if kind == "automatic":
         sheet.append(
-            ["item-01", "到货", "核对到货，返回数量和状态", "应到五箱，实到四箱", 4, "短少"]
+            ["item-01", "到货", "核对到货，返回数量和状态", "应到五箱，实到四箱", "开发", 4, "短少"]
         )
     if kind == "dataset":
         sheet.append(["item-01", "count", "计算总数", '{"甲":2,"乙":3}', '{"总数":5}', "是"])

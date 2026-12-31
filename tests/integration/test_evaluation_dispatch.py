@@ -159,9 +159,16 @@ def test_local_transport(dbsite, monkeypatch, paired, agent):
     if raised:
         raise raised[0]
     assert status == "completed", c.get("/api/runs/1/evaluation/progress").text
-    out = c.get("/api/runs/1/evaluation/export").json()
+    exported = c.get("/api/runs/1/evaluation/export")
+    assert exported.status_code == 200, exported.text
+    out = exported.json()
     assert agent in out["report"]["framework"]
     assert len(out["trials"]) == (2 if paired else 4)
+    if paired:
+        assert {t["ledger"] for t in out["trials"]} == {"V1", "V2"}
+        for trial in out["trials"]:
+            assert trial["key"]["candidate"] == trial["variant"] == trial["ledger"]
+            assert c.get("/api/runs/1/evaluation/trials/" + trial["trial_id"]).json() == trial
     expected = 10 if paired else 11
     if agent == "pi":
         expected = 8 if paired else 10

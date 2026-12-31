@@ -1,10 +1,11 @@
+import AmountLimit from "./AmountLimit";
 import { grading, type Grader } from "./TestCases";
 import { useEffect, useState } from "react";
 import { useQuery, path, label, money } from "../hooks/evaluation";
 
 import { PersonalModels, type Provider, autoUrl, scopeName } from "./PersonalModels";
 
-type Limit = { requests: number; micro_cny: number };
+type Limit = { requests: number; micro_cny: number; max_micro_cny?: number };
 export { autoUrl };
 export type Batch = {
   plan_ids: string[];
@@ -18,9 +19,11 @@ export type Batch = {
   routes: (Provider & { limits: Limit })[];
   budget: Limit;
   disclosure: string;
+  iteration_warning?: string;
 };
 
 export function ModelPicker({
+  amount, setAmount,
   apis,
   setApis,
   repeats,
@@ -28,6 +31,7 @@ export function ModelPicker({
   cases,
   arms,
 }: {
+  amount: string; setAmount: (s: string) => void;
   apis: string[];
   setApis: (x: string[]) => void;
   repeats: string;
@@ -61,6 +65,7 @@ export function ModelPicker({
       ) : null}
       {!list.data && !list.error && <p>读取模型中…</p>}
       <PersonalModels models={list.data || []} apis={apis} changed={setApis} reload={list.retry} />
+      <AmountLimit value={amount} change={setAmount} />
       {cases > 0 && (
         <p>
           已选 {apis.length} 个 API · 共 {cases * arms * Number(repeats) * apis.length}{" "}
@@ -85,8 +90,11 @@ export function BatchConfirmation({ batch, start }: { batch: Batch; start: (toke
         {grading[batch.grader]}
       </p>
       <p>{batch.disclosure}</p>
+      {batch.iteration_warning && (
+        <p role="alert" className="form-error">{batch.iteration_warning}</p>
+      )}
       <div className="br-scroll">
-        <table>
+        <table className="fee-preview">
           <thead>
             <tr>
               <th>服务与模型</th>
@@ -103,9 +111,9 @@ export function BatchConfirmation({ batch, start }: { batch: Batch; start: (toke
                   <br />
                   <small>{m.endpoint}</small>
                 </td>
-                <td>{m.limits.requests}</td>
-                <td>{m.max_tokens} Token</td>
-                <td>{m.input_cny == null ? "费用未知" : money(m.limits.micro_cny)}</td>
+                <td data-title="请求数">{m.limits.requests}</td>
+                <td data-title="单次最大输出">{m.max_tokens} Token</td>
+                <td data-title="预留预算">{m.input_cny == null ? "费用未知" : money(m.limits.micro_cny)}</td>
               </tr>
             ))}
           </tbody>
@@ -118,6 +126,9 @@ export function BatchConfirmation({ batch, start }: { batch: Batch; start: (toke
           {unknown ? "整批费用未知" : "预留 " + money(batch.budget.micro_cny)}
         </strong>
       </p>
+      {batch.budget.max_micro_cny != null && (
+        <p><strong>本批金额上限 {money(batch.budget.max_micro_cny)}</strong> · 所有模型共用，按配置单价核算。</p>
+      )}
       {unknown && <p role="status">未填单价的模型仍可能收费，只限制请求数和单次输出，不设金额上限。</p>}
       <p>
         已填单价时按输入字节和最大输出预留，按服务返回的用量及配置单价估算。实际计费以服务商为准。失败不自动重试。
@@ -168,6 +179,7 @@ type Peer = {
   model: string;
   state: string;
   planned: number;
+  max_micro_cny?: number | null;
   usage: { requests: number; pending: number; micro_cny: number | null };
   variants: string[];
   passed?: number[];
@@ -199,6 +211,7 @@ export function ModelResults({ id }: { id: string | number }) {
     <section className="card ev auto-results">
       <h3>本批模型对比{pair ? " · " + pair : ""}</h3>
       <p>
+        {peers.data[0].max_micro_cny != null && <>本批金额上限 {money(peers.data[0].max_micro_cny)}。</>}
         各模型独立评分。费用含未结算的预留，
         {peers.data.some((p) => p.usage.micro_cny == null)
           ? "部分模型未填单价，整批费用未知"

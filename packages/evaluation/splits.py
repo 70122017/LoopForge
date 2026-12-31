@@ -219,6 +219,11 @@ def create_frozen_split(
     return split
 
 
+def optimization_question_key(question: str) -> str:
+    """The explicit optimization plan compares case-folded, whitespace-folded text."""
+    return " ".join(question.casefold().split())
+
+
 def partition_input_key(question: str | None) -> str:
     """Ignore only the external ID of a site envelope, never the payload's own IDs."""
     text = (question or "").strip()

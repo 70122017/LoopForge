@@ -195,6 +195,7 @@ async def delete_run(run_id: int, db: DbSession):
         Candidate,
         Checkpoint,
         Execution,
+        IterationDecision,
         MetricResult,
         Reflection,
         Report,
@@ -206,6 +207,8 @@ async def delete_run(run_id: int, db: DbSession):
     if not run:
         raise HTTPException(status_code=404, detail="Run not found")
 
+    if db.query(IterationDecision).filter_by(run_id=run_id).first():
+        raise HTTPException(409, "含迭代审批记录，需保留原始凭据")
     if plan_id := run.run_config.get("evaluation_plan"):
         from apps.api.app.models import (
             EvaluationCharge,
@@ -227,6 +230,7 @@ async def delete_run(run_id: int, db: DbSession):
             raise HTTPException(409, "该运行关联定时回归，需保留基线和历史证据")
         if (
             db.query(TrialAssessment).filter_by(plan_id=plan_id).first()
+            or db.query(IterationDecision).filter_by(plan_id=plan_id).first()
             or db.query(EvaluationDecision).filter_by(plan_id=plan_id).first()
             or db.query(EvaluationCharge).filter_by(plan_id=plan_id).first()
         ):
@@ -280,6 +284,8 @@ async def get_run(run_id: int, db: DbSession):
     return {
         "id": run.id,
         "source_run_id": ((run.run_config or {}).get("business_iteration") or {}).get("source_run_id"),
+        "max_micro_cny": ((run.run_config or {}).get("business_iteration") or {}).get("max_micro_cny"),
+        "amount": ((run.run_config or {}).get("failed_budget") or {}).get("amount"),
         "task_id": run.task_id,
         "run_label": run.run_label,
         "phase": run.phase.value,
@@ -495,6 +501,21 @@ async def get_report(run_id: int, db: DbSession, include_delivery: bool = False)
     }
     if include_delivery:
         result.update(_delivery_details(db, result))
+    run = db.get(Run, run_id)
+    comparison = report.candidate_comparison
+    origin = run.run_config.get("business_iteration") or {}
+    # Research replays can use the same adapters without a source evaluation.
+    if isinstance(comparison, dict) and (
+        "review_seal" in comparison or "business_risk" in comparison and "source_result" in origin
+    ):
+        from apps.api.app.iteration_review import verified
+
+        _, evidence, _ = verified(db, run, report)
+        actor = db.info.get("actor")
+        result["can_review_iteration"] = bool(
+            actor and (actor.admin or actor.roles.get(run.task.project_id) in access.REVIEW)
+            and evidence
+        )
     return result
 
 

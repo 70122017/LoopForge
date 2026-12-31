@@ -47,7 +47,7 @@ def load(root):
         or not required <= spec.keys()
         or spec.keys()
         - required
-        - {"max_tokens", "token_param", "skillopt_seed", "skillopt_profile", "arms"}
+        - {"max_tokens", "token_param", "skillopt_seed", "skillopt_profile", "arms", "risk_rules"}
         or spec.get("skillopt_profile", PROFILE) != PROFILE
         or bundle.config.model != "codex-subscription"
         or bundle.config.repeats != 1
@@ -93,6 +93,7 @@ def preview(bundle, spec, runs, *, fixture):
                 for file in (
                     "scripts/codex_iteration.py",
                     "scripts/iteration_budget.py",
+                    "packages/evaluation/iteration_budget.py",
                     "scripts/codex_probe.py",
                     "scripts/codex_transport.py",
                     "apps/api/app/iteration_inputs.py",

@@ -153,3 +153,27 @@ for (const [engine, minimum] of [["gepa", 40], ["skillopt", 128]]) {
     assert.doesNotMatch(unknown, /¥0|null|undefined/);
   });
 }
+
+const billing = await load("AmountLimit");
+test("yuan are exact to the last micro-unit and invalid amounts never disable the cap", () => {
+  assert.deepEqual(billing.budgetInput("  "), {});
+  for (const [value, units] of [["0.000001",1], ["0.000249",249], ["1.2",1200000], ["2147.483647",2147483647]]) {
+    assert.deepEqual(billing.budgetInput(value), {max_micro_cny:units});
+  }
+  for (const value of ["0", "-1", "1e3", "1.0000001", "2147.483648", "￥.3", "NaN"]) {
+    assert.throws(() => billing.budgetInput(value));
+  }
+});
+test("stop reasons distinguish a completed schedule from blocked requests and amount overruns", () => {
+  assert.match(billing.budgetReason("budget_exhausted:max_rounds"), /轮数/);
+  assert.match(billing.budgetReason("budget_exhausted:max_micro_cny:search_incomplete"), /剩余金额/);
+  assert.match(billing.budgetReason("budget_exhausted:max_optimizer_calls"), /改稿次数/);
+  assert.match(billing.budgetReason("budget_exhausted:provider_over_reservation"), /核对账单/);
+  assert.equal(billing.budgetReason("other_reason"), undefined);
+});
+
+test("only SkillOpt offers an optional per-call editor token limit", () => {
+  const page = target => render(form.default, { report: { ...report, target }, writable: true });
+  assert.match(page("skill"), /name="max_optimizer_tokens" min="1" max="65536"/);
+  assert.doesNotMatch(page("prompt"), /name="max_optimizer_tokens"/);
+});

@@ -84,6 +84,63 @@ def worker_args(root, pinned, *, official=False):
     ]
 
 
+async def _send(proc, message):
+    proc.stdin.write(json.dumps(message, ensure_ascii=False).encode() + b"\n")
+    await proc.stdin.drain()
+
+
+async def _serve(proc, job, handle):
+    parallel = job.get("profile") == "official_defaults" and job.get("parallel_analysts") is True
+    await _send(proc, job)
+    sequence = 0
+    pending = {}
+    reader = asyncio.create_task(proc.stdout.readline())
+    try:
+        while True:
+            # Never time out the child's pipe while it is waiting for a model.
+            ready, _ = await asyncio.wait(
+                [reader, *pending],
+                timeout=None if pending else 120,
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+            if not ready:
+                raise TimeoutError("SkillOpt worker did not respond")
+            for task in list(pending):
+                if task.done():
+                    reply = task.result()
+                    await _send(proc, {"_analyst_id": pending.pop(task), "reply": reply})
+            if not reader.done():
+                continue
+            line = reader.result()
+            if not line:
+                raise RuntimeError("SkillOpt 训练器异常退出，请检查依赖、模板和版本")
+            event = json.loads(line)
+            if parallel and event["event"] == "chat" and event.get("stage") == "analyst":
+                ident = event.pop("_analyst_id", None)
+                sequence += 1
+                if type(ident) is not int or ident != sequence:
+                    raise ValueError("SkillOpt 反思请求编号异常")
+                pending[asyncio.create_task(handle(event))] = ident
+            elif "_analyst_id" in event:
+                raise ValueError("SkillOpt 非并行事件携带反思请求编号")
+            elif pending:
+                raise ValueError("SkillOpt 反思尚未完成，不能进入下一阶段")
+            elif event["event"] == "recipe_error":
+                raise ValueError(f"SkillOpt 训练配置与官方基线不符: {event['field']}")
+            elif event["event"] == "done":
+                if await asyncio.wait_for(proc.wait(), timeout=10):
+                    raise RuntimeError("SkillOpt 未正常结束")
+                return event
+            else:
+                await _send(proc, await handle(event))
+            reader = asyncio.create_task(proc.stdout.readline())
+    finally:
+        reader.cancel()
+        # A failed reservation or stop must not cancel a sibling after dispatch.
+        # Wait for its actual usage to settle, retaining the original error.
+        await asyncio.gather(reader, *pending, return_exceptions=True)
+
+
 async def train(job, handle):
     """JSON lines on private pipes. Never pass through the server environment."""
     if job.get("profile", "legacy") not in ("official_defaults", "legacy"):
@@ -107,21 +164,7 @@ async def train(job, handle):
             limit=16 * 1024 * 1024,
         )
         try:
-            reply = job
-            while True:
-                proc.stdin.write(json.dumps(reply, ensure_ascii=False).encode() + b"\n")
-                await proc.stdin.drain()
-                line = await asyncio.wait_for(proc.stdout.readline(), timeout=120)
-                if not line:
-                    raise RuntimeError("SkillOpt 训练器异常退出，请检查依赖、模板和版本")
-                event = json.loads(line)
-                if event["event"] == "recipe_error":
-                    raise ValueError(f"SkillOpt 训练配置与官方基线不符: {event['field']}")
-                if event["event"] == "done":
-                    if await asyncio.wait_for(proc.wait(), timeout=10):
-                        raise RuntimeError("SkillOpt 未正常结束")
-                    return event
-                reply = await handle(event)
+            return await _serve(proc, job, handle)
         finally:
             if proc.returncode is None:
                 try:

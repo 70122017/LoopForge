@@ -1,5 +1,6 @@
-import { CaseEditor, initialCases, dataset, type Cases } from "./TestCases";
-import { useState } from "react";
+import { CaseEditor, CaseError, initialCases, dataset, type Cases } from "./TestCases";
+import { CasePartitions, partitionCases, type Counts } from "./CasePartitions";
+import { useMemo, useRef, useState } from "react";
 import { useTaskBasics } from "./TaskBasics";
 import { Plan, request } from "../hooks/evaluation";
 import { readSheet, type BusinessSheet as Sheet } from "./ExcelUpload";
@@ -7,6 +8,7 @@ import { rememberRun } from "./RunPicker";
 import { Risk, kinds, priorities, display } from "./BusinessReview";
 
 import { Batch, BatchConfirmation, ModelPicker, autoUrl } from "./Automatic";
+import { budgetInput } from "./AmountLimit";
 
 function skill(text: string) {
   return text.startsWith("---")
@@ -52,7 +54,7 @@ function RuleEditor({
         <h3>风险规则（可选）</h3>
         <button
           className="btn"
-          disabled={rules.length >= 30}
+          disabled={!keys.length || rules.length >= 30}
           onClick={() =>
             update([
               ...rules,
@@ -70,11 +72,12 @@ function RuleEditor({
           添加风险
         </button>
       </div>
-      {rules.length > 0 && <p>按参考值筛选要检查的题目，风险只作提示，不改分。</p>}
+      {rules.length > 0 && <p>按参考值筛选适用案例。风险单独报告，不改分。</p>}
       {rules.map((r, i) => {
         const patch = (part: Partial<Risk>) => update(rules.map((v, j) => (j === i ? { ...v, ...part } : v)));
+        const choices = keys.includes(r.where) ? fields[r.where] : [];
         return (
-          <div className="br-rule" key={i}>
+          <div className="br-rule" key={i} data-rule={i}>
             <label>
               风险名称
               <input
@@ -88,6 +91,7 @@ function RuleEditor({
             <label>
               核对字段
               <select className="input" value={r.field} onChange={(e) => patch({ field: e.target.value })}>
+                {!keys.includes(r.field) && <option value={r.field} disabled>请重新选择字段</option>}
                 {options}
               </select>
             </label>
@@ -130,6 +134,7 @@ function RuleEditor({
                 }}
               >
                 <option value="">全部适用题</option>
+                {r.where && !choices.length && <option value={r.where} disabled>请重新选择字段</option>}
                 {options}
               </select>
             </label>
@@ -141,7 +146,8 @@ function RuleEditor({
                   value={r.equals}
                   onChange={(e) => patch({ equals: e.target.value })}
                 >
-                  {fields[r.where].map((v) => (
+                  {!choices.includes(r.equals) && <option value={r.equals} disabled>请重新选择参考值</option>}
+                  {choices.map((v) => (
                     <option key={v} value={v}>
                       {display(v)}
                     </option>
@@ -172,24 +178,42 @@ export default function BusinessForm({
   single?: boolean;
   target?: "skill" | "prompt";
 }) {
-  const task = useTaskBasics();
+  const task = useTaskBasics({ sameName: true });
+  const form = useRef<HTMLFieldSetElement>(null);
   const [sheet, load] = useState<Sheet>();
   const [sheetName, setSheetName] = useState("");
   const [filenames, setFilenames] = useState(["", ""]);
   const [skills, setSkills] = useState(["", ""]);
-  const [rules, update] = useState<Risk[]>([]);
+  const sheetRules = useState<Risk[]>([]);
+  const manualRules = useState<Risk[]>([]);
   const [paired, pair] = useState(!single);
   const [baseline, control] = useState(false);
   const [manual, enter] = useState(single);
+  const [rules, update] = manual ? manualRules : sheetRules;
   const [cases, change] = useState(() => initial ?? initialCases());
-  const count = manual ? cases.rows.length : (sheet?.cases ?? 0);
+  const assignments = manual ? cases.partitions : sheet?.partitions;
+  const grader = manual ? cases.grader : "strict_json";
+  const material = useMemo(() => {
+    if (!automatic || (!manual && !sheet)) return {};
+    try {
+      const source = manual ? dataset(cases) : sheet!.dataset;
+      return { split: partitionCases(source, assignments, grader === "strict_json") };
+    } catch (e) {
+      const row = e instanceof CaseError ? e.number : null;
+      return { error: (e as Error).message, row };
+    }
+  }, [automatic, manual, cases, sheet, assignments, grader]);
+  const { split } = material;
+  const count = split?.counts.train.cases ?? (manual && !assignments ? cases.rows.length : 0);
   const arms = 1 + Number(paired) + Number(baseline);
-  const risksEnabled = !manual && paired && !baseline;
+  const riskFields =
+    !manual && !assignments ? sheet?.fields : grader === "strict_json" ? split?.fields : undefined;
   const kind = target === "prompt" ? "Prompt" : "Skill";
   const [plan, freeze] = useState<Plan>();
   const [batch, previewBatch] = useState<Batch>();
   const [apis, setApis] = useState<string[]>([]);
   const [repeats, repeat] = useState("1");
+  const [amount, setAmount] = useState("");
   function invalidate() {
     freeze(undefined);
     previewBatch(undefined);
@@ -210,27 +234,53 @@ export default function BusinessForm({
   }
 
   async function upload(file: File) {
-    load(undefined);
+    const value = await readSheet(file, automatic ? "automatic" : "review", automatic).catch((e) => {
+      if (!sheet) throw e;
+      throw Error((e as Error).message + "。未替换，仍保留 " + sheetName + " 和已有风险规则。");
+    });
     update([]);
-    const value = await readSheet(file, automatic ? "automatic" : "review");
     setSheetName(file.name);
     load(value);
   }
 
+  // Keep the guidance and the actual preview guard in sync.
+  const missing: [string, string][] = [];
+  if (task.needsName) missing.push(["任务名称", "[aria-label=任务名称]"]);
+  if (task.needsProject) missing.push(["所属项目", "[aria-label=所属项目]"]);
+  if (!skills[0].trim()) missing.push([kind + " 原稿", "[aria-label=原稿正文]"]);
+  if (paired && !skills[1].trim()) missing.push(["第二稿", "[aria-label=第二稿正文]"]);
+  else if (automatic && paired && skills[0] === skills[1])
+    missing.push(["两份内容相同，请修改第二版或取消对比。", "[aria-label=第二稿正文]"]);
+  if (!manual && !sheet) missing.push(["Excel 表格", "[aria-label=换稿表格]"]);
+  if (material.error) {
+    const i = material.row;
+    const field = i && cases.rows[i-1].question.trim() ? "参考答案" : "案例输入";
+    missing.push([material.error, !i ? ".case-editor input[type=number]" :
+      grader === "rules" && field === "参考答案" ? `[data-case="${i}"] .rule-fields textarea` : `[aria-label="${field}${i}"]`]);
+  }
+  if (split?.issue) missing.push([split.issue, "[aria-label^='分区·']"]);
+  if (riskFields) {
+    const keys = Object.keys(riskFields);
+    rules.forEach((r, i) => {
+      if (!r.name.trim()) missing.push(["风险名称 " + (i + 1), `[data-rule="${i}"] input`]);
+      else if (!keys.includes(r.field) || (r.where && (!keys.includes(r.where) || !riskFields[r.where].includes(r.equals))))
+        missing.push(["请重新核对风险「" + r.name + "」的字段和参考值。", `[data-rule="${i}"] select`]);
+    });
+  }
+  if (automatic && !apis.length) missing.push(["选择模型", ".auto-picker button"]);
+  function jump(selector: string) {
+    const input = form.current?.querySelector<HTMLElement>(selector);
+    input?.scrollIntoView({ block: "center" });
+    input?.focus({ preventScroll: true });
+  }
+
   async function preview() {
-    if (!skills[0].trim() || (paired && !skills[1].trim()))
-      throw Error("请填写" + (paired ? "两份" : "待测") + kind + " 正文。");
-    if (automatic && paired && skills[0] === skills[1]) throw Error("两份内容相同。请修改第二版或取消对比。");
-    if (!manual && !sheet) throw Error("请先上传 Excel 表格。");
-    const material = manual ? dataset(cases) : sheet!.dataset;
-    const fields = task.details();
-    if (risksEnabled && rules.some((r) => !r.name.trim())) throw Error("请填写风险名称或移除空规则。");
     const common = {
-      ...fields,
-      risks: (risksEnabled ? rules : []).map((r) => ({ ...r, name: r.name.trim() })),
+      ...task.details(),
+      risks: (riskFields ? rules : []).map((r) => ({ ...r, name: r.name.trim() })),
     };
     if (automatic) {
-      if (!apis.length) throw Error("请至少选择一个 API。");
+      if (!split) throw Error("请先准备测试案例。");
       if (
         !Number.isSafeInteger(Number(repeats)) ||
         Number(repeats) < 1 ||
@@ -238,19 +288,30 @@ export default function BusinessForm({
         count * arms * Number(repeats) > 4096
       )
         throw Error("每题每版答 1 至 2048 次，每个模型合计最多 4096 次。");
-      const result = await request<Batch>(autoUrl + "preview", {
+      const limit = budgetInput(amount);
+      const result = await request<Batch & { reserved?: Counts }>(autoUrl + "preview", {
         ...common,
+        ...limit,
         apis,
         repeats: Number(repeats),
-        dataset: material,
+        ...split.payload,
         target,
         baseline,
-        grader: manual ? cases.grader : "strict_json",
+        grader,
         abs_tol: manual && cases.grader === "numeric" ? Number(cases.tolerance) : 0,
         original: skills[0],
         candidate: paired ? skills[1] : undefined,
       });
-      task.assign(result.project_id);
+      if ((result.budget.max_micro_cny ?? undefined) !== limit.max_micro_cny)
+        throw Error("预览金额上限与填写值不一致，请重新预览。");
+      if (
+        result.cases !== count ||
+        (assignments &&
+          (result.reserved?.validation.cases !== split.counts.validation.cases ||
+            result.reserved?.locked_test.cases !== split.counts.locked_test.cases))
+      )
+        throw Error("分区预览不一致，请核对题单后重新预览。");
+      await task.assign(result.project_id);
       previewBatch(result);
       return;
     }
@@ -268,7 +329,7 @@ export default function BusinessForm({
           "\ngrader: strict_json\n",
       },
     });
-    task.assign(result.preview.project_id);
+    await task.assign(result.preview.project_id);
     freeze(result);
   }
 
@@ -298,6 +359,9 @@ export default function BusinessForm({
     <div className="ev">
       {!back && (
         <p className="entry-intro">
+          {automatic && (
+            <>只评测时，准备一条有通过条件的案例即可。还想自动改稿？可按业务分组预留选稿和验收用的新题，三部分合计 6 至 96 题，也可在报告中补题。<br /></>
+          )}
           {!automatic ? (
             "已有两版结果时，在本地核对同一批案例。只评分，不调用模型。"
           ) : target === "skill" ? (
@@ -311,6 +375,7 @@ export default function BusinessForm({
         </p>
       )}
       <fieldset
+        ref={form}
         disabled={busy}
         className="card task-form br-form"
         onChange={() => {
@@ -348,7 +413,7 @@ export default function BusinessForm({
         {baseline && (
           <p>
             同一批案例额外作答一次作为对照，保留相同的输出格式要求。
-            {paired && "三组报告可任选两组比较，版本审批和风险规则仅支持双稿任务。"}
+            {paired && "三组报告可任选两组比较，审批时请明确选择业务版本。"}
           </p>
         )}
         <div className={paired ? "grid two skill-texts" : "skill-texts"}>
@@ -372,12 +437,15 @@ export default function BusinessForm({
                         e.target.value = "";
                         if (f)
                           void run(async () => {
-                            put("");
-                            if (f.size > 2097152) throw Error("文件超过 2 MiB");
-                            put(
-                              new TextDecoder("utf-8", { fatal: true }).decode(await f.arrayBuffer()),
-                              f.name,
-                            );
+                            const keep = skills[i] ? "，仍保留原有正文" : "";
+                            if (f.size > 2097152) throw Error("文件超过 2 MiB" + keep);
+                            try {
+                              const value = new TextDecoder("utf-8", { fatal: true }).decode(await f.arrayBuffer());
+                              if (!value.trim()) throw Error();
+                              put(value, f.name);
+                            } catch {
+                              throw Error("请上传有正文的 UTF-8 文本文件" + keep);
+                            }
                           });
                       }}
                     />
@@ -444,7 +512,7 @@ export default function BusinessForm({
             <div className="ev-line">
               <small>
                 {automatic
-                  ? "逐字段核对名称、类型和值。请在指令里写清返回哪些字段。"
+                  ? "按参考列逐字段核对。题族填写业务分组。预留时，每行分区填写开发、验证或独立验收。"
                   : "同一行填写参考值与两版作答。"}
               </small>
               <div className="ev-actions">
@@ -492,14 +560,40 @@ export default function BusinessForm({
                     × {sheet.repeats} 遍 · {sheet.pairs.length} 对
                   </>
                 )}{" "}
-                · {Object.keys(sheet.fields).join("、")}
+                · {Object.keys(riskFields ?? {}).join("、")}
               </strong>
             )}
           </>
         )}
+        {split && (
+          <CasePartitions
+            split={split}
+            assignments={assignments}
+            set={(partitions) => {
+              invalidate();
+              if (manual) change({ ...cases, partitions });
+              else if (sheet) load({ ...sheet, partitions });
+            }}
+          />
+        )}
+        {riskFields && (
+          <RuleEditor
+            fields={riskFields}
+            rules={rules}
+            update={(v) => {
+              invalidate();
+              update(v);
+            }}
+          />
+        )}
         {automatic && (
           <ModelPicker
             apis={apis}
+            amount={amount}
+            setAmount={(value) => {
+              invalidate();
+              setAmount(value);
+            }}
             setApis={(ids) => {
               invalidate();
               setApis(ids);
@@ -510,16 +604,6 @@ export default function BusinessForm({
             arms={arms}
           />
         )}
-        {sheet && risksEnabled && (
-          <RuleEditor
-            fields={sheet.fields}
-            rules={rules}
-            update={(v) => {
-              invalidate();
-              update(v);
-            }}
-          />
-        )}
         {error && (
           <p className="form-error" role="alert">
             {error}
@@ -527,11 +611,26 @@ export default function BusinessForm({
         )}
         {busy && <p role="status">处理中…</p>}
         {batch ? (
-          <BatchConfirmation batch={batch} start={(token) => run(() => start(token))} />
+          <>
+            <p className="report-headline">
+              本次仅评测 {batch.cases} 道开发题，冻结 {riskFields ? rules.length : 0} 条风险规则。
+              {assignments && split &&
+                `预留 ${split.counts.validation.cases} 道验证题和 ${split.counts.locked_test.cases} 道独立验收题，不计入本次调用。`}
+            </p>
+            <BatchConfirmation batch={batch} start={(token) => run(() => start(token))} />
+          </>
         ) : !plan ? (
           <div className="preview-action">
+            {missing.length > 0 && (
+              <div className="ev-actions preview-missing" aria-label="待补充项">
+                <small>待补充 · 点击定位</small>
+                {missing.map(([message, selector]) => (
+                  <button key={selector} type="button" className="ev-link" onClick={() => jump(selector)}>{message}</button>
+                ))}
+              </div>
+            )}
             <small>刷新或离开页面将清空表单</small>
-            <button className="btn primary" onClick={() => run(preview)}>
+            <button className="btn primary" onClick={() => missing.length ? jump(missing[0][1]) : run(preview)}>
               {automatic ? "预览模型与费用" : "预览换稿评测"}
             </button>
           </div>

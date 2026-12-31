@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 
-from apps.api.app import access
+from apps.api.app import access, iteration_inputs
 from apps.api.app import evaluation_online as online
 from apps.api.app import evaluation_store as store
 from apps.api.app import evaluation_text as text
@@ -19,6 +19,7 @@ from apps.api.app import evaluation_versions as versions
 from apps.api.app import models as m
 from apps.api.app import personal_models as personal
 from apps.api.app.api.dependencies import DbSession
+from apps.api.app.api.routes.evaluation_iteration import ReservedCases, initial_partition
 from apps.api.app.api.routes.evaluation_jobs import body, diagnostic, json_body
 from apps.api.app.business_review import Risk
 from packages.evaluation import archives as ar
@@ -34,6 +35,7 @@ class Preview(Strict):
     new_project: str | None = Field(None, max_length=200)
     name: str = Field(min_length=1, max_length=100)
     dataset: str
+    reserved_cases: ReservedCases | None = None
     original: str
     candidate: str | None = None
     target: Literal["prompt", "skill"] = "skill"
@@ -42,12 +44,14 @@ class Preview(Strict):
     abs_tol: float = Field(0, ge=0, allow_inf_nan=False)
     repeats: int = Field(gt=0, le=2048)
     apis: list[str] = Field(min_length=1)
+    max_micro_cny: text.MaxMicroCny | None = None
     risks: list[Risk] = Field(default_factory=list, max_length=30)
 
 
 class Budget(online.Budget):
     # Unknown-price providers are bounded by request and output counts only.
     micro_cny: int = Field(ge=0, le=2_147_483_647)
+    max_micro_cny: text.MaxMicroCny | None = None
 
 
 class Confirm(Strict):
@@ -146,9 +150,24 @@ def probe_personal(model_id: str, db: DbSession):
 
 
 def total(plans):
-    return {
-        k: sum(p.snapshot["context"]["limits"][k] for p in plans) for k in ("requests", "micro_cny")
-    }
+    contexts = [p.snapshot["context"] for p in plans]
+    cap = contexts[0].get("max_micro_cny")
+    if any(ctx.get("max_micro_cny") != cap for ctx in contexts):
+        raise HTTPException(409, "整批金额上限不一致，请重新预览")
+    reserved = sum(ctx["limits"]["micro_cny"] for ctx in contexts)
+    if cap is not None:
+        if any(ctx["api"]["input_cny"] is None for ctx in contexts):
+            raise HTTPException(422, "设置金额上限时，请先为所有模型填写输入和输出单价")
+        if reserved > cap:
+            raise HTTPException(
+                422,
+                f"本批初评共需预留 ¥{reserved / 1e6:.6f}，超出金额上限。请减少案例、模型或重复次数，或调整上限",
+            )
+    return Budget(
+        requests=sum(ctx["limits"]["requests"] for ctx in contexts),
+        micro_cny=reserved,
+        max_micro_cny=cap,
+    )
 
 
 def prepare(db, data):
@@ -176,6 +195,7 @@ def prepare(db, data):
 
     group = [str(uuid4()) for _ in data.apis]
     plans = []
+    reserved = None
     for api_id, uid in zip(data.apis, group, strict=True):
         api = apis[api_id]
         files = {
@@ -203,6 +223,8 @@ def prepare(db, data):
         )
         with TemporaryDirectory() as tmp:
             bundle, plan = text.prepare(spec, Path(tmp), data.baseline)
+            if not plans:
+                reserved, index = initial_partition(db, pid, files, data, api, bundle)
             plans.append(
                 store.build_plan(
                     db,
@@ -211,22 +233,27 @@ def prepare(db, data):
                     plan,
                     data.risks,
                     uid=uid,
+                    split_index=index,
+                    reserved=reserved,
+                    supplements=data.reserved_cases,
                     choice={
                         "api": api,
                         "group": group,
                         "owner": db.info["actor"].id,
+                        "max_micro_cny": data.max_micro_cny,
                         "target": data.target,
                     },
                 )
             )
-    budget = total(plans)
-    Budget.model_validate(budget)
+    budget = total(plans).model_dump(exclude_none=True)
     result = {
         "plan_ids": group,
         "seals": [p.seal for p in plans],
         "budget": budget,
         "project_id": pid,
         "cases": len(bundle.items),
+        **({"reserved": reserved} if reserved else {}),
+        **iteration_inputs.iteration_notice(index),
         "repeats": data.repeats,
         "disclosure": text.SEND,
         "variants": list(plan.ids),
@@ -268,9 +295,10 @@ def enqueue(db, data):
             if not isinstance(api, text.Provider) or not api.ready():
                 raise HTTPException(503, "模型未就绪，请检查密钥及执行口令")
         plans.append(job)
-    if data.seals != [p.seal for p in plans] or total(plans) != data.approve_budget.model_dump():
+    if data.seals != [p.seal for p in plans] or total(plans) != data.approve_budget:
         raise HTTPException(409, "模型计划或预算已变化，请重新预览")
     ids = []
+    pending = any(job.run_id is None for job in plans)
     for job in plans:
         ctx = job.snapshot["context"]
         if "owner" in ctx and job.run_id is None:
@@ -279,6 +307,13 @@ def enqueue(db, data):
             bundle, plan = store.unpack(job, Path(tmp))
             confirmation = jobs.Confirmation(plan_id=job.id, seal=job.seal, evidence_jsonl="")
             ids.append(store.enqueue(db, job, bundle, plan, confirmation, db.info["actor"].id))
+    if pending:
+        first = plans[0]
+        index = first.snapshot["context"].get("split_index")
+        if index:
+            # Check inside the same write transaction, including plans approved
+            # since preview. A conflicting group and its credentials roll back together.
+            iteration_inputs.check_project(db, first.project_id, index)
     db.commit()
     return {"run_ids": ids}
 
@@ -326,6 +361,7 @@ def models(run_id: int, db: DbSession):
             "model": api["model"],
             "state": p.state,
             "usage": text.usage(db, p),
+            "max_micro_cny": ctx.get("max_micro_cny"),
             "planned": ctx["planned"],
             "variants": list(ctx["variants"]),
         }

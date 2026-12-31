@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict, replace
 
 from apps.api.app import evaluation_text as text
+from packages.evaluation.business_risk import validated_rules
 from packages.evaluation.comparison import Candidate, fingerprint
 from packages.evaluation.evidence import Receipt, development_batch, partition_plan, score_batch
 from packages.evaluation.iteration import (
@@ -21,6 +22,8 @@ from packages.optimizers import execution, iteration_search, skillopt_business, 
 
 class ScriptedModel:
     """The target only sees rendered messages. The editor receives development feedback."""
+
+    parallel_analysts = True
 
     def __init__(self, spec):
         self.spec = {k: spec[k] for k in ("selector", "outputs", "answers", "edits")}
@@ -296,7 +299,6 @@ class Lane:
                 raise ValueError(f"SkillOpt 四周期需要 {steps} 个普通步，超过任务上限")
             self.rounds = steps
         self.critical = tuple(spec["critical"])
-        self.goal = development_goal(spec["goal"], self.critical)
         self.budget = BudgetTracker(
             BudgetConfig(
                 max_rounds=self.rounds,
@@ -305,6 +307,17 @@ class Lane:
             )
         )
         self.train = [b.case.case for b in bindings if b.partition == "train"]
+        self.rules = validated_rules(
+            bundle.config.grader,
+            {uid: bundle.items[uid] for uid in self.train},
+            spec.get("risk_rules", []),
+        )
+        self.goal = development_goal(
+            spec["goal"],
+            self.critical,
+            grader=bundle.grader,
+            rules=[rule.model_dump() for rule in self.rules],
+        )
         self.valid = [b.case.case for b in bindings if b.partition == "validation"]
         self.ids = {b.case.case: b.db_id for b in bindings}
         self.versions = {0: initial_body(bundle)}
@@ -336,25 +349,27 @@ class Lane:
     def check_messages(self, messages):
         """Business packs may additionally reject validation-specific identifiers."""
 
-    def edit(self, step, stage, messages, parent):
+    def prepare_edit(self, step, stage, messages, parent):
+        """Validate lineage and take the call slot on the lane's owning thread."""
         self.check_messages(messages)
         source, evidence = self.sources[step]
         if parent is not None and parent != source:
             raise ValueError("editor parent differs from development rollout")
         self.budget.record_call("optimizer")
+        return source, {
+            "round": step,
+            "stage": stage,
+            "parent_sha": fingerprint(source),
+            "feedback_sha": evidence["feedback_sha"],
+            "progress_sha": evidence["progress_sha"],
+            "messages": messages,
+            "request_sha": fingerprint(messages),
+        }
+
+    def edit(self, step, stage, messages, parent):
+        source, record = self.prepare_edit(step, stage, messages, parent)
         reply = self.model.edit(step, stage, messages, source)
-        self.edits.append(
-            {
-                "round": step,
-                "stage": stage,
-                "parent_sha": fingerprint(source),
-                "feedback_sha": evidence["feedback_sha"],
-                "progress_sha": evidence["progress_sha"],
-                "messages": messages,
-                "request_sha": fingerprint(messages),
-                "response": reply,
-            }
-        )
+        self.edits.append({**record, "response": reply})
         return reply
 
     def batch(self, content, partition, ids=None, *, fresh=False):
@@ -412,7 +427,7 @@ class Lane:
                 }
             )
         checked, projection = score_batch(
-            self.bundle, plan, self.bindings, receipts, development_ids=ids
+            self.bundle, plan, self.bindings, receipts, development_ids=ids, risk_rules=self.rules
         )
         if checked.issues:
             raise ValueError("incomplete training batch")
@@ -454,12 +469,13 @@ class Lane:
                 **iteration_search.development_text(
                     self.reference(r["key"]["case"]),
                     r["actual"],
-                    skillopt_grader=r["grader"]["kind"] if self.official else None,
+                    skillopt_grader=self.bundle.grader if self.official else None,
                 ),
                 "passed": r["passed"],
                 "reason": r["reason"],
                 "errors": r["errors"],
                 "correct_fields": r["correct_fields"],
+                **({"business_risks": r["business_risks"]} if "business_risks" in r else {}),
             }
             for r in rows
         }

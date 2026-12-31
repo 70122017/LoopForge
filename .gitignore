@@ -29,9 +29,12 @@ venv/
 *.db-*
 *.sqlite-*
 *.sqlite3-*
-*.db.bak*
-*.sqlite.bak*
-*.sqlite3.bak*
+# Also exclude timestamped copies, compressed backups and restore snapshots.
+*.db.*
+*.sqlite.*
+*.sqlite3.*
+/backups/
+/tmp/
 *.tmp
 *.pid
 *.swp

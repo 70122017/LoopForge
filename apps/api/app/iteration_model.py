@@ -6,6 +6,7 @@ from apps.api.app import evaluation_text as text
 from apps.api.app import personal_models as personal
 from packages.evaluation.archives import require
 from packages.evaluation.skill_bundle import encode
+from packages.loop_core.budget import ResourceBudgetExhausted
 from packages.loop_core.llm_client import (
     LLMConfig,
     LLMOutputError,
@@ -57,7 +58,7 @@ def provider(db, actor_id, snapshot, authorization_id=None, *, source_run_id=Non
     return api
 
 
-def workbench_model(factory, snapshot, *, target=False, on_dispatch=None):
+def workbench_model(factory, snapshot, *, target=False, on_dispatch=None, spending=None):
     """No legacy credential resolution or URL override. Recheck access before every call."""
     route = snapshot["api"]
     user = snapshot["requester"]
@@ -73,7 +74,11 @@ def workbench_model(factory, snapshot, *, target=False, on_dispatch=None):
             api = provider(db, user, snapshot)
             return api, api.key()
 
+    if snapshot.get("max_micro_cny") is not None and spending is None:
+        raise ValueError("缺少已确认的运行预算")
+
     def exchange(payload):
+        reservation = None
         try:
             api, key = credentials()
             data = text.provider_payload(api, payload)
@@ -81,24 +86,33 @@ def workbench_model(factory, snapshot, *, target=False, on_dispatch=None):
             require(not online.gw.PATHS.search(encode(data)), "provider_stopped")
             # A timeout after handing the request to the provider may still
             # expose the question. Local permission failures above do not.
-            if private:
 
-                def dispatch(question):
-                    # Public address resolution can block while access is revoked.
+            def dispatch(question):
+                nonlocal reservation
+                if private:
+                    # Address resolution can block while access is revoked.
                     require(credentials()[1] == key, "credential_unavailable")
-                    if on_dispatch is not None:
-                        on_dispatch(question)
+                if spending is not None:
+                    reservation = spending.reserve(api, data, target=target, dispatch=on_dispatch)
+                elif on_dispatch is not None:
+                    on_dispatch(question)
 
+            if private:
                 raw = personal.exchange(api.endpoint, key, data, on_dispatch=dispatch)
             else:
-                if on_dispatch is not None:
-                    on_dispatch(data["messages"][-1]["content"])
+                dispatch(data["messages"][-1]["content"])
                 raw = text.send(api, data)
+        except ResourceBudgetExhausted:
+            raise
         except Exception:  # noqa: BLE001 - hide response bodies, model inputs and credentials
             raise LLMProviderError("工作台模型调用失败，请核对权限、模型可用性与返回格式") from None
         usage = LLMUsage.from_response(raw, api.model)
         if not usage.reported:
             raise LLMUsageError()
+        if spending is not None:
+            if reservation is None:
+                raise LLMUsageError()
+            spending.settle(reservation, usage, data[api.token_param])
         _, error = text.read_text(raw, key, target=target)
         if error:
             if target:
@@ -109,6 +123,8 @@ def workbench_model(factory, snapshot, *, target=False, on_dispatch=None):
     return LLMConfig(
         model_name=route["model"],
         api_base=route["endpoint"].removesuffix("/chat/completions"),
-        max_tokens=route["max_tokens"] if target else EDITOR_MAX_TOKENS,
+        max_tokens=route["max_tokens"]
+        if target
+        else snapshot.get("max_optimizer_tokens", EDITOR_MAX_TOKENS),
         exchange=exchange,
     )

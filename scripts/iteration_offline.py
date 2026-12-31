@@ -16,8 +16,10 @@ from sqlalchemy.orm import Session
 from apps.api.app import models as m
 from apps.api.app.iteration_acceptance import accept, acceptance_budget
 from apps.api.app.iteration_offline import Lane, ScriptedModel, answer_model
+from packages.evaluation.business_risk import validated_rules
 from packages.evaluation.comparison import fingerprint
 from packages.evaluation.evidence import database_values, freeze_cases
+from packages.evaluation.iteration import numeric_tolerance
 from packages.evaluation.iteration_report import assess_runs
 from packages.evaluation.skill_bundle import Bundle, parse
 from packages.loop_core.budget import ResourceBudgetExhausted
@@ -31,6 +33,7 @@ from packages.optimizers import (
 
 # Pin the shared execution code in every offline/online study seal.
 EXECUTION_SOURCES = (
+    "packages/loop_core/budget.py",
     "packages/optimizers/__init__.py",
     "packages/optimizers/skillopt_worker.py",
     "packages/optimizers/skillopt_business.py",
@@ -42,6 +45,7 @@ EXECUTION_SOURCES = (
     "apps/api/app/iteration_acceptance.py",
     "apps/api/app/evaluation_text.py",
     "packages/evaluation/evidence.py",
+    "packages/evaluation/business_risk.py",
     "packages/evaluation/iteration.py",
     "packages/evaluation/iteration_report.py",
     "packages/evaluation/iteration_tracks.py",
@@ -111,7 +115,7 @@ def load(root):
     if (
         bundle.config.model != "offline-script"
         or bundle.config.repeats != 1
-        or bundle.config.grader != "json"
+        or bundle.config.grader not in ("json", "strict_json", "numeric")
         or config["rounds"] != len(config["edits"])
     ):
         raise ValueError("invalid offline settings")
@@ -136,6 +140,15 @@ def validate_plan(bundle, config):
         raise ValueError("invalid offline settings")
     if set(config["families"]) != {i.family for i in bundle.items.values()}:
         raise ValueError("incomplete family map")
+    if "risk_rules" in config:
+        train = {
+            uid: item
+            for uid, item in bundle.items.items()
+            if config["families"][item.family] == "train"
+        }
+        if not isinstance(config["risk_rules"], list):
+            raise ValueError("invalid_risk")
+        validated_rules(bundle.config.grader, train, config["risk_rules"])
     if (config["critical"] or bundle.config.grader in ("json", "strict_json")) and any(
         not isinstance(i.expected, dict) or not set(config["critical"]) <= i.expected.keys()
         for i in bundle.items.values()
@@ -240,6 +253,10 @@ def preview(bundle, config, runs):
             description[field] = {k: v for k, v in description[field].items() if k in engines}
         if "skillopt" not in engines:
             description["skillopt_profile"] = None
+    if config.get("risk_rules"):
+        description["risk_rules"] = config["risk_rules"]
+    if tolerance := numeric_tolerance(bundle.grader):
+        description["numeric_tolerance"] = tolerance
     return {**description, "seal": fingerprint(description)}
 
 

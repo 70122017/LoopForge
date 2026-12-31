@@ -15,12 +15,25 @@ const python = join(root, ".venv/bin/python");
 for (const name of [chrome, python, join(root, "apps/web/dist/index.html")])
   assert.ok(existsSync(name), name);
 const dir = mkdtempSync(join(tmpdir(), "loopforge-web-"));
+const firstUse = process.argv.includes("--first-use");
+const businessCycle = process.argv.includes("--business-cycle");
 const iteration = process.argv.includes("--iteration");
 const workbook = process.argv.includes("--workbook");
 const agentExecution = process.argv.includes("--agent-execution");
-const automatic = agentExecution || workbook || iteration || process.argv.includes("--automatic");
-const localMode = agentExecution || workbook || iteration || process.argv.includes("--local-workspace");
-const testModels = iteration || process.argv.includes("--multi-api");
+const automatic = agentExecution || workbook || iteration || businessCycle || firstUse || process.argv.includes("--automatic");
+const localMode = agentExecution || workbook || iteration || businessCycle || firstUse || process.argv.includes("--local-workspace");
+const testModels = iteration || businessCycle || firstUse || process.argv.includes("--multi-api");
+// An employee starts from the empty dashboard with a single prompt and six examples.
+// Each row contains a local reference followed by two independent scripted responses.
+const delivery = [
+  ["普通订单", "牛奶实付 50 元", "免运费", "收运费", "免运费"],
+  ["普通订单", "水果实付 49 元", "收运费", "收运费", "收运费"],
+  ["优惠券", "原价 60 元，用券后实付 50 元", "免运费", "收运费", "免运费"],
+  ["优惠券", "原价 58 元，用券后实付 48 元", "收运费", "收运费", "收运费"],
+  ["拼单", "两人合付 30 元和 20 元", "免运费", "收运费", "免运费"],
+  ["拼单", "三人合付 12 元、18 元、15 元", "收运费", "收运费", "收运费"],
+];
+const deliveryPrompt = "社区超市实付超过 50 元免运费。只回答免运费或收运费。";
 // All outcomes below are scripted. The editor never sees these independent cases.
 const holdouts = {
   prompt: [
@@ -38,6 +51,20 @@ const holdouts = {
 };
 const simulated = Object.fromEntries(Object.values(holdouts).flat().map(([, text, n, status]) =>
   [text, { 数量: n, 状态: status }]));
+// Fictional ticket policy. Keep the spreadsheet references separate from scripted replies.
+// Input, expected fee, original fee, second draft fee, GEPA fee. Refusals are outside the risk rule.
+const theatre = [
+  ["d1", "单票", "开发", "早场单票 100 元", 10, 15, 10, 10],
+  ["d2", "单票", "开发", "夜场单票 200 元", 20, 20, 15, 20],
+  ["v1", "家庭套票", "验证", "双人套票 300 元", 30, 15, 30, 30],
+  ["v2", "家庭套票", "验证", "三人套票 450 元", 45, 15, 45, 45],
+  ["t1", "联票", "独立验收", "原价联票 400 元", 40, 15, 40, 40],
+  ["t2", "联票", "独立验收", "折后联票 120 元", 12, 12, 20, 20],
+  ["t3", "包厢", "独立验收", "包厢合计 800 元", 80, 80, 60, 60],
+  ["t4", "过期", "独立验收", "过期票 150 元", 0, 0, 15, 15],
+];
+const theatrePrompt = "审核剧院改签，过期拒签，其他受理，返回处理与手续费。";
+const theatreEdit = theatrePrompt + "按实付总价计算百分之十。";
 // Count actual calls at the replaced boundary. Never log credentials or request bodies.
 const stubCalls = join(dir, "stub-calls.txt");
 const calls = () => existsSync(stubCalls) ? readFileSync(stubCalls, "utf8").trim().split("\n") : [];
@@ -51,7 +78,7 @@ const env = {
   PATH: process.env.PATH,
   LOOPFORGE_DATABASE_URL: "sqlite:///" + join(dir, "test.db"),
   LOOPFORGE_SERVE_WEB: "1",
-  LOOPFORGE_EVAL_REVIEWERS: JSON.stringify({ 复核员: { token: "browser-only", projects: [1, 2, 3, 4] } }),
+  LOOPFORGE_EVAL_REVIEWERS: JSON.stringify(businessCycle || firstUse ? {} : { 复核员: { token: "browser-only", projects: [1, 2, 3, 4] } }),
   ...(!automatic ? { LOOPFORGE_EVAL_AUTOSTART: "0" } : {}),
 };
 execFileSync(
@@ -79,6 +106,35 @@ from apps.api.app.main import app
 repeats = {}
 def stub(api,data):
     assert api.endpoint.endswith(".invalid/v1/chat/completions")
+    if ${firstUse ? "True" : "False"}:
+        cases = ${JSON.stringify(delivery.map(([,input,,...responses], i) => [i, input, ...responses]))}
+        user = data["messages"][-1]["content"]
+        system = data["messages"][0]["content"]
+        if "development_progress" in user:
+            assert not any(text in user+system for _,text,*_ in cases[2:])
+            key = "edit"
+            answer = chr(96)*3+"\\n社区超市实付满 50 元（含）免运费。只回答免运费或收运费。\\n"+chr(96)*3
+        else:
+            key, _, original, edited = next(row for row in cases if row[1] in user)
+            answer = edited if "满 50 元（含）" in system else original
+    elif ${businessCycle ? "True" : "False"}:
+        cases = ${JSON.stringify(theatre.map(([id,,,text,,...fees]) => [id,text,...fees]))}
+        user = data["messages"][-1]["content"]
+        system = data["messages"][0]["content"]
+        if "development_progress" in user:
+            assert not any(text in system+user for key,text,*_ in cases if not key.startswith("d"))
+            assert all(value in user for value in ("改签多收", "改签少收", "business_risks"))
+            key = "edit"
+            answer = chr(96)*3+"\\n"+${JSON.stringify(theatreEdit)}+"\\n"+chr(96)*3
+        else:
+            key, text, before, second, edited = next(row for row in cases if row[1] in user)
+            fee = edited if "按实付总价" in system else second if "百分之十" in system else before
+            answer = json.dumps({"处理":"拒签" if "过期" in text and not fee else "受理",
+                                 "手续费":fee}, ensure_ascii=False)
+    if ${firstUse || businessCycle ? "True" : "False"}:
+        with open(${JSON.stringify(stubCalls)}, "a") as audit:
+            print(key, file=audit)
+        return {"choices":[{"message":{"content":answer},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":2}}
     return answer_for(data, api.id)
 def answer_for(data, route):
     if ${iteration ? "True" : "False"}:
@@ -93,6 +149,8 @@ def answer_for(data, route):
     scripted = ${JSON.stringify(simulated)}
     if "development_progress" in user or "Trajectories" in user or "## Previous" in user:
         assert not any(key in user for key in scripted) and "应到五箱，实到四箱" not in user
+        if route == "renewed":
+            assert data["max_tokens"] == 2048
     expected = next((value for key,value in scripted.items() if key in user), {"数量":4,"状态":"短少"})
     answer = json.dumps(expected, ensure_ascii=False) if correct else '{}'
     if "## Previous Optimizer Meta Skill" in user:
@@ -408,29 +466,32 @@ async function checkScopes() {
   await shows("找不到运行 #999");
   console.log("Scoped link, refresh, return, export, reimport and unknown run passed");
 }
-async function uploadExcel(kind, values) {
+async function uploadSheet(kind, rows, selector) {
   const filename = join(dir, kind + ".xlsx");
   execFileSync(
     python,
     [
       "-B",
       "-c",
-      `import sys
+      `import json, sys
 from openpyxl import Workbook
 book=Workbook()
-for line in sys.stdin.read().splitlines():
-    book.active.append(line.split(chr(9)))
+for row in json.load(sys.stdin):
+    book.active.append(row)
 book.save(sys.argv[1])`,
       filename,
     ],
-    { cwd: root, env, input: values },
+    { cwd: root, env, input: JSON.stringify(rows) },
   );
   const { root: dom } = await send("DOM.getDocument");
   const { nodeId } = await send("DOM.querySelector", {
     nodeId: dom.nodeId,
-    selector: "[aria-label=xlsx-" + kind + "]",
+    selector,
   });
   await send("DOM.setFileInputFiles", { nodeId, files: [filename] });
+}
+async function uploadExcel(kind, values) {
+  await uploadSheet(kind, values.split(/\r?\n/).map(line => line.split("\t")), "[aria-label=xlsx-" + kind + "]");
   await until(
     "document.querySelector('[aria-label=" +
       (kind === "answers" ? "批量粘贴" : "粘贴题单") +
@@ -728,9 +789,13 @@ async function checkIteration(target) {
   const runs = () => js("fetch('/api/runs').then(r=>r.json()).then(rows=>rows.map(r=>r.id))");
   const before = await runs();
   await js("document.querySelector('.iteration summary').click()");
+  await shows("高级设置 · 轮数与请求上限");
+  await js("document.querySelector('.iteration [name=max_target_calls]').closest('details').querySelector('summary').click()");
   await shows(prompt ? "GEPA 最大轮数" : "Skill 正文 / SkillOpt");
   assert.deepEqual(await js("[...document.querySelectorAll('.iteration [name=variant] option')].map(o=>o.value)"), ["","V1","V2"]);
   assert.equal(await js("!!document.querySelector('.iteration [name=rounds]')"), prompt);
+  assert.equal(await js("!!document.querySelector('.iteration [name=max_optimizer_tokens]')"), !prompt);
+  if (!prompt) await fill(".iteration [name=max_optimizer_tokens]", "2048");
   await fill(".iteration [name=variant]", "V1");
   await until("document.querySelector('.iteration .iteration-diagnosis')?.innerText.includes('原稿诊断 · V1')");
   const diagnosis = () => js("document.querySelector('.iteration .iteration-diagnosis').innerText");
@@ -757,6 +822,7 @@ async function checkIteration(target) {
     assert.ok(await js("!document.querySelector('.iteration .api-add [name=secret]')"));
   }
   await fill(".iteration [name=goal]", "识别实际到货数量，核对状态");
+  await js("document.querySelector('.iteration [name=critical_fields]').closest('details').querySelector('summary').click()");
   await fill(".iteration [name=critical_fields]", "数量， 状态");
   await js(`(async () => {
     const file = await fetch("/api/evaluations/excel/automatic").then(r=>r.blob());
@@ -815,6 +881,7 @@ async function checkIteration(target) {
     "训练作答上限 102 次", "独立验收预留 8 次", "分析与改稿上限 40 次"])
     assert.ok(budget.includes(label), label + " " + budget);
   assert.match(budget, prompt ? /¥0\.000028/ : /费用未知/);
+  if (!prompt) assert.match(budget, /2048 Token（改稿）/);
   await send("Emulation.setDeviceMetricsOverride", {width: 390, height: 844, deviceScaleFactor: 1, mobile: false});
   assert.ok(await js("document.querySelector('.iteration').getBoundingClientRect().right <= innerWidth"));
   await send("Emulation.clearDeviceMetricsOverride");
@@ -865,6 +932,13 @@ async function checkIteration(target) {
   const raw = report.summary;
   const summary = typeof raw === "string" ? JSON.parse(raw) : raw;
   assert.equal(summary.optimizer_engine, prompt ? "gepa" : "skillopt");
+  if (!prompt) {
+    const edits = report.candidate_comparison.search.attempts.flatMap(attempt => attempt.calls);
+    assert.ok(edits.length);
+    for (const edit of edits)
+      assert.deepEqual(edit.output_limits, { requested: 16384, authorized: 2048, effective: 2048 });
+    await until("document.querySelector('.skillopt-review')?.parentElement.textContent.includes('官方请求 16384 · 授权 2048 · 实际发送 2048')");
+  }
   assert.equal(summary.locked_test_passed, true);
   const usage = report.resource_consumption;
   const actual = usage.target_calls + usage.optimizer_calls;
@@ -878,7 +952,7 @@ async function checkIteration(target) {
   await until(`!!document.querySelector('table[aria-label="逐稿收益与交付风险"] tbody tr[data-status="measured"]')`);
   const measured = await js(`[...document.querySelector('table[aria-label="逐稿收益与交付风险"] tr[data-status="measured"]').cells].slice(2).map(c=>c.innerText)`);
   assert.deepEqual(measured, ["4", "0", "0", "0", "0", "0 项"]);
-  for (const text of ["新增修复", "恢复原有正确", "丢失修复", "新增误伤", "整题不变", "关键字段损失", "官方选稿", "独立验收", "复答稳定性未测", "本站用量"])
+  for (const text of ["新增修复", "恢复原有正确", "丢失修复", "新增误伤", "整题不变", "受保护项损失", "官方选稿", "独立验收", "复答稳定性未测", "本站用量"])
     await shows(text);
   await click("返回来源评测");
   await shows("继续自动迭代");
@@ -1131,6 +1205,376 @@ assert cell.data_type == "n" and abs(cell.value - 1323.8168) < 1e-6, cell.value
   console.log("Workbooks: 2 public tasks × 2 scripts, recalculation, format, download, archive, mobile and access checks passed", { calculator });
 }
 
+async function checkFirstUse(url) {
+  // Exercise the visible controls. Do not create a project, task or draft via an API.
+  const press = async (text, selector = "a,button,summary") => {
+    const point = await js(`(() => {
+      const e = [...document.querySelectorAll(${JSON.stringify(selector)})].find(el =>
+        el.getClientRects().length && !el.matches(':disabled') && el.innerText.includes(${JSON.stringify(text)}));
+      if (!e) return;
+      e.scrollIntoView({block:"center",behavior:"instant"});
+      const r = e.getBoundingClientRect(), x = r.x + r.width/2, y = r.y + r.height/2;
+      return e.contains(document.elementFromPoint(x,y)) && {x,y};
+    })()`);
+    assert.ok(point, "Not reachable by pointer: " + (text || selector));
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {type, ...point, button:"left", clickCount:1});
+  };
+  await send("Page.navigate", { url });
+  await shows("还没有评测任务");
+  await fit(1280);
+  await press("Prompt 评测");
+  await shows("本地替身 one");
+  await fit(390);
+  const missing = await js("document.querySelector('.preview-missing').innerText");
+  for (const item of ["任务名称", "Prompt 原稿", "案例 1", "选择模型"]) assert.ok(missing.includes(item), missing);
+  await press("任务名称", ".preview-missing button");
+  assert.equal(await js("document.activeElement.getAttribute('aria-label')"), "任务名称");
+  await fill("[aria-label=任务名称]", "社区超市配送门槛");
+  await fill("[aria-label=原稿正文]", deliveryPrompt);
+  for (const [i, [group, question, reference]] of delivery.entries()) {
+    if (i) await press("添加案例");
+    await fill("[aria-label=业务分组" + (i+1) + "]", group);
+    await fill("[aria-label=案例输入" + (i+1) + "]", question);
+    await fill("[aria-label=参考答案" + (i+1) + "]", reference);
+  }
+  await press("", "[aria-label=预留验证和独立验收题]");
+  for (const [group, part] of [["普通订单","train"], ["优惠券","validation"], ["拼单","locked_test"]])
+    await fill("[aria-label=分区·" + group + "]", part);
+  await press("", ".auto-models input[value=one]");
+  const limit = "[name=max_micro_cny]";
+  async function preview(button, expected, sent) {
+    assert.ok(await js("document.querySelector('[name=max_micro_cny]')?.getClientRects().length"),
+      "No visible yuan limit for " + button);
+    await fill(limit, "0.000001");
+    await press(button);
+    await until("[...document.querySelectorAll('[role=alert]')].some(el=>/预算|上限|预留/.test(el.innerText))");
+    assert.equal(calls().length, sent);
+    assert.ok(await js("!document.querySelector('.auto-picker .primary')"));
+    await fill(limit, "1");
+    await press(button);
+    await shows(expected);
+    await shows((sent ? "本次迭代金额上限 " : "本批金额上限 ") + "¥1.000000");
+    await fit(390);
+    if (!sent) {
+      assert.ok(await js(`(() => {
+        const prices = document.querySelector(".fee-preview");
+        return prices.parentElement.scrollWidth <= prices.parentElement.clientWidth + 1 &&
+          ["单次最大输出", "预留预算"].every(label => {
+            const cell = prices.querySelector('[data-title="' + label + '"]');
+            return cell?.getBoundingClientRect().right <= innerWidth &&
+              getComputedStyle(cell, "::before").content.includes(label);
+          });
+      })()`), "Prices and output limits must be visible without a horizontal swipe");
+    }
+    await fit(1280);
+    assert.equal(calls().length, sent);
+    assert.ok(await js("document.querySelector('.auto-picker .primary').disabled"));
+    await fill(".auto-picker input[type=password]", "test-confirm");
+    await press("", ".auto-picker > label input[type=checkbox]");
+  }
+  await preview("预览模型与费用", "总计 2 次", 0);
+  await shows("预留 2 道验证题和 2 道独立验收题");
+  assert.deepEqual(await js("fetch('/api/projects').then(r=>r.json()).then(a=>a.map(p=>p.name))"), ["社区超市配送门槛"]);
+  await press("确认并开始付费评测");
+  await shows("查看评测报告", 30000);
+  await press("查看评测报告");
+  await shows("继续自动迭代");
+  assert.ok(await js("!!document.querySelector('.iteration summary')"), "The creator should have edit access without reloading");
+  await shows("本批金额上限 ¥1.000000");
+  await shows("¥0.000028");
+  assert.deepEqual(calls().sort(), ["0","1"]);
+  const source = await js("location.hash.split('/')[1].split('?')[0]");
+  const sourceExport = () => js("fetch('/api/runs/" + source + "/evaluation/export').then(r=>r.json())");
+  const original = await sourceExport();
+  assert.equal(original.trials.length, 2);
+  await press("继续自动迭代");
+  await shows("原稿诊断 · V1");
+  await shows("答错 1 题次");
+  await shows("已预留验证题和独立验收题");
+  await fill(".iteration [name=goal]", "实付恰好 50 元也应免运费，保留原来的正确结论。");
+  // Leave the advanced settings untouched. A first-time user need not estimate call counts.
+  await preview("预览自动迭代", "独立验收预留 4 次", 2);
+  await shows("¥0.000028");
+  await press("确认并启动自动迭代");
+  await shows("查看优化报告", 90000);
+  await press("查看优化报告");
+  await shows("整题修复 1 题");
+  await shows("整题误伤 0 题");
+  const final = await js("fetch('/api/runs/' + location.hash.split('/')[1].split('?')[0] + '/report').then(r=>r.json())");
+  const summary = JSON.parse(final.summary);
+  assert.equal(summary.locked_test_baseline_score, 0.5);
+  assert.equal(summary.locked_test_candidate_score, 1);
+  assert.equal(summary.locked_test_passed, true);
+  assert.doesNotMatch(await js("document.querySelector('.report-verdict').innerText"), /budget_exhausted/);
+  const audit = calls().slice(2);
+  assert.ok(audit.includes("edit") && audit.includes("2") && audit.includes("3"));
+  assert.ok(audit.slice(0, -4).every(key => !["4","5"].includes(key)));
+  assert.deepEqual(audit.slice(-4).sort(), ["4","4","5","5"]);
+  assert.equal(final.resource_consumption.estimated_micro_cny, audit.length * 14);
+  const spent = final.resource_consumption.amount;
+  assert.equal(spent.max_micro_cny, 1000000);
+  assert.equal(spent.sent, audit.length);
+  assert.equal(spent.pending_micro_cny, 0);
+  assert.equal(spent.spent_micro_cny, audit.length * 14);
+  await shows("本次迭代金额上限 ¥1.000000");
+  await shows("按确认单价估算费用 ¥" + (spent.spent_micro_cny / 1e6).toFixed(6));
+  await fit(390);
+  await press("迭代审批");
+  await press("核对版本与审批记录");
+  await shows("独立验收通过");
+  const reason = "补上正好达标的拼单，低于门槛的仍收费。";
+  await submitOpinion("adopt", reason);
+  await send("Page.reload");
+  await shows("迭代审批");
+  await press("迭代审批");
+  await press("核对版本与审批记录");
+  await shows(reason);
+  await fit(1280);
+  await press("返回来源评测");
+  await shows("继续自动迭代");
+  assert.deepEqual(await sourceExport(), original);
+  await press("工作台");
+  await shows("最近任务");
+  await shows("社区超市配送门槛");
+  await press("查看使用示例");
+  await shows("Agent 回读与纠错");
+  await press("Agent 回读与纠错");
+  await shows("216 / 216");
+  assert.deepEqual(calls().slice(2), audit);
+  console.log("First use: empty dashboard → manual delivery cases → both budget corrections → GEPA defaults → adoption → archive",
+    { source: 2, iteration: audit.length, acceptance: 4, estimate: final.resource_consumption.estimated_micro_cny });
+}
+
+async function checkManualReservations() {
+  await go("create/skill");
+  await until("!!document.querySelector('.job-basics select option[value=\"1\"]')");
+  await fill(".job-basics select", "1");
+  await fill("[aria-label=任务名称]", "剧院改签手续费 · 仅预览");
+  await fill("[aria-label=原稿正文]", theatrePrompt);
+  await fill("[aria-label=评分方式]", "strict_json");
+  for (const [i, [, family,, input, fee]] of theatre.entries()) {
+    if (i) await click("添加案例");
+    await fill("[aria-label=业务分组" + (i+1) + "]", family);
+    await fill("[aria-label=案例输入" + (i+1) + "]", input);
+    const field = "[aria-label=参考答案" + (i+1) + "]";
+    const expected = {处理: fee ? "受理" : "拒签", 手续费: fee};
+    if (i > 1) await fill(field, JSON.stringify(expected));
+    else {
+      await js("[...document.querySelectorAll('button')].filter(b=>b.innerText.includes('按字段填写'))[" + i + "].click()");
+      const rule = n => "dialog[open].reference-editor .reference-field:nth-child(" + n + " of .reference-field)";
+      await until("!!document.querySelector('dialog[open].reference-editor input')");
+      if (!i) {
+        await fill(rule(1) + " input", "处理");
+        await click("添加字段");
+        await fill(rule(2) + " input", "手续费");
+        await fill(rule(2) + " select", "number");
+        await fit(390);
+        assert.ok(await js("document.querySelector('dialog[open]').scrollWidth <= document.querySelector('dialog[open]').clientWidth"));
+      } else {
+        // Only field names and types are reusable. Values must be entered for the new case.
+        assert.deepEqual(await js("[...document.querySelectorAll('dialog[open] .reference-field .input')].map(i=>i.value)"),
+          ["处理","string","","手续费","number",""]);
+      }
+      await fill(rule(1) + " label:nth-child(3) input", expected.处理);
+      await fill(rule(2) + " label:nth-child(3) input", String(fee));
+      await js("document.querySelector('dialog[open] button.primary').click()");
+      assert.deepEqual(JSON.parse(await js("document.querySelector('" + field + "').value")), expected);
+      await fit(1280);
+    }
+  }
+  await js("document.querySelector('[aria-label=预留验证和独立验收题]').click()");
+  await shows("请为每个业务分组选定分区");
+  await fill("[aria-label=分区·单票]", "train");
+  await fill("[aria-label=分区·家庭套票]", "validation");
+  for (const family of ["联票", "包厢", "过期"]) await fill("[aria-label=分区·" + family + "]", "locked_test");
+  await js("document.querySelector('.auto-models input[value=one]').click()");
+  await click("预览模型与费用");
+  await shows("总计 2 次");
+  await shows("预留 2 道验证题和 4 道独立验收题");
+  await fill(".auto-picker input[type=password]", "test-confirm");
+  await js("document.querySelector('.auto-picker > label input[type=checkbox]').click()");
+  await fill("[name=max_micro_cny]", "0.5");
+  assert.ok(await js("!document.querySelector('.auto-picker .primary')"));
+  await click("预览模型与费用");
+  await shows("本批金额上限 ¥0.500000");
+  assert.ok(await js("!document.querySelector('.auto-picker input[type=password]').value && document.querySelector('.auto-picker .primary').disabled"));
+  await fill("[aria-label=分区·包厢]", "validation");
+  assert.ok(await js("!document.querySelector('.auto-picker .primary')"));
+  await click("预览模型与费用");
+  await shows("预留 3 道验证题和 3 道独立验收题");
+  const folder = mkdtempSync(join(dir, "manual-"));
+  await send("Browser.setDownloadBehavior", {behavior:"allow", downloadPath:folder});
+  await click("下载数据集");
+  const file = join(folder, "cases.json");
+  for (let i=0; i<100 && !existsSync(file); i++) await wait(100);
+  const saved = JSON.parse(readFileSync(file, "utf8"));
+  assert.equal(saved.version, 2);
+  assert.equal(saved.partitions["包厢"], "validation");
+  await go("dashboard");
+  await shows("还没有评测任务");
+  await go("create/skill");
+  await until("!!document.querySelector('[aria-label=导入案例]')");
+  const { root: dom } = await send("DOM.getDocument");
+  const { nodeId } = await send("DOM.querySelector", {nodeId:dom.nodeId, selector:"[aria-label=导入案例]"});
+  await send("DOM.setFileInputFiles", {nodeId, files:[file]});
+  await until("document.querySelector('[aria-label=分区·包厢]')?.value === 'validation'");
+  assert.ok(await js("document.querySelector('[aria-label=预留验证和独立验收题]').checked"));
+  await shows("独立验收 3 题");
+  assert.deepEqual(calls(), []);
+  await go("dashboard");
+  await shows("还没有评测任务");
+}
+
+async function checkBusinessCycle() {
+  await go("create/prompt");
+  await until("!!document.querySelector('.job-basics select option[value=\"1\"]')");
+  await fill(".job-basics select", "1");
+  await fill("[aria-label=任务名称]", "剧院改签手续费复核");
+  await js("document.querySelectorAll('.text-options input').forEach(el=>el.click())");
+  await fill("[aria-label=原稿正文]", theatrePrompt);
+  await fill("[aria-label=第二稿正文]", theatrePrompt + "按实付金额的百分之十收取。");
+  await click("上传 Excel");
+  await uploadSheet("theatre", [
+    ["题号", "题族", "题目", "输入", "分区", "参考·手续费", "参考·处理"],
+    ...theatre.map(([id, family, partition, input, fee]) =>
+      [id, family, "核对本次改签。", input, partition, fee, fee ? "受理" : "拒签"]),
+  ], "[aria-label=换稿表格]");
+  await until("!!document.querySelector('[aria-label=预留验证和独立验收题]')?.checked");
+  assert.deepEqual(await js("[...document.querySelectorAll('[aria-label^=\"分区·\"]')].map(el=>el.value).sort()"),
+    ["locked_test", "locked_test", "locked_test", "train", "validation"]);
+  assert.deepEqual(calls(), []);
+  for (const [i, name, direction] of [[0, "改签多收", "high"], [1, "改签少收", "low"]]) {
+    await click("添加风险");
+    const rule = `.br-rule:nth-child(${i+1} of .br-rule)`;
+    await fill(rule + " input", name);
+    for (const [j, value] of ["手续费", direction, "critical", "处理", '"受理"'].entries()) {
+      await fill(rule + " label:nth-child(" + (j+2) + ") select", value);
+    }
+  }
+  await js("document.querySelector('.auto-models input[value=one]').click()");
+  await click("预览模型与费用");
+  await shows("总计 6 次");
+  await shows("本次仅评测 2 道开发题，冻结 2 条风险规则");
+  await shows("预留 2 道验证题和 4 道独立验收题");
+  await fit(390);
+  await fit(1280);
+  assert.deepEqual(calls(), []);
+  await fill(".auto-picker input[type=password]", "test-confirm");
+  await js("document.querySelector('.auto-picker > label input[type=checkbox]').click()");
+  await click("确认并开始付费评测");
+  await shows("查看评测报告", 30000);
+  await click("查看评测报告");
+  await shows("继续自动迭代");
+  assert.deepEqual(calls().sort(), ["d1","d1","d1","d2","d2","d2"]);
+  const source = await js("location.hash.split('/')[1].split('?')[0]");
+  const frozen = () => js("fetch('/api/runs/" + source + "/evaluation/export').then(r=>r.json())");
+  const original = await frozen();
+  assert.equal(original.trials.length, 6);
+  for (const [, , phase, input] of theatre)
+    if (phase !== "开发") assert.ok(!JSON.stringify(original).includes(input));
+  await shows("版本审批");
+  await js("document.querySelector('.ev-approval summary').click()");
+  await shows("无指令对照 V0 没有可替换的正文");
+  await click("核对版本与审批记录");
+  await shows("审批记录 · 0 条");
+  for (const risk of ["改签多收消除", "改签少收新增"])
+    assert.equal(await js(`document.querySelector('[aria-label=${risk}]').innerText`), "1");
+  await submitOpinion("hold", "多收纠正，但新增少收。");
+  await js("document.querySelector('.iteration summary').click()");
+  await fill(".iteration [name=variant]", "V1");
+  await shows("原稿诊断 · V1");
+  await shows("题族 1 / 1");
+  await until("document.querySelector('[data-testid=iteration-reserved]')?.innerText.includes('已预留')");
+  await shows("沿用初评的风险规则");
+  assert.ok(await js("!document.querySelector('#iteration-validation, #iteration-locked_test')"));
+  await fill(".iteration [name=goal]", "按实付总价计算手续费，过期拒签并免收。");
+  await js("document.querySelector('.iteration [name=critical_choice][value=处理]').click()");
+  await js("document.querySelector('.iteration [name=max_target_calls]').closest('details').querySelector('summary').click()");
+  await fill(".iteration [name=rounds]", "1");
+  await fill(".iteration [name=max_target_calls]", "110");
+  await fill(".iteration [name=max_optimizer_calls]", "40");
+  await click("预览自动迭代");
+  await shows("独立验收预留 8 次");
+  await fill(".iteration .auto-picker input[type=password]", "test-confirm");
+  await js("document.querySelector('.iteration .auto-picker input[type=checkbox]').click()");
+  await fill(".iteration [name=max_micro_cny]", "0.5");
+  assert.ok(await js("!document.querySelector('.iteration .auto-picker .primary')"));
+  await click("预览自动迭代");
+  await shows("本次迭代金额上限 ¥0.500000");
+  assert.ok(await js("!document.querySelector('.iteration .auto-picker input[type=password]').value && document.querySelector('.iteration .auto-picker .primary').disabled"));
+  await fill(".iteration .auto-picker input[type=password]", "test-confirm");
+  await js("document.querySelector('.iteration .auto-picker input[type=checkbox]').click()");
+  assert.equal(calls().length, 6);
+  await click("确认并启动自动迭代");
+  await shows("查看优化报告", 90000);
+  await click("查看优化报告");
+  await shows("返回来源评测 #" + source);
+  await until("!!document.querySelector('[data-testid=iteration-business-risk]')");
+  const risk = await js("document.querySelector('[data-testid=iteration-business-risk]').innerText");
+  for (const label of ["改签多收", "改签少收", "整题修复 1 题", "整题误伤 3 题", "受保护项损失 3 题", "关键字段损失 1 题"])
+    assert.ok(risk.includes(label), risk);
+  const cells = await js("[...document.querySelectorAll('table[aria-label=冻结的业务风险] tbody tr')].map(row=>[...row.cells].slice(1).map(c=>c.innerText))");
+  assert.deepEqual(cells, [["3","1","0","0","0"], ["3","1","1","0","0"]]);
+  await js("document.querySelector('[data-testid=iteration-business-risk] details summary').click()");
+  await until("[...document.querySelectorAll('table[aria-label=验收逐题风险] tbody tr')].filter(r=>r.innerText.includes('不适用')).length===1");
+  const readReport = () => js("fetch('/api/runs/' + location.hash.split('/')[1].split('?')[0] + '/report').then(r=>r.json())");
+  const report = await readReport();
+  const summary = JSON.parse(report.summary);
+  const evidence = report.candidate_comparison.business_risk;
+  assert.equal(summary.optimizer_engine, "gepa");
+  assert.equal(summary.validation_winner_score, 1);
+  assert.equal(evidence.candidate_id, summary.validation_winner_id);
+  assert.equal(summary.locked_test_baseline_score, 0.75);
+  assert.equal(summary.locked_test_candidate_score, 0.25);
+  assert.equal(summary.locked_test_passed, false);
+  assert.equal(evidence.critical_losses, 1);
+  assert.equal(evidence.protected_losses, 3);
+  assert.deepEqual(evidence.critical_fields, ["处理"]);
+  assert.deepEqual(evidence.rules.map(r => [r.name, r.field, r.kind, r.priority, r.where, r.equals]), [
+    ["改签多收", "手续费", "high", "critical", "处理", '"受理"'],
+    ["改签少收", "手续费", "low", "critical", "处理", '"受理"'],
+  ]);
+  // t4's wrong "受理" must not make the rejected request count as overcharging.
+  assert.deepEqual(evidence.risks.map(r => [r.applicable, r.introduced]), [[3, 1], [3, 1]]);
+  const audit = calls().slice(6);
+  assert.ok(audit.includes("edit") && audit.includes("v1") && audit.includes("v2"));
+  assert.ok(!audit.slice(0,-8).some(id=>id.startsWith("t")));
+  assert.deepEqual(audit.slice(-8).sort(), ["t1","t1","t2","t2","t3","t3","t4","t4"]);
+  await shows("迭代审批");
+  await js("document.querySelector('.ev-approval summary').click()");
+  await click("核对版本与审批记录");
+  await shows("审批记录 · 0 条");
+  await shows("独立验收未通过");
+  await fit(390);
+  await fit(1280);
+  await submitOpinion("keep", "验收新增多收和少收，保留原稿。");
+  await send("Page.reload");
+  await shows("迭代审批");
+  await js("document.querySelector('.ev-approval summary').click()");
+  await click("核对版本与审批记录");
+  await shows("验收新增多收和少收，保留原稿。");
+  assert.deepEqual((await readReport()).candidate_comparison, report.candidate_comparison);
+  await click("返回来源评测");
+  await shows("版本审批");
+  await js("document.querySelector('.ev-approval summary').click()");
+  await click("核对版本与审批记录");
+  await shows("多收纠正，但新增少收。");
+  await shows("审批记录 · 1 条");
+  assert.deepEqual(await frozen(), original);
+  assert.deepEqual(calls().slice(6), audit);
+  console.log("Theatre: reserved Excel, V0/V1/V2, two conditional fee risks, GEPA, frozen decisions passed",
+    { source: original.trials.length, iteration: audit.length, acceptance: 8 });
+}
+
+async function submitOpinion(choice, reason) {
+  await fill(".ev-approval select[name=decision]", choice);
+  await fill(".ev-approval textarea", reason);
+  await click("提交审批意见");
+  await shows("已追加审批记录，原稿未变更。");
+  await shows(reason);
+}
+
 async function checkBusinessReview() {
   const archive = join(root, "docs/checkpoints/2026-12-29/business-review/rental-review.zip");
   execFileSync(python, ["-B", "-m", "zipfile", "-e", archive, dir], { cwd: root, env });
@@ -1229,7 +1673,9 @@ try {
   sessionId = (await send("Target.attachToTarget", { ...target, flatten: true })).sessionId;
   await send("Runtime.enable");
   await send("Page.enable");
-  if (agentExecution) {
+  if (firstUse) {
+    await checkFirstUse(url);
+  } else if (agentExecution) {
     await checkAgentExecution(url);
   } else if (workbook) {
     await checkWorkbooks(url);
@@ -1273,7 +1719,10 @@ try {
     await send("Page.reload");
     await shows("本机项目");
     assert.equal((await js("fetch('/api/auth/me').then(r=>r.json())")).id,first.id);
-    if (iteration) {
+    if (businessCycle) {
+      await checkManualReservations();
+      await checkBusinessCycle();
+    } else if (iteration) {
       await checkIteration("prompt");
       await checkIteration("skill");
     } else if (testModels && automatic) {

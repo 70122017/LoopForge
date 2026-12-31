@@ -116,11 +116,67 @@ def send(**message):
 
 
 def request(event, **fields):
-    # The official profile uses several analyst workers. Pair each message with
-    # its own reply, without changing the trainer's batching or worker count.
+    # The original protocol has one outstanding request and no correlation ID.
     with PIPE_LOCK:
         send(event=event, **fields)
         return json.loads(sys.stdin.readline())
+
+
+class _AnalystPipe:
+    """Multiplex only the concurrent minibatch calls made by the pinned trainer."""
+
+    def __init__(self):
+        self.sequence = 0
+        self.pending = {}
+        self.reading = False
+        self.broken = False
+        self.condition = threading.Condition(PIPE_LOCK)
+
+    def __call__(self, event, **fields):
+        if event != "chat" or fields.get("stage") != "analyst":
+            # Upstream joins its analyst pool before merge, gate or rollout.
+            return request(event, **fields)
+        with self.condition:
+            if self.broken:
+                raise RuntimeError("Analyst pipe failed")
+            self.sequence += 1
+            ticket = self.sequence
+            self.pending[ticket] = None
+            send(event=event, _analyst_id=ticket, **fields)
+
+        # One of the waiting threads reads the next line. Release the lock
+        # during the blocking read so other analysts can submit or return.
+        while True:
+            with self.condition:
+                self.condition.wait_for(
+                    lambda: not self.reading or self.pending[ticket] is not None
+                )
+                if self.broken:
+                    raise RuntimeError("Analyst pipe failed")
+                if self.pending[ticket] is not None:
+                    return self.pending.pop(ticket)["reply"]
+                self.reading = True
+            try:
+                packet = json.loads(sys.stdin.readline())
+                with self.condition:
+                    ident = packet["_analyst_id"]
+                    if (
+                        type(ident) is not int
+                        or ident not in self.pending
+                        or self.pending[ident] is not None
+                        or "reply" not in packet
+                    ):
+                        raise ValueError("Unexpected analyst reply")
+                    self.pending[ident] = packet
+            except Exception:
+                # A corrupt frame invalidates the pipe, not just this reader.
+                with self.condition:
+                    self.broken = True
+                raise
+            finally:
+                with self.condition:
+                    self.reading = False
+                    self.condition.notify_all()
 
 
 def chat(system, user, stage="optimizer", **kwargs):
@@ -460,7 +516,8 @@ def main():
         observe_history(job)
         trainer.evaluate_gate = lambda **kw: traced_gate(official_gate=True, **kw)
         try:
-            result = run(job, split_loader(job), request, trace_patch)
+            pipe = _AnalystPipe() if job.get("parallel_analysts") is True else request
+            result = run(job, split_loader(job), pipe, trace_patch)
         except RecipeError as exc:
             send(event="recipe_error", field=str(exc))
             return

@@ -1,84 +1,19 @@
-"""Local, approval-only explanation of frozen strict JSON results. Never changes scores."""
+"""Freeze workbench risk definitions and explain local pairs without changing scores."""
 
-from typing import Literal
-
-from pydantic import Field
-
-from packages.evaluation.skill_bundle import Strict, encode, parse
-
-
-class Risk(Strict):
-    name: str = Field(min_length=1, max_length=80)
-    field: str = Field(min_length=1)
-    kind: Literal["high", "low", "error"]
-    priority: Literal["critical", "watch"]
-    where: str = ""
-    equals: str = ""
-
-    def applies(self, ref):
-        return self.field in ref and (
-            not self.where or self.where in ref and encode(ref[self.where]) == self.equals
-        )
+from packages.evaluation.business_risk import Risk, classify, explain, validated_rules
+from packages.evaluation.skill_bundle import encode, parse
 
 
 def freeze_rules(context, items, rules):
     if not rules:
         return
-    if (
-        context["mode"] not in ("imported", "automatic")
-        or context["grader"] != "strict_json"
-        or set(context["variants"]) != {"V1", "V2"}
+    if context["mode"] not in ("imported", "automatic") or (
+        context["mode"] == "imported" and not {"V1", "V2"} <= set(context["variants"])
     ):
         raise ValueError("unsupported_risk")
-    names = set()
-    validated = []
-    for raw in rules:
-        rule = Risk.model_validate(raw)
-        name = rule.name.strip()
-        if not name or name in names or bool(rule.where) != bool(rule.equals):
-            raise ValueError("invalid_risk")
-        names.add(name)
-        values = [
-            item.expected[rule.field] for item in items.values() if rule.applies(item.expected)
-        ]
-        if not values:
-            raise ValueError("risk_scope")
-        if rule.kind != "error" and any(type(v) not in (float, int) for v in values):
-            raise ValueError("risk_number")
-        validated.append(rule.model_dump())
-    context["risk_rules"] = validated
-
-
-def explain(t, ref):
-    # Respect the original grader's outcome (including its size and type checks).
-    invalid = "invalid_object" in t.fields.values()
-    obj = {} if invalid else parse(t.answer)
-    statuses = {**t.fields, **dict.fromkeys(t.extra, "extra")}
-    for key, status in t.fields.items():
-        if status == "wrong_value" and type(ref[key]) in (int, float):
-            statuses[key] = "high" if obj[key] > ref[key] else "low"
-    return {
-        "passed": t.passed,
-        "status": statuses,
-        "values": {k: encode(v) for k, v in obj.items()},
-        "invalid": t.answer if invalid else None,
-        "invalid_reason": (
-            "答卷超过 4096 字节"
-            if len(t.answer.encode()) > 4096
-            else "请核对 JSON 格式，答卷须为单个对象且字段名不能重复"
-        )
-        if invalid
-        else "",
-    }
-
-
-def classify(rule, side):
-    status = side["status"][rule.field]
-    if rule.kind == "error":
-        return status != "correct"
-    if status not in ("high", "low", "correct"):
-        return None
-    return status == rule.kind
+    context["risk_rules"] = [
+        rule.model_dump() for rule in validated_rules(context["grader"], items, rules)
+    ]
 
 
 def details(job, archive):
@@ -97,7 +32,10 @@ def details(job, archive):
     for uid, ref in refs.items():
         applicable = [rule for rule in rules if rule.applies(ref)]
         for rep in range(1, archive.report.repeats + 1):
-            before, after = [explain(grid[uid, rep, arm], ref) for arm in ("V1", "V2")]
+            before, after = [
+                explain(grid[uid, rep, arm], ref, grid[uid, rep, arm].answer)
+                for arm in ("V1", "V2")
+            ]
             pairs.append(
                 {
                     "case": uid,
@@ -107,8 +45,8 @@ def details(job, archive):
                     "hits": [
                         {
                             "name": rule.name,
-                            "before": classify(rule, before),
-                            "after": classify(rule, after),
+                            "before": classify(rule, before, ref),
+                            "after": classify(rule, after, ref),
                         }
                         for rule in applicable
                     ],

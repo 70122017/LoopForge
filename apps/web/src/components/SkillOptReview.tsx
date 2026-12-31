@@ -1,4 +1,5 @@
 import type { Candidate, OptimizationReport } from "../hooks/useApi";
+import IterationRisk, { type DeliveryRisk } from "./IterationRisk";
 import IterationChanges, { type EditEvidence, type Evidence, type RoundEvidence, validationLabel } from "./IterationChanges";
 
 interface Changes {
@@ -9,6 +10,9 @@ interface Changes {
 }
 
 interface Attempt extends EditEvidence {
+  calls?: { stage: string; output_limits?: {
+    requested: number | null; authorized: number | null; effective: number | null;
+  } }[];
   gap?: string;
   lr_decision?: { available_update_items: number; learning_rate: number; reasoning?: unknown; fallback: boolean };
   edit_statuses?: string[];
@@ -106,7 +110,7 @@ function AcceptanceReview({ data }: { data: Assessment }) {
       {{measured: "已测", partial: "部分已测", unmeasured: "未测"}[coverage.status]}
     </span></div>
     {total > 0 && compared && <p><b>训练推荐稿对比原稿</b>　答对净变化 {signed(compared.net)} 题次 · 修复 {compared.fixed} 题次
-      {" "}· 误伤 {compared.harmed} 题次 · 关键字段退化 {compared.critical_losses?.length ?? "未测"} 题次</p>}
+      {" "}· 误伤 {compared.harmed} 题次 · 受保护项退化 {compared.critical_losses?.length ?? "未测"} 题次</p>}
     <p className="task-hint">
       {total > 0 && <>验收 {coverage.questions} 题，每题 {coverage.repeats} 遍。分数为答对题次 / 总题次。</>}
       {coverage.reason && coverageReasons[coverage.reason]}
@@ -139,6 +143,7 @@ export default function SkillOptReview({ report }: { report: OptimizationReport 
   const search = comparison.search as Search | undefined;
   const assessment = comparison.assessment as Assessment | undefined;
   return <>
+    {!!comparison.business_risk && <IterationRisk data={comparison.business_risk as DeliveryRisk} />}
     <IterationChanges search={search} rounds={assessment?.trajectory?.rounds} />
     {assessment?.coverage && <AcceptanceReview data={assessment} />}
     <RoundDetails search={search} />
@@ -163,6 +168,12 @@ function RoundDetails({ search }: { search?: Search }) {
       {step.edit_statuses?.includes("applied_insert_after_fallback_before_protected_region") &&
         <p>插入位置未找到，SkillOpt 将该条插在保护区之前。</p>}
       {step.gap && <p>{step.gap}</p>}
+      {step.calls?.some(call => call.output_limits) && <details>
+        <summary>分析与改稿输出上限（Token）</summary>
+        {step.calls.map(({ stage, output_limits: limit }, i) => limit && <p key={i}>
+          第 {i + 1} 次（{stage}） · 官方请求 {limit.requested ?? "未指定"} · 授权 {limit.authorized ?? "未设置"} · 实际发送 {limit.effective ?? "未记录"}
+        </p>)}
+      </details>}
       {step.lr_decision && !step.lr_decision.fallback && <p>
         合并后 {step.lr_decision.available_update_items} 条建议 · 自主选择 {step.lr_decision.learning_rate} 条
         {step.edit_statuses && <> · 补丁实际应用 {step.edit_statuses.filter(s => s.startsWith("applied")).length} 条</>}
@@ -212,6 +223,7 @@ const costNames = {once: "一次改稿及复测", extra: "额外版本验收", f
 function Usage({report}: {report: OptimizationReport}) {
   const u = report.resource_consumption;
   const costs = report.receipt_audit?.costs;
+  const amount = u?.amount as { max_micro_cny: number; pending_micro_cny: number } | undefined;
   if (!u || typeof u.target_calls !== "number" || typeof u.optimizer_calls !== "number")
     return <p>本站未记录完整用量。</p>;
   return <>
@@ -221,6 +233,8 @@ function Usage({report}: {report: OptimizationReport}) {
       {typeof u.input_tokens === "number" && typeof u.output_tokens === "number" &&
         <>（输入 {u.input_tokens.toLocaleString("zh-CN")}，输出 {u.output_tokens.toLocaleString("zh-CN")}）</>}
       {typeof u.elapsed_seconds === "number" && <> · 运行 {u.elapsed_seconds.toFixed(2)} 秒</>}
+      {amount && <> · 本次迭代金额上限 <b>{money(amount.max_micro_cny)}</b>
+        {amount.pending_micro_cny > 0 && <> · 待结算预留 {money(amount.pending_micro_cny)}</>}</>}
       {costs ? <> · 费用估算上限 <b>{money(costs.site.micro_cny)}</b></>
         : typeof u.estimated_micro_cny === "number"
           ? <> · 按确认单价估算费用 <b>{money(u.estimated_micro_cny)}</b></> : " · 费用未知"}</p>

@@ -42,6 +42,7 @@ from apps.api.app.models import (
 )
 from packages.adapters.errors import ADAPTER_REQUEST_ERRORS
 from packages.adapters.protocol import AdapterRequest, AdapterResponse
+from packages.evaluation.business_risk import paired_risk
 from packages.evaluation.comparison import EvaluationResult, TrialKey, fingerprint
 from packages.evaluation.iteration_grading import load_grader
 from packages.evaluation.iteration_grading import observation as score_observation
@@ -144,6 +145,7 @@ class LoopRunner:
         adapter = None
         llm_client = None
         budget = None
+        spending = None
         locked_questions: dict[str, str] = {}
         dispatched: set[str] = set()
         dispatch_lock = Lock()
@@ -175,6 +177,14 @@ class LoopRunner:
             task = db.query(OptimizationTask).filter(OptimizationTask.id == run.task_id).first()
             project = db.query(Project).filter(Project.id == task.project_id).first()
             business = run.run_config.get("business_iteration")
+            amount_guard = (task.config_snapshot or {}).get("amount_guard")
+            if amount_guard or (business or {}).get("max_micro_cny") is not None:
+                from apps.api.app.iteration_amount import Spending, budget_fingerprint
+
+                if amount_guard != budget_fingerprint(run.run_config):
+                    raise ValueError("迭代预算与已确认的模型计划不一致")
+                if business.get("max_micro_cny") is not None:
+                    spending = Spending(business)
             if business and "api" in business:
                 if business["project_id"] != project.id:
                     raise ValueError("迭代来源项目不匹配")
@@ -305,12 +315,11 @@ class LoopRunner:
                     self._log(db, run_id, msg, "llm")
 
             # Replay reads only the saved outputs. Local fixed graders never create a judge.
+            transport = {"on_dispatch": record_dispatch} if business else {}
+            if spending is not None:
+                transport["spending"] = spending
             if not replay:
-                target_config = (
-                    self._load_test_llm_config(run.run_config, on_dispatch=record_dispatch)
-                    if business
-                    else self._load_test_llm_config(run.run_config)
-                )
+                target_config = self._load_test_llm_config(run.run_config, **transport)
                 adapter = self._create_adapter(project, target_config, log=_llm_log)
                 capability_ok, capability_error = self._ensure_skills_capability(adapter, task)
                 if not capability_ok:
@@ -321,11 +330,7 @@ class LoopRunner:
                 if not capability_ok:
                     raise ValueError(capability_error)
             if not fixed or grader.kind == "judge":
-                llm_config = (
-                    self._load_llm_config(run.run_config, on_dispatch=record_dispatch)
-                    if business
-                    else self._load_llm_config(run.run_config)
-                )
+                llm_config = self._load_llm_config(run.run_config, **transport)
                 if self.llm_client_factory:
                     llm_client = self.llm_client_factory(llm_config, _llm_log)
                 else:
@@ -1090,6 +1095,7 @@ class LoopRunner:
             locked_test_regression_violations = []
             deferred = bool(plan and plan.defer_locked)
             frozen_id = best_candidate.id if best_candidate else None
+            frozen_version_id = best_candidate.artifact_version_id if best_candidate else None
             locked_result = None
 
             def usage_known(client):
@@ -1121,6 +1127,11 @@ class LoopRunner:
                 try:
                     count = len(locked_test_cases)
                     budget.require_batch(paired_acceptance_calls(count) if best_candidate else count)
+                    if spending is not None:
+                        offset = run.run_config.get("skill_header_length", 0)
+                        spending.begin_acceptance(locked_test_cases, (
+                            start_version.content[offset:], best_candidate.artifact_version.content[offset:],
+                        ))
                     if business and "input_hashes" in business:
                         locked_questions.update(
                             (row.question, business["case_ids"][str(row.id)])
@@ -1218,6 +1229,15 @@ class LoopRunner:
                 metered = measured_usage(
                     business["api"], (getattr(adapter, "llm", None), llm_client), total_tokens
                 )
+            sent = {}
+            if spending is not None:
+                # Keep attempted calls in the resource budget. A reservation
+                # refused locally is not a request to the model service.
+                # Match the per-request rounding used by the initial evaluation.
+                usage_status["amount"] = spending.snapshot()
+                sent = {key: usage_status["amount"][key] for key in ("target_calls", "optimizer_calls")}
+                if metered:
+                    metered["estimated_micro_cny"] = usage_status["amount"]["spent_micro_cny"]
             token_label = "总 Token" if usage_complete else "用量不完整，已知 Token"
             self._log(db, run_id, f"生成优化报告：{len(all_candidates)} 个候选，{token_label} {total_tokens}", "reporting")
 
@@ -1305,6 +1325,16 @@ class LoopRunner:
                         len(locked_test_cases),
                     ),
                 }
+            if business:
+                candidate_comparison["business_risk"] = {
+                    "original_version_id": start_version.id,
+                    "candidate_version_id": frozen_version_id,
+                    "candidate_id": frozen_id,
+                    "rules": business.get("risk_rules", []),
+                    "critical_fields": business["critical_fields"],
+                    "status": "unmeasured",
+                    **(locked_result or {}).get("business_risk", {}),
+                }
             report = Report(
                 run_id=run.id,
                 recommended_candidate_id=best_candidate.id if best_candidate else None,
@@ -1357,6 +1387,7 @@ class LoopRunner:
                     "target_calls": budget.state.calls.get("target", 0),
                     "optimizer_calls": sum(budget.state.calls.values()) - budget.state.calls.get("target", 0),
                     "retries_included": budget.state.retries,
+                    **sent,
                     **usage_status,
                     **metered,
                     "total_tokens": total_tokens if usage_complete else None,
@@ -1368,6 +1399,10 @@ class LoopRunner:
                 },
                 stop_reason_detail=run.stop_reason or "completed",
             )
+            if business and "source_result" in business:
+                from apps.api.app.iteration_review import seal_review
+
+                seal_review(db, run, report)
             db.add(report)
 
             run.phase = RunPhase.COMPLETED
@@ -1428,6 +1463,8 @@ class LoopRunner:
                         run.tokens_consumed = budget.state.tokens_used
                         run.elapsed_seconds = budget.elapsed_seconds
                         failed_budget = budget.snapshot()
+                        if spending is not None:
+                            failed_budget["amount"] = spending.snapshot()
                         if isinstance(e, LLMUsageError):
                             # The recorded amount is only the known lower bound.
                             failed_budget["usage_complete"] = False
@@ -1783,13 +1820,13 @@ class LoopRunner:
             )
             return HttpAdapter(config)
 
-    def _load_llm_config(self, run_config: dict, *, on_dispatch=None) -> LLMConfig:
+    def _load_llm_config(self, run_config: dict, **transport) -> LLMConfig:
         """反思/改写 + 评判模型配置（保留 gepa_model 键以兼容旧数据）。"""
         if "api" in run_config.get("business_iteration", {}):
             from apps.api.app.iteration_model import workbench_model
 
             return workbench_model(
-                self.db_session_factory, run_config["business_iteration"], on_dispatch=on_dispatch
+                self.db_session_factory, run_config["business_iteration"], **transport
             )
         llm = run_config.get("gepa_model", {})
         return LLMConfig(
@@ -1806,14 +1843,14 @@ class LoopRunner:
             thinking_disabled=llm.get("thinking_disabled", False),
         )
 
-    def _load_test_llm_config(self, run_config: dict, *, on_dispatch=None) -> LLMConfig:
+    def _load_test_llm_config(self, run_config: dict, **transport) -> LLMConfig:
         """被测模型（跑 Prompt 的分类器）配置；未单独配置时回退到优化模型。"""
         if "api" in run_config.get("business_iteration", {}):
             from apps.api.app.iteration_model import workbench_model
 
             return workbench_model(
                 self.db_session_factory, run_config["business_iteration"],
-                target=True, on_dispatch=on_dispatch,
+                target=True, **transport,
             )
         llm = run_config.get("test_model") or run_config.get("gepa_model", {})
         default_env = (
@@ -2102,6 +2139,19 @@ class LoopRunner:
                             header_length=run.run_config.get("skill_header_length", 0),
                         ),
                     )
+                    business = run.run_config.get("business_iteration")
+                    if business and all(result["site_panels"]) and (
+                        result["site_panels"][0][0] != result["site_panels"][1][0]
+                    ):
+                        result["business_risk"] = paired_risk(business, (
+                            (case.expected_answer, old.answer, new.answer,
+                             a.accuracy_observation, b.accuracy_observation,
+                             original[case.id] - candidate[case.id])
+                            for case, old, new, a, b in zip(
+                                locked_test_cases, baseline_executions, candidate_executions,
+                                baseline_scored, candidate_scored, strict=True,
+                            )
+                        ))
                 losses = sum(bool(checks - candidate[i]) for i, checks in original.items())
                 if losses:
                     regression_passed = False

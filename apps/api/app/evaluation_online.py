@@ -356,8 +356,8 @@ def execute(job, root, bundle, plan, notify, factory):
             item = ar.detail(
                 entry, cases[k.case], k, {"grade": asdict(grade), **asdict(ev)}, variant, traces
             )
-            item.key = replace(k, candidate=variant)
-            item.ledger = branch
+            if paired:
+                item = versions.version_trial(item, job.run_id, branch, branch)
             trials[item.key] = item
         ar.require(not traces and sorted(used) == list(range(1, ledger.count + 1)), "missing_calls")
     notify("scoring")

@@ -178,7 +178,9 @@ def test_multi_batch_counts_follow_pinned_recipe():
     "engine,total,charged_target,target_cap,optimizer_cap",
     [
         ("skillopt", 82, 66, 66, 10),
-        ("gepa", 18, 12, 30, 1),
+        # 6 validation + 6 parent + 6 proposal + 6 validation slots.
+        # A perfect seed consumes only 12. Subsequent parent reads are cached.
+        ("gepa", 18, 12, 24, 1),
     ],
 )
 def test_native_engine_can_finish_at_necessary_capacity(
@@ -235,14 +237,14 @@ def test_gepa_requires_capacity_even_if_seed_may_pass_every_case(tmp_path, monke
     from tests.integration.test_codex_business import LINES
 
     arm = {"id": "gp", "engine": "gepa", "target": "prompt", "progress_feedback": True}
-    root = _pack(tmp_path, arms=[arm], target_limit=29)
+    root = _pack(tmp_path, arms=[arm], target_limit=23)
     calls = []
 
     def perfect(t, p):
         calls.append(t)
         return str(t["n"]), USAGE, answer(p.replace(LINES[0], LINES[4]))
 
-    # Reproduce the existing official stop callback without the new preflight.
+    # Even without preflight the uncached first parent still needs a full round.
     with monkeypatch.context() as legacy:
         legacy.setattr(codex_iteration, "forecast", lambda *_: {})
         plan = asyncio.run(codex_iteration.run(root, invoke=perfect))
@@ -250,8 +252,27 @@ def test_gepa_requires_capacity_even_if_seed_may_pass_every_case(tmp_path, monke
             asyncio.run(
                 codex_iteration.run(root, tmp_path / "legacy", plan["seal"], invoke=perfect)
             )
-        assert len(calls) == 12
+        assert len(calls) == 6  # seed validation only
     calls.clear()
     with pytest.raises(ResourceBudgetExhausted):
         asyncio.run(codex_iteration.run(root, invoke=perfect))
     assert not calls
+
+
+@pytest.mark.parametrize("cap", [29, 30])
+def test_gepa_old_capacity_boundary_reuses_the_perfect_parent(tmp_path, cap):
+    from tests.integration.test_codex_business import LINES
+
+    arm = {"id": "gp", "engine": "gepa", "target": "prompt", "progress_feedback": True}
+    root = _pack(tmp_path, arms=[arm], target_limit=cap, acceptance_limit=6, session_limit=18)
+    calls = []
+
+    def perfect(t, p):
+        calls.append(t)
+        return str(t["n"]), USAGE, answer(p.replace(LINES[0], LINES[4]))
+
+    plan = asyncio.run(codex_iteration.run(root, invoke=perfect))
+    assert plan["budget_preview"]["lanes"]["prompt"]["gp"]["required_target_capacity"] == 24
+    report = asyncio.run(codex_iteration.run(root, tmp_path / "out", plan["seal"], invoke=perfect))
+    assert report["sessions"]["attempts"] == len(calls) == 18
+    assert sum(c["stage"] == "locked_test" for c in calls) == 6

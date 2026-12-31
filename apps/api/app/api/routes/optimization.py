@@ -32,6 +32,7 @@ from packages.evaluation.iteration_grading import StrictJsonGrader
 from packages.evaluation.splits import (
     create_frozen_split,
     explicit_split,
+    optimization_question_key,
     validate_partition_inputs,
 )
 from packages.loop_core.runtime_secrets import (
@@ -146,7 +147,8 @@ def _run_in_background(run_id: int, *, resume_from_checkpoint: bool = False):
                 db = SessionLocal()
                 try:
                     run = db.query(Run).filter(Run.id == run_id).first()
-                    if run:
+                    # Keep the runner's specific stop reason and failure stage.
+                    if run and not (run.phase == RunPhase.FAILED and run.stop_reason):
                         run.phase = RunPhase.FAILED
                         run.stop_reason = (str(e) or type(e).__name__)[:200]
                         db.commit()
@@ -307,7 +309,7 @@ def _validate_plan(body: RunRequest) -> str | None:
     for index, case in enumerate(body.test_cases, 1):
         if not case.question.strip() or not case.expected_answer.strip():
             return f"第 {index} 题缺少题目或参考答案"
-        key = " ".join(case.question.casefold().split()) if explicit else case.question.strip()
+        key = optimization_question_key(case.question) if explicit else case.question.strip()
         if body.run_mode == "optimize" and key in seen:
             return f"第 {index} 题与前面题目重复，请去重以避免跨分组泄漏"
         seen.add(key)
@@ -513,6 +515,14 @@ def create_search_run(body: RunRequest, start, *, isolated_sessions=None, busine
                 "token_weight": body.token_weight,
             },
         )
+        if business and ("amount_plan" in business or "max_optimizer_tokens" in business):
+            from apps.api.app.iteration_amount import budget_fingerprint
+
+            task.config_snapshot = {
+                **task.config_snapshot,
+                **({"amount_plan": business["amount_plan"]} if "amount_plan" in business else {}),
+                "amount_guard": budget_fingerprint(run.run_config),
+            }
         db.add(run)
         db.flush()
         variants = [(version, "baseline_answer")]

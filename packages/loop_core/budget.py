@@ -24,6 +24,11 @@ def paired_acceptance_calls(case_count: int) -> int:
     return 2 * case_count
 
 
+def gepa_round_targets(batch_size: int, validation: int, *, parent_cached: bool) -> int:
+    """Reserve a new proposal and validation, plus any uncached parent batch."""
+    return (1 if parent_cached else 2) * batch_size + validation
+
+
 @dataclass
 class BudgetConfig:
     max_rounds: int = 6

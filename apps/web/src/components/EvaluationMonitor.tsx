@@ -1,6 +1,6 @@
 import { ModelResults } from "./Automatic";
 import { useEffect, useState } from "react";
-import { agentLabel, label, path, Progress, request, useQuery } from "../hooks/evaluation";
+import { agentLabel, label, money, path, Progress, request, useQuery } from "../hooks/evaluation";
 
 export default function EvaluationMonitor({
   id,
@@ -103,6 +103,7 @@ export default function EvaluationMonitor({
             ? "费用未知"
             : "估算含预留 ¥" + (progress.billing.micro_cny / 1e6).toFixed(6)}{" "}
           · 待结算 {progress.billing.pending} 次
+          {progress.max_micro_cny != null && <> · 整批金额上限 {money(progress.max_micro_cny)}</>}
         </p>
       )}
       {!failed && (

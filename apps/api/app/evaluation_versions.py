@@ -37,6 +37,19 @@ def version(spec, arm):
     return spec.model_copy(update={"files": files})
 
 
+def version_trial(detail, run_id, arm, ledger):
+    """Bind the sandbox's D trace to the public V1/V2 row and its own charge ledger."""
+    key = replace(detail.key, candidate=arm)
+    return detail.model_copy(
+        update={
+            "key": key,
+            "variant": arm,
+            "ledger": ledger,
+            "trial_id": fingerprint([str(run_id), arm, asdict(key)]),
+        }
+    )
+
+
 def prepare(spec, root):
     if spec.mode == "agent_execution":
         # The sealed pack defines one Skill and its no-Skill control, never a V1/V2 pair.
@@ -217,15 +230,8 @@ def execute(job, root, bundle, plan, notify):
             for old, d in details.items():
                 if old.candidate != "D":
                     continue
-                key = replace(old, candidate=arm)
-                trials[key] = d.model_copy(
-                    update={
-                        "key": key,
-                        "variant": arm,
-                        "ledger": "agent/" + arm,
-                        "trial_id": fingerprint([str(job.run_id), arm, asdict(key)]),
-                    }
-                )
+                item = version_trial(d, job.run_id, arm, "agent/" + arm)
+                trials[item.key] = item
             hints = [
                 d.offline_file_check
                 for k, d in trials.items()

@@ -171,6 +171,38 @@ def test_gepa_target_and_reflection_messages_match_research(web, monkeypatch, tm
     assert report["resource_consumption"]["total_tokens"] == len(transport.requests) * 7
 
 
+@pytest.mark.parametrize("cap", [40, 44])
+def test_four_full_rounds_at_cached_parent_capacity(web, tmp_path, cap):
+    root = shutil.copytree(EXAMPLE, tmp_path / "library")
+    dataset = root / "dataset.jsonl"
+    extra = dict(
+        parse(dataset.read_text().splitlines()[4]), id="extra", prompt="再核对一条假日预约"
+    )
+    with dataset.open("a") as out:
+        out.write(encode(extra) + "\n")
+    lane, _, _ = library_job(web, root, target_limit=cap)
+    assert len(lane.train) == len(lane.valid) == 4
+    answers = {}
+    for split in (lane.train, lane.valid):
+        for i, uid in enumerate(split):
+            msg = lane.request(lane.versions[0], uid)["messages"][-1]["content"]
+            answers[msg] = (i, lane.bundle.reference(lane.bundle.items[uid]))
+
+    def answer(data):
+        source, question = data["messages"]
+        version = int(source["content"].split("稿号")[-1][0]) if "稿号" in source["content"] else 0
+        i, expected = answers[question["content"]]
+        return expected if i < version else "{}"
+
+    lane.model.answer = answer
+    lane.model.edit = lambda step, *_: f"```\n稿号{step}\n```"
+    result = asyncio.run(lane.search())
+    assert result["native"]["stop"] == "max_rounds"
+    assert result["native"]["best_idx"] == 4
+    assert result["calls"]["target"] == 40
+    assert len(result["edits"]) == 4
+
+
 def test_gepa_reserves_full_business_batch_before_any_development_call(web, monkeypatch):
     client, factory, transport, _ = web
     lane, ident, _ = library_job(web, target_limit=13)  # 3 + 2 * 4 + 3 needs 14.

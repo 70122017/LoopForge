@@ -42,7 +42,7 @@ export default function WorkbookForm() {
     try {
       if (!plan) {
         const result = await request<Plan>(endpoint + "/preview", { ...task.details(), ids: selected });
-        task.assign(result.preview.project_id);
+        await task.assign(result.preview.project_id);
         freeze(result);
       } else {
         const { run_id } = await request<{ run_id: number }>("/api/evaluations/runs", {

@@ -105,7 +105,7 @@ def diagnostic(exc):
         "invalid scripted text": "probes.jsonl 的草稿或回复不能为空或超过 4096 字节",
         "missing Skill front matter or body": "Skill 文件缺少 --- 元信息或正文",
         "invalid Skill name or description": "请检查 Skill 的 name 与 description",
-        "unsupported_risk": "风险分类仅用于两版导入答卷的严格字段评分",
+        "unsupported_risk": "风险分类适用于严格字段评分的自动评测或两版导入答卷",
         "invalid_risk": "风险名称不能为空或重复，请核对筛选条件",
         "risk_scope": "风险字段或参考条件没有匹配的题目",
         "risk_number": "偏高或偏低仅适用于数值型参考字段",
@@ -275,6 +275,7 @@ def progress(run_id: int, db: DbSession, request: Request = None):
         "billing": evaluation_text.usage(db, job)
         if job.snapshot["context"]["mode"] in ("deepseek", "automatic")
         else None,
+        "max_micro_cny": job.snapshot["context"].get("max_micro_cny"),
         "framework": job.snapshot["context"]["framework"],
         "text_api": job.snapshot["context"].get("api", {}).get("id"),
         "simulation": job.snapshot["context"]["mode"] == "simulation",

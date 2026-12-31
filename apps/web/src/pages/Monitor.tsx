@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { budgetReason } from "../components/AmountLimit";
+import { money } from "../hooks/evaluation";
 import RunPicker from "../components/RunPicker";
 import type { RunInfo } from "../hooks/useApi";
 
@@ -129,6 +131,15 @@ function LegacyMonitor({runId, iteration}:{runId:string; iteration?:RunInfo}) {
           {iteration && <span role="status">
             {PHASE_LABELS[iteration.phase] || "已提交"} · {iteration.current_round} / {iteration.max_rounds} 轮
           </span>}
+          {iteration?.max_micro_cny != null && <span>本次迭代金额上限 {money(iteration.max_micro_cny)}</span>}
+          {iteration?.phase === "failed" && (
+            <div role="alert" className="form-error">
+              {budgetReason(iteration.stop_reason) || "迭代未完成，请查看运行日志。"}
+              {iteration.amount && <p>实际发出 {iteration.amount.sent} 次，已结算估算 {money(iteration.amount.spent_micro_cny)}
+                {iteration.amount.pending_micro_cny > 0 && <>，另有未结算预留 {money(iteration.amount.pending_micro_cny)}</>}。</p>}
+              <a href={"#report/" + iteration.source_run_id}>返回来源评测核对设置</a>
+            </div>
+          )}
           {(iteration?.phase === "completed" || currentPhase === "completed") &&
             <a className="btn" href={"#report/" + runId}>查看优化报告 →</a>}
           {watching ? (

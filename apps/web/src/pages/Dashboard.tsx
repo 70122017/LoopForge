@@ -156,7 +156,9 @@ export default function Dashboard({ tasksOnly = false }: { tasksOnly?: boolean }
       {can && !tasksOnly && (
         <>
           <h1 className="page-title">你想评测什么？</h1>
-          <p className="entry-intro">从一个案例开始，看看哪些结果符合预期，哪些还需要改进。</p>
+          <p className="entry-intro">
+            有指令和案例就能让模型作答，先预览费用再决定。已有两版答卷可直接离线复核。
+          </p>
           <div className="launchers">
             {entries.map(([type, title, hint, route]) => (
               <a className={"launcher entry-" + type} key={type} href={"#create/" + route}>

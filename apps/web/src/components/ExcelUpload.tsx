@@ -1,5 +1,6 @@
 import { sessionHeaders } from "../hooks/session";
 import { useState } from "react";
+import type { PartitionMap } from "./CasePartitions";
 
 export type BusinessSheet = {
   cases: number;
@@ -7,11 +8,12 @@ export type BusinessSheet = {
   repeats: number;
   pairs: { case: string; repeat: number; V1: string; V2: string }[];
   fields: Record<string, string[]>;
+  partitions?: PartitionMap;
 };
 
-export async function readSheet(file: File, kind: "review" | "automatic"): Promise<BusinessSheet>;
+export async function readSheet(file: File, kind: "review" | "automatic", allowPartitions?: boolean): Promise<BusinessSheet>;
 export async function readSheet(file: File, kind: "dataset" | "answers"): Promise<{ text: string }>;
-export async function readSheet(file: File, kind: string) {
+export async function readSheet(file: File, kind: string, allowPartitions = false) {
   if (file.size > 2097152) throw Error("Excel 文件超过 2 MiB");
   const res = await fetch("/api/evaluations/excel/" + kind, {
     method: "POST",
@@ -21,6 +23,8 @@ export async function readSheet(file: File, kind: string) {
   if (res.status === 401) window.dispatchEvent(new Event("lf-expired"));
   const data = await res.json();
   if (!res.ok) throw Error(data.detail || "工作簿解析失败");
+  if (data.partitions && !allowPartitions)
+    throw Error("这份表含预留分区。补题时请只上传当前分区的案例，并移除分区列。");
   return data;
 }
 

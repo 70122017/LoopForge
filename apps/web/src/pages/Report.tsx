@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { api, Candidate, OptimizationReport } from "../hooks/useApi";
 
+import { budgetReason } from "../components/AmountLimit";
 import SkillOptReview, { IterationDecision, SkillOptDelivery } from "../components/SkillOptReview";
+import { IterationApproval } from "../components/EvaluationApproval";
 import RunPicker, { rememberRun } from "../components/RunPicker";
 import { ArchivedReviews, RunReview, SingleReview } from "../components/Review";
 
@@ -162,7 +164,7 @@ function RunReport({ id, candidateId }: { id: number; candidateId?: number }) {
         </div>)}</div>
       </div>}
       {report && skillopt && <SkillOptDelivery report={report} summary={summary} source={sourceName}
-        winnerId={winner} candidates={candidates} stop={stop ? stopReasons[stop] || stop : null} />}
+        winnerId={winner} candidates={candidates} stop={stop ? budgetReason(stop) || stopReasons[stop] || stop : null} />}
       {report && !fixed && !skillopt && (
           <div className="card report-verdict">
             <div>
@@ -170,8 +172,9 @@ function RunReport({ id, candidateId }: { id: number; candidateId?: number }) {
               <h2>{summary.recommendation === "pending_acceptance" ? "已冻结结果，等待统一验收" :
                 summary.recommendation === "acceptance_in_progress" ? "正在统一验收" :
                 summary.recommendation === "acceptance_incomplete" ? "统一验收未完成，不作推荐" :
+                singleGepa ? (recommended ? "建议采用改稿 #" + report.recommended_candidate_id : "建议保留原稿") :
                 recommended ? "原运行推荐候选 #" + report.recommended_candidate_id : "原运行建议保留基线"}</h2>
-              <p>{stop ? stopReasons[stop] || stop : "运行已完成"}</p>
+              <p>{stop ? budgetReason(stop) || stopReasons[stop] || stop : "运行已完成"}</p>
               {singleGepa && <IterationDecision report={report} summary={summary} candidates={candidates} winnerId={winner} />}
               {summary.evaluation_mode === "demo" && <p>训练和验证共用题目，缺少独立验收。</p>}
             </div>
@@ -180,6 +183,7 @@ function RunReport({ id, candidateId }: { id: number; candidateId?: number }) {
 
       )}
       {cohort && <CohortReport data={cohort} />}
+      {report?.run_id === id && winner && <IterationApproval report={report} />}
       {report && <SkillOptReview report={report} />}
       {candidates.length > 0 ?
         <RunReview run={id} candidates={candidates} requested={candidateId} winner={winner} recommended={report?.recommended_candidate_id} />

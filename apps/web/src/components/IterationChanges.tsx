@@ -116,10 +116,10 @@ export default function IterationChanges({ search, rounds }: { search?: Evidence
     <div className="ev ev-scroll">
       <table aria-label="逐稿收益与交付风险">
         <thead><tr><th>父稿 → 候选稿</th><th>官方处理与验证</th><th>新增修复</th><th>恢复原有正确</th>
-          <th>丢失修复</th><th>新增误伤</th><th>整题不变</th><th>关键字段损失</th></tr></thead>
+          <th>丢失修复</th><th>新增误伤</th><th>整题不变</th><th>受保护项损失</th></tr></thead>
         <tbody>{skill ? rounds?.flatMap(skillRows) : attempts.map(gepaRow)}</tbody>
       </table>
     </div>
-    <p className="task-hint">整题变化按题次计。丢失修复指父稿修好了原稿的错误、本稿又答错。新增误伤指两稿都答对、本稿答错。字段损失单列，包含格式检查。</p>
+    <p className="task-hint">整题变化按题次计。丢失修复指父稿修好了原稿的错误、本稿又答错。新增误伤指两稿都答对、本稿答错。受保护项单列，包含字段与格式检查。</p>
   </section>;
 }

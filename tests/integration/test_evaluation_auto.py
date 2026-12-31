@@ -1,6 +1,8 @@
 """No network. The API clients below return different outputs for each Skill and provider."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 
 import httpx
 import pytest
@@ -88,8 +90,8 @@ def fake(monkeypatch):
     return calls
 
 
-def prepare(c):
-    r = c.post(AUTO + "preview", json=BODY)
+def prepare(c, **options):
+    r = c.post(AUTO + "preview", json={**BODY, **options})
     assert r.status_code == 200, r.text[:200]
     assert all(v not in r.text for v in ("local-only", "secret-", LIVE, "_KEY"))
     p = r.json()
@@ -100,6 +102,96 @@ def prepare(c):
         "access_token": LIVE,
         "approve_budget": p["budget"],
     }
+
+
+def test_spending_ceiling_is_for_whole_batch(site, fake):
+    c, factory = site
+    original = prepare(c)["approve_budget"]
+    required = original["micro_cny"]
+    assert "max_micro_cny" not in original
+    short = c.post(AUTO + "preview", json={**BODY, "max_micro_cny": required - 1})
+    assert short.status_code == 422 and f"¥{required/1e6:.6f}" in short.text
+    for amount in [True, 0, -1, 0.5, "1", 2_147_483_648]:
+        assert c.post(AUTO + "preview", json={**BODY, "max_micro_cny": amount}).status_code == 422
+    data = prepare(c, max_micro_cny=required)
+    assert data["approve_budget"] == {**original, "max_micro_cny": required}
+    for wrong in [original, {**original, "max_micro_cny": required + 1}]:
+        assert c.post(AUTO + "runs", json={**data, "approve_budget": wrong}).status_code == 409
+    assert worker.work_once(factory) is None and not fake
+    assert c.post(AUTO + "runs", json=data).status_code == 202
+    assert c.get(RUN + "/progress").json()["max_micro_cny"] == required
+    assert [worker.work_once(factory) for _ in range(2)] == ["completed", "completed"]
+    peers = c.get(RUN + "/models").json()
+    assert [x["max_micro_cny"] for x in peers] == [required] * 2
+    assert sum(x["usage"]["micro_cny"] for x in peers) == 128 < required
+    assert len(fake) == 8
+
+
+def test_spending_ceiling_stops_next_provider_after_reported_overrun(site, fake, monkeypatch):
+    c, factory = site
+    required = prepare(c)["approve_budget"]["micro_cny"]
+    data = prepare(c, max_micro_cny=required)
+    assert c.post(AUTO + "runs", json=data).status_code == 202
+    original = text.send
+
+    def overrun(api, request):
+        reply = original(api, request)
+        reply["usage"]["prompt_tokens"] = required
+        return reply
+
+    monkeypatch.setattr(text, "send", overrun)
+    assert worker.work_once(factory) == "failed"
+    assert worker.work_once(factory) == "failed"
+    assert len(fake) == 1
+    assert c.get(RUN + "/progress").json()["billing"]["micro_cny"] > required
+    second = c.get("/api/runs/2/evaluation/progress").json()
+    assert second["reason"] == "budget_exhausted" and second["billing"]["requests"] == 0
+
+
+def test_spending_ceiling_is_verified_again_at_dispatch(site, fake):
+    c, factory = site
+    data = prepare(c, max_micro_cny=100_000)
+    assert c.post(AUTO + "runs", json=data).status_code == 202
+    with factory() as db:
+        job = db.get(m.EvaluationPlan, data["plan_ids"][0])
+        context = {**job.snapshot["context"], "max_micro_cny": 200_000}
+        job.snapshot = {**job.snapshot, "context": context}
+        db.commit()
+    assert worker.work_once(factory) == "failed" and not fake
+    assert c.get(RUN + "/progress").json()["reason"] == "plan_changed"
+
+
+def test_concurrent_charge_includes_other_routes_in_flight(site, fake, monkeypatch):
+    c, factory = site
+    cap = prepare(c)["approve_budget"]["micro_cny"]
+    data = prepare(c, max_micro_cny=cap)
+    assert c.post(AUTO + "runs", json=data).status_code == 202
+    started, release = Event(), Event()
+    original = text.send
+
+    def overlap(api, request):
+        reply = original(api, request)
+        if api.id == "one":
+            started.set()
+            assert release.wait(15)
+        else:
+            # Simulate overbilling while the first model's reservation is pending.
+            reply["usage"]["prompt_tokens"] = cap - text.reserve(api, request) + 1
+        return reply
+
+    monkeypatch.setattr(text, "send", overlap)
+    with ThreadPoolExecutor(1) as pool:
+        first = pool.submit(worker.work_once, factory)
+        try:
+            assert started.wait(15)
+            assert worker.work_once(factory) == "failed"
+            rows = c.get(RUN + "/models").json()
+            assert rows[0]["usage"]["pending"] == 1
+            assert sum(row["usage"]["micro_cny"] for row in rows) > cap
+        finally:
+            release.set()
+        assert first.result() == "failed"
+    assert len(fake) == 2 and c.get(RUN + "/progress").json()["reason"] == "budget_exhausted"
 
 
 def test_multi_api(team, fake):
@@ -250,6 +342,7 @@ def test_compatible_wire_protocol(monkeypatch):
         assert req.method == "POST" and str(req.url) == p.endpoint
         assert req.headers["Authorization"] == "Bearer key-" + p.id
         assert body[p.token_param] == 1024 and body["messages"][0]["content"] == "current"
+        assert text.reserve(p, msg) - text.reserve(p, {**msg, p.token_param: 1000}) == 48
         assert "thinking" not in body
         assert ("temperature" in body) == ("max_tokens" in body) == (p.id == "one")
     assert len(sent) == 2

@@ -1,4 +1,4 @@
-"""V4 review records for a completed two-version run. No deployment or model call."""
+"""Append-only reviews of evaluated versions and completed iterations. No deployment or model call."""
 
 import os
 import secrets
@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import Field
 from sqlalchemy.exc import IntegrityError
 
-from apps.api.app import access, business_review, evaluation_text
+from apps.api.app import access, business_review, evaluation_text, iteration_review
 from apps.api.app import evaluation_online as online
 from apps.api.app import evaluation_store as store
 from apps.api.app import models as m
@@ -27,6 +27,12 @@ class Review(Strict):
     revision: int | None = Field(None, ge=0)
     decision: Literal["keep", "adopt", "hold"] | None = None
     reason: str = Field("", max_length=2000)
+
+
+class VersionReview(Review):
+    # Only these two arms have submitted bodies. V0 is a no-instruction control.
+    before: Literal["V1"] = "V1"
+    after: Literal["V2"] = "V2"
 
 
 def authorize(token, project_id):
@@ -53,15 +59,20 @@ def authorize(token, project_id):
     raise HTTPException(403, "无该项目审批权限，请核对审批口令与项目范围")
 
 
-def reviewed_archive(db, run_id, action):
-    job = store.by_run(db, run_id)
+def check_reviewer(db, project_id, action):
     actor = db.info["actor"]
-    actor.check(job.project_id if job else None, access.REVIEW)
+    actor.check(project_id, access.REVIEW)
     reviewer = actor.name
     if (access.requires_token() or action.token) and (
-        not action.token or authorize(action.token, job.project_id) != reviewer
+        not action.token or authorize(action.token, project_id) != reviewer
     ):
         raise HTTPException(403, "请使用与当前账号匹配的审批口令")
+    return reviewer
+
+
+def reviewed_archive(db, run_id, action):
+    job = store.by_run(db, run_id)
+    reviewer = check_reviewer(db, job.project_id if job else None, action)
     try:
         archive = store.read(db, job)
     except (KeyError, TypeError, ValueError):
@@ -78,32 +89,25 @@ def decision_history(db, job, archive):
     binding = fingerprint(
         [job.project_id, job.run_id, job.seal, job.result_sha, report.skill_sha, metrics]
     )
-    history = (
-        db.query(m.EvaluationDecision)
-        .filter_by(plan_id=job.id)
-        .order_by(m.EvaluationDecision.revision)
-        .all()
-    )
+    return metrics, binding, load_history(db, m.EvaluationDecision, binding, plan_id=job.id)
+
+
+def load_history(db, table, binding, **scope):
+    history = db.query(table).filter_by(**scope).order_by(table.revision).all()
     if any(r.binding != binding or r.revision != i for i, r in enumerate(history, 1)):
         raise HTTPException(409, "现有审批记录和当前报告不一致")
-    return metrics, binding, history
+    return history
 
 
-def review(db, run_id, action):
-    job, archive, reviewer = reviewed_archive(db, run_id, action)
-    report = archive.report
-    if report.variants != ("V1", "V2"):
-        raise HTTPException(422, "仅支持双版本 Skill 报告")
-    metrics, binding, history = decision_history(db, job, archive)
-    comparison = business_review.details(job, archive)
+def record(db, table, history, action, binding, reviewer, **scope):
     if action.decision:
         if action.binding != binding or action.revision != len(history):
             raise HTTPException(409, "审批版本已变化，请重新读取并核对")
         reason = action.reason.strip()
         if not reason or (action.token and action.token in reason):
             raise HTTPException(422, "请填写审批理由，勿包含口令")
-        entry = m.EvaluationDecision(
-            plan_id=job.id,
+        entry = table(
+            **scope,
             revision=len(history) + 1,
             binding=binding,
             decision=action.decision,
@@ -117,6 +121,25 @@ def review(db, run_id, action):
             db.rollback()
             raise HTTPException(409, "已有新审批，请重新读取") from None
         history.append(entry)
+    return [
+        {
+            "revision": r.revision,
+            "decision": r.decision,
+            "reviewer": r.reviewer,
+            "reason": r.reason,
+            "at": r.created_at.isoformat(timespec="seconds"),
+        }
+        for r in history
+    ]
+
+
+def review(db, run_id, action):
+    job, archive, reviewer = reviewed_archive(db, run_id, action)
+    report = archive.report
+    if not {action.before, action.after}.issubset(report.variants):
+        raise HTTPException(422, "需要有正文的原稿 V1 和第二稿 V2 才能审批")
+    metrics, binding, history = decision_history(db, job, archive)
+    comparison = business_review.details(job, archive)
     return {
         "reviewer": reviewer,
         "project_id": job.project_id,
@@ -133,24 +156,63 @@ def review(db, run_id, action):
             )
             for k in ("SKILL.md", "SKILL.v2.md")
         ],
-        "history": [
-            {
-                "revision": r.revision,
-                "decision": r.decision,
-                "reviewer": r.reviewer,
-                "reason": r.reason,
-                "at": r.created_at.isoformat(timespec="seconds"),
-            }
-            for r in history
-        ],
+        "before": action.before,
+        "after": action.after,
+        "history": record(
+            db, m.EvaluationDecision, history, action, binding, reviewer, plan_id=job.id
+        ),
     }
 
 
-@router.post("/api/evaluations/reviews/{run_id}", openapi_extra=json_body(Review))
+@router.post("/api/evaluations/reviews/{run_id}", openapi_extra=json_body(VersionReview))
 async def evaluate_decision(run_id: int, request: Request, db: DbSession):
     from starlette.concurrency import run_in_threadpool
 
-    return await run_in_threadpool(review, db, run_id, await body(request, Review))
+    return await run_in_threadpool(review, db, run_id, await body(request, VersionReview))
+
+
+def review_iteration(db, run_id, action):
+    run = db.get(m.Run, run_id)
+    reviewer = check_reviewer(db, run.task.project_id, action)
+    report = db.query(m.Report).filter_by(run_id=run.id).first()
+    source, evidence, versions = iteration_review.verified(db, run, report)
+    if not evidence:
+        raise HTTPException(409, "本次没有可审批的入选候选")
+    binding = fingerprint([run.id, source.id, evidence])
+    history = load_history(db, m.IterationDecision, binding, run_id=run.id)
+    if any(r.plan_id != source.id or r.evidence != evidence for r in history):
+        raise HTTPException(409, "现有审批记录与迭代依据不一致")
+    if action.decision == "adopt" and not evidence["acceptance_complete"]:
+        raise HTTPException(409, "独立验收不完整，可暂缓或保留原稿")
+    return {
+        "reviewer": reviewer,
+        "project_id": source.project_id,
+        "run_id": run.id,
+        "source": "iteration",
+        "binding": binding,
+        "seal": evidence["seal"],
+        "evidence": evidence,
+        "versions": versions,
+        "version_sha": evidence["version_sha"],
+        "history": record(
+            db,
+            m.IterationDecision,
+            history,
+            action,
+            binding,
+            reviewer,
+            run_id=run.id,
+            plan_id=source.id,
+            evidence=evidence,
+        ),
+    }
+
+
+@router.post("/api/runs/{run_id}/iteration/reviews", openapi_extra=json_body(Review))
+async def iteration_decision(run_id: int, request: Request, db: DbSession):
+    from starlette.concurrency import run_in_threadpool
+
+    return await run_in_threadpool(review_iteration, db, run_id, await body(request, Review))
 
 
 class Verdict(Strict):
@@ -229,7 +291,7 @@ def snapshot(db, archive, *, detailed=False):
     job = store.by_run(db, int(run))
     bindings, mapped, _, rows, summary = ratings(db, job, archive)
     history = []
-    if archive.report.variants == ("V1", "V2"):
+    if {"V1", "V2"}.issubset(archive.report.variants):
         _, _, history = decision_history(db, job, archive)
     elif db.query(m.EvaluationDecision).filter_by(plan_id=job.id).first():
         raise HTTPException(409, "审批记录与报告版本不符")
@@ -270,6 +332,11 @@ def snapshot(db, archive, *, detailed=False):
         "approval": {
             "revision": len(history),
             "decision": history[-1].decision if history else None,
+            **(
+                {"before": "V1", "after": "V2"}
+                if history and "V0" in archive.report.variants
+                else {}
+            ),
         },
     }
     return {**result, **details} if detailed else result

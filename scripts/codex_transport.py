@@ -507,6 +507,17 @@ class Sessions:
 class Subscription:
     """Lane owns caching, grading, feedback and selection. No speculative dispatch."""
 
+    @property
+    def parallel_analysts(self):
+        # The pinned trainer accumulates same-kind patches in completion order.
+        # Paired runs and receipt replay need the prior ordered transport for
+        # byte-identical downstream prompts. Never relax Merge hash checks.
+        return not (
+            self.sessions.pending
+            or self.arm_id in self.sessions.sources
+            or self.arm_id in self.sessions.followers
+        )
+
     def __init__(self, sessions, target, engine, arm=None):
         self.arm_id = arm["id"] if arm else None
         self.include = arm["progress_feedback"] if arm else True

@@ -8,6 +8,7 @@ from packages.evaluation.comparison import fingerprint
 from packages.evaluation.iteration_report import three_version
 from packages.evaluation.judge import RegressionChecker
 from packages.evaluation.metrics import ScoredExecution
+from packages.loop_core.llm_client import completion_error
 from packages.optimizers import execution
 from packages.optimizers.iteration_search import gepa_development, reflection_reference
 from packages.optimizers.official_gepa import BATCH_PROTOCOL
@@ -121,6 +122,12 @@ async def run_official(
     parent_batches = {}
     previous_parent = None
 
+    def parent_cached(content):
+        # Called from the upstream worker too. Read only frozen run settings
+        # and the completed batch index, never the ORM rows in the panel.
+        remaining = budget.remaining_tokens()
+        return content in development_cache and (remaining is None or remaining >= response_limit)
+
     async def rollout(version, candidate, subset, training):
         rows = await runner._execute_against_cases(
             db,
@@ -197,9 +204,7 @@ async def run_official(
             # In a frozen run only the body changes. Reuse the same development
             # answers in the sampler's new order. A tightening response limit
             # changes the request, so bypass reuse when it could apply.
-            remaining = budget.remaining_tokens()
-            reusable = remaining is None or remaining >= response_limit
-            cached = development_cache.get(content) if reusable else None
+            cached = development_cache[content] if parent_cached(content) else None
             if cached is None:
                 rows, scored = await rollout(version, candidate, subset, True)
                 panel = {
@@ -261,8 +266,10 @@ async def run_official(
             "input_chars": sum(len(m["content"]) for m in messages),
             **({"request_sha": request_sha} if feedback else {}),
         }
-        if not response.content.strip() or response.finish_reason == "length":
-            raise ValueError("GEPA 改写为空或遭截断，停止搜索")
+        # Charge the dispatched call, then reject partial text before GEPA parses it.
+        error = completion_error(response.finish_reason, require_stop=True)
+        if error or not response.content.strip():
+            raise ValueError(f"GEPA 改稿未正常完成，停止搜索（{error or 'empty_output'}）")
         return response.content
 
     grader = feedback.grader if feedback else None
@@ -270,8 +277,7 @@ async def run_official(
         execution.Gepa(
             prompt=start.content,
             train=[
-                (c.id, (c.question, reflection_reference(c.expected_answer, grader)))
-                for c in train
+                (c.id, (c.question, reflection_reference(c.expected_answer, grader))) for c in train
             ],
             validation=[c.id for c in validation],
             evaluate=evaluate,
@@ -281,6 +287,7 @@ async def run_official(
             seed=seed,
             goal=goal,
             full_batch=feedback is not None,
+            parent_cached=parent_cached if feedback is not None else None,
         )
     )
     result, stop = search.result, search.stop
@@ -377,7 +384,8 @@ async def run_official(
     risk_passed = None
     if upstream is not None:
         risk_passed = bool(
-            upstream.passed_constraints and upstream.regression_passed
+            upstream.passed_constraints
+            and upstream.regression_passed
             and upstream_score > result.val_aggregate_scores[0] + minimum_improvement
         )
     run.stop_reason = f"budget_exhausted:{stop}"

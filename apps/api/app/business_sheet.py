@@ -10,6 +10,12 @@ from packages.evaluation.skill_bundle import encode, parse
 BASE = ["题号", "题族", "题目", "输入", "遍次"]
 RAW = ["参考答案", "原稿答卷", "第二稿答卷"]
 ARMS = ("参考", "原稿", "第二稿")
+PARTITIONS = {
+    "开发": "train",
+    "验证": "validation",
+    "验收": "locked_test",
+    "独立验收": "locked_test",
+}
 
 
 def reject(n, message):
@@ -77,7 +83,8 @@ def reference_columns(header):
             return {}
         return {k: 5 + 3 * i for i, k in enumerate(fields)}
     cols = {}
-    for i, key in enumerate(header[4:], 4):
+    start = 5 if header[4:5] == ["分区"] else 4
+    for i, key in enumerate(header[start:], start):
         field = key.removeprefix("参考·").strip()
         if not key.startswith("参考·") or not field or field in cols:
             reject(1, f"第 {i + 1} 列请用参考·字段名，不能重复")
@@ -89,6 +96,8 @@ def reference_columns(header):
 
 def comparison_sheet(sheet, *, automatic=False):
     cases, pairs, seen, samples = {}, [], {}, {}
+    partitions, assigned = {}, {}
+    first_blank = None
     signatures = {}
     fields = None
     for n, row in enumerate(sheet.iter_rows(max_row=2050), 1):
@@ -117,6 +126,16 @@ def comparison_sheet(sheet, *, automatic=False):
             reject(n, "题号请用小写字母、数字、短横线或下划线，以字母或数字开头")
         if not family or not prompt:
             reject(n, "请填写题族和题目")
+        if automatic and header[4] == "分区":
+            label = str(cells[4] if cells[4] is not None else "").strip()
+            if label and label not in PARTITIONS:
+                reject(n, "分区请填开发、验证或独立验收")
+            if not label and first_blank is None:
+                first_blank = n
+            partition = PARTITIONS.get(label, "train")
+            if assigned.setdefault(family.casefold(), partition) != partition:
+                reject(n, "同一题族不能跨分区")
+            partitions[family] = partition
         if not re.fullmatch("[1-9][0-9]{0,3}", rep) or int(rep) > 2048:
             reject(n, "遍次须为从 1 开始的正整数")
         rep = int(rep)
@@ -163,6 +182,9 @@ def comparison_sheet(sheet, *, automatic=False):
             pairs.append({"case": uid, "repeat": rep, "V1": answers[0], "V2": answers[1]})
     if not cases:
         reject(1, "没有数据行")
+    reserved = any(part != "train" for part in partitions.values())
+    if reserved and first_blank:
+        reject(first_blank, "分区为空。预留验证或独立验收时请明确每一行的用途")
     repeats = 1 if automatic else max(p["repeat"] for p in pairs)
     for uid, numbers in seen.items():
         if len(numbers) != repeats:
@@ -170,6 +192,7 @@ def comparison_sheet(sheet, *, automatic=False):
             raise HTTPException(422, f"题号 {uid} 缺少第 {missing} 遍，请检查遍次列")
     return {
         "dataset": "\n".join(cases.values()) + "\n",
+        **({"partitions": partitions} if reserved else {}),
         "pairs": pairs,
         "cases": len(cases),
         "fields": {k: sorted(v) for k, v in samples.items()},

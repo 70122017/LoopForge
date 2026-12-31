@@ -22,6 +22,7 @@ from packages.evaluation.iteration_report import assess_runs
 from packages.evaluation.skill_bundle import Bundle, encode, lines, parse
 from packages.experiments.runner import Limits
 from packages.experiments.transport import CallLedger
+from packages.loop_core.llm_client import completion_error
 from packages.optimizers import (
     GEPA_VERSION,
     SKILLOPT_VERSION,
@@ -105,6 +106,7 @@ def protocol():
             p: fingerprint((ROOT / p).read_text())
             for p in (
                 *EXECUTION_SOURCES,
+                "packages/loop_core/llm_client.py",
                 "packages/optimizers/official_gepa.py",
                 "scripts/observatory_study.py",
                 "scripts/observatory_execution.py",
@@ -121,6 +123,14 @@ def protocol():
 
 class Throttled(Exception):
     pass
+
+
+class InterruptedResponse(ValueError):
+    """A failed completion with known billable usage, without the response text."""
+
+    def __init__(self, reason, usage):
+        super().__init__(reason)
+        self.usage = usage
 
 
 class Provider:
@@ -175,15 +185,19 @@ class Provider:
             "id_sha": fingerprint(data["id"]),
             "request_sha": fingerprint(payload),
             "model": data["model"],
-            "finish": choice["finish_reason"],
+            "finish": choice.get("finish_reason", "stop"),
             "input": usage["prompt_tokens"],
             "output": usage["completion_tokens"],
             "cached": usage.get("prompt_cache_hit_tokens", 0),
         }
         with self.lock, (self.out / "provider.jsonl").open("a") as f:
             f.write(encode(receipt) + "\n")
-        if data["model"] != gw.MODEL or choice["finish_reason"] not in ("stop", "tool_calls"):
+        if data["model"] != gw.MODEL:
             raise ValueError("unexpected model or truncated response")
+        # The shared Agent gateway accepts tool turns. Text edits never do.
+        error = completion_error(receipt["finish"], require_stop=True)
+        if error and receipt["finish"] != "tool_calls":
+            raise InterruptedResponse(error, usage)
         return data
 
 
@@ -193,6 +207,12 @@ def wire(request):
 
 class Transport:
     """Each attempt reserves a full request, including failures. Only transport errors retry."""
+
+    parallel_analysts = True
+
+    @property
+    def editor_max_tokens(self):
+        return self.ledger.max_output
 
     def __init__(self, folder, name, limits, provider, pool):
         self.provider, self.pool = provider, pool
@@ -209,10 +229,15 @@ class Transport:
         for attempt in range(4):
             if isinstance(self.provider, Provider) and self.provider.stopped.is_set():
                 raise RuntimeError("provider stopped")
-            event = self.ledger.reserve(job, fingerprint(payload), {**payload, "max_tokens": 4096})
+            event = self.ledger.reserve(
+                job, fingerprint(payload), {**payload, "max_tokens": self.ledger.max_output}
+            )
             start = time.monotonic()
             try:
                 res = self.provider(payload)
+            except InterruptedResponse as exc:
+                self.ledger.settle(event, exc.usage, round((time.monotonic() - start) * 1000))
+                raise
             except Throttled:
                 self.ledger.settle(
                     event,
@@ -228,7 +253,12 @@ class Transport:
                 time.sleep(1)
                 continue
             self.ledger.settle(event, res["usage"], round((time.monotonic() - start) * 1000))
-            content = res["choices"][0]["message"]["content"]
+            if res["usage"]["completion_tokens"] > cap:
+                raise ValueError("over reservation")
+            choice = res["choices"][0]
+            if error := completion_error(choice.get("finish_reason", "stop"), require_stop=True):
+                raise ValueError(error)
+            content = choice["message"]["content"]
             if not isinstance(content, str) or not content.strip():
                 raise ValueError("empty response")
             with self.ledger.lock, self.answers.open("a") as f:
@@ -253,7 +283,7 @@ class Transport:
             return self.shared[key]
         return self.ready[key].popleft().result()
 
-    def edit(self, step, stage, messages, parent):
+    def edit(self, step, stage, messages, parent, *, max_tokens=None):
         if stage == "gepa":
             turns = (
                 [{"role": "user", "content": messages}] if isinstance(messages, str) else messages
@@ -264,7 +294,12 @@ class Transport:
                 for role, text in zip(("system", "user"), messages, strict=True)
             ]
         payload = wire(
-            {"model": gw.MODEL, "messages": turns, "temperature": 0.7, "max_tokens": 4096}
+            {
+                "model": gw.MODEL,
+                "messages": turns,
+                "temperature": 0.7,
+                "max_tokens": self.editor_max_tokens if max_tokens is None else max_tokens,
+            }
         )
         if stage != "gepa" and "json" in encode(turns).lower():
             payload["response_format"] = {"type": "json_object"}

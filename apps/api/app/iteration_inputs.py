@@ -10,6 +10,7 @@ from packages.evaluation.comparison import fingerprint
 from packages.evaluation.splits import (
     FrozenDatasetSplit,
     family_hash,
+    optimization_question_key,
     partition_input_key,
     validate_frozen_split,
 )
@@ -68,23 +69,73 @@ def _check_legacy(db, project_id, inputs, families):
                 _check_family(partitions[case_id], families[family])
 
 
-def check(db, business, items, cases):
-    """Check preview and confirmation identically. Persist only after approval."""
-    project_id = business["project_id"]
+def partition_index(items, rows, *, business=None, allow_repeats=False):
+    """Match external input and final user message. Store only hashes for cross-plan checks."""
     inputs, families = {}, {}
     input_hashes, locked_families = {}, {}
-    for (uid, row), case in zip(items.items(), cases, strict=True):
-        # Keep the old answer/ID/order-independent key alongside the final user message.
-        keys = [fingerprint([row.prompt.strip(), row.input]), _rendered(case.question)]
-        if any(key in inputs for key in keys):
-            raise HTTPException(422, "存在重复的业务输入，请核对题面与输入内容")
-        inputs.update(dict.fromkeys(keys, case.partition))
+    seen, duplicate = {}, None
+    for pos, ((uid, row), (question, part)) in enumerate(zip(items.items(), rows, strict=True), 1):
+        keys = [fingerprint([row.prompt.strip(), row.input]), _rendered(question)]
+        # Include the optimizer's additional comparison, but keep exactly two
+        # persisted hash keys per input for reservation and release.
+        normalized = ("optimization", optimization_question_key(question))
+        for key in (*keys, normalized):
+            previous, partition = seen.setdefault(key, (pos, part))
+            if previous == pos:
+                continue
+            if not allow_repeats or part != "train" or partition != "train":
+                raise HTTPException(422, f"第 {previous} 题和第 {pos} 题的输入重复，请核对后去重")
+            if duplicate is None:
+                duplicate = [previous, pos]
+        inputs.update(dict.fromkeys(keys, part))
         input_hashes[uid] = keys
-        family = family_hash(case.family_id)
-        families[family] = case.partition  # The plan already checked within-run isolation.
-        if case.partition == "locked_test":
+        family = family_hash(row.family)
+        families[family] = part  # Explicit plans already checked within-run isolation.
+        if part == "locked_test":
             locked_families[uid] = family
+    if business is not None:
+        business.update(input_hashes=input_hashes, locked_families=locked_families)
+    index = {"inputs": inputs, "families": families}
+    if duplicate:
+        index["duplicate_rows"] = duplicate
+    return index
 
+
+def iteration_notice(index):
+    """Describe the first conflict without exposing any question or reference."""
+    if not index.get("duplicate_rows"):
+        return {}
+    first, second = index["duplicate_rows"]
+    return {
+        "iteration_warning": (
+            f"按改稿规则，第 {first} 题和第 {second} 题的输入重复。可单独评测，但不能继续自动迭代。"
+            "检查时会忽略大小写和多余空格。"
+            "需要改稿时请先核对答案，去重后再评测。想让同一题多答几遍，请设置「每题每版作答次数」。"
+        )
+    }
+
+
+def check_project(db, project_id, index):
+    """Check again on confirmation. Only dispatched/claimed tests are single use.
+
+    An approved initial evaluation fixes intended partitions, including train-only
+    plans. In particular a second evaluation cannot expose a reserved answer to
+    development while its first iteration is still pending.
+    """
+    inputs, families = index["inputs"].copy(), index["families"].copy()
+    snapshot = m.EvaluationPlan.snapshot["context"]
+    for (previous,) in db.query(snapshot["split_index"]).filter(
+        m.EvaluationPlan.project_id == project_id,
+        m.EvaluationPlan.run_id.isnot(None),
+        snapshot["mode"].as_string() == "automatic",
+    ):
+        if previous is None:  # Historical previews did not store an index.
+            continue
+        for key in previous["inputs"].keys() & inputs.keys():
+            if previous["inputs"][key] != inputs[key]:
+                raise HTTPException(409, "同项目已确认的评测中，这些输入属于其他分区")
+        for key in previous["families"].keys() & families.keys():
+            _check_family(previous["families"][key], families[key])
     _check_legacy(db, project_id, inputs, families)
     for previous in db.query(m.IterationInput).filter(
         m.IterationInput.project_id == project_id,
@@ -98,8 +149,14 @@ def check(db, business, items, cases):
         _check_family(previous.partition, families[previous.family_sha])
         if previous.partition != "locked_test":
             del families[previous.family_sha]
-    business.update(input_hashes=input_hashes, locked_families=locked_families)
     return inputs, families
+
+
+def check(db, business, items, cases):
+    """Check preview and confirmation identically. Persist only after approval."""
+    rows = ((c.question, c.partition) for c in cases)
+    index = partition_index(items, rows, business=business)
+    return check_project(db, business["project_id"], index)
 
 
 def reserve(db, business, inputs, families):

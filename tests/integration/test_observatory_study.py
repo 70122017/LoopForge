@@ -21,6 +21,47 @@ def offline(monkeypatch):
     monkeypatch.setattr(sandbox, "credential", blocked)
 
 
+@pytest.mark.parametrize(
+    "finish", ["max_tokens", "content_filter", "error", "tool_calls", "cancelled"]
+)
+def test_gepa_editor_rejects_interrupted_text_after_metering(tmp_path, finish):
+    provider = study.Provider(tmp_path, "fake-token")
+    transport = study.Transport(tmp_path, "prompt", study.LANE, provider, None)
+    data = {
+        "id": "offline",
+        "model": study.gw.MODEL,
+        "choices": [{"finish_reason": finish, "message": {"content": "```\nnew\n```"}}],
+        "usage": {"prompt_tokens": 5, "completion_tokens": 2},
+    }
+    with provider.client:
+        provider.client.post = lambda *a, **kw: httpx.Response(200, json=data)
+        with pytest.raises(ValueError):
+            transport.edit(1, "gepa", "revise", "old")
+    assert not transport.answers.exists()
+    assert transport.ledger.count == 1 and not transport.ledger.pending
+    assert transport.ledger.used == study.gw.PRICE.cost(5, 2)
+
+
+def test_gepa_obeys_injected_provider_and_preserves_agent_tool_calls(tmp_path, monkeypatch):
+    data = {
+        "id": "offline",
+        "model": study.gw.MODEL,
+        "choices": [{"finish_reason": "tool_calls", "message": {"content": "partial"}}],
+        "usage": {"prompt_tokens": 5, "completion_tokens": 2},
+    }
+    provider = study.Provider(tmp_path, "fake-token")
+    transport = study.Transport(tmp_path, "prompt", study.LANE, provider, None)
+    with provider.client:
+        provider.client.post = lambda *a, **kw: httpx.Response(200, json=data)
+        assert provider({"model": study.gw.MODEL}) == data  # Agent gateway
+        monkeypatch.setattr(
+            study.Provider,
+            "__call__",
+            lambda self, payload: dict(data, choices=[{"message": {"content": "mock"}}]),
+        )
+        assert transport.edit(1, "gepa", "revise", "old") == "mock"
+
+
 def test_new_inputs_and_budget():
     plan = study.protocol()
     assert plan["max_external_requests"] == 3000

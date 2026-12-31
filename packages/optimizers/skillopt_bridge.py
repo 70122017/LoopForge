@@ -411,20 +411,25 @@ async def _run_site_defaults(
         user = event["user"]
         if protected_body and stage == "analyst":
             user = json.dumps({"protected_fragments": protected_body}, ensure_ascii=False) + "\n\n" + user
+        limits = skillopt_business.output_limits(event, llm.config.max_tokens)
+        # Sibling analysts run on the same event loop. Take the request slot
+        # before yielding; the transport reserves money before network I/O.
         budget.record_call(tag)
         response = await llm.chat(
             [{"role": "system", "content": event["system"]}, {"role": "user", "content": user}],
             tag=tag,
+            max_tokens=limits["effective"],
             response_format={"type": "json_object"},
         )
         budget.record_tokens(response.usage.total_tokens)
-        budget.require_token_fit()
-        if require_usage and not response.usage.total_tokens:
-            raise ValueError("SkillOpt 优化模型没有返回 Token 用量，无法核算预算")
-        call = {"stage": stage, "tokens": response.usage.total_tokens}
+        limits["effective"] = response.request_max_tokens
+        call = {"stage": stage, "tokens": response.usage.total_tokens, "output_limits": limits}
         if feedback:
             call["request_sha"] = body_fingerprint([event["system"], user])
         attempts[-1]["calls"].append(call)
+        budget.require_token_fit()
+        if require_usage and not response.usage.total_tokens:
+            raise ValueError("SkillOpt 优化模型没有返回 Token 用量，无法核算预算")
         _observe_native(call, response, attempts[-1], "edits", event["system"], False)
         return response.content
 
@@ -461,6 +466,9 @@ async def _run_site_defaults(
     try:
         result = await skillopt_business.train(
             prompt=native_text["initial_skill"],
+            # The classic API may share a total input+output token balance.
+            # Its raw HTTP client cannot reserve input tokens before dispatch.
+            parallel_analysts=budget.remaining_tokens() is None,
             train_ids=[c.id for c in train],
             validation_ids=[c.id for c in validation],
             seed=seed,

@@ -6,6 +6,7 @@ import asyncio
 import random
 from dataclasses import dataclass, field
 
+from packages.loop_core.budget import gepa_round_targets
 from packages.optimizers import load_gepa
 from packages.optimizers.reflection import add_contrasts
 
@@ -147,7 +148,18 @@ class _Adapter:
 
 
 async def search(
-    *, prompt, train, validation, evaluate, reflect, plan, budget, seed, goal, full_batch=False
+    *,
+    prompt,
+    train,
+    validation,
+    evaluate,
+    reflect,
+    plan,
+    budget,
+    seed,
+    goal,
+    full_batch=False,
+    parent_cached=None,
 ):
     """Keep GEPA synchronous in a worker, and all DB/client I/O on the owner loop."""
     gepa = load_gepa()
@@ -186,16 +198,25 @@ async def search(
             reflection_error = exc
             raise
 
-    def stop(_state):
+    def stop(state):
         nonlocal stop_reason
         if reflection_error is not None or adapter.feedback_error is not None:
             return True
         if len(events.attempts) >= budget.config.max_rounds:
             stop_reason = "max_rounds"
         else:
-            # GEPA checks max_metric_calls between iterations. Reserve the worst
-            # case before sampling a parent, including a full validation pass.
-            stop_reason = budget.batch_limit(2 * batch_size + len(validation), 1)
+            # Upstream chooses the parent *after* this callback. Only deduct a
+            # full batch if every possible choice will reuse its observations.
+            targets = gepa_round_targets(batch_size, len(validation), parent_cached=False)
+            stop_reason = budget.batch_limit(targets, 1)
+            if (
+                stop_reason == "max_target_calls"
+                and full_batch
+                and parent_cached is not None
+                and all(parent_cached(c[COMPONENT]) for c in state.program_candidates)
+            ):
+                targets = gepa_round_targets(batch_size, len(validation), parent_cached=True)
+                stop_reason = budget.batch_limit(targets, 1)
         return stop_reason is not None
 
     result = await asyncio.to_thread(

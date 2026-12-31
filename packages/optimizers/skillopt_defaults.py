@@ -182,6 +182,15 @@ class BusinessEnv(EnvAdapter):
                     row["predicted_answer"] = next(
                         m["content"] for m in reversed(conversation) if m["role"] == "assistant"
                     )
+                    # Slow update and meta-skill share the upstream pair formatter.
+                    # It drops reference_text but keeps each failed side's fail_reason.
+                    # Reuse the ordinary reflection's exact rendering on development
+                    # pairs only, without changing the analyst's grouping signature.
+                    if not row["hard"] and "reference_text" in row:
+                        reason = row.get("fail_reason", "")
+                        row["fail_reason"] = (
+                            f"{reason}\n  Development reference: {row['reference_text']}"
+                        )
         return rows
 
     def reflect(self, *args, **kwargs):
@@ -191,7 +200,13 @@ class BusinessEnv(EnvAdapter):
     def chat(self, system, user, stage="optimizer", **kwargs):
         if stage == "analyst" and self.meta_context and self.meta_context in user:
             self.meta_used.add(self.epoch)
-        return self.request("chat", system=system, user=user, stage=stage), {}
+        return self.request(
+            "chat",
+            system=system,
+            user=user,
+            stage=stage,
+            max_completion_tokens=kwargs.get("max_completion_tokens"),
+        ), {}
 
     def observe_slow(self):
         for name, kind in (

@@ -3,9 +3,20 @@ import { useQuery } from "../hooks/evaluation";
 import { writable, useIdentity } from "../Access";
 import { Project } from "../hooks/useApi";
 
+type TaskNames = { name: string; project: string; pid: string; canCreate: boolean; sameName: boolean };
+export function taskInput({ name, project, pid, canCreate, sameName }: TaskNames) {
+  const title = name.trim();
+  if (!title) throw Error("请填写任务名称。");
+  if (pid) return { name: title, project_id: Number(pid) };
+  if (!canCreate) throw Error("请选择可编辑的项目。");
+  const chosen = project.trim() || (sameName ? title : "");
+  if (!chosen) throw Error("请填写新项目名称。");
+  return { name: title, new_project: chosen };
+}
+
 // A new project is allocated at preview. Select it on subsequent edits to avoid creating duplicates.
-export function useTaskBasics() {
-  const { user } = useIdentity();
+export function useTaskBasics({ sameName = false } = {}) {
+  const { user, refreshProjects } = useIdentity();
   const projects = useQuery<Project[]>("/api/projects");
   const [created, add] = useState<Project[]>([]);
   const [pid, select] = useState("");
@@ -13,18 +24,14 @@ export function useTaskBasics() {
   const [project, rename] = useState("");
 
   function details() {
-    if (!name.trim() || (!pid && (!user.can_create || !project.trim())))
-      throw Error("请填写任务名称，选择或新建项目。");
-    return {
-      ...(pid ? { project_id: Number(pid) } : { new_project: project.trim() }),
-      name: name.trim(),
-    };
+    return taskInput({ pid, name, project, canCreate: user.can_create, sameName });
   }
 
-  function assign(id: number) {
+  async function assign(id: number) {
     if (!pid) {
-      add([...created, { id, name: project.trim(), adapter_type: "offline", created_at: "" }]);
+      add([...created, { id, name: details().new_project!, adapter_type: "offline", created_at: "" }]);
       select(String(id));
+      await refreshProjects();
     }
   }
 
@@ -60,14 +67,14 @@ export function useTaskBasics() {
         </label>
         {!pid && user.can_create && (
           <label>
-            新项目名称
+            新项目名称{sameName && "（可选，留空同任务名）"}
             <input
               className="input"
               aria-label="新项目名称"
               maxLength={200}
               value={project}
               onChange={(e) => rename(e.target.value)}
-              placeholder="预览时创建"
+              placeholder={sameName && name.trim() ? "预览时创建 " + name.trim() : "预览时创建"}
             />
           </label>
         )}
@@ -79,5 +86,9 @@ export function useTaskBasics() {
       )}
     </>
   );
-  return { inputs, details, assign };
+  return {
+    inputs, details, assign,
+    needsName: !name.trim(),
+    needsProject: !pid && (!user.can_create || (!sameName && !project.trim())),
+  };
 }

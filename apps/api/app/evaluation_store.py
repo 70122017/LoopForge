@@ -36,15 +36,26 @@ def describe(spec, bundle, plan):
     return versions.describe(spec, bundle, plan)
 
 
-def build_plan(db, spec, bundle, plan, rules=(), *, uid=None, choice=None):
+def build_plan(
+    db, spec, bundle, plan, rules=(), *, uid=None, choice=None,
+    split_index=None, reserved=None, supplements=None,
+):
     context = describe(spec, bundle, plan)
     if choice:
         text.freeze(context, spec, bundle, plan, choice)
     freeze_rules(context, bundle.items, rules)
+    snapshot = {"spec": spec.model_dump(), "context": context}
+    if split_index is not None:
+        context["split_index"] = split_index
+    if supplements is not None:
+        # Private material never enters the worker bundle, reports or export.
+        snapshot["reserved_cases"] = supplements.model_dump()
+        context["reserved"] = reserved
+        context["reserved_sha"] = fingerprint(snapshot["reserved_cases"])
     job = m.EvaluationPlan(
         id=uid or str(uuid4()),
         project_id=spec.project_id,
-        snapshot={"spec": spec.model_dump(), "context": context},
+        snapshot=snapshot,
         seal=fingerprint(context),
     )
     db.add(job)
@@ -67,7 +78,18 @@ def freeze(db, spec, bundle, plan, rules=()):
     }
 
 
+def check_reserved(job):
+    ctx = job.snapshot["context"]
+    present = "reserved_cases" in job.snapshot
+    ar.require(
+        present == ("reserved" in ctx) == ("reserved_sha" in ctx)
+        and (not present or ctx["reserved_sha"] == fingerprint(job.snapshot["reserved_cases"])),
+        "plan_changed",
+    )
+
+
 def unpack(job, root):
+    check_reserved(job)
     frozen = job.snapshot["context"]
     if frozen["mode"] == "workbook":
         spec = workbooks.Submission.model_validate(job.snapshot["spec"])
@@ -95,9 +117,14 @@ def unpack(job, root):
                 "api": text.from_context(frozen),
                 "group": frozen["group"],
                 "owner": frozen.get("owner"),
+                "max_micro_cny": frozen.get("max_micro_cny"),
                 "target": frozen.get("target", "skill"),
             },
         )
+    if "split_index" in frozen:
+        context["split_index"] = frozen["split_index"]
+    if "reserved" in frozen:
+        context.update(reserved=frozen["reserved"], reserved_sha=frozen["reserved_sha"])
     freeze_rules(context, bundle.items, job.snapshot["context"].get("risk_rules", ()))
     ar.require(
         job.project_id == spec.project_id
@@ -214,6 +241,7 @@ def enqueue(db, job, bundle, plan, body, user_id):
 
 
 def slots(db, job):
+    check_reserved(job)
     variants = {
         v.variant: v.settings for v in db.query(m.EvaluationVariant).filter_by(plan_id=job.id)
     }

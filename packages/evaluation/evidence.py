@@ -3,6 +3,7 @@
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
 
+from .business_risk import development_risks
 from .comparison import Case, EvaluationResult, Plan, TrialKey, fingerprint, review
 from .skill_bundle import Bundle, encode
 from .splits import explicit_split
@@ -102,9 +103,9 @@ def development_errors(row, grader, expected):
     return errors
 
 
-def _development(bundle, row, answer):
+def _development(bundle, row, answer, risk_rules):
     item = bundle.items[row.key.case]
-    return {
+    fact = {
         "prompt": item.prompt,
         "input": deepcopy(item.input),
         "correct_fields": sorted(row.correct),
@@ -116,6 +117,9 @@ def _development(bundle, row, answer):
         "errors": development_errors(row, bundle.config.grader, item.expected),
         "grader": bundle.grader.model_dump() if bundle.grader else {"kind": bundle.config.grader},
     }
+    if risk_rules:
+        fact["business_risks"] = development_risks(risk_rules, row, bundle.reference(item), answer)
+    return fact
 
 
 @dataclass(frozen=True)
@@ -137,7 +141,7 @@ def development_batch(plan, ids):
     return replace(plan, cases=tuple(cases[i] for i in ids))
 
 
-def score_batch(bundle, plan, bindings, receipts, *, development_ids=None):
+def score_batch(bundle, plan, bindings, receipts, *, development_ids=None, risk_rules=()):
     """Return a local review and two separate destinations, in plan order, never partial feedback."""
     partition = plan.cases[0].partition
     base = bundle.plan("imported")
@@ -184,5 +188,7 @@ def score_batch(bundle, plan, bindings, receipts, *, development_ids=None):
             selection_scores=tuple(float(checked.valid[k].passed) for k in expected)
         )
     return checked, Projection(
-        development=tuple(_development(bundle, checked.valid[k], answers[k]) for k in expected)
+        development=tuple(
+            _development(bundle, checked.valid[k], answers[k], risk_rules) for k in expected
+        )
     )

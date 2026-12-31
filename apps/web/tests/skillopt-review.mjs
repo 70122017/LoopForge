@@ -59,7 +59,7 @@ test("a measured zero and a missing answer remain distinct on a single pass", ()
   assert.match(html, /中间稿没有独立验收答卷/);
   assert.match(html, /正文 1 · 0\/5/);
   assert.match(html, /正文 2 · 未测/);
-  assert.match(html, /净变化 -1 题次 · 修复 0 题次 · 误伤 1 题次 · 关键字段退化 1 题次/);
+  assert.match(html, /净变化 -1 题次 · 修复 0 题次 · 误伤 1 题次 · 受保护项退化 1 题次/);
   assert.match(html, /逐轮修改依据/);
 });
 
@@ -229,4 +229,28 @@ test("incomplete acceptance keeps the delivery decision but cannot claim observe
     assert.match(html, /独立验收.*答卷不完整.*未通过/);
     assert.doesNotMatch(html, /3\/6|6\/6|各测一遍/);
   }
+});
+
+test("delivery keeps hidden, out-of-scope and unmeasurable risks distinct from zero", () => {
+  const rules = ["多收", "少收"].map((name, i) => ({
+    name, field: "费用", priority: "critical", kind: i ? "low" : "high", where: "处理", equals: '"通过"',
+  }));
+  const pending = render({ business_risk: { status: "unmeasured", rules, critical_fields: [] } });
+  assert.match(pending, /未测/);
+  assert.doesNotMatch(pending, /误伤 0/);
+  const completed = render({ business_risk: {
+    status: "measured", candidate_id: 7, rules, critical_fields: [],
+    pairs: [{ position: 1, before: false, after: false, protected: ["#keys"], critical: [], hits: [] }],
+    risks: [{name:"多收", applicable: 0}, {name:"少收", applicable: 1, unmeasured: 1}],
+    fixed: 0, harmed: 0, protected_losses: 1, critical_losses: null,
+  } });
+  for (const label of ["无适用题", "未测", "整题误伤 0 题", "关键字段损失 未指定", "受保护项损失 1 题", "字段集合"])
+    assert.ok(completed.includes(label), label);
+});
+
+test("SkillOpt reports the official request, user limit and sent limit when recorded", () => {
+  const calls = [{ stage: "analyst", output_limits: { requested: 16384, authorized: 2048, effective: 1024 } }];
+  const html = render({ search: { ...search, attempts: [{ ...search.attempts[0], calls }] } });
+  assert.match(html, /官方请求 16384 · 授权 2048 · 实际发送 1024/);
+  assert.doesNotMatch(render({ search }), /官方请求/);
 });

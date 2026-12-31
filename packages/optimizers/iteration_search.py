@@ -1,6 +1,9 @@
 """Research adapters for simulated and live runs. The official engines own proposal handling and selection."""
 
+import asyncio
+
 from packages.evaluation.comparison import fingerprint
+from packages.evaluation.iteration import numeric_tolerance
 from packages.evaluation.skill_bundle import encode
 from packages.optimizers import OptimizerPlan, execution, skillopt_business
 
@@ -17,8 +20,11 @@ def reflection_reference(reference, grader, *, answer=None):
 def development_text(reference, actual, *, skillopt_grader=None):
     """Keep both raw strings in the evidence even when the formatter needs JSON."""
     row = {"reference": reference, "actual": actual}
-    if skillopt_grader == "exact":
-        row["grader"] = skillopt_grader
+    if skillopt_grader is not None and skillopt_grader.kind == "exact":
+        row["grader"] = skillopt_grader.kind
+    if tolerance := numeric_tolerance(skillopt_grader):
+        # Cross-epoch comparison retains fail_reason, not task_description.
+        row["numeric_tolerance"] = tolerance
     return row
 
 
@@ -28,6 +34,10 @@ def failure_reason(row):
     # JSON escaping keeps arbitrary field names distinct and single-line.
     signature = encode(fields).replace(":", r"\u003a")
     detail = {"errors": row["errors"], "correct_fields": row["correct_fields"]}
+    if "numeric_tolerance" in row:
+        detail["numeric_tolerance"] = row["numeric_tolerance"]
+    if "business_risks" in row:
+        detail["business_risks"] = row["business_risks"]
     if "development_progress" in row:
         detail["development_progress"] = row["development_progress"]
     # Strict JSON reports typed field errors without a separate whole-answer reason.
@@ -50,6 +60,7 @@ def gepa_development(rows, *, parent=None):
                 "answer": r["actual"],
                 "errors": r["errors"],
                 "correct_fields": r["correct_fields"],
+                **({"business_risks": r["business_risks"]} if "business_risks" in r else {}),
             }
         )
         for r in rows.values()
@@ -88,6 +99,9 @@ async def gepa(lane):
     async def reflect(messages, attempt):
         return lane.edit(attempt.number, "gepa", messages, None)
 
+    def parent_cached(content):
+        return all(fingerprint(lane.request(content, uid)) in lane.cache for uid in lane.train)
+
     run = await execution.execute(
         execution.Gepa(
             prompt=lane.versions[0],
@@ -103,6 +117,7 @@ async def gepa(lane):
             seed=lane.seed,
             goal=lane.goal,
             full_batch=True,
+            parent_cached=parent_cached,
         )
     )
     result, pool, stop = run.result, run.pool, run.stop
@@ -149,8 +164,11 @@ def skillopt_trajectory(position, row, goal, kind):
     )
     if not row["passed"]:
         item["fail_reason"] = failure_reason(row)
-    elif "development_progress" in row:
-        item["task_description"] += "\ndevelopment_progress " + encode(row["development_progress"])
+    else:
+        # Keep progress last for the subscription comparison's no-progress digest.
+        for field in ("business_risks", "development_progress"):
+            if field in row:
+                item["task_description"] += f"\n{field} " + encode(row[field])
     return item
 
 
@@ -225,6 +243,7 @@ async def _legacy_skillopt(lane):
 
 async def _business_skillopt(lane):
     """Map ordinary proposals and epoch-end documents to distinct, durable identities."""
+    parallel = getattr(lane.model, "parallel_analysts", False)
     step = 0
     parent = incumbent = 0
     candidate = None
@@ -271,25 +290,39 @@ async def _business_skillopt(lane):
 
     async def chat(event):
         messages = [event["system"], event["user"]]
-        if event["stage"] in ("slow_update", "meta_skill"):
+        stage = event["stage"]
+        if stage in ("slow_update", "meta_skill"):
             # These prompts compare two end-of-epoch skills, not the ordinary step's parent.
             finish_skip()
             lane.check_messages(messages)
             lane.budget.record_call("optimizer")
-            answer = lane.model.edit(step, event["stage"], messages, event["parent"])
-            cross.append(
-                {
-                    "epoch": event["epoch"],
-                    "step": step,
-                    "phase": event["stage"],
-                    "request_sha": fingerprint(messages),
-                    "parent_sha": fingerprint(event["parent"]),
-                    "messages": messages,
-                    "response": answer,
-                }
-            )
-            return answer
-        return lane.edit(step, event["stage"], messages, lane.versions[parent])
+            source, records = event["parent"], cross
+            record = {
+                "epoch": event["epoch"],
+                "step": step,
+                "phase": stage,
+                "request_sha": fingerprint(messages),
+                "parent_sha": fingerprint(source),
+                "messages": messages,
+            }
+        else:
+            source, record = lane.prepare_edit(step, stage, messages, lane.versions[parent])
+            records = lane.edits
+        limits = skillopt_business.output_limits(
+            event, getattr(lane.model, "editor_max_tokens", None)
+        )
+        options = {"max_tokens": limits["effective"]} if limits["effective"] else {}
+        # Only the blocking transport crosses threads. The event loop owns
+        # the ledger and the current step until all its analysts have replied.
+        args = (step, stage, messages, source)
+        if parallel and stage == "analyst":
+            answer = await asyncio.to_thread(lane.model.edit, *args, **options)
+        else:
+            answer = lane.model.edit(*args, **options)
+        if getattr(lane.model, "record_output_limits", True):
+            record["output_limits"] = limits
+        records.append({**record, "response": answer})
+        return answer
 
     async def observe(event):
         nonlocal candidate, incumbent
@@ -321,6 +354,7 @@ async def _business_skillopt(lane):
 
     result = await skillopt_business.train(
         prompt=lane.versions[0],
+        parallel_analysts=parallel,
         train_ids=lane.train,
         validation_ids=lane.valid,
         seed=lane.seed,

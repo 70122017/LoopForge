@@ -78,6 +78,10 @@ def prepare():
 class Subscription:
     """Reserve every CLI call before dispatch. One ledger for answers and optimizer calls."""
 
+    # This archived subscription protocol predates per-call token metadata.
+    # Its replay compares complete epoch-transition records, including their keys.
+    record_output_limits = False
+
     def __init__(self, folder, pool, invoke):
         self.folder, self.pool, self.invoke = folder, pool, invoke
         self.pending = {}
